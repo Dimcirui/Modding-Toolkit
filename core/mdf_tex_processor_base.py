@@ -540,12 +540,17 @@ def make_mdf_path(base_path, tex_name, slot_type, abbrev_map, use_art_prefix=Tru
 
 
 def make_disk_path(natives_root, base_path, tex_name, slot_type, abbrev_map, tex_version,
-                   use_art_prefix=True):
-    """Absolute filesystem path for the .tex file."""
+                   use_art_prefix=True, platform_segment='STM'):
+    """Absolute filesystem path for the .tex file.
+
+    ``platform_segment`` is the game's ``natives/<platform>/`` directory: 'STM'
+    for every RE game here except DMC5, which ships under ``natives/x64``.
+    """
     abbrev = abbrev_map.get(slot_type, slot_type)
     parts  = base_path.strip('/\\').replace('\\', '/').split('/')
     mid    = os.path.join('Art', *parts) if use_art_prefix else os.path.join(*parts)
-    rel    = os.path.join('natives', 'STM', mid, f"{tex_name}_{abbrev}.tex.{tex_version}")
+    rel    = os.path.join('natives', platform_segment, mid,
+                          f"{tex_name}_{abbrev}.tex.{tex_version}")
     return os.path.join(natives_root, rel)
 
 
@@ -1232,6 +1237,9 @@ class MdfTexProcessBase(bpy.types.Operator):
     _abbrev_map       = {}
     _use_art_prefix   = True
     _path_fixed_prefix = ""   # Optional path segment prepended to texture_base_path
+    # natives/<platform>/ -- 'STM' everywhere except DMC5, which ships under
+    # natives/x64.  A game that does not declare one keeps the old behaviour.
+    _platform_segment  = "STM"
     _log_tag          = "MDF Tex"
 
     @classmethod
@@ -1302,7 +1310,8 @@ class MdfTexProcessBase(bpy.types.Operator):
                     cache=tex_cache, temp_dir=temp_dir,
                     disk_path=lambda st, _n=tex_name: make_disk_path(
                         natives_root, base_path, _n, st,
-                        cls._abbrev_map, cls._tex_version, cls._use_art_prefix),
+                        cls._abbrev_map, cls._tex_version, cls._use_art_prefix,
+                        cls._platform_segment),
                     binding=lambda st, _n=tex_name: make_mdf_path(
                         base_path, _n, st, cls._abbrev_map, cls._use_art_prefix),
                     srgb_slots=SRGB_SLOT_TYPES, write_tex=write_slot_tex,
@@ -1346,7 +1355,8 @@ class MdfTexProcessBase(bpy.types.Operator):
                                 write_slot_tex(
                                     src, make_disk_path(
                                         natives_root, base_path, tex_name, slot.texture_type,
-                                        cls._abbrev_map, cls._tex_version, cls._use_art_prefix),
+                                        cls._abbrev_map, cls._tex_version, cls._use_art_prefix,
+                                        cls._platform_segment),
                                     temp_dir, dds_fmt=None, generate_mipmaps=True,
                                     image_to_dds=ImageListToDDS,
                                     dds_to_tex=lambda p, o: DDSToTex(p, cls._tex_version, o))

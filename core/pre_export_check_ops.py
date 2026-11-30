@@ -298,10 +298,13 @@ def texture_problems(bindings, cfg, natives_root):
     """
     from . import tex_repair
     version = cfg["tex_version"]
+    # NOT always natives/STM: DMC5 keeps its data under natives/x64, so the
+    # platform segment comes from the game's own config.
+    platform = cfg.get("platform_segment", "STM")
     vanilla = _load_vanilla_art_paths(cfg["vanilla_asset_rel"])
 
     def disk(path):
-        return pc.resolve_disk_path(natives_root, path, version)
+        return pc.resolve_disk_path(natives_root, path, version, platform)
 
     def exists(path):
         return os.path.isfile(disk(path))

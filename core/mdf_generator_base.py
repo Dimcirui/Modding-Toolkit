@@ -1159,7 +1159,8 @@ from .placeholder_tex import (                       # noqa: E402 -- re-exported
 
 def _resolve_placeholder_slot(slot_type, tex_name, natives_root, base_path, temp_dir,
                               abbrev_map, tex_version, use_art_prefix,
-                              image_to_dds, dds_to_tex, comp_cache):
+                              image_to_dds, dds_to_tex, comp_cache,
+                              platform_segment='STM'):
     """Write the bundled placeholder DDS for a PLACEHOLDER_SLOT_TYPES slot
     nothing overrode, and return the resulting mdf path -- same
     make_disk_path/make_mdf_path convention every other slot in this export
@@ -1182,7 +1183,7 @@ def _resolve_placeholder_slot(slot_type, tex_name, natives_root, base_path, temp
 
     disk_path = make_disk_path(
         natives_root, base_path, tex_name, slot_type,
-        abbrev_map, tex_version, use_art_prefix,
+        abbrev_map, tex_version, use_art_prefix, platform_segment,
     )
     write_slot_tex(
         src, disk_path, temp_dir,
@@ -2840,8 +2841,12 @@ class MdfGenProcessBase(bpy.types.Operator):
             return make_mdf_path(base_path, tex_name, st, cls._abbrev_map, cls._use_art_prefix)
 
         def _disk_path(st):
+            # platform_segment matters for any game that is not natives/STM (DMC5
+            # is x64).  getattr keeps every existing generator on the old
+            # behaviour until its class declares one.
             return make_disk_path(natives_root, base_path, tex_name, st,
-                                  cls._abbrev_map, cls._tex_version, cls._use_art_prefix)
+                                  cls._abbrev_map, cls._tex_version, cls._use_art_prefix,
+                                  getattr(cls, '_platform_segment', 'STM'))
 
         def _placeholder(st):
             if not natives_root:
@@ -2849,7 +2854,8 @@ class MdfGenProcessBase(bpy.types.Operator):
             return _resolve_placeholder_slot(
                 st, tex_name, natives_root, base_path, temp_dir,
                 cls._abbrev_map, cls._tex_version, cls._use_art_prefix,
-                ImageListToDDS, DDSToTex, comp_cache)
+                ImageListToDDS, DDSToTex, comp_cache,
+                getattr(cls, '_platform_segment', 'STM'))
 
         writer = SlotWriter(
             cache=comp_cache, temp_dir=temp_dir, disk_path=_disk_path, binding=_mdf_path,
