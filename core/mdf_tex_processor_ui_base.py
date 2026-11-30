@@ -12,7 +12,29 @@ from .slot_resolver import resolve_slot_dds_format
 from .mdf_tex_slot_status import recipe_inputs
 from .slot_defaults import SlotNulls
 
-PROCESSOR_WINDOW_WIDTH = 660
+PROCESSOR_WINDOW_WIDTH = 660    # 下限：内容放得下就用它
+PROCESSOR_WINDOW_MAX   = 1180   # 自动变宽的上限（再宽就要占满整个屏幕了）
+
+#: 槽位行右半那几个固定控件：mode 下拉 + 格式下拉 + AUTO 的 SRGB/LINEAR 标签
+#: + 选图/清空两个按钮。左半的槽位名和状态文本是变长的，要另外量。
+_SLOT_ROW_CONTROLS_PX = 278.0
+
+
+def _ui_scale(context):
+    try:
+        value = float(context.preferences.system.ui_scale)
+    except (AttributeError, TypeError, ValueError):
+        return 1.0
+    return value if value > 0 else 1.0
+
+
+def _text_px(text):
+    """blf.size(0, 11) 下的近似宽度：ASCII 平均 7px，CJK/全角 11px。
+
+    没有做逐字符查表（那份表在 games/dmc5/batch_export_ui.py 的 _CHAR_PX）：
+    这里只需要回答"够不够宽"，几像素的误差由 _dialog_width 的 padding 兜住。
+    """
+    return sum(11.0 if ord(ch) > 0x2E7F else 7.0 for ch in text)
 
 # List + detail rather than every material expanded at once: a props dialog
 # cannot scroll, so the old layout ran off the screen at a dozen materials. The
@@ -81,6 +103,51 @@ class MdfTexDialogBase(bpy.types.Operator):
 
     # ── Lifecycle ──────────────────────────────────────────────────────────────
 
+    def _dialog_width(self, context, settings):
+        """弹窗宽度：够放下最宽的槽位行，但有上限。
+
+        invoke_props_dialog 的宽度只在 invoke 时定一次，之后改不了，所以这里把
+        "所有材质的槽位名 + 当前材质的状态文本"量一遍取最大值 —— 切到别的材质
+        宽度不会跟着变（那需要每次切换都重开弹窗），宁可一开始就留够。
+        """
+        cls = type(self)
+
+        # 左半：展开箭头 + "ALBM  ·  AlphaTranslucentOcclusionEmissiveMap"
+        left = 0.0
+        for mat in settings.materials:
+            for slot in mat.slots:
+                abbrev = cls._abbrev_map.get(slot.texture_type)
+                label = f"{abbrev}  ·  {slot.texture_type}" if abbrev else slot.texture_type
+                left = max(left, _text_px(label) + 20.0)
+
+        # 右半：状态文本（变长）+ 固定控件
+        right = _SLOT_ROW_CONTROLS_PX
+        mi = settings.materials_index
+        if 0 <= mi < len(settings.materials):
+            mat = settings.materials[mi]
+            try:
+                nulls = cls._slot_nulls or SlotNulls(cls._null_tex_by_type)
+                tables = register_game_tables(settings, cls._channel_maps, nulls,
+                                              cls._feature_channels, cls._placeholder_slots)
+                pbr_paths = {pt: getattr(mat.pbr, pt) for pt in PBR_TYPES}
+                mmtr = self._mmtr_for(settings, mat)
+                for slot in mat.slots:
+                    st = slot_status(tables, mat, slot, pbr_paths)
+                    right = max(right, _text_px(self._status_text(st, slot, tables[1], mmtr))
+                                + _SLOT_ROW_CONTROLS_PX)
+            except Exception:
+                pass        # 量不出来就用下限，别因为算宽度把弹窗拦住
+
+        # 槽位行是 split(factor=0.40)：两半都得放得下
+        need = max(left / 0.40, right / 0.60) + 40.0
+        need *= _ui_scale(context)
+        try:
+            screen = float(context.window.width)
+        except (AttributeError, TypeError, ValueError):
+            screen = 1920.0
+        need = min(need, screen * 0.92)
+        return int(max(PROCESSOR_WINDOW_WIDTH, min(need, PROCESSOR_WINDOW_MAX)))
+
     def invoke(self, context, event):
         cls      = type(self)
         settings = getattr(context.scene, cls._settings_attr)
@@ -95,7 +162,7 @@ class MdfTexDialogBase(bpy.types.Operator):
         if col:
             getattr(getattr(bpy.ops, cls._game_prefix), f"{cls._op_stem}_refresh")()
         return context.window_manager.invoke_props_dialog(
-            self, width=PROCESSOR_WINDOW_WIDTH)
+            self, width=self._dialog_width(context, settings))
 
     def execute(self, context):
         cls = type(self)
