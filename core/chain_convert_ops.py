@@ -512,6 +512,9 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
         if applied.get('header_failed'):
             self.report({'WARNING'}, T("core.chain_convert_ops.header_failed").format(
                 names=", ".join(applied['header_failed'])))
+        if pruned and pruned.get('skipped_all'):
+            self.report({'WARNING'}, T("core.chain_convert_ops.prune_skipped_all").format(
+                n=pruned['groups_left'], mesh=self.target_mesh_collection))
         if pruned and pruned['groups_removed']:
             self.report({'INFO'}, T("core.chain_convert_ops.groups_pruned").format(
                 n=pruned['groups_removed'], left=pruned['groups_left']))

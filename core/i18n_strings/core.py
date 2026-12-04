@@ -1444,6 +1444,9 @@ STRINGS = {
         "ZH": "请用 {op} 导出，版本 {version}"},
     "core.chain_convert_ops.only_weighted_groups": {
         "EN": "Only Groups Weighted on the Target Mesh", "ZH": "只保留在目标网格上有权重的组"},
+    "core.chain_convert_ops.prune_skipped_all": {
+        "EN": "None of the {n} group(s) has weight on \"{mesh}\", so none was removed: is it the right mesh?",
+        "ZH": "{n} 个组在「{mesh}」上都没有权重，因此一个都没删：目标网格是否选对？"},
     "core.chain_convert_ops.groups_pruned": {
         "EN": "Removed {n} group(s) with no weight on the target mesh ({left} left)",
         "ZH": "移除了 {n} 个在目标网格上没有权重的组（剩 {left} 个）"},

@@ -390,17 +390,26 @@ def prune_groups_by_weights(collection, keep_bones):
     into several meshes (RE4: body, hair) needs one chain per part, and a group
     whose bones carry no weight on that part's mesh moves nothing in it.  Takes
     the group's nodes, their capsule drawings, the links naming the group, link
-    collisions left without a link, and settings left without a group.
+    collisions left without a link, and settings this emptied -- not settings
+    that had no group to begin with, and none while links remain, since the
+    header picks the links' settings by position.
 
-    Returns ``{'groups_removed', 'links_removed', 'settings_removed', 'groups_left'}``.
+    Removes nothing when no group would be left: that is a wrong mesh, not a
+    part with no physics, and it is reported as ``'skipped_all'``.
+
+    Returns ``{'groups_removed', 'links_removed', 'settings_removed', 'groups_left',
+    'skipped_all'}``.
     """
+    groups = [o for o in collection.all_objects if o.get("TYPE") == "RE_CHAIN_CHAINGROUP"]
+    doomed = [g for g in groups
+              if not any(_node_bone(n) in keep_bones for n in _chain_nodes(g))]
+    if groups and len(doomed) == len(groups):
+        return {"groups_removed": 0, "links_removed": 0, "settings_removed": 0,
+                "groups_left": len(groups), "skipped_all": True}
+    emptied = {g.parent.name for g in doomed if g.parent is not None
+               and g.parent.get("TYPE") == _SETTINGS_TYPE}
     remove, groups_removed = set(), 0
-    for obj in list(collection.all_objects):
-        if obj.get("TYPE") != "RE_CHAIN_CHAINGROUP":
-            continue
-        nodes = _chain_nodes(obj)
-        if any(_node_bone(n) in keep_bones for n in nodes):
-            continue
+    for obj in doomed:
         groups_removed += 1
         stack = [obj]
         while stack:
@@ -430,13 +439,16 @@ def prune_groups_by_weights(collection, keep_bones):
         for obj in [o for o in collection.all_objects
                     if o.get("TYPE") == "RE_CHAIN_LINK_COLLISION"]:
             bpy.data.objects.remove(obj, do_unlink=True)
-    empty = [o for o in collection.all_objects if o.get("TYPE") == _SETTINGS_TYPE
-             and not any(c.get("TYPE") == "RE_CHAIN_CHAINGROUP" for c in o.children)]
+    links_left = any(o.get("TYPE") == "RE_CHAIN_LINK" for o in collection.all_objects)
+    empty = [] if links_left else [
+        o for o in collection.all_objects if o.get("TYPE") == _SETTINGS_TYPE
+        and o.name in emptied
+        and not any(c.get("TYPE") == "RE_CHAIN_CHAINGROUP" for c in o.children)]
     for obj in empty:
         bpy.data.objects.remove(obj, do_unlink=True)
     left = sum(1 for o in collection.all_objects if o.get("TYPE") == "RE_CHAIN_CHAINGROUP")
     return {"groups_removed": groups_removed, "links_removed": links_removed,
-            "settings_removed": len(empty), "groups_left": left}
+            "settings_removed": len(empty), "groups_left": left, "skipped_all": False}
 
 
 def is_chain2(game_code):
