@@ -14,6 +14,7 @@ under the name they share.
 import bpy
 
 from ..core.i18n import T
+from ..core.compat import HAS_DIALOG_TITLE
 
 
 def bound_meshes(armature):
@@ -194,6 +195,8 @@ class MTK_OT_DeleteNonAscii(bpy.types.Operator):
         return armature is not None and armature.type == 'ARMATURE'
 
     def invoke(self, context, event):
+        if not HAS_DIALOG_TITLE:  # title=/message= arrived in Blender 4.1
+            return context.window_manager.invoke_confirm(self, event)
         return context.window_manager.invoke_confirm(
             self, event,
             title=T("mtk.name_cleanup.confirm_delete_title"),
@@ -229,6 +232,8 @@ class MTK_OT_MergeNonAscii(bpy.types.Operator):
         return armature is not None and armature.type == 'ARMATURE'
 
     def invoke(self, context, event):
+        if not HAS_DIALOG_TITLE:  # title=/message= arrived in Blender 4.1
+            return context.window_manager.invoke_confirm(self, event)
         armature = context.active_object
         bone = armature.data.bones.get(self.name)
         parent_name = bone.parent.name if (bone is not None and bone.parent is not None) else ""
