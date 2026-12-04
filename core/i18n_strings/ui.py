@@ -249,8 +249,29 @@ STRINGS = {
     "ui.game_sections.btn_batch_export_re4":  {"EN": "RE4 Batch Exporter",  "ZH": "RE4 批量导出"},
     "ui.game_sections.btn_batch_export_mhrs": {"EN": "MHRS Batch Exporter", "ZH": "MHRS 批量导出"},
     "ui.game_sections.btn_batch_export_re9":  {"EN": "RE9 Batch Exporter",  "ZH": "RE9 批量导出"},
+    "ui.game_sections.btn_batch_export_dmc5": {"EN": "DMC5 Batch Exporter", "ZH": "DMC5 批量导出"},
     "ui.game_sections.btn_batch_export_oni":  {"EN": "Onimusha Batch Exporter", "ZH": "鬼武者 批量导出"},
     "ui.game_sections.btn_mdf_convert_material": {"EN": "Convert to Another MDF Material", "ZH": "转换为其他MDF材质"},
+    "ui.game_sections.btn_mdf_bulk_generate": {"EN": "Generate MDF Materials from Mesh", "ZH": "按网格批量生成 MDF 材质"},
+
+    # ── games/dmc5/mdf_tex_processor_ui.py ────────────────────────────────
+    "dmc5.mdf_tex_processor_ui.dialog_desc": {
+        "EN": "Process textures on top of an existing MDF2 material for the selected meshes",
+        "ZH": "在已有 MDF2 材质的基础上处理选中网格的贴图"},
+
+    # ── games/dmc5/mdf_bulk_generate.py — 从模板材质批量生成 ────────────────
+    "dmc5.mdf_bulk.need_template": {"EN": "Select an MDF material object as the template first",
+                                    "ZH": "请先选中一个 MDF 材质对象作为模板"},
+    "dmc5.mdf_bulk.no_mdf_collection": {"EN": "The template material is not inside an MDF collection",
+                                        "ZH": "模板材质不在任何 MDF 集合内"},
+    "dmc5.mdf_bulk.need_mesh_collection": {"EN": "Choose a mesh collection",
+                                           "ZH": "请选择一个网格集合"},
+    "dmc5.mdf_bulk.no_collection_item": {"EN": "(no mesh collection)",
+                                        "ZH": "（没有网格集合）"},
+    "dmc5.mdf_bulk.no_meshes": {"EN": "That mesh collection has no mesh objects",
+                                "ZH": "该网格集合里没有网格物体"},
+    "dmc5.mdf_bulk.done": {"EN": "Generated {count} MDF material(s)",
+                           "ZH": "已生成 {count} 个 MDF 材质"},
 
     # ── ui/name_cleanup.py — 非 ASCII 骨骼/顶点组名清理 ─────────────────
     "ui.main_panel.name_cleanup_header": {"EN": "Non-ASCII Name Cleanup", "ZH": "非ASCII命名清理"},
@@ -310,6 +331,7 @@ STRINGS = {
     "ui.game_sections.game_re4":  {"EN": "Resident Evil 4",             "ZH": "生化危机 4 重制版"},
     "ui.game_sections.game_re9":  {"EN": "Resident Evil Requiem",       "ZH": "生化危机：安魂曲"},
     "ui.game_sections.game_oni":  {"EN": "Onimusha: Way of the Sword",  "ZH": "鬼武者：剑之道"},
+    "ui.game_sections.game_dmc5": {"EN": "Devil May Cry 5",             "ZH": "鬼泣 5"},
     "ui.game_sections.btn_configure_shape_keys":  {"EN": "Configure Selected Meshes' Shape Keys", "ZH": "配置选中网格形态键"},
     "ui.main_panel.btn_mdf_tex_processor":        {"EN": "MDF2 Processor", "ZH": "MDF2 处理器"},
     "ui.main_panel.btn_mdf_generator":            {"EN": "MDF2 Generator", "ZH": "MDF2 生成器"},

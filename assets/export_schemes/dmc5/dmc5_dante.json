@@ -1,0 +1,1148 @@
+{
+  "character": "Dante (DMC5)",
+  "character_id": "dmc5_dante",
+  "base_path": "x64/character/player",
+  "groups": [
+    {
+      "name": "身体",
+      "entries": [
+        {
+          "id": "pl0100_body",
+          "mesh": "pl0100_dante/pl0100_body/pl0100.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_body/pl0100.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_blood.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_burn.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_freeze.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_slow.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_trans.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_trans_ev.mdf2.10",
+            "pl0100_dante/pl0100_body/pl0100_wet.mdf2.10"
+          ],
+          "chain": "pl0100_dante/pl0100_body/pl0100.chain.21",
+          "fbxskel": "pl0100_dante/pl0100_body/pl0100.fbxskel.3",
+          "note": "身体"
+        }
+      ]
+    },
+    {
+      "name": "头部",
+      "entries": [
+        {
+          "id": "pl0100_01_head",
+          "mesh": "pl0100_dante/pl0100_01_head/pl0100_01.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_01_head/pl0100_01.mdf2.10",
+            "pl0100_dante/pl0100_01_head/pl0100_01_blood.mdf2.10",
+            "pl0100_dante/pl0100_01_head/pl0100_01_burn.mdf2.10",
+            "pl0100_dante/pl0100_01_head/pl0100_01_freeze.mdf2.10",
+            "pl0100_dante/pl0100_01_head/pl0100_01_slow.mdf2.10",
+            "pl0100_dante/pl0100_01_head/pl0100_01_trans.mdf2.10",
+            "pl0100_dante/pl0100_01_head/pl0100_01_wet.mdf2.10"
+          ],
+          "fbxskel": "pl0100_dante/pl0100_01_head/pl0100_01.fbxskel.3",
+          "note": "正常头部"
+        },
+        {
+          "id": "pl0100_11",
+          "mesh": "pl0100_dante/pl0100_11_head_event/pl0100_11.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_11_head_event/pl0100_11.mdf2.10",
+            "pl0100_dante/pl0100_11_head_event/pl0100_11_blood.mdf2.10",
+            "pl0100_dante/pl0100_11_head_event/pl0100_11_scar.mdf2.10",
+            "pl0100_dante/pl0100_11_head_event/pl0100_11_trans.mdf2.10",
+            "pl0100_dante/pl0100_11_head_event/pl0100_11_wet.mdf2.10"
+          ],
+          "note": "过场动画头(11)"
+        },
+        {
+          "id": "pl0100_11_light",
+          "mesh": "pl0100_dante/pl0100_11_head_event/pl0100_11_light.mesh.1808282334",
+          "mdf2": [],
+          "note": "过场动画头(light, 材质同 11)；pl0100_11.mdf2.10 与 头部/pl0100_11 共用，不在本条重复"
+        },
+        {
+          "id": "pl0100_11_eyelash",
+          "mesh": "pl0100_dante/pl0100_11_head_event/pl0100_11_event_eyelash.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_11_head_event/pl0100_11_event_eyelash.mdf2.10"
+          ],
+          "note": "眼睫毛(主要用于序章的眼部特写)"
+        }
+      ]
+    },
+    {
+      "name": "头发",
+      "entries": [
+        {
+          "id": "pl0100_03_hair",
+          "mesh": "pl0100_dante/pl0100_03_hair/pl0100_03.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_03_hair/pl0100_03.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_blood.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_burn.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_freeze.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_slow.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_tranparent.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_trans.mdf2.10",
+            "pl0100_dante/pl0100_03_hair/pl0100_03_wet.mdf2.10"
+          ],
+          "chain": "pl0100_dante/pl0100_03_hair/pl0100_03_hair.chain.21",
+          "note": "正常发型"
+        },
+        {
+          "id": "pl0100_04_hair_fausthat",
+          "mesh": "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04.mdf2.10",
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04_blood.mdf2.10",
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04_burn.mdf2.10",
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04_freeze.mdf2.10",
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04_slow.mdf2.10",
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04_trans.mdf2.10",
+            "pl0100_dante/pl0100_04_hair_fausthat/pl0100_04_wet.mdf2.10"
+          ],
+          "note": "戴帽子"
+        },
+        {
+          "id": "pl0100_13_hair",
+          "mesh": "pl0100_dante/pl0100_13_hair/pl0100_13.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_13_hair/pl0100_13.mdf2.10",
+            "pl0100_dante/pl0100_13_hair/pl0100_13_blood.mdf2.10",
+            "pl0100_dante/pl0100_13_hair/pl0100_13_trans.mdf2.10",
+            "pl0100_dante/pl0100_13_hair/pl0100_13_wet.mdf2.10"
+          ],
+          "chain": "pl0100_dante/pl0100_13_hair/pl0100_13.chain.21",
+          "note": "背头发型"
+        },
+        {
+          "id": "pl0100_14_hair_fausthat",
+          "mesh": "pl0100_dante/pl0100_14_hair_fausthat/pl0100_14.mesh.1808282334",
+          "mdf2": [
+            "pl0100_dante/pl0100_14_hair_fausthat/pl0100_14.mdf2.10",
+            "pl0100_dante/pl0100_14_hair_fausthat/pl0100_14_blood.mdf2.10",
+            "pl0100_dante/pl0100_14_hair_fausthat/pl0100_14_trans.mdf2.10",
+            "pl0100_dante/pl0100_14_hair_fausthat/pl0100_14_wet.mdf2.10"
+          ],
+          "note": "背头发型+戴帽子"
+        }
+      ]
+    },
+    {
+      "name": "身体-魔人形态",
+      "entries": [
+        {
+          "id": "pl0110_body",
+          "mesh": "pl0110_dante_majin/pl0110_body/pl0110.mesh.1808282334",
+          "mdf2": [
+            "pl0110_dante_majin/pl0110_body/pl0110.mdf2.10",
+            "pl0110_dante_majin/pl0110_body/pl0110_end_trans.mdf2.10",
+            "pl0110_dante_majin/pl0110_body/pl0110_trans.mdf2.10",
+            "pl0110_dante_majin/pl0110_body/pl0110_trans_ev.mdf2.10"
+          ],
+          "note": "魔人形态身体"
+        }
+      ]
+    },
+    {
+      "name": "翅膀-魔人形态",
+      "entries": [
+        {
+          "id": "pl0110_04_wingopen",
+          "mesh": "pl0110_dante_majin/pl0110_04_wingopen/pl0110_04.mesh.1808282334",
+          "mdf2": [
+            "pl0110_dante_majin/pl0110_04_wingopen/pl0110_04.mdf2.10",
+            "pl0110_dante_majin/pl0110_04_wingopen/pl0110_04_end_trans.mdf2.10",
+            "pl0110_dante_majin/pl0110_04_wingopen/pl0110_04_trans.mdf2.10",
+            "pl0110_dante_majin/pl0110_04_wingopen/pl0110_04_trans_ev.mdf2.10"
+          ],
+          "note": "魔人形态翅膀(展开)"
+        },
+        {
+          "id": "pl0110_05_wingclose",
+          "mesh": "pl0110_dante_majin/pl0110_05_wingclose/pl0110_05.mesh.1808282334",
+          "mdf2": [
+            "pl0110_dante_majin/pl0110_05_wingclose/pl0110_05.mdf2.10",
+            "pl0110_dante_majin/pl0110_05_wingclose/pl0110_05_end_trans.mdf2.10",
+            "pl0110_dante_majin/pl0110_05_wingclose/pl0110_05_trans.mdf2.10",
+            "pl0110_dante_majin/pl0110_05_wingclose/pl0110_05_trans_ev.mdf2.10"
+          ],
+          "chain": "pl0110_dante_majin/pl0110_05_wingclose/pl0110_05.chain.21",
+          "note": "魔人形态翅膀(收起)"
+        }
+      ]
+    },
+    {
+      "name": "身体-真魔人形态",
+      "entries": [
+        {
+          "id": "pl0120_body",
+          "mesh": "pl0120_dante_shinmajin/pl0120_body/pl0120.mesh.1808282334",
+          "mdf2": [
+            "pl0120_dante_shinmajin/pl0120_body/pl0120.mdf2.10",
+            "pl0120_dante_shinmajin/pl0120_body/pl0120_ev_trans.mdf2.10",
+            "pl0120_dante_shinmajin/pl0120_body/pl0120_trans.mdf2.10"
+          ],
+          "note": "真魔人形态身体"
+        }
+      ]
+    },
+    {
+      "name": "翅膀-真魔人形态",
+      "entries": [
+        {
+          "id": "pl0120_04_wingopen",
+          "mesh": "pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_04.mesh.1808282334",
+          "mdf2": [
+            "pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_04.mdf2.10",
+            "pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_04_ev_trans.mdf2.10",
+            "pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_04_trans.mdf2.10"
+          ],
+          "chain": [
+            "pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_04.chain.21",
+            "pl0120_dante_shinmajin/pl0120_04_wingopen/pl0120_05.chain.21"
+          ],
+          "note": "真魔人形态翅膀(展开)"
+        },
+        {
+          "id": "pl0120_05_wingclose",
+          "mesh": "pl0120_dante_shinmajin/pl0120_05_wingclose/pl0120_05.mesh.1808282334",
+          "mdf2": [
+            "pl0120_dante_shinmajin/pl0120_05_wingclose/pl0120_05.mdf2.10"
+          ],
+          "note": "真魔人形态翅膀(收起)"
+        }
+      ]
+    },
+    {
+      "name": "身体-沾土状态",
+      "entries": [
+        {
+          "id": "pl0130_body",
+          "mdf2": [
+            "pl0130_dante_dirt/pl0130_body/pl0130.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_blood.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_burn.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_enemy.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_freeze.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_slow.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_todome.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_trans.mdf2.10",
+            "pl0130_dante_dirt/pl0130_body/pl0130_wet.mdf2.10"
+          ],
+          "note": "沾土状态身体(仅材质; boss 含enemy/todome材质)"
+        }
+      ]
+    },
+    {
+      "name": "头部-沾土状态",
+      "entries": [
+        {
+          "id": "pl0130_01_head",
+          "mesh": "pl0130_dante_dirt/pl0130_01_head/pl0130_01.mesh.1808282334",
+          "mdf2": [
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_blood.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_burn.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_enemy.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_freeze.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_slow.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_todome.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_trans.mdf2.10",
+            "pl0130_dante_dirt/pl0130_01_head/pl0130_01_wet.mdf2.10"
+          ],
+          "note": "沾土状态头部"
+        },
+        {
+          "id": "pl0130_11",
+          "mesh": "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11.mesh.1808282334",
+          "mdf2": [
+            "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11.mdf2.10",
+            "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_beaten.mdf2.10",
+            "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_beaten_trans.mdf2.10",
+            "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_blood.mdf2.10",
+            "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_trans.mdf2.10",
+            "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_wet.mdf2.10"
+          ],
+          "note": "沾土状态过场头(11, 含beaten材质)"
+        },
+        {
+          "id": "pl0130_11_light",
+          "mesh": "pl0130_dante_dirt/pl0130_11_head_event/pl0130_11_light.mesh.1808282334",
+          "mdf2": [],
+          "note": "沾土状态过场头(light, 材质同11)；pl0130_11.mdf2.10 与 头部-沾土状态/pl0130_11 共用，不在本条重复"
+        }
+      ]
+    },
+    {
+      "name": "头发-沾土状态",
+      "entries": [
+        {
+          "id": "pl0130_03_hair",
+          "mesh": "pl0130_dante_dirt/pl0130_03_hair/pl0130_03.mesh.1808282334",
+          "mdf2": [
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_blood.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_burn.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_enemy.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_freeze.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_slow.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_todome.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_trans.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_transeparent.mdf2.10",
+            "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_wet.mdf2.10"
+          ],
+          "chain": "pl0130_dante_dirt/pl0130_03_hair/pl0130_03_hair.chain.21",
+          "note": "沾土状态头发(物理实际用pl0100_03_hair.chain)"
+        },
+        {
+          "id": "pl0130_04_hair_fausthat",
+          "mesh": "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04.mesh.1808282334",
+          "mdf2": [
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04.mdf2.10",
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04_blood.mdf2.10",
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04_burn.mdf2.10",
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04_freeze.mdf2.10",
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04_slow.mdf2.10",
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04_trans.mdf2.10",
+            "pl0130_dante_dirt/pl0130_04_hair_fausthat/pl0130_04_wet.mdf2.10"
+          ],
+          "note": "沾土状态头发(戴帽)"
+        }
+      ]
+    },
+    {
+      "name": "身体-沾土状态2",
+      "entries": [
+        {
+          "id": "pl0131_body",
+          "mdf2": [
+            "pl0131_dante_middirt/pl0131_body/pl0131.mdf2.10",
+            "pl0131_dante_middirt/pl0131_body/pl0131_blood.mdf2.10",
+            "pl0131_dante_middirt/pl0131_body/pl0131_burn.mdf2.10",
+            "pl0131_dante_middirt/pl0131_body/pl0131_freeze.mdf2.10",
+            "pl0131_dante_middirt/pl0131_body/pl0131_slow.mdf2.10",
+            "pl0131_dante_middirt/pl0131_body/pl0131_trans.mdf2.10",
+            "pl0131_dante_middirt/pl0131_body/pl0131_wet.mdf2.10"
+          ],
+          "note": "沾土状态2身体(仅材质, 无独立mesh)"
+        }
+      ]
+    },
+    {
+      "name": "头部-沾土状态2",
+      "entries": [
+        {
+          "id": "pl0131_01_head",
+          "mdf2": [
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01.mdf2.10",
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01_blood.mdf2.10",
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01_burn.mdf2.10",
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01_freeze.mdf2.10",
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01_slow.mdf2.10",
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01_trans.mdf2.10",
+            "pl0131_dante_middirt/pl0131_01_head/pl0131_01_wet.mdf2.10"
+          ],
+          "note": "沾土状态2头部(仅材质)"
+        },
+        {
+          "id": "pl0131_11",
+          "mdf2": [
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11.mdf2.10",
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11_blood.mdf2.10",
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11_scar.mdf2.10",
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11_scar_trans.mdf2.10",
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11_shortbeard.mdf2.10",
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11_trans.mdf2.10",
+            "pl0131_dante_middirt/pl0131_11_head_event/pl0131_11_wet.mdf2.10"
+          ],
+          "note": "沾土状态2过场头(仅材质)"
+        }
+      ]
+    },
+    {
+      "name": "头部-短发沾土状态",
+      "entries": [
+        {
+          "id": "pl0160_01_head",
+          "mdf2": [
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01_blood.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01_burn.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01_freeze.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01_slow.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01_trans.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_01_head/pl0160_01_wet.mdf2.10"
+          ],
+          "note": "短发沾土头部(仅材质)"
+        },
+        {
+          "id": "pl0160_11",
+          "mdf2": [
+            "pl0160_dante_dirt_shorthair/pl0160_11_head_event/pl0160_11.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_11_head_event/pl0160_11_beaten_trans.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_11_head_event/pl0160_11_blood.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_11_head_event/pl0160_11_trans.mdf2.10",
+            "pl0160_dante_dirt_shorthair/pl0160_11_head_event/pl0160_11_wet.mdf2.10"
+          ],
+          "note": "短发沾土过场头(仅材质)"
+        }
+      ]
+    },
+    {
+      "name": "头部-短发沾土状态2",
+      "entries": [
+        {
+          "id": "pl0161_01_head",
+          "mdf2": [
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01_blood.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01_burn.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01_freeze.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01_slow.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01_trans.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_01_head/pl0161_01_wet.mdf2.10"
+          ],
+          "note": "短发沾土2头部(仅材质)"
+        },
+        {
+          "id": "pl0161_11",
+          "mdf2": [
+            "pl0161_dante_middirt_shorthair/pl0161_11_head_event/pl0161_11.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_11_head_event/pl0161_11_blood.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_11_head_event/pl0161_11_scar.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_11_head_event/pl0161_11_scar_trans.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_11_head_event/pl0161_11_trans.mdf2.10",
+            "pl0161_dante_middirt_shorthair/pl0161_11_head_event/pl0161_11_wet.mdf2.10"
+          ],
+          "note": "短发沾土2过场头(仅材质)"
+        }
+      ]
+    },
+    {
+      "name": "身体-异色",
+      "entries": [
+        {
+          "id": "pl0100_c00_body",
+          "mdf2": [
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_blood.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_burn.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_freeze.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_slow.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_trans.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_trans_ev.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_body/pl0100_c00_wet.mdf2.10"
+          ],
+          "note": "异色(人形态)身体(仅材质, 无独立mesh)"
+        }
+      ]
+    },
+    {
+      "name": "头发-异色",
+      "entries": [
+        {
+          "id": "pl0100_c00_03_hair",
+          "mesh": "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03.mesh.1808282334",
+          "mdf2": [
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03_blood.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03_burn.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03_freeze.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03_slow.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03_trans.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_03_hair/pl0100_c00_03_wet.mdf2.10"
+          ],
+          "note": "异色(人形态)头发"
+        },
+        {
+          "id": "pl0100_c00_04_hair_fausthat",
+          "mdf2": [
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04_blood.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04_burn.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04_freeze.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04_slow.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04_trans.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_04_hair_fausthat/pl0100_c00_04_wet.mdf2.10"
+          ],
+          "note": "异色(人形态)头发(戴帽, 仅材质)"
+        },
+        {
+          "id": "pl0100_c00_13_hair",
+          "mesh": "pl0100_c00_dante/pl0100_c00_13_hair/pl0100_c00_13.mesh.1808282334",
+          "mdf2": [
+            "pl0100_c00_dante/pl0100_c00_13_hair/pl0100_c00_13.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_13_hair/pl0100_c00_13_blood.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_13_hair/pl0100_c00_13_trans.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_13_hair/pl0100_c00_13_wet.mdf2.10"
+          ],
+          "note": "异色(人形态)头发(背头)"
+        },
+        {
+          "id": "pl0100_c00_14_hair_fausthat",
+          "mdf2": [
+            "pl0100_c00_dante/pl0100_c00_14_hair_fausthat/pl0100_c00_14.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_14_hair_fausthat/pl0100_c00_14_blood.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_14_hair_fausthat/pl0100_c00_14_trans.mdf2.10",
+            "pl0100_c00_dante/pl0100_c00_14_hair_fausthat/pl0100_c00_14_wet.mdf2.10"
+          ],
+          "note": "异色(人形态)头发(背头戴帽, 仅材质)"
+        }
+      ]
+    },
+    {
+      "name": "身体-异色魔人",
+      "entries": [
+        {
+          "id": "pl0110_c00_body",
+          "mdf2": [
+            "pl0110_c00_dante_majin/pl0110_c00_body/pl0110_c00.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_body/pl0110_c00_end_trans.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_body/pl0110_c00_trans.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_body/pl0110_c00_trans_ev.mdf2.10"
+          ],
+          "note": "异色(魔人)身体(仅材质, 无独立mesh)"
+        }
+      ]
+    },
+    {
+      "name": "翅膀-异色魔人",
+      "entries": [
+        {
+          "id": "pl0110_c00_04_wingopen",
+          "mdf2": [
+            "pl0110_c00_dante_majin/pl0110_c00_04_wingopen/pl0110_c00_04.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_04_wingopen/pl0110_c00_04_end_trans.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_04_wingopen/pl0110_c00_04_trans.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_04_wingopen/pl0110_c00_04_trans_ev.mdf2.10"
+          ],
+          "note": "异色(魔人)翅膀(展开, 仅材质)"
+        },
+        {
+          "id": "pl0110_c00_05_wingclose",
+          "mdf2": [
+            "pl0110_c00_dante_majin/pl0110_c00_05_wingclose/pl0110_c00_05.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_05_wingclose/pl0110_c00_05_end_trans.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_05_wingclose/pl0110_c00_05_trans.mdf2.10",
+            "pl0110_c00_dante_majin/pl0110_c00_05_wingclose/pl0110_c00_05_trans_ev.mdf2.10"
+          ],
+          "note": "异色(魔人)翅膀(收起, 仅材质)"
+        }
+      ]
+    },
+    {
+      "name": "身体-异色沾土",
+      "entries": [
+        {
+          "id": "pl0130_c00_body",
+          "mdf2": [
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_blood.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_burn.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_enemy.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_freeze.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_slow.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_todome.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_trans.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_body/pl0130_c00_wet.mdf2.10"
+          ],
+          "note": "异色(沾土)身体(仅材质, 无独立mesh)"
+        }
+      ]
+    },
+    {
+      "name": "头发-异色沾土",
+      "entries": [
+        {
+          "id": "pl0130_c00_03_hair",
+          "mesh": "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03.mesh.1808282334",
+          "mdf2": [
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_blood.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_burn.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_enemy.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_freeze.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_slow.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_todome.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_trans.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_03_hair/pl0130_c00_03_wet.mdf2.10"
+          ],
+          "note": "异色(沾土)头发"
+        },
+        {
+          "id": "pl0130_c00_04_hair_fausthat",
+          "mdf2": [
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04_blood.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04_burn.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04_freeze.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04_slow.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04_trans.mdf2.10",
+            "pl0130_c00_dante_dirt/pl0130_c00_04_hair_fausthat/pl0130_c00_04_wet.mdf2.10"
+          ],
+          "note": "异色(沾土)头发(戴帽, 仅材质)"
+        }
+      ]
+    },
+    {
+      "name": "身体-异色沾土2",
+      "entries": [
+        {
+          "id": "pl0131_c00_body",
+          "mdf2": [
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00.mdf2.10",
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00_blood.mdf2.10",
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00_burn.mdf2.10",
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00_freeze.mdf2.10",
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00_slow.mdf2.10",
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00_trans.mdf2.10",
+            "pl0131_c00_dante_middirt/pl0131_c00_body/pl0131_c00_wet.mdf2.10"
+          ],
+          "note": "异色(沾土2)身体(仅材质, 无独立mesh)"
+        }
+      ]
+    },
+    {
+      "name": "特效-真魔人残影",
+      "base_path": "x64/vfx/mesh/mesh_character/pl0100",
+      "entries": [
+        {
+          "id": "vfx_pl0100_charge",
+          "mdf2": [
+            "mesh_03_pl0100_charge_000_00_00.mdf2.10"
+          ],
+          "note": "真魔人蓄满时残影"
+        },
+        {
+          "id": "vfx_pl0100_warp_body",
+          "mdf2": [
+            "mesh_03_pl0100_warp_000_00_00.mdf2.10"
+          ],
+          "note": "真魔人·本体残影"
+        },
+        {
+          "id": "vfx_pl0100_warp_wing",
+          "mdf2": [
+            "mesh_03_pl0100_warp_000_00_01.mdf2.10"
+          ],
+          "note": "真魔人·翅膀残影"
+        }
+      ]
+    },
+    {
+      "name": "过场动画-M09",
+      "base_path": "x64/event/mission09/m09_400/shader/material",
+      "entries": [
+        {
+          "id": "m09_pl130_03",
+          "mdf2": [
+            "shader_03_cs_pl130_03_50_000.mdf2.10"
+          ],
+          "note": "沾土头发(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl130_11",
+          "mdf2": [
+            "shader_03_cs_pl130_11_50_000.mdf2.10"
+          ],
+          "note": "沾土头部(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl130_50",
+          "mdf2": [
+            "shader_03_cs_pl130_50_000.mdf2.10"
+          ],
+          "note": "沾土身体(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl130_c00_03",
+          "mdf2": [
+            "shader_03_cs_pl130_c00_03_50_000.mdf2.10"
+          ],
+          "note": "沾土头发·异色(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl130_c00_50",
+          "mdf2": [
+            "shader_03_cs_pl130_c00_50_000.mdf2.10"
+          ],
+          "note": "沾土身体·异色(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl160_11",
+          "mdf2": [
+            "shader_03_cs_pl160_11_50_000.mdf2.10"
+          ],
+          "note": "短发沾土头部(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl100_03",
+          "mdf2": [
+            "shader_03_cs_pl100_03_50_000.mdf2.10"
+          ],
+          "note": "人形态头发(M09过场沾血)"
+        },
+        {
+          "id": "m09_pl100_c00_03",
+          "mdf2": [
+            "shader_03_cs_pl100_c00_03_50_000.mdf2.10"
+          ],
+          "note": "人形态头发·异色(M09过场沾血)"
+        }
+      ]
+    },
+    {
+      "name": "过场动画-M11",
+      "base_path": "x64/event/mission11/m11_101/shader/material",
+      "entries": [
+        {
+          "id": "m11_ma_scar_body",
+          "mdf2": [
+            "shader_03_cs_ma_scar_50_000.mdf2.10"
+          ],
+          "note": "身体·伤疤(M11过场魔人)"
+        },
+        {
+          "id": "m11_ma_scar_body_c00",
+          "mdf2": [
+            "shader_03_cs_ma_scar_50_000_c00.mdf2.10"
+          ],
+          "note": "身体·伤疤·异色(M11过场魔人)"
+        }
+      ]
+    },
+    {
+      "name": "过场动画-M12",
+      "base_path": "x64/event/mission12/m12_300/shader/material",
+      "entries": [
+        {
+          "id": "m12_pl131_11",
+          "mdf2": [
+            "shader_03_cs_pl131_11_50_000.mdf2.10"
+          ],
+          "note": "沾土2头部(M12过场觉醒真魔人-人形态)"
+        },
+        {
+          "id": "m12_pl131_50",
+          "mdf2": [
+            "shader_03_cs_pl131_50_000.mdf2.10"
+          ],
+          "note": "沾土2身体(M12过场觉醒真魔人-人形态)"
+        },
+        {
+          "id": "m12_pl131_c00_50",
+          "mdf2": [
+            "shader_03_cs_pl131_c00_50_000.mdf2.10"
+          ],
+          "note": "沾土2身体·异色(M12过场觉醒真魔人-人形态)"
+        },
+        {
+          "id": "m12_pl161_11",
+          "mdf2": [
+            "shader_03_cs_pl161_11_50_000.mdf2.10"
+          ],
+          "note": "短发沾土2头部(M12过场觉醒真魔人-人形态)"
+        },
+        {
+          "id": "m12_weapon_re",
+          "mdf2": [
+            "shader_03_cs_weapon_re_50_000.mdf2.10"
+          ],
+          "note": "武器·叛逆(融合)(M12过场觉醒真魔人)"
+        },
+        {
+          "id": "m12_weapon_sb",
+          "mdf2": [
+            "shader_03_cs_weapon_sb_50_000.mdf2.10"
+          ],
+          "note": "武器·斯巴达(融合)(M12过场觉醒真魔人)"
+        }
+      ]
+    },
+    {
+      "name": "武器-叛逆",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_000",
+          "mesh": "wp01_000/wp01_000.mesh.1808282334",
+          "mdf2": [
+            "wp01_000/wp01_000.mdf2.10"
+          ],
+          "note": "叛逆"
+        }
+      ]
+    },
+    {
+      "name": "武器-黑檀木&白象牙",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_001_00",
+          "mesh": "wp01_001_00/wp01_001_00.mesh.1808282334",
+          "mdf2": [
+            "wp01_001_00/wp01_001_00.mdf2.10"
+          ],
+          "note": "黑檀木"
+        },
+        {
+          "id": "wp01_001_01",
+          "mesh": "wp01_001_01/wp01_001_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_001_01/wp01_001_01.mdf2.10"
+          ],
+          "note": "白象牙"
+        }
+      ]
+    },
+    {
+      "name": "武器-Coyote-A",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_003",
+          "mesh": "wp01_003/wp01_003.mesh.1808282334",
+          "mdf2": [
+            "wp01_003/wp01_003.mdf2.10"
+          ],
+          "note": "野狼-A 霰弹枪"
+        }
+      ]
+    },
+    {
+      "name": "武器-Balrog",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_004",
+          "mesh": "wp01_004/wp01_004.mesh.1808282334",
+          "mdf2": [
+            "wp01_004/wp01_004.mdf2.10"
+          ],
+          "note": "巴洛克(拳套/护甲: 护手+护肩+护足一体)"
+        }
+      ]
+    },
+    {
+      "name": "武器-斯巴达",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_005",
+          "mesh": "wp01_005/wp01_005.mesh.1808282334",
+          "mdf2": [
+            "wp01_005/wp01_005.mdf2.10"
+          ],
+          "note": "魔剑斯巴达(但丁/Trish共用)"
+        }
+      ]
+    },
+    {
+      "name": "武器-魔剑但丁",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_006_00",
+          "mesh": "wp01_006/wp01_006_00.mesh.1808282334",
+          "mdf2": [
+            "wp01_006/wp01_006_00.mdf2.10"
+          ],
+          "note": "魔剑但丁·本体"
+        },
+        {
+          "id": "wp01_006_01",
+          "mesh": "wp01_006/wp01_006_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_006/wp01_006_01.mdf2.10"
+          ],
+          "note": "魔剑但丁·幻影剑"
+        }
+      ]
+    },
+    {
+      "name": "武器-King Cerberus",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_007_00",
+          "mesh": "wp01_007/wp01_007_00.mesh.1808282334",
+          "mdf2": [
+            "wp01_007/wp01_007_00.mdf2.10"
+          ],
+          "chain": "wp01_007/wp01_007_00.chain.21",
+          "note": "链环形态"
+        },
+        {
+          "id": "wp01_007_01",
+          "mesh": "wp01_007/wp01_007_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_007/wp01_007_01.mdf2.10"
+          ],
+          "note": "长棍形态"
+        },
+        {
+          "id": "wp01_007_02",
+          "mesh": "wp01_007/wp01_007_02.mesh.1808282334",
+          "mdf2": [
+            "wp01_007/wp01_007_02.mdf2.10"
+          ],
+          "note": "三节棍形态"
+        }
+      ]
+    },
+    {
+      "name": "武器-Kalina Ann",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_008_00",
+          "mesh": "wp01_008_00/wp01_008_00.mesh.1808282334",
+          "mdf2": [
+            "wp01_008_00/wp01_008_00.mdf2.10"
+          ],
+          "note": "卡丽娜·安(火箭筒; 但丁/Lady共用)"
+        },
+        {
+          "id": "wp01_008_01",
+          "mesh": "wp01_008_01/wp01_008_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_008_01/wp01_008_01.mdf2.10"
+          ],
+          "note": "卡丽娜·安Ⅱ"
+        }
+      ]
+    },
+    {
+      "name": "武器-Cavaliere",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_009_03",
+          "mesh": "wp01_009/wp01_009_03.mesh.1808282334",
+          "mdf2": [
+            "wp01_009/wp01_009_03.mdf2.10"
+          ],
+          "chain": "wp01_009/wp01_009_03.chain.21",
+          "note": "护目镜(人形态挂脖/魔人戴眼)"
+        },
+        {
+          "id": "wp01_009_00",
+          "mesh": "wp01_009_00/wp01_009_00.mesh.1808282334",
+          "mdf2": [
+            "wp01_009_00/wp01_009_00.mdf2.10"
+          ],
+          "note": "车头"
+        },
+        {
+          "id": "wp01_009_01",
+          "mesh": "wp01_009_01/wp01_009_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_009_01/wp01_009_01.mdf2.10"
+          ],
+          "note": "车尾"
+        }
+      ]
+    },
+    {
+      "name": "武器-浮士德帽",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_010",
+          "mesh": "wp01_010/wp01_010.mesh.1808282334",
+          "mdf2": [
+            "wp01_010/wp01_010.mdf2.10",
+            "wp01_010/wp01_010_00.mdf2.10"
+          ],
+          "note": "帽子本体"
+        },
+        {
+          "id": "wp01_010_01",
+          "mesh": "wp01_010/wp01_010_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_010/wp01_010_01.mdf2.10",
+            "wp01_010/wp01_010_01_02.mdf2.10"
+          ],
+          "chain": "wp01_010/wp01_010_01.chain.21",
+          "note": "围巾"
+        },
+        {
+          "id": "wp01_010_02",
+          "mesh": "wp01_010/wp01_010_02.mesh.1808282334",
+          "mdf2": [
+            "wp01_010/wp01_010_02.mdf2.10"
+          ],
+          "chain": "wp01_010/wp01_010_02.chain.21",
+          "note": "Magic Hat 小浮士德身体"
+        }
+      ]
+    },
+    {
+      "name": "武器-Cavaliere R",
+      "base_path": "x64/character/weapon",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "wp01_011_00",
+          "mesh": "wp01_011_00/wp01_011_00.mesh.1808282334",
+          "mdf2": [
+            "wp01_011_00/wp01_011_00.mdf2.10"
+          ],
+          "note": "车头"
+        },
+        {
+          "id": "wp01_011_01",
+          "mesh": "wp01_011_01/wp01_011_01.mesh.1808282334",
+          "mdf2": [
+            "wp01_011_01/wp01_011_01.mdf2.10"
+          ],
+          "note": "车尾"
+        }
+      ]
+    },
+    {
+      "name": "投射物-黑檀木与白象牙的子弹",
+      "base_path": "x64/character/shell",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "shl01_001_00",
+          "mesh": "shl01_001/shl01_001_00.mesh.1808282334",
+          "mdf2": [
+            "shl01_001/shl01_001_00.mdf2.10"
+          ],
+          "note": "黑檀木用的钢芯穿甲弹"
+        },
+        {
+          "id": "shl01_001_01",
+          "mesh": "shl01_001/shl01_001_01.mesh.1808282334",
+          "mdf2": [
+            "shl01_001/shl01_001_01.mdf2.10"
+          ],
+          "note": "白象牙用的空尖弹"
+        }
+      ]
+    },
+    {
+      "name": "投射物-Coyote-A的霰弹",
+      "base_path": "x64/character/shell",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "shl01_003_01",
+          "mesh": "shl01_003/shl01_003_01.mesh.1808282334",
+          "mdf2": [
+            "shl01_003/shl01_003_01.mdf2.10"
+          ],
+          "note": "霰弹击发后的空壳(里面没有钢珠)"
+        },
+        {
+          "id": "shl01_003_02",
+          "mesh": "shl01_003/shl01_003_02.mesh.1808282334",
+          "mdf2": [
+            "shl01_003/shl01_003_02.mdf2.10"
+          ],
+          "note": "单个钢珠"
+        }
+      ]
+    },
+    {
+      "name": "投射物-Kalina Ann的火箭弹",
+      "base_path": "x64/character/shell",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "shl01_008_00",
+          "mesh": "shl01_008/shl01_008_00.mesh.1808282334",
+          "mdf2": [
+            "shl01_008/shl01_008_00.mdf2.10"
+          ],
+          "note": "火箭弹；文件内含 2 个子网格：Group_1=卡丽娜·安 / Group_2=卡丽娜·安Ⅱ"
+        },
+        {
+          "id": "shl01_008_01",
+          "mesh": "shl01_008/shl01_008_01.mesh.1808282334",
+          "mdf2": [
+            "shl01_008/shl01_008_01.mdf2.10"
+          ],
+          "note": "微型导弹(散射招式 Hysteric Twins 用)；同样含 2 个子网格"
+        }
+      ]
+    },
+    {
+      "name": "投射物-浮士德帽的红魂石",
+      "base_path": "x64/character/shell",
+      "default_enabled": false,
+      "entries": [
+        {
+          "id": "shl01_010_00",
+          "mesh": "shl01_010/shl01_010_00.mesh.1808282334",
+          "mdf2": [
+            "shl01_010/shl01_010_00.mdf2.10"
+          ],
+          "note": "红魂石；文件内含一大一小两个石头"
+        },
+        {
+          "id": "shl01_010_01",
+          "mesh": "shl01_010/shl01_010_01.mesh.1808282334",
+          "mdf2": [
+            "shl01_010/shl01_010_01.mdf2.10"
+          ],
+          "note": "红魂石(另一个形状)"
+        },
+        {
+          "id": "shl01_010_02",
+          "mesh": "shl01_010/shl01_010_02.mesh.1808282334",
+          "mdf2": [
+            "shl01_010/shl01_010_02.mdf2.10"
+          ],
+          "note": "蓄力召唤的大型陨石"
+        }
+      ]
+    },
+    {
+      "name": "预览链",
+      "base_path": "x64/prefab/menu/gallery/viewer/chain",
+      "default_enabled": true,
+      "entries": [
+        {
+          "id": "viewer_pl0100",
+          "chain": "pl0100_viewer.chain.21",
+          "note": "模型预览页：身体"
+        },
+        {
+          "id": "viewer_pl0100_03_hair",
+          "chain": "pl0100_03_hair_viewer.chain.21",
+          "note": "模型预览页：头发"
+        },
+        {
+          "id": "viewer_pl0110_05",
+          "chain": "pl0110_05_viewer.chain.21",
+          "note": "模型预览页：翅膀-魔人形态"
+        },
+        {
+          "id": "viewer_pl0120_05",
+          "chain": "pl0120_05_viewer.chain.21",
+          "note": "模型预览页：翅膀-真魔人形态"
+        },
+        {
+          "id": "viewer_pl0130_03_hair",
+          "chain": "pl0130_03_hair_viewer.chain.21",
+          "note": "模型预览页：头发-沾土状态"
+        }
+      ]
+    }
+  ]
+}
