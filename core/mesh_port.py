@@ -361,14 +361,14 @@ class PortPlan:
                        RE4         0.000    0.333    0.666   0.494   0.739
                        RE9         0.000    0.342    0.683   0.501   0.745
 
-                   Same names, same order, same parents.  What differs is which
-                   member each *preset* assigns to the ``spine_01`` / ``neck``
-                   standard slot -- mhws.json says ``Spine_0`` and ``Neck_0``,
-                   re4.json says ``Spine_1`` and ``Neck_1``.  The preset table is the
-                   authority here by decision, so the port shifts the chain by one
-                   and the source's own top neck bone is left without a slot.
-                   Merging it into its neighbour keeps its weights and keeps the
-                   target's joint count right; keeping it would leave two bones
+                   Same names, same order, same parents.  The presets assign
+                   different members to the ``spine_01`` / ``neck`` standard slots
+                   (mhws.json ``Spine_0`` / ``Neck_0``, re4.json ``Spine_1`` /
+                   ``Neck_1``), which used to shift the chain by one and produce a
+                   clash here.  ``bone_mapper._apply_shared_native_identity`` now
+                   keeps a name both native rigs have as itself, so the trunk no
+                   longer clashes; the merge stays for any other case where a kept
+                   name is also produced.  Keeping both would leave two bones
                    fighting for one name, which Blender resolves by appending
                    ``.001`` and the game resolves by hashing a name no rig has.
     """

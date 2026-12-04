@@ -342,6 +342,57 @@ class CrossGameBoneMap:
         return self.mapping.get(bone_name, default)
 
 
+#: 原生骨架里的辅助骨命名：荒野的 ``<基础骨>_HJ_<nn>`` 挂在它的基础骨下。
+_HJ_HELPER = re.compile(r'^(?P<base>.+)_HJ_\d+$')
+
+#: 每个游戏的原生（基础）骨名，读自 assets/native_skeletons/base_bones.json。
+_NATIVE_BONES = None
+
+#: 场景原点骨，两边都有也不进映射表：mesh_port 自己处理它（MHRS 拼作 Root）。
+_ORIGIN_BONES = frozenset(("root", "Root"))
+
+
+def native_bones(game_code):
+    """``game_code`` 原生骨架的骨名集合；没有记录的游戏返回空集合。"""
+    global _NATIVE_BONES
+    if _NATIVE_BONES is None:
+        root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        path = os.path.join(root_dir, "assets", "native_skeletons", "base_bones.json")
+        try:
+            with open(path, encoding="utf-8") as f:
+                _NATIVE_BONES = {g: frozenset(v.get("bones", ()))
+                                 for g, v in json.load(f).items()}
+        except (OSError, ValueError):
+            _NATIVE_BONES = {}
+    return _NATIVE_BONES.get(game_code, frozenset())
+
+
+def _apply_shared_native_identity(result, src_native, dst_native):
+    """两个游戏原生骨架里同名的骨，映射为它自己；荒野 ``X_HJ_nn`` 跟随 X。
+
+    标准键只有 spine_01 / spine_02 / neck 三个躯干槽，而 MHWS、RE4、RE9 的躯干都是
+    ``Hip -> Spine_0 -> Spine_1 -> Spine_2 -> Neck_0 -> Neck_1``（同名、同父子关系）。
+    各预设把不同的骨放进这三个槽（mhws.json 的 spine_01 是 Spine_0，re4.json 是
+    Spine_1），经标准键组合出来就整段错位一节：MHWS -> RE4 时 Spine_0 -> Spine_1、
+    Spine_1 并进 Spine_2、Neck_0 -> Neck_1。两次实际移植（2026-10-27、11-04）量到
+    同名骨静置姿态差最大 92 mm / 10°，弯曲 Spine_1 时上半身顶点差 133 mm；物理链也
+    因此把 Spine_1 上的碰撞体改绑到 Spine_2。
+
+    预设本身不改：标准键是所有导入（MMD、VRChat……）共用的，动它影响面太大。所以
+    在这里按原生骨架修正：两边原生骨架都有的名字是同一根骨，直接恒等。对这三对游戏，
+    受影响的只有 Spine_0/1、Neck_0/1（其余同名骨本来就是恒等）。
+    """
+    shared = (src_native & dst_native) - _ORIGIN_BONES
+    if not shared:
+        return
+    for name in shared:
+        result.mapping[name] = name
+    for name in src_native:
+        m = _HJ_HELPER.match(name)
+        if m and m.group("base") in shared and name not in dst_native:
+            result.mapping[name] = m.group("base")
+
+
 def build_cross_game_map(src_preset, dst_preset):
     """组合两份骨骼预设，返回 CrossGameBoneMap。
 
@@ -405,6 +456,9 @@ def build_cross_game_map(src_preset, dst_preset):
         # 实测在脚趾高度、比 HJ 助手低约 70mm，本该由 mesh_port 的 drop 规则按测量
         # 位置新建。也就是说它静默地把一根量过位置的骨换成了猜的。
         result.mapping[src_name] = dst_main[0]
+
+    _apply_shared_native_identity(result, native_bones(result.src_game),
+                                  native_bones(result.dst_game))
 
     # 标准键之外的辅助骨。setdefault：预设永远优先，这张表只补预设够不到的。
     for src_name, dst_name in _HELPER_NAME_MAP.get(
