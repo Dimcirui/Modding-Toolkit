@@ -19,6 +19,7 @@ from ...core.re_chain_utils import (
     auto_create_re_chains,
 )
 from ...core.standard_ops import _run_bone_color_refresh
+from ...core.chain_convert import CHAIN2_HEADER_BY_GAME
 
 # ============================================================
 # Endfield 面部顶点组改名 (Endfield → MHWilds)
@@ -217,12 +218,6 @@ def _get_chain_format_items(self, context):
     ]
 
 
-_MHWS_TUNING = {
-    'calculateMode': '3', 'chainAttrFlags': '4',
-    'calculateStepTime': 2.0, 'modelCollisionSearch': 1,
-    'highFPSCalculateMode': '2',
-    'wilds_unkn1': 1, 'wilds_unkn2': 1,
-}
 
 
 class MHWS_OT_AutoCreateChains(bpy.types.Operator):
@@ -330,10 +325,10 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
         if self.auto_create_collection:
             layout.prop(self, "collection_name", text=T("core.re_chain_utils.collection"))
             layout.prop(self, "chain_format", expand=True, text=T("core.re_chain_utils.chain_format"))
-            if self.chain_format == '.chain2':
-                layout.prop(self, "apply_mhwilds_tuning", text=T("mhws.operators.apply_mhwilds_tuning_name"))
         else:
             layout.prop(self, "chain_collection")
+        if not self.auto_create_collection or self.chain_format == '.chain2':
+            layout.prop(self, "apply_mhwilds_tuning", text=T("mhws.operators.apply_mhwilds_tuning_name"))
         layout.prop(self, "settings_mode", expand=True, text=T("core.re_chain_utils.settings_mode"))
         layout.prop(self, "straighten_orientation", text=T("mhws.operators.straighten_orientation_name"))
         layout.prop(self, "apply_angle_ramp", text=T("mhws.operators.apply_angle_ramp_name"))
@@ -353,7 +348,10 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
             chain_file_type="chain2",
             auto_create_collection=self.auto_create_collection,
             collection_name=self.collection_name,
-            tuning=_MHWS_TUNING if (self.auto_create_collection and self.apply_mhwilds_tuning) else None,
+            # chain_convert.CHAIN2_HEADER_BY_GAME is the one header table; written to an
+            # existing collection too, and only to a chain2 one (see _apply_header_tuning).
+            tuning=CHAIN2_HEADER_BY_GAME["MHWS"] if self.apply_mhwilds_tuning else None,
+            game="MHWS",
             settings_mode=self.settings_mode,
             selected_collection=self.chain_collection,
             straighten_orientation=self.straighten_orientation,

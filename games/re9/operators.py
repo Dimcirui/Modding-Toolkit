@@ -224,6 +224,7 @@ class RE9_OT_AutoCreateChains(bpy.types.Operator):
             auto_create_collection=self.auto_create_collection,
             collection_name=self.collection_name,
             tuning=None,
+            game="RE9",
             settings_mode=self.settings_mode,
             selected_collection=self.chain_collection,
             sync_orientation=self.sync_orientation,

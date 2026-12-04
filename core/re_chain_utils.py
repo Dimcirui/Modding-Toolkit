@@ -23,6 +23,11 @@ class REChainConfig:
     apply_angle_ramp: bool = False
     apply_angle_ramp_max: float = 1.047198   # ≈ 60°
     apply_angle_ramp_iter: int = 4
+    # 目标游戏代码：GUESS 写 groupDefaultAttr 时按它换位义（.chain 与 chain2 的位不同，
+    # RE4 的 chain 自带碰撞体）。None = 不换。
+    game: str | None = None
+    # 文件头调校没写进去的字段（由 _apply_header_tuning 填）
+    tuning_failed: list | None = None
 
 
 def _patch_chain_cleanup():
@@ -465,6 +470,24 @@ def _file_type_for_format(chain_format, fallback):
     return fallback
 
 
+def _apply_header_tuning(config, col, header):
+    """把 config.tuning 写进 chain2 文件头；写不进的字段名记在 config.tuning_failed。
+
+    只对 chain2 集合写：这些字段（wilds_unkn1/2 等）是 chain2 文件头的，.chain 没有。
+    """
+    from .chain_convert import apply_header_values, chain_file_type_for
+    config.tuning_failed = []
+    if not config.tuning or header is None or chain_file_type_for(col.name) == "chain":
+        return 0
+    pg = getattr(header, "re_chain_header", None)
+    if pg is None:
+        config.tuning_failed = sorted(config.tuning)
+        return 0
+    changed, failed = apply_header_values(pg, config.tuning)
+    config.tuning_failed = failed
+    return changed
+
+
 def _auto_create_chain_collection(config: REChainConfig):
     """创建集合 + Chain Header 并应用游戏特调。
 
@@ -519,14 +542,7 @@ def _auto_create_chain_collection(config: REChainConfig):
         if header is None:
             return None, None, f"No chain header in {col.name}"
 
-        if config.tuning:
-            h = header.re_chain_header
-            for attr, val in config.tuning.items():
-                try:
-                    setattr(h, attr, val)
-                except (AttributeError, TypeError, ValueError):
-                    pass
-
+        _apply_header_tuning(config, col, header)
         return col, header, None
 
     finally:
@@ -580,8 +596,24 @@ _PARAM_VECTOR_KEYS = {"gravity"}
 _PARAM_ENUM_KEYS = {"windDelayType", "springCalcType", "motionForceCalcType"}
 
 
-def _apply_params_to_cs(cs_obj, params):
-    """把物理参数写入 ChainSettings 对象的 PropertyGroup，返回未能写入的字段名列表。"""
+def _settings_attr_for(value, chain2, game):
+    """预设里的 groupDefaultAttr 是 chain2 的位义；写进 .chain 时换成 .chain 的位，
+    自带碰撞体的游戏（RE4）再把 CollisionCharacter 换成 CollisionModel。"""
+    from . import chain_convert
+    if chain2:
+        return value
+    value, _dropped = chain_convert.translate_group_attr(value, True, False)
+    if game in chain_convert.CHAIN_OWN_COLLIDER_GAMES:
+        value = chain_convert.own_collider_settings_attr(value)
+    return value
+
+
+def _apply_params_to_cs(cs_obj, params, chain2=True, game=None):
+    """把物理参数写入 ChainSettings 对象的 PropertyGroup，返回未能写入的字段名列表。
+
+    *params* 用 chain2 的位义（physics_presets.json）；*chain2* 为 False 时
+    groupDefaultAttr 先经 :func:`_settings_attr_for` 换位义。
+    """
     pg = getattr(cs_obj, "re_chain_chainsettings", None)
     if pg is None:
         return ["<no re_chain_chainsettings>"]
@@ -589,6 +621,8 @@ def _apply_params_to_cs(cs_obj, params):
     for key, val in params.items():
         if key in _PARAM_SKIP_KEYS:
             continue
+        if key == "groupDefaultAttr":
+            val = _settings_attr_for(int(val), chain2, game)
         if key in _PARAM_VECTOR_KEYS and isinstance(val, list):
             val = tuple(val)
         try:
@@ -720,11 +754,14 @@ def _make_one_chain(armature, toolpanel, path):
     return bpy.ops.re_chain.chain_from_bone() == {'FINISHED'}
 
 
-def _create_chains_guess(armature, toolpanel, col, all_entries, chain_heads, physics_bones):
+def _create_chains_guess(armature, toolpanel, col, all_entries, chain_heads, physics_bones,
+                         game=None):
     """猜测分组模式：按推测类型分组，每组一个 ChainSettings（含参数），
     第 0 组（None）收纳无匹配的链，不写参数。返回 (created, skipped)。"""
     from collections import OrderedDict
     from .chain_classifier import classify_heads, get_physics_params
+    from .chain_convert import chain_file_type_for
+    chain2 = chain_file_type_for(col.name) != "chain"
 
     heads = {pb.name: pb.bone for pb in chain_heads}
     types_by_head = classify_heads(heads, physics_bones)
@@ -750,7 +787,7 @@ def _create_chains_guess(armature, toolpanel, col, all_entries, chain_heads, phy
             cs = _find_new_settings(col, before)
             params = get_physics_params(type_key)
             if cs is not None and params:
-                miss = _apply_params_to_cs(cs, params)
+                miss = _apply_params_to_cs(cs, params, chain2, game)
                 if miss:
                     print(f"[ChainGen GUESS] {label}: skipped params {miss}", file=sys.stderr)
             elif cs is None:
@@ -790,6 +827,13 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
         )
         if header is None:
             return {'CANCELLED'}
+        # 写进已有集合时也调文件头（以前只在自动建集合时写）
+        _apply_header_tuning(config, col, header)
+
+    if config.tuning_failed and report is not None:
+        report({'WARNING'}, "Chain header fields not set: " + ", ".join(config.tuning_failed))
+    print(f"[ChainGen] header tuning failed: {config.tuning_failed}" if config.tuning_failed
+          else "[ChainGen] header tuning ok", file=sys.stderr)
 
     toolpanel = getattr(context.scene, 're_chain_toolpanel', None)
     if toolpanel is None:
@@ -867,7 +911,8 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
     try:
         if config.settings_mode == 'GUESS':
             created, skipped = _create_chains_guess(
-                armature, toolpanel, col, all_entries, chain_heads, physics_bones)
+                armature, toolpanel, col, all_entries, chain_heads, physics_bones,
+                game=config.game)
         else:
             for idx, (_head_pb, _head_paths, path) in enumerate(all_entries, 1):
                 if config.settings_mode == 'SEPARATE':

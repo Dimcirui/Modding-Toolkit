@@ -1442,6 +1442,24 @@ STRINGS = {
     "core.chain_convert_ops.export_with": {
         "EN": "Export with {op}, version {version}",
         "ZH": "请用 {op} 导出，版本 {version}"},
+    "core.chain_convert_ops.only_weighted_groups": {
+        "EN": "Only Groups Weighted on the Target Mesh", "ZH": "只保留在目标网格上有权重的组"},
+    "core.chain_convert_ops.groups_pruned": {
+        "EN": "Removed {n} group(s) with no weight on the target mesh ({left} left)",
+        "ZH": "移除了 {n} 个在目标网格上没有权重的组（剩 {left} 个）"},
+    "core.chain_convert_ops.own_filters": {
+        "EN": "Collision filters set the {game} way: {colliders} collider(s), "
+              "{groups} group(s), {nodes} node(s)",
+        "ZH": "已按 {game} 的方式设置碰撞过滤位：{colliders} 个碰撞体、{groups} 个组、{nodes} 个节点"},
+    "core.chain_convert_ops.own_no_mask": {
+        "EN": "{n} group(s) have CLSP Flags A 0 or -1 and will not collide in {game}: {names}",
+        "ZH": "{n} 个组的 CLSP Flags A 为 0 或 -1，在 {game} 中不会碰撞：{names}"},
+    "core.chain_convert_ops.header_failed": {
+        "EN": "Could not set chain header field(s): {names}",
+        "ZH": "无法设置 chain Header 字段：{names}"},
+    "core.ctc_port_ops.collider_bit_overflow": {
+        "EN": "{n} collider(s) past the 31 clsp slot bits got no bit and collide with nothing",
+        "ZH": "{n} 个碰撞体超出 31 个 clsp 槽位，没有分到位，不参与碰撞"},
     "core.chain_convert_ops.header_set": {
         "EN": "Set {n} chain2 header field(s) to {game}'s values",
         "ZH": "已把 {n} 个 chain2 Header 字段改成 {game} 的取值"},

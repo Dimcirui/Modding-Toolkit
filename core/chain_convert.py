@@ -49,10 +49,16 @@ import bpy
 
 from .bone_correction import mat3_mul, relocalise_frame
 
-#: Collider object markers RE-Chain-Editor puts in ``obj["TYPE"]``.
+#: Collider object markers RE-Chain-Editor puts in ``obj["TYPE"]``.  Planes and
+#: boxes are their own markers in RE-Chain-Editor-DimFork (``re_chain_shapes.py``);
+#: like a sphere they are one object parented to the chain header, with an
+#: optional ``BoneName`` constraint.  ``.chain`` reads shape 4 (plane), and RE4's
+#: vanilla body chains use planes, so leaving them out dropped them from a port.
 COLLIDER_TYPES = frozenset({
     "RE_CHAIN_COLLISION_SINGLE",
     "RE_CHAIN_COLLISION_CAPSULE_ROOT",
+    "RE_CHAIN_COLLISION_PLANE",
+    "RE_CHAIN_COLLISION_BOX",
 })
 
 #: Every object that makes up a collision shape, not just the two that carry a bone
@@ -60,9 +66,7 @@ COLLIDER_TYPES = frozenset({
 #: between containers has to move all three.  ``RE_CHAIN_LINK_COLLISION`` is
 #: deliberately absent -- despite the name it belongs to a chain *link*, lives in
 #: ``Chain Links - ...``, and is not a collision shape.
-COLLISION_OBJECT_TYPES = frozenset({
-    "RE_CHAIN_COLLISION_SINGLE",
-    "RE_CHAIN_COLLISION_CAPSULE_ROOT",
+COLLISION_OBJECT_TYPES = COLLIDER_TYPES | frozenset({
     "RE_CHAIN_COLLISION_CAPSULE_START",
     "RE_CHAIN_COLLISION_CAPSULE_END",
 })
@@ -111,7 +115,21 @@ COLLIDER_FILTER_BY_GAME = {
 #: user arrived at the same table by hand and confirmed it in game (2026-10-14).
 #: ``rotationOrder`` is left alone -- the two vanilla files disagree on it (0 / 1),
 #: so it belongs to the asset, not the game.
+#:
+#: MHWS is the set chain-skill 06 recommends and ``tools/chain2_check.py`` checks
+#: for (Calculate Mode 3, Step 2.0, Chain Attribute Flags 4, ...).  This is the one
+#: table: the one-click builder, the MHWI ctc port and the cross-game port all read
+#: it, through :func:`apply_header_values`.
 CHAIN2_HEADER_BY_GAME = {
+    "MHWS": {
+        "calculateMode": 3,
+        "chainAttrFlags": 4,
+        "highFPSCalculateMode": 2,
+        "modelCollisionSearch": 1,
+        "calculateStepTime": 2.0,
+        "wilds_unkn1": 1,
+        "wilds_unkn2": 1,
+    },
     "ONI": {
         "calculateMode": 3,
         "chainAttrFlags": 2,
@@ -229,6 +247,196 @@ def translate_group_attr(value, src_chain2, dst_chain2):
         else:
             out |= target_bit
     return out, dropped
+
+
+def apply_header_values(header_pg, values):
+    """Write *values* onto a chain header's property group.
+
+    Returns ``(changed, failed)``; *failed* names the fields that could not be
+    written, so a caller can report them instead of leaving the source values in
+    place unnoticed.  Enum fields take their identifier string ("3"), so ints are
+    converted -- ``setattr(pg, "calculateMode", 3)`` raises TypeError.
+    """
+    changed, failed = 0, []
+    for field, value in (values or {}).items():
+        try:
+            if header_pg.bl_rna.properties[field].type == 'ENUM':
+                value = str(value)
+        except (AttributeError, KeyError, TypeError):
+            pass
+        try:
+            if getattr(header_pg, field) != value:
+                setattr(header_pg, field, value)
+                changed += 1
+        except (AttributeError, TypeError, ValueError):
+            failed.append(field)
+    return changed, failed
+
+
+#: Games whose ``.chain`` carries the body colliders itself instead of reading a
+#: ``.clsp``.  RE4 vanilla (hub re4-skill 01 section 4): every collider holds one
+#: bit in ``collisionFilterFlags``, nodes hold the mask of the colliders they hit,
+#: groups hold -1; a group that collides has CollisionModel (32) and no
+#: CollisionCharacter (131072).  A Wilds port carries the same information as the
+#: collider's clsp slot bit (``clspBitFlag0``) and the group's CLSP Flags A
+#: (``clspFlags0``), so it moves across rather than being guessed.
+CHAIN_OWN_COLLIDER_GAMES = frozenset({"RE4"})
+
+_CHAIN_CHARACTER = GROUP_ATTR_FLAGS_CHAIN["CollisionCharacter"]     # 131072
+_CHAIN_MODEL = GROUP_ATTR_FLAGS_CHAIN["CollisionModel"]             # 32
+
+
+def own_collider_group_attr(attr, mask):
+    """A ``.chain`` group's attrFlags for a game in CHAIN_OWN_COLLIDER_GAMES.
+
+    CollisionCharacter goes; CollisionModel is set when the group's mask names
+    colliders and cleared when it is 0 or -1 (no per-part selection to carry).
+    """
+    attr = int(attr) & ~_CHAIN_CHARACTER
+    if int(mask) in (0, -1):
+        return attr & ~_CHAIN_MODEL
+    return attr | _CHAIN_MODEL
+
+
+def own_collider_settings_attr(attr):
+    """A ``.chain`` settings' groupDefaultAttr: CollisionCharacter becomes
+    CollisionModel."""
+    attr = int(attr)
+    if attr & _CHAIN_CHARACTER:
+        return (attr & ~_CHAIN_CHARACTER) | _CHAIN_MODEL
+    return attr
+
+
+def _chain_nodes(group_obj):
+    out, stack = [], list(group_obj.children)
+    while stack:
+        obj = stack.pop()
+        if obj.get("TYPE") == NODE_TYPE:
+            out.append(obj)
+            stack.extend(obj.children)
+    return out
+
+
+def apply_own_collider_filters(collection):
+    """Collision filter bits for a ``.chain`` that carries its own colliders.
+
+    Colliders: ``collisionFilterFlags`` = their clsp slot bit.  Groups: -1, and
+    attrFlags per :func:`own_collider_group_attr`.  Nodes: their group's CLSP
+    Flags A.  Settings: groupDefaultAttr per :func:`own_collider_settings_attr`.
+
+    Returns ``{'colliders', 'groups', 'nodes', 'no_mask': [group],
+    'bits_without_collider': {group: bits}}``.  *no_mask* are groups whose mask is
+    0 or -1 -- they lose collision in this format and are worth a look.
+    """
+    colliders = [o for o in collection.all_objects if o.get("TYPE") in COLLIDER_TYPES]
+    bits = 0
+    for obj in colliders:
+        pg = getattr(obj, "re_chain_chaincollision", None)
+        if pg is None:
+            continue
+        pg.collisionFilterFlags = int(pg.clspBitFlag0)
+        if int(pg.clspBitFlag0) != -1:
+            bits |= int(pg.clspBitFlag0)
+    out = {"colliders": len(colliders), "groups": 0, "nodes": 0, "no_mask": [],
+           "bits_without_collider": {}}
+    for obj in collection.all_objects:
+        pg = getattr(obj, "re_chain_chaingroup", None)
+        if obj.get("TYPE") != "RE_CHAIN_CHAINGROUP" or pg is None:
+            continue
+        if not hasattr(pg, "clspFlags0") or not hasattr(pg, "attrFlags"):
+            continue
+        mask = int(pg.clspFlags0)
+        pg.attrFlags = own_collider_group_attr(pg.attrFlags, mask)
+        pg.collisionFilterFlags = -1
+        out["groups"] += 1
+        for node in _chain_nodes(obj):
+            npg = getattr(node, "re_chain_chainnode", None)
+            if npg is not None:
+                npg.collisionFilterFlags = mask
+                out["nodes"] += 1
+        if mask in (0, -1):
+            out["no_mask"].append(obj.name)
+        elif mask & ~bits:
+            out["bits_without_collider"][obj.name] = mask & ~bits
+    for obj in collection.all_objects:
+        pg = getattr(obj, "re_chain_chainsettings", None)
+        if obj.get("TYPE") == _SETTINGS_TYPE and hasattr(pg, "groupDefaultAttr"):
+            pg.groupDefaultAttr = own_collider_settings_attr(pg.groupDefaultAttr)
+    return out
+
+
+def weighted_bones(mesh_objects):
+    """Names of the vertex groups that carry weight on any of *mesh_objects*."""
+    names = set()
+    for obj in mesh_objects:
+        used = set()
+        for v in obj.data.vertices:
+            for g in v.groups:
+                if g.weight > 0.0:
+                    used.add(g.group)
+        names |= {vg.name for vg in obj.vertex_groups if vg.index in used}
+    return names
+
+
+def _node_bone(node):
+    con = node.constraints.get(NODE_CONSTRAINTS[0])
+    return getattr(con, "subtarget", "") if con is not None else ""
+
+
+def prune_groups_by_weights(collection, keep_bones):
+    """Remove the chain groups none of whose node bones are in *keep_bones*.
+
+    A body chain2 covers every part; a port to a game that splits the character
+    into several meshes (RE4: body, hair) needs one chain per part, and a group
+    whose bones carry no weight on that part's mesh moves nothing in it.  Takes
+    the group's nodes, their capsule drawings, the links naming the group, link
+    collisions left without a link, and settings left without a group.
+
+    Returns ``{'groups_removed', 'links_removed', 'settings_removed', 'groups_left'}``.
+    """
+    remove, groups_removed = set(), 0
+    for obj in list(collection.all_objects):
+        if obj.get("TYPE") != "RE_CHAIN_CHAINGROUP":
+            continue
+        nodes = _chain_nodes(obj)
+        if any(_node_bone(n) in keep_bones for n in nodes):
+            continue
+        groups_removed += 1
+        stack = [obj]
+        while stack:
+            x = stack.pop()
+            remove.add(x.name)
+            stack.extend(x.children)
+    group_names = remove
+    extra = []
+    for obj in collection.all_objects:
+        kind = obj.get("TYPE")
+        if kind == "RE_CHAIN_NODE_CAPSULE":
+            node = obj.get("chainNode")
+            if node is not None and getattr(node, "name", None) in group_names:
+                extra.append(obj.name)
+        elif kind == "RE_CHAIN_LINK":
+            pg = getattr(obj, "re_chain_chainlink", None)
+            if pg is not None and any(getattr(pg, a, "") in group_names
+                                      for a in LINK_GROUP_REFS):
+                extra.append(obj.name)
+    links_removed = sum(1 for n in extra
+                        if bpy.data.objects[n].get("TYPE") == "RE_CHAIN_LINK")
+    for name in list(remove) + extra:
+        obj = bpy.data.objects.get(name)
+        if obj is not None:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    if not any(o.get("TYPE") == "RE_CHAIN_LINK" for o in collection.all_objects):
+        for obj in [o for o in collection.all_objects
+                    if o.get("TYPE") == "RE_CHAIN_LINK_COLLISION"]:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    empty = [o for o in collection.all_objects if o.get("TYPE") == _SETTINGS_TYPE
+             and not any(c.get("TYPE") == "RE_CHAIN_CHAINGROUP" for c in o.children)]
+    for obj in empty:
+        bpy.data.objects.remove(obj, do_unlink=True)
+    left = sum(1 for o in collection.all_objects if o.get("TYPE") == "RE_CHAIN_CHAINGROUP")
+    return {"groups_removed": groups_removed, "links_removed": links_removed,
+            "settings_removed": len(empty), "groups_left": left}
 
 
 def is_chain2(game_code):
@@ -455,6 +663,7 @@ def apply_target_game_settings(collection, target_game, source_game=None):
             pass
 
     header_set = 0
+    header_failed = []
     header_values = CHAIN2_HEADER_BY_GAME.get(target_game) or {}
     if header_values:
         for obj in collection.all_objects:
@@ -463,25 +672,18 @@ def apply_target_game_settings(collection, target_game, source_game=None):
             pg = getattr(obj, "re_chain_header", None)
             if pg is None:
                 continue
-            for field, value in header_values.items():
-                # The calculate modes are EnumProperties keyed "0".."n", not ints:
-                # setattr(pg, "calculateMode", 3) raises TypeError, which the guard
-                # below would swallow and leave the source game's value in place.
-                try:
-                    if pg.bl_rna.properties[field].type == 'ENUM':
-                        value = str(value)
-                except (AttributeError, KeyError, TypeError):
-                    pass
-                try:
-                    if getattr(pg, field) != value:
-                        setattr(pg, field, value)
-                        header_set += 1
-                except (AttributeError, TypeError, ValueError):
-                    pass
+            n, failed = apply_header_values(pg, header_values)
+            header_set += n
+            header_failed += [f for f in failed if f not in header_failed]
+
+    own = None
+    if target_game in CHAIN_OWN_COLLIDER_GAMES:
+        own = apply_own_collider_filters(collection)
 
     return {'filter_set': filter_set, 'subdata_added': subdata_added,
             'filter_path': path, 'attr_translated': attr_translated,
-            'attr_dropped': attr_dropped, 'header_set': header_set}
+            'attr_dropped': attr_dropped, 'header_set': header_set,
+            'header_failed': header_failed, 'own_colliders': own}
 
 
 class RemapReport:
