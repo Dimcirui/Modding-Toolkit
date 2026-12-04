@@ -37,7 +37,9 @@ _GAME_TEX_CONFIG = {}
 
 def register_game_tex_config(game_code, **cfg):
     """cfg keys: abbrev_map, channel_maps, tex_version, use_art_prefix,
-    path_fixed_prefix, null_tex_by_type, natives_root_key, vanilla_asset_rel."""
+    path_fixed_prefix, null_tex_by_type, natives_root_key, vanilla_asset_rel,
+    platform_segment (the game's ``natives/<platform>/`` segment -- 'STM'
+    everywhere except DMC5, which ships under ``natives/x64``; omit for STM)."""
     _GAME_TEX_CONFIG[game_code] = cfg
 
 
@@ -339,11 +341,16 @@ def rewrite_tex_container(src_tex_path, dst_tex_version, out_path):
 
 # ── Path resolution + write-out ──────────────────────────────────────────────
 
-def resolve_source_disk_path(natives_root, mdf_path, tex_version):
+def resolve_source_disk_path(natives_root, mdf_path, tex_version, platform_segment='STM'):
     """Absolute path of a binding's on-disk .tex. Bindings store the mdf path
-    with no natives/STM/ prefix and no version suffix (confirmed in
+    with no natives/<platform>/ prefix and no version suffix (confirmed in
     mdf_material_convert_base.is_custom_tex_path's docstring) -- the inverse
     of make_disk_path, but from the stored string rather than its parts.
+
+    ``platform_segment`` is the game's ``natives/<platform>/`` directory: 'STM'
+    for every RE game here except DMC5, which ships under ``natives/x64``.  Read
+    a DMC5 mod with the STM default and every custom texture reports as missing
+    (the callers pass the source game's config, see mdf_port_ops).
 
     Prefers the addon's own known tex_version for this game, but falls back
     to whatever version suffix is actually on disk when that exact file isn't
@@ -356,7 +363,7 @@ def resolve_source_disk_path(natives_root, mdf_path, tex_version):
     number.
     """
     rel = mdf_path.strip('/\\').replace('\\', '/')
-    base = os.path.join(natives_root, 'natives', 'STM', *rel.split('/'))
+    base = os.path.join(natives_root, 'natives', platform_segment, *rel.split('/'))
     exact = f"{base}.{tex_version}"
     if os.path.isfile(exact):
         return exact
@@ -382,7 +389,8 @@ def write_ported_tex(source, dst_slot_type, dst_cfg, tex_name, dst_natives_root,
         return mdf_path, False
 
     disk_path = make_disk_path(dst_natives_root, dst_base_path, tex_name, dst_slot_type,
-                               dst_cfg['abbrev_map'], dst_cfg['tex_version'], dst_cfg['use_art_prefix'])
+                               dst_cfg['abbrev_map'], dst_cfg['tex_version'], dst_cfg['use_art_prefix'],
+                               dst_cfg.get('platform_segment', 'STM'))
     tex_version = dst_cfg['tex_version']
 
     if kind == "tex":
