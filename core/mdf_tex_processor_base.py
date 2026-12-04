@@ -6,7 +6,8 @@ import shutil
 import time
 
 from .i18n import T
-from .slot_resolver import resolve_dds_format, write_slot_tex
+from .slot_resolver import (FORMAT_AUTO, resolve_dds_format,
+                            resolve_slot_dds_format, write_slot_tex)
 from .re_normal_pack import encode_normal_ga
 from .mdf_tex_slot_status import resolve_slot, migrate_saved_mode, recipe_inputs
 from .gen_pipeline import SlotWriter
@@ -833,7 +834,8 @@ def _capture_material_state(m):
 
 
 def _capture_slot(s):
-    d = {'mode': s.mode, 'direct_image': s.direct_image}
+    d = {'mode': s.mode, 'direct_image': s.direct_image,
+         'format_override': s.format_override}
     feat = {c: [getattr(s, f"feat_{c.lower()}"), getattr(s, f"feat_{c.lower()}_ch"),
                 getattr(s, f"feat_{c.lower()}_inv")]
             for c in FEATURE_CHANNELS if getattr(s, f"feat_{c.lower()}")}
@@ -922,6 +924,8 @@ def _do_refresh(settings, col, scene, is_null_fn=None):
                 sd = prev_slots[binding.textureType]
                 if isinstance(sd, dict):
                     mode, slot.direct_image = sd.get('mode', 'AUTO'), sd.get('direct_image', '')
+                    # Absent in state saved before the override existed.
+                    slot.format_override = sd.get('format_override', FORMAT_AUTO)
                     _restore_slot_features(slot, sd)
                 else:
                     mode, slot.direct_image = sd
@@ -992,6 +996,28 @@ def get_mdf_tex_slot_mode_items(self, context):
     return _mdf_tex_slot_mode_items_cache
 
 
+_mdf_tex_slot_format_items_cache = []
+
+def get_mdf_tex_slot_format_items(self, context):
+    """The per-slot format override (only the sRGB bit is selectable).
+
+    Same in-place-fill rule as get_mdf_tex_slot_mode_items just above -- the
+    identifiers here happen to be ASCII, so getting it wrong would show garbled
+    labels rather than raise, which is exactly the kind of thing that goes
+    unnoticed.
+    """
+    cache = _mdf_tex_slot_format_items_cache
+    cache[:] = [
+        (FORMAT_AUTO,       T("core.mdf_tex_processor_base.format_auto"),
+                            T("core.mdf_tex_processor_base.format_auto_desc"),   '', 0),
+        ('BC7_UNORM',       T("core.mdf_tex_processor_base.format_linear"),
+                            T("core.mdf_tex_processor_base.format_linear_desc"), '', 1),
+        ('BC7_UNORM_SRGB',  T("core.mdf_tex_processor_base.format_srgb"),
+                            T("core.mdf_tex_processor_base.format_srgb_desc"),   '', 2),
+    ]
+    return cache
+
+
 class MdfTexSlotItem(bpy.types.PropertyGroup):
     texture_type:  bpy.props.StringProperty(name="Texture Type")
     original_path: bpy.props.StringProperty(name="Original Path")
@@ -1004,6 +1030,21 @@ class MdfTexSlotItem(bpy.types.PropertyGroup):
         default=4,
     )
     direct_image: bpy.props.StringProperty(name="Direct Image", subtype='FILE_PATH')
+    #: Per-slot DXGI format override -- only the sRGB bit is selectable.
+    #:
+    #: 'AUTO' (0) asks the slot-type rule; see slot_resolver.resolve_slot_dds_format.
+    #: Worth touching only for a slot whose *name* says nothing about its content
+    #: (DMC5 ships plenty: kizu_Map01, cu_Base_Map, _Texture2D), because a wrong
+    #: sRGB tag renders the texture washed out and is invisible until it is in the
+    #: game.  The pixels are never gamma-converted -- only the tag changes.
+    #:
+    #: Values survive builds that had no RNA for this property: PropertyGroup fields
+    #: round-trip as IDProperties, and 0/1/2 still line up with the item numbers.
+    format_override: bpy.props.EnumProperty(
+        name="Format",
+        items=get_mdf_tex_slot_format_items,
+        default=0,  # 'AUTO' -- dynamic items require an int index default
+    )
     # UI only: whether the dialog shows this slot's per-channel rows.
     expanded:     bpy.props.BoolProperty(default=False)
     # Per-channel inputs of a feature-mask slot (see FEATURE_CHANNELS).
@@ -1216,6 +1257,7 @@ class MdfTexPasteMaterialBase(bpy.types.Operator):
                 sd = slot_data[slot.texture_type]
                 slot.mode         = sd.get('mode', 'AUTO')
                 slot.direct_image = sd.get('direct_image', '')
+                slot.format_override = sd.get('format_override', FORMAT_AUTO)
                 _restore_slot_features(slot, sd)
         self.report({'INFO'}, T("core.mdf_tex_processor_base.pasted_to_material").format(name=mat.material_name))
         return {'FINISHED'}
@@ -1237,6 +1279,14 @@ class MdfTexProcessBase(bpy.types.Operator):
     _abbrev_map       = {}
     _use_art_prefix   = True
     _path_fixed_prefix = ""   # Optional path segment prepended to texture_base_path
+    # Which slots hold colour, for resolve_slot_dds_format.  Defaults to the
+    # names every game shares; a game whose albedo slot is called something else
+    # extends this with ``SRGB_SLOT_TYPES | {...}`` in its own subclass rather
+    # than adding the name to the shared set -- a slot name that exists in no
+    # other game would be a fact with no visible owner there.  (Getting it wrong
+    # is not cosmetic: a colour texture written without the sRGB tag renders
+    # washed out, see core/slot_resolver.resolve_slot_dds_format.)
+    _srgb_slot_types  = SRGB_SLOT_TYPES
     # natives/<platform>/ -- 'STM' everywhere except DMC5, which ships under
     # natives/x64.  A game that does not declare one keeps the old behaviour.
     _platform_segment  = "STM"
@@ -1314,7 +1364,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                         cls._platform_segment),
                     binding=lambda st, _n=tex_name: make_mdf_path(
                         base_path, _n, st, cls._abbrev_map, cls._use_art_prefix),
-                    srgb_slots=SRGB_SLOT_TYPES, write_tex=write_slot_tex,
+                    srgb_slots=cls._srgb_slot_types, write_tex=write_slot_tex,
                     resolve_format=resolve_dds_format, image_to_dds=ImageListToDDS,
                     dds_to_tex=lambda p, o: DDSToTex(p, cls._tex_version, o),
                     mipmaps=effective_mipmaps, grade_mode=grade_mode, log_tag=cls._log_tag,
@@ -1410,7 +1460,12 @@ class MdfTexProcessBase(bpy.types.Operator):
                                                   pbr_channels, pbr_inv, normal_flip_g,
                                                   getattr(settings, 'octahedral_normals', False),
                                                   cls._channel_maps)
-                        hit = writer.cached(key)
+                        # Per-slot format override (FORMAT_AUTO unless the user picked
+                        # one).  Resolved once here so the cache key and the write
+                        # cannot disagree.
+                        dds_fmt = resolve_slot_dds_format(
+                            slot.texture_type, slot.format_override, cls._srgb_slot_types)
+                        hit = writer.cached(key, dds_fmt)
                         if hit is not None:
                             binding.path = hit[2]
                             if slot.texture_type == 'BaseDielectricMap':
@@ -1451,7 +1506,8 @@ class MdfTexProcessBase(bpy.types.Operator):
                                 skip_count += 1
                                 continue
 
-                        binding.path, _src = writer.write(slot.texture_type, src_img, key, note="")
+                        binding.path, _src = writer.write(slot.texture_type, src_img, key,
+                                                          note="", dds_fmt=dds_fmt)
                         if slot.texture_type == 'BaseDielectricMap':
                             albd_path_out = binding.path
                         export_count += 1
