@@ -19,7 +19,8 @@ from .bone_mapper import BoneMapManager, auto_detect_preset, build_cross_game_ma
 from .chain_convert import (apply_target_game_settings, duplicate_chain_collection,
                             export_operator_for, is_chain2, iter_collider_bindings,
                             ported_chain_collection_name, relocalise_node_frames,
-                            remap_collider_attachments)
+                            prune_groups_by_weights, remap_collider_attachments,
+                            weighted_bones)
 from .i18n import T
 from . import poll_msg
 from .mesh_port_ops import collection_armatures, is_mesh_collection, mesh_collections
@@ -220,6 +221,11 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
     replace_original: bpy.props.BoolProperty(
         name="Replace the Original", default=False,
         description="Convert the original in place instead of converting a copy")
+    only_weighted_groups: bpy.props.BoolProperty(
+        name="Only Groups Weighted on the Target Mesh", default=True,
+        description="Drop the chain groups whose bones carry no weight on the target "
+                    "mesh collection, for games that split a character into one chain "
+                    "file per part (RE4: body, hair)")
 
     @classmethod
     def description(cls, context, properties):
@@ -309,6 +315,8 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
                     text=T("core.chain_convert_ops.target_mesh_collection"))
         layout.prop(self, "replace_original",
                     text=T("core.port.replace_original"))
+        layout.prop(self, "only_weighted_groups",
+                    text=T("core.chain_convert_ops.only_weighted_groups"))
 
         if not getattr(self, "_lines", None):
             self._preflight()
@@ -406,6 +414,13 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
         else:
             _rename_for_container(col, self.target_game)
 
+        pruned = None
+        if self.only_weighted_groups:
+            mesh_col = bpy.data.collections.get(self.target_mesh_collection)
+            meshes = [o for o in mesh_col.all_objects if o.type == 'MESH'] if mesh_col else []
+            if meshes:
+                pruned = prune_groups_by_weights(col, weighted_bones(meshes))
+
         rep = remap_collider_attachments(col, cross_map, target_armature=arm)
 
         # Colliders are bound by bone *name*; a node's angle limit is a rotation
@@ -494,6 +509,24 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
         if applied.get('header_set'):
             self.report({'INFO'}, T("core.chain_convert_ops.header_set").format(
                 n=applied['header_set'], game=self.target_game))
+        if applied.get('header_failed'):
+            self.report({'WARNING'}, T("core.chain_convert_ops.header_failed").format(
+                names=", ".join(applied['header_failed'])))
+        if pruned and pruned.get('skipped_all'):
+            self.report({'WARNING'}, T("core.chain_convert_ops.prune_skipped_all").format(
+                n=pruned['groups_left'], mesh=self.target_mesh_collection))
+        if pruned and pruned['groups_removed']:
+            self.report({'INFO'}, T("core.chain_convert_ops.groups_pruned").format(
+                n=pruned['groups_removed'], left=pruned['groups_left']))
+        own = applied.get('own_colliders')
+        if own:
+            self.report({'INFO'}, T("core.chain_convert_ops.own_filters").format(
+                game=self.target_game, colliders=own['colliders'],
+                groups=own['groups'], nodes=own['nodes']))
+            if own['no_mask']:
+                self.report({'WARNING'}, T("core.chain_convert_ops.own_no_mask").format(
+                    n=len(own['no_mask']), game=self.target_game,
+                    names=", ".join(own['no_mask'][:4])))
         # The container is chosen by which operator the user runs, and nothing in
         # the scene decides it -- so saying which one is part of the result.
         self.report({'INFO'}, T("core.chain_convert_ops.export_with").format(

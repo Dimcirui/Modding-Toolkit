@@ -96,6 +96,7 @@ _SUB_ORDER = (
     'phys_structure', 'phys_parent', 'phys_bone_retarget', 'phys_bone_missing', 'phys_bone_path',
     'phys_collider_bone', 'phys_no_weight', 'phys_duplicate', 'phys_crossing',
     'phys_clsp_unbound', 'phys_link_dangling', 'phys_single_node',
+    'phys_value', 'phys_convention',
 )
 
 #: Category and group codes -> their i18n keys.  Spelled out rather than built
@@ -147,6 +148,8 @@ _SUB_KEYS = {
     'phys_clsp_unbound': _K + "sub_phys_clsp_unbound",
     'phys_link_dangling': _K + "sub_phys_link_dangling",
     'phys_single_node': _K + "sub_phys_single_node",
+    'phys_value':       _K + "sub_phys_value",
+    'phys_convention':  _K + "sub_phys_convention",
     **{'af_' + i: label for i, label in export_autofix.LABEL_KEYS.items()},
 }
 
@@ -1036,7 +1039,7 @@ def _run_checks_multi(context, game_code, pairs, natives_root, autofix_pairs=Non
     findings += _check_bone_names(armatures, part_of_arm)
     if physics:
         findings += pphys.check(physics.get('parts'), export_armatures(pairs, autofix_pairs, physics),
-                                physics.get('runtime_bones', ()))
+                                physics.get('runtime_bones', ()), game=game_code)
 
     cfg = _tex_config(game_code)
     if cfg is not None and natives_root:

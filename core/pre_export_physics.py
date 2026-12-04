@@ -557,16 +557,169 @@ def _link_findings(part):
     return out
 
 
+# ── Values ───────────────────────────────────────────────────────────────────
+#
+# The REE-Modding-Skill hub's tools/chain2_check.py, read off the scene instead
+# of the exported file.  Two of its rules are left out because RE Chain Editor's
+# exporter repairs them itself: a duplicate settings id is bumped until unique,
+# and a group's settingID is its parent's id (blender_re_chain.py, chainErrorCheck
+# and the settingsIDDict lookup), so neither can reach the file from Blender.
+
+#: ``collisionShape`` identifiers on a node.
+_NODE_NONE, _NODE_SPHERE, _NODE_CAPSULE = "0", "1", "2"
+#: The radius the one-click builder gives every node, and the conventional one
+#: for a node that does not collide.
+_ONE_CLICK_RADIUS = 0.03
+_NONE_RADIUS = 0.001
+
+
+def _near(a, b, eps=1e-4):
+    return abs(float(a) - float(b)) <= eps
+
+
+def _guess_leftovers(st):
+    """Fields physics_presets.json used to carry into GUESS-mode settings."""
+    out = []
+    if _near(getattr(st, "springMaxVelocity", 0.0), 20.0):
+        out.append("Spring Max Velocity 20")
+    v = float(getattr(st, "velocityLimit", 0.0))
+    if 1.0 <= v <= 2.0:
+        out.append(f"Velocity Limit {v:g}")
+    if _near(getattr(st, "shockAbsorptionRate", 0.0), 0.61, 1e-3):
+        out.append("Shock Absorption Rate 0.61")
+    return out
+
+
+def value_problems(col, header_values=None):
+    """``[(obj, code, fields)]`` for the values in chain2 collection *col* that
+    either switch part of the file off in game (codes listed in
+    :data:`VALUE_ERRORS`) or differ from chain-skill's conventions (the rest).
+    *header_values* is the game's recommended header (``chain_convert.
+    CHAIN2_HEADER_BY_GAME``); without one the header is not compared.  *fields*
+    is the ``str.format`` mapping for the code's text."""
+    objs = _objs(col)
+    out = []
+    header = next((o for o in objs if kind(o) == HEADER), None)
+    hpg = getattr(header, "re_chain_header", None)
+    if hpg is not None and header_values:
+        diff = []
+        for attr, want in header_values.items():
+            have = getattr(hpg, attr, None)
+            try:
+                same = have is not None and _near(have, want)
+            except (TypeError, ValueError):
+                same = str(have) == str(want)
+            if not same:
+                diff.append(f"{attr} {have} → {want}")
+        if diff:
+            out.append((header, 'header', {'fields': ", ".join(diff)}))
+    last_exe = None
+    if hpg is not None:
+        try:
+            last_exe = int(getattr(hpg, "rotationOrder", 0))
+        except (TypeError, ValueError):
+            last_exe = None
+
+    for o in objs:
+        if kind(o) != SETTINGS:
+            continue
+        st = getattr(o, "re_chain_chainsettings", None)
+        if st is None:
+            continue
+        rate = float(getattr(st, "springLimitRate", 0.0))
+        if rate != 0:
+            out.append((o, 'spring_limit', {'v': f"{rate:g}"}))
+        calc = str(getattr(st, "springCalcType", "0"))
+        if calc in ("2", "3"):
+            out.append((o, 'spring_calc', {'v': calc}))
+        left = _guess_leftovers(st)
+        if left:
+            out.append((o, 'guess_leftover', {'fields': ", ".join(left)}))
+
+    for grp, nodes in chain_groups(col):
+        g = getattr(grp, "re_chain_chaingroup", None)
+        if g is None:
+            continue
+        if last_exe is not None:
+            try:
+                exe = int(getattr(g, "rotationOrder", 0))
+            except (TypeError, ValueError):
+                exe = 0
+            if exe > last_exe:
+                out.append((grp, 'exe_order', {'v': exe, 'last': last_exe}))
+        b = int(getattr(g, "clspFlags1", 0))
+        if b != 0:
+            out.append((grp, 'clsp_b', {'v': b}))
+        if int(getattr(g, "clspFlags0", 0)) == -1:
+            out.append((grp, 'clsp_a_all', {}))
+        pgs = [getattr(n, "re_chain_chainnode", None) for n in nodes]
+        pgs = [p for p in pgs if p is not None]
+        if not pgs:
+            continue
+        shapes = [str(p.collisionShape) for p in pgs]
+        radii = [float(p.collisionRadius) for p in pgs]
+        if all(s == _NODE_SPHERE and _near(r, _ONE_CLICK_RADIUS) for s, r in zip(shapes, radii)):
+            out.append((grp, 'one_click_nodes', {}))
+            continue
+        if shapes[0] != _NODE_NONE or not _near(radii[0], _NONE_RADIUS):
+            out.append((grp, 'root_node', {'r': f"{radii[0]:g}"}))
+        if any(s == _NODE_NONE and not _near(r, _NONE_RADIUS)
+               for s, r in zip(shapes[1:], radii[1:])):
+            out.append((grp, 'none_radius', {}))
+        if len(shapes) > 1 and shapes[-1] == _NODE_CAPSULE:
+            out.append((grp, 'last_capsule', {}))
+    return out
+
+
+#: value_problems codes that disable part of the file in game.
+VALUE_ERRORS = frozenset({'spring_limit', 'spring_calc', 'exe_order', 'clsp_b',
+                          'clsp_a_all', 'one_click_nodes'})
+
+#: value_problems codes -> their text keys, spelled out for tests/test_ui_translated.py.
+_VAL_KEYS = {
+    'header':          _K + "val_header",
+    'spring_limit':    _K + "val_spring_limit",
+    'spring_calc':     _K + "val_spring_calc",
+    'guess_leftover':  _K + "val_guess_leftover",
+    'exe_order':       _K + "val_exe_order",
+    'clsp_b':          _K + "val_clsp_b",
+    'clsp_a_all':      _K + "val_clsp_a_all",
+    'one_click_nodes': _K + "val_one_click_nodes",
+    'root_node':       _K + "val_root_node",
+    'none_radius':     _K + "val_none_radius",
+    'last_capsule':    _K + "val_last_capsule",
+}
+
+
+def _value_findings(part, col, header_values):
+    lines = {'phys_value': [], 'phys_convention': []}
+    for obj, code, fields in value_problems(col, header_values):
+        err = code in VALUE_ERRORS
+        sub = 'phys_value' if err else 'phys_convention'
+        f = pr.finding('phys', sub, "chain2 · " + T(_VAL_KEYS[code]).format(
+            obj=obj.name, **fields), severity=pr.ERROR if err else pr.INFO,
+            key=('val', obj.name, code), part=part.label, objects=[obj.name])
+        f['_name'] = obj.name
+        lines[sub].append(f)
+    out = []
+    for sub, found in lines.items():
+        out += _collapse(found, sub, 'chain2', part, _K + "item_many_values")
+    return out
+
+
 def colliders_in(col):
     return [o for o in _objs(col) if kind(o) in COLLIDERS]
 
 
-def check(physics, armatures=(), extra_bones=()):
+def check(physics, armatures=(), extra_bones=(), game=None):
     """``[finding]`` for every bound chain2 / clsp in *physics*
     (``[PhysPart]``).  *armatures* are the export's other armatures and
     *extra_bones* the bone names the game's own skeleton always has (MHWS: the
     base body), so a collider on one of them is not reported just because the
-    part it belongs to does not carry that bone."""
+    part it belongs to does not carry that bone.  *game* picks the recommended
+    chain2 header the header is compared with (none known: not compared)."""
+    from .chain_convert import CHAIN2_HEADER_BY_GAME, chain_file_type_for
+    header_values = CHAIN2_HEADER_BY_GAME.get(game) if game else None
     out = []
     parts = [p for p in (physics or []) if p.chain is not None or p.clsp is not None]
     everywhere = _union_skeleton(parts, armatures, extra_bones)
@@ -578,6 +731,8 @@ def check(physics, armatures=(), extra_bones=()):
             done_cols.add((col.name, ftype))
             out += _structure_findings(p, col, ftype)
             out += _collider_findings(p, ftype, col, everywhere)
+            if ftype == 'chain2' and chain_file_type_for(col.name) != "chain":
+                out += _value_findings(p, col, header_values)
         if p.chain is None:
             continue
         arm = _part_armature(p)

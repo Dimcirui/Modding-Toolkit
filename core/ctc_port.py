@@ -378,22 +378,17 @@ TERMINAL_FRAME_IS_DUMMY = True
 
 # ── defaults for a freshly built chain2 ─────────────────────────────────────────
 
-#: What a new chain header starts as (user's reference panel, 2026-08-16).  Enum
-#: fields are the identifier strings Blender stores, not the display names: the panel
-#: reads "CalculateMode_Quality" but the property holds ``"3"``.
+#: What a new chain header starts as (user's reference panel, 2026-08-16), minus the
+#: per-game tuning (calculate modes, step time, ...), which lives in
+#: ``chain_convert.CHAIN2_HEADER_BY_GAME`` -- the one table the one-click builder and
+#: the cross-game port read too.  ``ctc_port_ops`` layers it on top.  Enum fields
+#: are the identifier strings Blender stores, not the display names.
 HEADER_DEFAULTS = {
     "errFlags": "0",                 # ErrFlags_None
     "masterSize": 0,
     "rotationOrder": "0",            # RotationOrder_XYZ
     "defaultSettingIdx": 0,
-    "calculateMode": "3",            # CalculateMode_Quality
-    "chainAttrFlags": "4",           # ChainAttrFlags_UNKN4
     "parameterFlag": "0",            # ChainParamFlags_None
-    "calculateStepTime": 2.0,
-    "modelCollisionSearch": 1,
-    "highFPSCalculateMode": "2",     # HighFpsCalculateMode_VariableStepTime
-    "wilds_unkn1": 1,
-    "wilds_unkn2": 1,
 }
 HEADER_DEFAULTS.update({f"collisionFilterHit{i}": "0" for i in range(8)})
 
@@ -405,8 +400,9 @@ HEADER_DEFAULTS.update({f"collisionFilterHit{i}": "0" for i in range(8)})
 #:
 #: ``clspFlags0 = -1`` is all-bits-on, i.e. "collide with every clsp slot".  Those
 #: slots are a fixed 20-entry vocabulary keyed by bone pair
-#: (``re_chain_operators.chain2GroupClspFlags``), so -1 is the safe default and needs
-#: no translation from MHWI, which has no equivalent concept.
+#: (``re_chain_operators.chain2GroupClspFlags``).  -1 is only the placeholder a group
+#: is created with: ``ctc_port_ops.build`` replaces it with the bits of the ported
+#: colliders (see :func:`collider_bits`).
 GROUP_DEFAULTS = {
     "rotationOrder": "0",              # RotationOrder_XYZ
     "attrFlags": 99331,
@@ -623,8 +619,9 @@ CLSP_SHAPE_CAPSULE = "2"
 #: collides with every clsp tag group, while this one says which groups the
 #: collider *belongs to*.  RE Chain Editor defaults it to 0 -- no bits, so no tag
 #: group -- and the two together mean "collide with everything" meeting "I am in
-#: nothing", which collides with nothing at all.  -1 is all-bits-on, the same safe
-#: default, and needs no translation from MHWI, which has no equivalent concept.
+#: nothing", which collides with nothing at all.  -1 here is only the value a
+#: collider has between being built and ``ctc_port_ops`` giving it its own slot
+#: bit from :func:`collider_bits`; nothing leaves the port with it.
 #:
 #: B stays 0 (user, 2026-08-16).
 #:
@@ -636,6 +633,28 @@ COLLIDER_DEFAULTS = {
     "clspBitFlag0": -1,
     "clspBitFlag1": 0,
 }
+
+
+#: Highest clsp slot bit a ported collider may take.  ``clspBitFlag0`` is a signed
+#: 32-bit field; bit 31 is the sign, and -1 is what this port is getting rid of.
+MAX_COLLIDER_BITS = 31
+
+
+def collider_bits(n):
+    """One clsp slot bit per ported collider, and the group mask that hits them all.
+
+    Returns ``(bits, mask, overflow)``.  -1 on both sides -- what this port used to
+    write -- collides with everything, makes loose cloth jitter at rest against
+    the body (chain-skill 04), and is what tools/chain2_check.py reports as a
+    one-click leftover.  MHWI's ccl has no per-chain selection to carry, so every
+    group gets every ported collider, but named bit by bit.  Colliders past
+    MAX_COLLIDER_BITS get 0 and are counted in *overflow*.
+    """
+    bits = [(1 << i) if i < MAX_COLLIDER_BITS else 0 for i in range(n)]
+    mask = 0
+    for b in bits:
+        mask |= b
+    return bits, mask, max(0, n - MAX_COLLIDER_BITS)
 
 
 def sphere_as_capsule(bone, offset, radius):

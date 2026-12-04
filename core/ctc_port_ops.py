@@ -508,7 +508,8 @@ def _build_collider(context, arm_obj, col, shape, report):
 def _new_report():
     return {
         "settings": 0, "groups": 0, "nodes": 0, "colliders": 0, "frames_set": 0,
-        "chains_failed": [], "collider_failed": [],
+        "chains_failed": [], "collider_failed": [], "header_failed": [],
+        "collider_bit_overflow": 0,
         "node_count_mismatch": [], "node_order_mismatch": [],
         "unmapped_enums": [], "dropped_flags": set(), "dropped_fields": set(),
         "deferred_flags": set(),
@@ -538,11 +539,15 @@ def build(context, arm_obj, chains, colliders, stem, flag_mode="ALL",
         chain_file_type="chain2" if chain_convert.is_chain2(game) else "chain",
         auto_create_collection=True,
         collection_name=stem,
-        tuning=ctc_port.HEADER_DEFAULTS,
+        # MHRS has no entry of its own; it keeps the MHWS values it always got.
+        tuning={**ctc_port.HEADER_DEFAULTS,
+                **(chain_convert.CHAIN2_HEADER_BY_GAME.get(game)
+                   or chain_convert.CHAIN2_HEADER_BY_GAME["MHWS"])},
     )
     col, _header, error = re_chain_utils._auto_create_chain_collection(config)
     if error or col is None:
         return None, report
+    report["header_failed"] = list(config.tuning_failed or ())
 
     # Per chain, translate first: the settings fields are the clustering key, so they
     # have to exist before anything is created.
@@ -576,6 +581,7 @@ def build(context, arm_obj, chains, colliders, stem, flag_mode="ALL",
     # loop and RE-Chain-Editor calls it after *every* chain and collider.  See
     # memory note project_chain_import_perf_trap: the same shape once made a chain
     # import take 78 minutes.  Patched out for the build, restored and run once.
+    groups = []
     patches = re_chain_utils._patch_chain_cleanup()
     try:
         for fields, chain_names in clusters:
@@ -603,17 +609,27 @@ def build(context, arm_obj, chains, colliders, stem, flag_mode="ALL",
                 if group is None:
                     report["chains_failed"].append(name)
                     continue
+                groups.append(group)
                 report["groups"] += 1
                 report["nodes"] += len(chain["nodes"])
                 _apply_group(group, chain, report, flag_mode, game)
                 _apply_nodes(arm_obj, group, chain, report)
 
+        roots = []
         for shape in colliders:
             if not (shape["begin_target"] and shape["end_target"]):
                 report["collider_failed"].append(shape["name"])
                 continue
-            if _build_collider(context, arm_obj, col, shape, report) is not None:
+            root = _build_collider(context, arm_obj, col, shape, report)
+            if root is not None:
                 report["colliders"] += 1
+                roots.append(root)
+        # Explicit slot bits instead of -1 on both sides; see ctc_port.collider_bits.
+        bits, mask, report["collider_bit_overflow"] = ctc_port.collider_bits(len(roots))
+        for root, bit in zip(roots, bits):
+            root.re_chain_chaincollision.clspBitFlag0 = bit
+        for group in groups:
+            group.re_chain_chaingroup.clspFlags0 = mask
     finally:
         re_chain_utils._restore_chain_cleanup(patches)
         host = re_chain_utils._chain_cleanup_host(patches, 're_chain', 'create_chain_settings')
@@ -859,6 +875,14 @@ class MHWI_OT_PortPhysicsToMHWS(bpy.types.Operator):
             names = ", ".join(sorted({b for _o, b, _r in bad})[:6])
             parts.append(T("core.ctc_port_ops.unresolved_bones").format(
                 n=len(bad), names=names))
+        if report.get("header_failed"):
+            warn = True
+            parts.append(T("core.chain_convert_ops.header_failed").format(
+                names=", ".join(report["header_failed"])))
+        if report.get("collider_bit_overflow"):
+            warn = True
+            parts.append(T("core.ctc_port_ops.collider_bit_overflow").format(
+                n=report["collider_bit_overflow"]))
         for key, msg in (("chains_failed", "core.ctc_port_ops.chains_failed"),
                          ("collider_failed", "core.ctc_port_ops.colliders_failed")):
             if report[key]:

@@ -1445,6 +1445,27 @@ STRINGS = {
     "core.chain_convert_ops.export_with": {
         "EN": "Export with {op}, version {version}",
         "ZH": "请用 {op} 导出，版本 {version}"},
+    "core.chain_convert_ops.only_weighted_groups": {
+        "EN": "Only Groups Weighted on the Target Mesh", "ZH": "只保留在目标网格上有权重的组"},
+    "core.chain_convert_ops.prune_skipped_all": {
+        "EN": "None of the {n} group(s) has weight on \"{mesh}\", so none was removed: is it the right mesh?",
+        "ZH": "{n} 个组在「{mesh}」上都没有权重，因此一个都没删：目标网格是否选对？"},
+    "core.chain_convert_ops.groups_pruned": {
+        "EN": "Removed {n} group(s) with no weight on the target mesh ({left} left)",
+        "ZH": "移除了 {n} 个在目标网格上没有权重的组（剩 {left} 个）"},
+    "core.chain_convert_ops.own_filters": {
+        "EN": "Collision filters set the {game} way: {colliders} collider(s), "
+              "{groups} group(s), {nodes} node(s)",
+        "ZH": "已按 {game} 的方式设置碰撞过滤位：{colliders} 个碰撞体、{groups} 个组、{nodes} 个节点"},
+    "core.chain_convert_ops.own_no_mask": {
+        "EN": "{n} group(s) have CLSP Flags A 0 or -1 and will not collide in {game}: {names}",
+        "ZH": "{n} 个组的 CLSP Flags A 为 0 或 -1，在 {game} 中不会碰撞：{names}"},
+    "core.chain_convert_ops.header_failed": {
+        "EN": "Could not set chain header field(s): {names}",
+        "ZH": "无法设置 chain Header 字段：{names}"},
+    "core.ctc_port_ops.collider_bit_overflow": {
+        "EN": "{n} collider(s) past the 31 clsp slot bits got no bit and collide with nothing",
+        "ZH": "{n} 个碰撞体超出 31 个 clsp 槽位，没有分到位，不参与碰撞"},
     "core.chain_convert_ops.header_set": {
         "EN": "Set {n} chain2 header field(s) to {game}'s values",
         "ZH": "已把 {n} 个 chain2 Header 字段改成 {game} 的取值"},
@@ -2104,6 +2125,42 @@ STRINGS = {
         "EN": "{ftype} · {n} chains point at bones that are not on the armature: {names}, ... "
               "(is the right mesh bound?)",
         "ZH": "{ftype} · 共 {n} 条链的骨骼不在骨架里：{names} 等（是不是绑错了 mesh？）"},
+    "core.pre_export_physics.item_many_values": {
+        "EN": "{ftype} · {n} objects: {names}, ...",
+        "ZH": "{ftype} · 共 {n} 个对象：{names} 等"},
+    "core.pre_export_physics.val_header": {
+        "EN": "Header \"{obj}\" — differs from the recommended values: {fields}",
+        "ZH": "Header「{obj}」— 与推荐值不同：{fields}"},
+    "core.pre_export_physics.val_spring_limit": {
+        "EN": "Settings \"{obj}\" — Spring Limit Rate {v}, must be 0",
+        "ZH": "Settings「{obj}」— Spring Limit Rate 为 {v}，须为 0"},
+    "core.pre_export_physics.val_spring_calc": {
+        "EN": "Settings \"{obj}\" — Spring Calculation Type {v} turns the spring off in chain2",
+        "ZH": "Settings「{obj}」— Spring Calculation Type 为 {v}，chain2 中弹簧不生效"},
+    "core.pre_export_physics.val_guess_leftover": {
+        "EN": "Settings \"{obj}\" — left over from GUESS mode: {fields}; clear unless set on purpose",
+        "ZH": "Settings「{obj}」— GUESS 模式遗留：{fields}；不是有意设定就清零"},
+    "core.pre_export_physics.val_exe_order": {
+        "EN": "Group \"{obj}\" — Exe Order {v} is above the header's Last Exe Order {last}; never computed",
+        "ZH": "Group「{obj}」— Exe Order {v} 大于 Header 的 Last Exe Order {last}，不会参与计算"},
+    "core.pre_export_physics.val_clsp_b": {
+        "EN": "Group \"{obj}\" — CLSP Flags B {v}, must be 0",
+        "ZH": "Group「{obj}」— CLSP Flags B 为 {v}，须为 0"},
+    "core.pre_export_physics.val_clsp_a_all": {
+        "EN": "Group \"{obj}\" — CLSP Flags A -1 hits every collider; loose cloth jitters. Pick colliders per part",
+        "ZH": "Group「{obj}」— CLSP Flags A 为 -1，与所有碰撞体碰撞，松散布料会抖动；按部位选择碰撞体"},
+    "core.pre_export_physics.val_one_click_nodes": {
+        "EN": "Group \"{obj}\" — every node is still the one-click Sphere r 0.03",
+        "ZH": "Group「{obj}」— 全部节点仍是一键创建的 Sphere、半径 0.03"},
+    "core.pre_export_physics.val_root_node": {
+        "EN": "Group \"{obj}\" — root node is not None with radius 0.001 (r {r})",
+        "ZH": "Group「{obj}」— 根节点不是 None、半径 0.001（半径 {r}）"},
+    "core.pre_export_physics.val_none_radius": {
+        "EN": "Group \"{obj}\" — None nodes with a radius other than 0.001",
+        "ZH": "Group「{obj}」— 有形状为 None 但半径不是 0.001 的节点"},
+    "core.pre_export_physics.val_last_capsule": {
+        "EN": "Group \"{obj}\" — last node is a Capsule, which does not collide; use a Sphere",
+        "ZH": "Group「{obj}」— 末节为 Capsule，不参与碰撞；改为 Sphere"},
     "core.pre_export_physics.item_many_colliders": {
         "EN": "{ftype} · {n} colliders point at bones that do not exist: {names}, ...",
         "ZH": "{ftype} · 共 {n} 个碰撞体的骨骼找不到：{names} 等"},
@@ -2391,6 +2448,10 @@ STRINGS = {
         "EN": "Link to Nowhere", "ZH": "chainlink 端点悬空"},
     "core.pre_export_check_ops.sub_phys_single_node": {
         "EN": "Single-node Chains", "ZH": "单节点链"},
+    "core.pre_export_check_ops.sub_phys_value": {
+        "EN": "Values That Switch Physics Off", "ZH": "会让物理失效的数值"},
+    "core.pre_export_check_ops.sub_phys_convention": {
+        "EN": "Differs from the Usual Setup", "ZH": "与常规设定不同"},
     "core.pre_export_check_ops.sub_tex_root_wrong": {
         "EN": "None Found At All", "ZH": "一张都找不到"},
     "core.pre_export_check_ops.sub_tex_missing": {"EN": "Not Found", "ZH": "找不到"},

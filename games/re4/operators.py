@@ -533,6 +533,7 @@ class RE4_OT_AutoCreateChains(bpy.types.Operator):
             auto_create_collection=self.auto_create_collection,
             collection_name=self.collection_name,
             tuning=None,
+            game="RE4",
             settings_mode=self.settings_mode,
             selected_collection=self.chain_collection,
             straighten_orientation=self.straighten_orientation,
