@@ -88,14 +88,32 @@ PBR_CHANNEL_SELECTABLE = {'alpha', 'roughness', 'metallic', 'ao', 'cavity', 'tra
 SRGB_SLOT_TYPES = {'BaseDielectricMap', 'BaseAlphaMap', 'EmissiveMap', 'Emissive_ColorMap', 'BaseShiftMap',
                    'SkinMap'}
 
-# Slot types whose G/A pair needs the hemi-octahedral encode (core/re_normal_pack.py)
-# rather than a plain channel copy -- the ones that pack a third quantity (AO,
-# cavity) into B, leaving no room for a conventional two-channel normal.
-# NormalRoughness/NormalRoughnessMap/NRMR_NRRTMap keep their normal in R/G and
-# are correctly a plain copy already; not game-specific, RE Mesh Editor's own
-# texture packer branches on this same slot distinction, not on which game.
+# The NRR? slot types: G/A hold a hemi-octahedral normal (core/re_normal_pack.py)
+# because B carries a third quantity (AO, cavity, translucency).  The vocabulary
+# only -- which of them a game's processor and generator actually encode is the
+# game's own ``_octahedral_slot_types`` (see octahedral_slots).  The MDF port goes
+# by this set directly: it decodes and re-encodes whatever the shader decodes.
+# NormalRoughness/NormalRoughnessMap/NRMR_NRRTMap keep a plain normal in R/G.
 NORMAL_OCTAHEDRAL_SLOT_TYPES = {'NormalRoughnessOcclusionMap', 'NormalRoughnessCavityMap',
                                 'NormalRoughnessTranslucentMap', 'NormalRoughnessTranlucentMap'}
+
+
+def octahedral_slots(owner, settings):
+    """The slot types *owner* (a processor or generator class) encodes as
+    hemi-octahedral with *settings*: what its game declares in
+    ``_octahedral_slot_types``, or none with the toggle off.  A game that
+    declares none gets plain copies whatever the toggle says."""
+    if not getattr(settings, 'octahedral_normals', True):
+        return frozenset()
+    return frozenset(getattr(owner, '_octahedral_slot_types', ()))
+
+
+def _octahedral_set(octahedral):
+    """_compose_channels' *octahedral*: a set of slot types, or a bool -- True is
+    the whole NRR? vocabulary (the MDF port), False none."""
+    if octahedral is True:
+        return NORMAL_OCTAHEDRAL_SLOT_TYPES
+    return octahedral or ()
 
 #: MHWS spells this slot without the second s -- the engine's own typo, measured
 #: across all 1310 vanilla bindings (2026-10-12). Every table keyed by slot type
@@ -121,11 +139,13 @@ def octahedral_normals_prop():
     """Encode plain normal maps into the hemi-octahedral G/A layout of the
     NRRO / NRRC / NRRT slots -- shared by every processor and generator.
 
-    **On by default.**  The game always decodes those slots as octahedral
-    (core/re_normal_pack.py), so an ordinary normal map stored there plain
-    renders flattened and skewed.  It used to be off (2026-08-15), when the
-    encoder itself was wrong; turn it off only for an input that is already
-    encoded.
+    **On by default**, but it only reaches the slots the game declares in its
+    processor's and generator's ``_octahedral_slot_types`` (octahedral_slots);
+    a game that declares none is unaffected.  The game decodes those slots as
+    octahedral (core/re_normal_pack.py), so an ordinary normal map stored there
+    plain renders flattened and skewed.  It used to be off (2026-08-15), when
+    the encoder itself was wrong; turn it off only for an input that is
+    already encoded.
 
     The description carries both languages: a BoolProperty's tooltip is baked at
     registration, before the UI language is known, so it cannot go through T().
@@ -775,7 +795,7 @@ def _compose_channels(slot_type, pbr_paths, pbr_channels, temp_dir, tex_name, pb
                 data = 1.0 - data
             result[:, :, out_i] = data
 
-    if octahedral and slot_type in NORMAL_OCTAHEDRAL_SLOT_TYPES:
+    if slot_type in _octahedral_set(octahedral):
         # These pack a third quantity (AO/cavity) into B, which a plain
         # two-channel normal has no room for -- see core/re_normal_pack.py.
         # Runs after normal_flip_g above, so that toggle still corrects a
@@ -1295,6 +1315,10 @@ class MdfTexProcessBase(bpy.types.Operator):
     # is not cosmetic: a colour texture written without the sRGB tag renders
     # washed out, see core/slot_resolver.resolve_slot_dds_format.)
     _srgb_slot_types  = SRGB_SLOT_TYPES
+    # The NRR? slot types this game's shaders decode as hemi-octahedral; see
+    # octahedral_slots.  Declared per game, empty here: a game that names none
+    # encodes nothing.
+    _octahedral_slot_types = frozenset()
     # natives/<platform>/ -- 'STM' everywhere except DMC5, which ships under
     # natives/x64.  A game that does not declare one keeps the old behaviour.
     _platform_segment  = "STM"
@@ -1466,7 +1490,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                         # without composing or encoding again.
                         key = processor_cache_key(slot, mode, feature_def, pbr_paths,
                                                   pbr_channels, pbr_inv, normal_flip_g,
-                                                  getattr(settings, 'octahedral_normals', True),
+                                                  slot.texture_type in octahedral_slots(cls, settings),
                                                   cls._channel_maps)
                         # Per-slot format override (FORMAT_AUTO unless the user picked
                         # one).  Resolved once here so the cache key and the write
@@ -1496,7 +1520,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                                     temp_dir, tex_name, pbr_inv,
                                     channel_maps=cls._channel_maps,
                                     normal_flip_g=normal_flip_g,
-                                    octahedral=getattr(settings, 'octahedral_normals', True))
+                                    octahedral=octahedral_slots(cls, settings))
                             if src_img is None:
                                 null_rel = nulls.null_for(slot.texture_type, mmtr, binding.path)
                                 if null_rel:

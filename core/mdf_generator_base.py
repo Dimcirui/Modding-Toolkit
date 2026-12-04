@@ -28,7 +28,7 @@ from .mdf_tex_processor_base import (
     BASE_SLOT_CHANNEL_MAPS, BASE_NULL_TEX_BY_TYPE, BASE_TEXTURE_TYPE_ABBREV,
     SRGB_SLOT_TYPES, PBR_DEFAULTS, PBR_TYPES, PBR_CHANNEL_SELECTABLE, _CH,
     _import_tex_utils, _compose_channels, channel_maps_consume_ao,
-    make_mdf_path, make_disk_path,
+    make_mdf_path, make_disk_path, octahedral_slots,
 )
 from .slot_sources import (
     find_slot_sources, stage_source_file,
@@ -2686,6 +2686,8 @@ class MdfGenProcessBase(bpy.types.Operator):
     # a SkinMap slot too, bound to its own engine texture, and MHWS's skin tone
     # must not land in a Rise mod.
     _placeholder_slots = frozenset()
+    # See MdfTexProcessBase._octahedral_slot_types: per game, none here.
+    _octahedral_slot_types = frozenset()
     _log_tag           = "MDF Gen"
     _bake_size         = BAKE_SIZE_DEFAULT
 
@@ -2874,7 +2876,7 @@ class MdfGenProcessBase(bpy.types.Operator):
             channel_maps=cls._channel_maps, null_for=_null,
             placeholder_slots=cls._placeholder_slots,
             keep_unlisted=_keep_unlisted, placeholder=_placeholder,
-            compose_extra=dict(octahedral=getattr(settings, 'octahedral_normals', True)),
+            compose_extra=dict(octahedral=octahedral_slots(cls, settings)),
             mat_entry=mat_entry, settings=settings)
 
         # Create MDF2 material from preset and update texture binding paths
