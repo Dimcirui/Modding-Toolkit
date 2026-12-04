@@ -32,8 +32,16 @@ EDITORS = {
     "gpuc": ("ree_gpuc", "export_file", "import_file", "RE_GPUC_COLLECTION"),
 }
 
-#: wd_api.API_VERSION this module is written against.
-API_VERSION = 1
+#: slot -> the wd_api.API_VERSION values this module works with.
+#:
+#: jcns 2 only added expression-graph collections (RE_JXG_COLLECTION, exported as
+#: .jntexprgraph) to COLLECTION_TYPES and export_bytes.  The module is still found
+#: by the slot's own type, and export() refuses a collection of any other type,
+#: so 1 and 2 behave the same here.
+API_VERSIONS = {
+    "jcns": (1, 2),
+    "gpuc": (1,),
+}
 
 _api_cache = {}
 
@@ -109,12 +117,20 @@ def export(slot, filepath, collection_name, version):
     api = _find_api(slot)
     if api is None:
         raise RuntimeError(f"{slot} editor is enabled but provides no wd_api with export_bytes")
-    if getattr(api, "API_VERSION", None) != API_VERSION:
+    supported = API_VERSIONS[slot_type(slot)]
+    if getattr(api, "API_VERSION", None) not in supported:
         raise RuntimeError(f"{slot} editor's wd_api is version {getattr(api, 'API_VERSION', None)}, "
-                           f"expected {API_VERSION}")
+                           f"expected one of {supported}")
     coll = bpy.data.collections.get(collection_name)
     if coll is None:
         raise RuntimeError(f"collection '{collection_name}' not found")
+    # The pickers also accept a collection by its name suffix, and an editor's
+    # export_bytes may serve other types (jcns 2: expression graphs), which would
+    # write the wrong file under this slot's name.
+    coll_type = coll.get("~TYPE")
+    if coll_type and coll_type != collection_type(slot_type(slot)):
+        raise RuntimeError(f"collection '{collection_name}' is {coll_type}, "
+                           f"not {collection_type(slot_type(slot))}")
     data = api.export_bytes(coll, version)
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     with open(filepath, "wb") as f:
