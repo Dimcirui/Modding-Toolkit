@@ -5,6 +5,7 @@ from ..core.i18n import T, draw_language_toggle, get_lang
 from ..core import bone_utils, ui_config, export_autofix
 from ..core.shapekey_export import MT_ShapeKeyExportSettings
 from . import game_sections
+from . import name_cleanup
 from ..core.mdf_generator_base import (
     MHW_OT_SetChannelSize, MHW_OT_SetShaderSource,
     MHW_OT_GenCopyMaterial, MHW_OT_GenPasteMaterial,
@@ -130,6 +131,9 @@ _SAME_KIND_ALIGN_ACTION = {
 
 
 class MHW_PT_SuiteSettings(bpy.types.PropertyGroup):
+    # Non-ASCII name cleanup: the filter box in Basic Tools > the cleanup panel.
+    name_cleanup_filter: bpy.props.StringProperty(name="Filter")
+
     # The show_* fold flags of the old single panel are gone: the panels are
     # native now and Blender keeps their open state.  Values left in older
     # .blend files are ignored.
@@ -638,6 +642,11 @@ class MTK_PT_BasicMesh(_SidebarPanel, bpy.types.Panel):
                      text=T("ui.main_panel.btn_separate_by_materials"), icon='MOD_EXPLODE')
         col.operator("mhw.create_outline",
                      text=T("ui.main_panel.btn_create_outline"), icon='MOD_SOLIDIFY')
+        # Normalizes object names into the shape RE Mesh Editor reads back on
+        # import. Nothing about it is game-specific, so it sits here rather than
+        # inside a game's tool box.
+        col.operator("mhw.rename_mesh_re_format",
+                     text=T("ui.main_panel.btn_rename_mesh_re_format"), icon='SORTALPHA')
 
 
 class MTK_PT_BasicTexture(_SidebarPanel, bpy.types.Panel):
@@ -663,6 +672,25 @@ def _split_row(layout):
     row.use_property_split = True
     row.use_property_decorate = False
     return row
+
+
+class MTK_PT_NameCleanup(_SidebarPanel, bpy.types.Panel):
+    """Scan the active armature for non-ASCII bone / vertex-group names.
+
+    Own panel since the v2.11.1 merge: the old single suite panel the section
+    used to live in is gone, every group is a native panel now.
+    """
+    bl_label = ""
+    bl_idname = "MTK_PT_name_cleanup"
+    bl_parent_id = BASIC_IDNAME
+    bl_order = 3
+    bl_options = {'DEFAULT_CLOSED'}
+
+    def draw_header(self, context):
+        self.layout.label(text=T("ui.main_panel.name_cleanup_header"), icon='SORTALPHA')
+
+    def draw(self, context):
+        name_cleanup.draw_name_cleanup(self.layout, context)
 
 
 class MTK_PT_SkeletonConvert(_SidebarPanel, bpy.types.Panel):
@@ -905,6 +933,7 @@ classes = [
     *game_sections.make_group_panels(ROOT_IDNAME),
     MTK_PT_BasicTools,
     MTK_PT_BasicBones,
+    MTK_PT_NameCleanup,
     MTK_PT_BasicMesh,
     MTK_PT_BasicTexture,
     MTK_PT_SkeletonConvert,
