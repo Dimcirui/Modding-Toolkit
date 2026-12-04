@@ -352,6 +352,27 @@ SECTIONS = {
         'physics': [_re_chain('re9')],
         'port': _port('RE9'),
     },
+    'dmc5': {
+        'label': "DMC5 Tools", 'icon': 'GHOST_ENABLED',
+        'io': [_ref_model('DMC5'), _pre_export_check('DMC5'),
+               _batch_export('dmc5', "ui.game_sections.btn_batch_export_dmc5")],
+        # The RE-format mesh rename moved to Basic Tools > Mesh (core/mesh_ops.py,
+        # mhw.rename_mesh_re_format): it only normalizes a name the game never
+        # reads, so there is nothing DMC5-specific about it.
+        'rig': [],
+        'material': [
+            # convert_to_packed_shader / mdf_generator 依赖 assets/mdf_presets/dmc5 +
+            # _FAMILY_CONFIG['DMC5'] + mdf_generator(均延后) -- 暂不放进 DMC5 section。
+            op("dmc5.mdf_tex_processor_dialog",
+               "ui.main_panel.btn_mdf_tex_processor", 'TEXTURE'),
+            # Below the processor: the processor fills textures into the material list,
+            # this builds that list from one template material per mesh material name.
+            op("dmc5.mdf_bulk_generate",
+               "ui.game_sections.btn_mdf_bulk_generate", 'DUPLICATE'),
+        ],
+        'physics': [],
+        'port': _port('DMC5'),
+    },
     # A port *target* only (see mesh_port_ops.PORTABLE_GAMES), so no port group --
     # the port buttons live in the source game's section.
     'oni': {
@@ -368,7 +389,7 @@ SECTIONS = {
 #: character games (scheme-driven batch export).  The picker draws them in this
 #: order, so it is also the order the games are offered in.
 GAME_ROWS = (("MHWI", "MHWS", "MHRS"),
-             ("RE4", "RE9", "ONI"))
+             ("RE4", "RE9", "DMC5", "ONI"))
 
 #: Shown before the user has ever picked one.
 DEFAULT_GAME = "MHWS"
@@ -381,6 +402,7 @@ _GAME_NAME_KEYS = {
     "RE4":  "ui.game_sections.game_re4",
     "RE9":  "ui.game_sections.game_re9",
     "ONI":  "ui.game_sections.game_oni",
+    "DMC5": "ui.game_sections.game_dmc5",
 }
 
 #: Persistent backing for the items callback below: Blender's C side keeps the

@@ -12,9 +12,10 @@ MHWS  assets/reference_skeletons/mhws/       Blender's FBX importer
 MHRS  assets/mhrs/shadow/                    RE Mesh Editor's mesh importer
 RE4   assets/reference_skeletons/re4/        Blender's FBX importer
 RE9   assets/reference_skeletons/re9/        Blender's FBX importer
+DMC5  assets/reference_skeletons/dmc5/       Blender's FBX importer
 ===== ====================================== ===========================================
 
-Only MHWS/RE4/RE9 are FBX.  MHWI and MHRS are the games' own native model files,
+Only MHWS/RE4/RE9/DMC5 are FBX.  MHWI and MHRS are the games' own native model files,
 bundled as-is and read by the addon that understands them, because FBX cannot carry
 them intact: Blender's FBX exporter serialises an *array* custom property to a
 string, and MOD3 keeps one (``Mod3_Mesh_Unkn``, an int array).  Measured on the
@@ -27,6 +28,24 @@ export never reads them, and the importer synthesises the tail from the head.
 So the dependency for these two is on the *importer*, never on another addon for
 the model itself.  MHWI users already need MHW Model Editor to export their mods,
 so this costs them nothing and drops the previous dependency on Modder Batch Tool.
+
+DMC5 was the other native-file case: its player bodies are ``.mesh`` and RE Mesh
+Editor reads the whole thing -- mesh, armature and all.  Those were shipped as the
+game's own files, byte-identical to the unpacked originals.  It is FBX now, for
+size rather than capability: four vanilla bodies are 35 MB, and a reference model
+only has to carry the skeleton plus a recognisable silhouette.  Decimating every
+mesh at 0.5 brings them to 38k-48k triangles each (22.7 MB total) with the bones
+untouched -- the rig is the part that matters for aligning, and it is unchanged.
+
+The facial merge does not apply to DMC5: its facial rig is a *separate head
+skeleton*, not a subtree of the body, so there is nothing on this rig for it to
+collapse (``has_facial_rig``).  The auxiliary merge does apply, and DMC5 is the one
+game here where it is genuinely destructive: its ``fbxskel`` carries the joint
+skeleton only (64 bones on pl0100, against MHWilds' close-to-full-body 224), so on
+an imported vanilla body every cloth, hair and physics bone counts as auxiliary.
+``assets/native_skeletons/base_bones.json`` carries that warning on the entry
+itself, and the option stays off by default.  The T-pose switch is live too:
+``core/pose_ops.py`` already carries a DMC5 bone list, so this costs nothing here.
 
 MHWI and MHRS get no post-import options: their bodies have no facial rig and no
 auxiliary bones, and both ship in T-pose, so every switch below would be a no-op.
@@ -105,6 +124,22 @@ MODELS = {
         ("leon", None, "fbx", ("re9", "leon.fbx")),
         ("grace", None, "fbx", ("re9", "grace.fbx")),
     ],
+    # The four playable characters.  No label keys: these are character names and
+    # ``ident.capitalize()`` already spells them ("Dante", "Nero", "V", "Vergil"),
+    # so nothing needs translating.
+    #
+    # Single versions only, unlike the rest of the games here -- these are the
+    # bodies the game ships, there is no second spelling to choose between.
+    #
+    # FBX since the reference models stopped shipping as the game's own .mesh:
+    # every mesh decimated at 0.5, bones untouched (see the module docstring).
+    "DMC5": [
+        ("dante", None, "fbx", ("dmc5", "dante.fbx")),
+        ("nero", None, "fbx", ("dmc5", "nero.fbx")),
+        ("v", None, "fbx", ("dmc5", "v.fbx")),
+        ("vergil", None, "fbx", ("dmc5", "vergil.fbx")),
+    ],
+
     # The vanilla ch001_00_00 body the cross-game port measures against, doubling as
     # the reference model the way MHRS's shadow FBXs do.
     "ONI": [
@@ -118,6 +153,18 @@ FACIAL_ROOTS = {
     "RE4": "FacialDef_Face",
     "RE9": "FacialJnt_Face",
 }
+
+
+def has_facial_rig(game_code):
+    """Whether the facial merge means anything for this game's reference body.
+
+    MHWilds is listed by name because its facial bones are an explicit list rather
+    than one clean subtree (see the module docstring), and the rest answer through
+    ``FACIAL_ROOTS``.  A game with neither -- DMC5, whose face is a separate head
+    skeleton -- would otherwise get a checkbox that runs, finds nothing and reports
+    success, which is the thing this module refuses to do.
+    """
+    return game_code == "MHWS" or game_code in FACIAL_ROOTS
 
 #: Games whose reference model needs no post-import options at all, so the dialog
 #: shows none.  Neither body carries a facial rig, and both are authored in T-pose
