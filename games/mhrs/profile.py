@@ -1,0 +1,21 @@
+"""Monster Hunter Rise: Sunbreak's fixed facts (core/game_profile.py).  Not read by
+the code yet; tests/test_game_profiles.py holds it to the tables that still are."""
+
+from ...core.game_profile import GameProfile, NativesLayout, RE_ENGINE, register
+
+PROFILE = register(GameProfile(
+    code="MHRS",
+    engine=RE_ENGINE,
+    file_versions={"mesh": 2109148288, "mdf2": 23, "tex": 28, "chain": 48},
+    chain_format="chain",
+    chain_header=None,
+    max_weights_per_vertex=8,
+    bone_axes="A",
+    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
+                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    # The NRR? slots of the shared channel maps; not checked against vanilla.
+    octahedral_slots=frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessCavityMap",
+                                "NormalRoughnessTranslucentMap", "NormalRoughnessTranlucentMap"}),
+    natives=NativesLayout(root_key="mhrs_natives_root", natives_dir="natives",
+                          platform="STM", tex_prefix=""),
+))

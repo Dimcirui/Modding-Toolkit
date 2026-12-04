@@ -1,0 +1,24 @@
+"""Monster Hunter Wilds' fixed facts (core/game_profile.py).  Not read by the code
+yet; tests/test_game_profiles.py holds it to the tables that still are."""
+
+from ...core.game_profile import GameProfile, NativesLayout, RE_ENGINE, register
+
+PROFILE = register(GameProfile(
+    code="MHWS",
+    engine=RE_ENGINE,
+    file_versions={"mesh": 241111606, "mdf2": 45, "tex": 241106027,
+                   "chain2": 14, "clsp": 3},
+    chain_format="chain2+clsp",
+    chain_header="MHWS",
+    # 6 plus RE Mesh Editor's extended weight buffer.
+    max_weights_per_vertex=12,
+    bone_axes="A",
+    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
+                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    # NormalRoughnessTranlucentMap is the engine's own misspelling, kept beside
+    # the correct one as every slot table does.
+    octahedral_slots=frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessTranslucentMap",
+                                "NormalRoughnessTranlucentMap"}),
+    natives=NativesLayout(root_key="mhws_natives_root", natives_dir="natives",
+                          platform="STM", tex_prefix=""),
+))

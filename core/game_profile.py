@@ -1,0 +1,184 @@
+"""One declarative record per supported game: what the code today spreads over a
+dozen per-module tables.
+
+``games/<g>/profile.py`` builds its game's :class:`GameProfile` and registers it.
+Nothing reads the registry yet -- the tables it duplicates are still the
+authority, and ``tests/test_game_profiles.py`` checks every field against them so
+the two cannot drift apart before the code is switched over.  Where each value is
+read today is listed on the field below.
+
+Every field is required: a profile missing one fails at construction, and a code
+that has no profile fails at lookup.  There is no default game and no fallback
+value -- the tables this replaces fall back silently (``MAX_INFLUENCES.get(game,
+8)``, ``CHAIN_EXT_BY_GAME.get(game, ".chain2")``), which is how a new game picks up
+another game's numbers without anyone deciding it.
+
+This module imports nothing from Blender, so profiles load anywhere.
+"""
+
+from dataclasses import dataclass
+from types import MappingProxyType
+
+#: ``engine`` values.
+RE_ENGINE = "RE Engine"
+MT_FRAMEWORK = "MT Framework"
+ENGINES = (RE_ENGINE, MT_FRAMEWORK)
+
+#: ``chain_format`` values: the physics container the game loads.
+#: "chain" -- one .chain with its own colliders (RE4, MHRS, DMC5).
+#: "chain2+clsp" -- .chain2, colliders in a separate .clsp (MHWS, RE9, ONI).
+#: "ctc+ccl" -- MT Framework's .ctc with a .ccl (MHWI).
+CHAIN_FORMATS = ("chain", "chain2+clsp", "ctc+ccl")
+
+#: ``bone_axes`` values.  "A": the shared REE convention (core/mesh_port_ops.py
+#: FAMILY_A; a port between two members needs no axis correction).  "RE9": RE9's
+#: own, a signed permutation away from A.  "MHWI": MT Framework bones carry no
+#: orientation at all (every bone the same rest frame).
+BONE_AXES = ("A", "RE9", "MHWI")
+
+#: Keys ``file_versions`` may hold: the extension, without the version number.
+FILE_TYPES = ("mesh", "mdf2", "tex", "chain", "chain2", "clsp")
+
+
+@dataclass(frozen=True)
+class NativesLayout:
+    """Where a game's files go under the mod root the user picks.
+
+    *root_key*     scene custom property holding the mod root
+                   (``<g>_natives_root``; read through core/mod_root.read).
+    *natives_dir*  the folder under the root: ``natives`` (REE) or ``nativePC``.
+    *platform*     the platform folder below it (``STM``; DMC5 ``x64``), None
+                   where the game has none.
+    *tex_prefix*   the fixed segment texture paths start with below the
+                   platform folder (RE4's ``_Chainsaw/Character/ch``), "" for none
+                   -- register_game_tex_config's ``path_fixed_prefix``.
+    """
+    root_key: str
+    natives_dir: str
+    platform: object
+    tex_prefix: str
+
+    def __post_init__(self):
+        if not (isinstance(self.root_key, str) and self.root_key.endswith("_natives_root")):
+            raise ValueError(f"root_key {self.root_key!r}: expected '<game>_natives_root'")
+        if self.natives_dir not in ("natives", "nativePC"):
+            raise ValueError(f"natives_dir {self.natives_dir!r}")
+        if self.platform is not None and not (isinstance(self.platform, str) and self.platform):
+            raise ValueError(f"platform {self.platform!r}: a folder name or None")
+        if not isinstance(self.tex_prefix, str) or self.tex_prefix.strip("/") != self.tex_prefix:
+            raise ValueError(f"tex_prefix {self.tex_prefix!r}: no leading or trailing '/'")
+
+
+@dataclass(frozen=True, eq=False)
+class GameProfile:
+    """A game's fixed facts.  Read today from:
+
+    *code*            the game code every table keys on (``MHWS``, ``RE4`` ...).
+    *engine*          ``ENGINES``.
+    *file_versions*   ``{file type: version}`` the exporters write
+                      (games/<g>/batch_export.py ``*_EXTS``, the scheme files'
+                      paths, ``*_TEX_VERSION``, chain_convert.CHAIN_VERSION_BY_GAME).
+                      Empty for MHWI, whose files carry no version suffix.
+    *chain_format*    ``CHAIN_FORMATS`` (chain_convert.CHAIN_EXT_BY_GAME).
+    *chain_header*    the key of chain_convert.CHAIN2_HEADER_BY_GAME holding this
+                      game's recommended chain2 header, None where there is none.
+    *max_weights_per_vertex*  export_autofix.max_influences.
+    *bone_axes*       ``BONE_AXES`` (mesh_port_ops.FAMILY_A).
+    *srgb_slots*      texture slot types written as sRGB (the processor's
+                      ``_srgb_slot_types``; mdf_tex_processor_base.SRGB_SLOT_TYPES
+                      for the REE games, MHWI_SRGB_SLOT_TYPES for MHWI).
+    *octahedral_slots*  slot types whose normal is hemi-octahedral encoded (the
+                      processor's ``_octahedral_slot_types``; for ONI, which has no
+                      processor, what the MDF port encodes: the whole NRR? family).
+    *natives*         :class:`NativesLayout`.
+    """
+    code: str
+    engine: str
+    file_versions: object
+    chain_format: str
+    chain_header: object
+    max_weights_per_vertex: int
+    bone_axes: str
+    srgb_slots: frozenset
+    octahedral_slots: frozenset
+    natives: NativesLayout
+
+    def __post_init__(self):
+        where = f"profile {self.code!r}"
+        if not (isinstance(self.code, str) and self.code.isupper() and self.code.isalnum()):
+            raise ValueError(f"{where}: code must be an upper-case game code")
+        if self.engine not in ENGINES:
+            raise ValueError(f"{where}: engine {self.engine!r} not in {ENGINES}")
+        if self.chain_format not in CHAIN_FORMATS:
+            raise ValueError(f"{where}: chain_format {self.chain_format!r} not in {CHAIN_FORMATS}")
+        if self.bone_axes not in BONE_AXES:
+            raise ValueError(f"{where}: bone_axes {self.bone_axes!r} not in {BONE_AXES}")
+        if (self.engine == MT_FRAMEWORK) != (self.chain_format == "ctc+ccl"):
+            raise ValueError(f"{where}: ctc+ccl is MT Framework's and only its")
+        if self.chain_header is not None and self.chain_format != "chain2+clsp":
+            raise ValueError(f"{where}: a chain2 header table for a {self.chain_format} game")
+        if not isinstance(self.max_weights_per_vertex, int) or self.max_weights_per_vertex < 1:
+            raise ValueError(f"{where}: max_weights_per_vertex {self.max_weights_per_vertex!r}")
+        for name in ("srgb_slots", "octahedral_slots"):
+            value = getattr(self, name)
+            if not isinstance(value, frozenset) or not all(isinstance(s, str) for s in value):
+                raise ValueError(f"{where}: {name} must be a frozenset of slot type names")
+        if self.srgb_slots & self.octahedral_slots:
+            raise ValueError(f"{where}: slots both sRGB and octahedral: "
+                             f"{sorted(self.srgb_slots & self.octahedral_slots)}")
+        if not isinstance(self.natives, NativesLayout):
+            raise ValueError(f"{where}: natives must be a NativesLayout")
+        versions = dict(self.file_versions)
+        unknown = set(versions) - set(FILE_TYPES)
+        if unknown:
+            raise ValueError(f"{where}: unknown file types {sorted(unknown)}")
+        if not all(isinstance(v, int) and v > 0 for v in versions.values()):
+            raise ValueError(f"{where}: file versions must be positive ints")
+        if self.engine == RE_ENGINE:
+            physics = {"chain"} if self.chain_format == "chain" else {"chain2", "clsp"}
+            missing = ({"mesh", "mdf2", "tex"} | physics) - set(versions)
+            if missing:
+                raise ValueError(f"{where}: no version for {sorted(missing)}")
+            wrong = ({"chain", "chain2", "clsp"} - physics) & set(versions)
+            if wrong:
+                raise ValueError(f"{where}: {sorted(wrong)} is not this game's chain format")
+        elif versions:
+            raise ValueError(f"{where}: MT Framework files carry no version suffix")
+        # Read-only, like the rest of the record.
+        object.__setattr__(self, "file_versions", MappingProxyType(versions))
+
+    def ext(self, file_type):
+        """``"<type>.<version>"``, the way exporters spell an extension
+        (``mesh.241111606``).  KeyError for a type the game has no version for."""
+        return f"{file_type}.{self.file_versions[file_type]}"
+
+
+_REGISTRY = {}
+
+
+def register(profile):
+    """Add *profile*; a second profile for the same code is an error.  Returns it,
+    so a module can write ``PROFILE = register(GameProfile(...))``."""
+    if not isinstance(profile, GameProfile):
+        raise TypeError(f"not a GameProfile: {profile!r}")
+    if profile.code in _REGISTRY and _REGISTRY[profile.code] is not profile:
+        raise ValueError(f"profile {profile.code!r} registered twice")
+    _REGISTRY[profile.code] = profile
+    return profile
+
+
+def unregister(code):
+    _REGISTRY.pop(code, None)
+
+
+def get(code):
+    """The profile for *code*.  KeyError for a game without one -- never another
+    game's profile in its place."""
+    try:
+        return _REGISTRY[code]
+    except KeyError:
+        raise KeyError(f"no game profile for {code!r} (registered: {sorted(_REGISTRY)})") from None
+
+
+def codes():
+    return tuple(sorted(_REGISTRY))

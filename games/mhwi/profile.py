@@ -1,0 +1,21 @@
+"""Monster Hunter World: Iceborne's fixed facts (core/game_profile.py).  Not read
+by the code yet; tests/test_game_profiles.py holds it to the tables that still are."""
+
+from ...core.game_profile import GameProfile, NativesLayout, MT_FRAMEWORK, register
+
+PROFILE = register(GameProfile(
+    code="MHWI",
+    engine=MT_FRAMEWORK,
+    # mod3 / mrl3 / tex / ctc / ccl carry no version in their extension.
+    file_versions={},
+    chain_format="ctc+ccl",
+    chain_header=None,
+    # Nothing MHWI-specific decides this today: max_influences' default.
+    max_weights_per_vertex=8,
+    bone_axes="MHWI",
+    srgb_slots=frozenset({"AlbedoMap", "EmissiveMap"}),
+    # MRL3 normals are plain; the processor composes with octahedral=False.
+    octahedral_slots=frozenset(),
+    natives=NativesLayout(root_key="mhwi_natives_root", natives_dir="nativePC",
+                          platform=None, tex_prefix=""),
+))

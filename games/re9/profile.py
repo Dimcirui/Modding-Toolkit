@@ -1,0 +1,21 @@
+"""Resident Evil Requiem (RE9)'s fixed facts (core/game_profile.py).  Not read by
+the code yet; tests/test_game_profiles.py holds it to the tables that still are."""
+
+from ...core.game_profile import GameProfile, NativesLayout, RE_ENGINE, register
+
+PROFILE = register(GameProfile(
+    code="RE9",
+    engine=RE_ENGINE,
+    file_versions={"mesh": 250925211, "mdf2": 51, "tex": 250813143,
+                   "chain2": 15, "clsp": 3},
+    chain_format="chain2+clsp",
+    # No recommended header measured for RE9: chain_convert writes none.
+    chain_header=None,
+    max_weights_per_vertex=8,
+    bone_axes="RE9",
+    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
+                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    octahedral_slots=frozenset({"NormalRoughnessCavityMap"}),
+    natives=NativesLayout(root_key="re9_natives_root", natives_dir="natives",
+                          platform="STM", tex_prefix=""),
+))
