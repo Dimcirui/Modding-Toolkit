@@ -67,6 +67,11 @@ class SlotWriter:
         module stays unaware of what an override even is.
         """
         disk = self.disk_path(slot_type)
+        # The cache key uses the format exactly as the caller passed it, None
+        # included: cached() is called with the same argument, so keying on the
+        # resolved format would make every lookup by a caller that never passes
+        # one (the generators, the mrl3 processor) miss.
+        requested_fmt = dds_fmt
         if dds_fmt is None:
             dds_fmt = self._resolve_format(slot_type, self.srgb_slots)
         extra = {} if self.mip_quality is None else {"mip_quality": self.mip_quality}
@@ -83,7 +88,7 @@ class SlotWriter:
         if cache_key is not None:
             # The format is part of the key: the same source encoded once as
             # SRGB and once as linear must not collapse into one cache entry.
-            self.cache[self._key(cache_key, dds_fmt)] = (src, disk, binding)
+            self.cache[self._key(cache_key, requested_fmt)] = (src, disk, binding)
         if note is not None:
             print(f"[{self.log_tag}]   {slot_type} -> {os.path.basename(disk)}"
                   + (f" ({note})" if note else ""))
