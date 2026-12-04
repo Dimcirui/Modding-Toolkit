@@ -12,6 +12,9 @@ PROFILE = register(GameProfile(
     chain_header=None,
     # Nothing MHWI-specific decides this today: max_influences' default.
     max_weights_per_vertex=8,
+    weight_widths=(8,),
+    max_deform_bones=None,
+    role_family=None,
     bone_axes="MHWI",
     srgb_slots=frozenset({"AlbedoMap", "EmissiveMap"}),
     # MRL3 normals are plain; the processor composes with octahedral=False.

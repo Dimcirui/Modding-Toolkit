@@ -10,7 +10,12 @@ PROFILE = register(GameProfile(
                    "chain2": 17, "clsp": 3},
     chain_format="chain2+clsp",
     chain_header="ONI",
+    # REasy: packed 10-bit, 6 or 12 per vertex; the Toolkit still cuts to 8 before
+    # export (export_autofix has no ONI entry), which the 12-wide layout stores.
     max_weights_per_vertex=8,
+    weight_widths=(6, 12),
+    max_deform_bones=1024,
+    role_family="re_classic",
     bone_axes="A",
     # ONI has no processor of its own: these are what the MDF port, its only
     # texture writer, uses for a destination game.

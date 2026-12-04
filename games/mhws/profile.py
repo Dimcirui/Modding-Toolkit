@@ -12,6 +12,9 @@ PROFILE = register(GameProfile(
     chain_header="MHWS",
     # 6 plus RE Mesh Editor's extended weight buffer.
     max_weights_per_vertex=12,
+    weight_widths=(6, 12),
+    max_deform_bones=1024,
+    role_family="re_classic",
     bone_axes="A",
     srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
                           "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),

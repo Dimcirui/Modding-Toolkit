@@ -82,7 +82,18 @@ class GameProfile:
     *chain_format*    ``CHAIN_FORMATS`` (chain_convert.CHAIN_EXT_BY_GAME).
     *chain_header*    the key of chain_convert.CHAIN2_HEADER_BY_GAME holding this
                       game's recommended chain2 header, None where there is none.
-    *max_weights_per_vertex*  export_autofix.max_influences.
+    *max_weights_per_vertex*  export_autofix.max_influences: the limit the Toolkit
+                      cuts to before export, and the cross-game port's target limit.
+    *weight_widths*   the per-vertex influence counts the mesh format can store,
+                      ascending -- REasy's ``skin_weight_influences_by_raw`` (MHWilds
+                      and Onimusha 6 or 12, the BYTE8 games 8).  The limit above never
+                      exceeds the widest.  MHWI: not surveyed (REasy has no MT
+                      Framework profile), so just the limit.
+    *max_deform_bones*  bones one mesh's weight palette can index: 256 for the 8-bit
+                      index layout, 1024 for the packed 10-bit one (REasy
+                      ``MeshGameProfile.max_deform_bones``).  None where unknown.
+    *role_family*     the ``assets/skeleton_roles.json`` family the game's native rig
+                      resolves to (``core.skeleton_roles``); None where none does.
     *bone_axes*       ``BONE_AXES`` (mesh_port_ops.FAMILY_A).
     *srgb_slots*      texture slot types written as sRGB (the processor's
                       ``_srgb_slot_types``; mdf_tex_processor_base.SRGB_SLOT_TYPES
@@ -98,6 +109,9 @@ class GameProfile:
     chain_format: str
     chain_header: object
     max_weights_per_vertex: int
+    weight_widths: tuple
+    max_deform_bones: object
+    role_family: object
     bone_axes: str
     srgb_slots: frozenset
     octahedral_slots: frozenset
@@ -119,6 +133,20 @@ class GameProfile:
             raise ValueError(f"{where}: a chain2 header table for a {self.chain_format} game")
         if not isinstance(self.max_weights_per_vertex, int) or self.max_weights_per_vertex < 1:
             raise ValueError(f"{where}: max_weights_per_vertex {self.max_weights_per_vertex!r}")
+        widths = self.weight_widths
+        if (not isinstance(widths, tuple) or not widths
+                or not all(isinstance(w, int) and w > 0 for w in widths)
+                or list(widths) != sorted(set(widths))):
+            raise ValueError(f"{where}: weight_widths {widths!r}: ascending positive ints")
+        if self.max_weights_per_vertex > widths[-1]:
+            raise ValueError(f"{where}: limit {self.max_weights_per_vertex} is wider than "
+                             f"the format's {widths[-1]}")
+        if self.max_deform_bones is not None and not (
+                isinstance(self.max_deform_bones, int) and self.max_deform_bones > 0):
+            raise ValueError(f"{where}: max_deform_bones {self.max_deform_bones!r}")
+        if self.role_family is not None and not (
+                isinstance(self.role_family, str) and self.role_family):
+            raise ValueError(f"{where}: role_family {self.role_family!r}")
         for name in ("srgb_slots", "octahedral_slots"):
             value = getattr(self, name)
             if not isinstance(value, frozenset) or not all(isinstance(s, str) for s in value):

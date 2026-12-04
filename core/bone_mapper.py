@@ -393,6 +393,118 @@ def _apply_shared_native_identity(result, src_native, dst_native):
             result.mapping[name] = m.group("base")
 
 
+def explicit_preset_pairs(src_preset, dst_preset):
+    """``{source bone: target bone}`` the two presets state outright.
+
+    Only where both presets list a ``main`` bone for the same standard key (every main
+    candidate of the source onto the target's first), plus ``_PRESET_GAP_FILL``.  What
+    ``build_cross_game_map`` *derives* is left out: aux bones folded into their key's
+    main, keys the target lacks retreating to ``AUX_PARENT``, the shared-native
+    identity.  Those are rules about names, and ``core.port_mapping`` decides the same
+    bones from body parts instead; this is the override layer it puts on top.
+    None when a preset does not load.
+    """
+    src = BoneMapManager()
+    dst = BoneMapManager()
+    if not src.load_preset(src_preset) or not dst.load_preset(dst_preset):
+        return None
+    out = {}
+    for std_key, entry in src.mapping_data.items():
+        dst_main = (dst.mapping_data.get(std_key) or {}).get("main", ())
+        if not dst_main:
+            continue
+        for name in entry.get("main", ()):
+            out.setdefault(name, dst_main[0])
+    for name, std_key in _PRESET_GAP_FILL.get(src.preset_info.get("game_code"), {}).items():
+        dst_main = (dst.mapping_data.get(std_key) or {}).get("main", ())
+        if dst_main:
+            out.setdefault(name, dst_main[0])
+    return out
+
+
+def preset_merge_hints(src_preset, dst_preset, src_native=(), src_parents=None):
+    """``{source bone: [source bone, ...]}``: where a source bone the port does not map
+    should send its weights, most specific first.  For ``core.port_mapping.suggest``.
+
+    - ``<base>_HJ_<nn>`` in the source game's native rig follows *base* when it hangs
+      directly off it (``Spine_1_HJ_00`` is Spine_1's, even though mhws.json files it
+      under ``spine_02``).  Only then: ``L_Hand_HJ_01`` hangs off ``L_Palm``, and the
+      hierarchy is the better witness than the name.  Without *src_parents* the name
+      alone decides.
+    - a preset ``aux`` bone follows its standard key's ``main`` bones.
+    - a ``main`` bone whose key the target lacks follows ``AUX_PARENT`` -- the segment
+      it belongs to (MHWilds' elbow helper to the forearm when RE9 has no elbow slot).
+    """
+    src = BoneMapManager()
+    dst = BoneMapManager()
+    if not src.load_preset(src_preset):
+        return {}
+    has_dst = dst.load_preset(dst_preset) if dst_preset else False
+    hints = {}
+    for name in src_native or ():
+        m = _HJ_HELPER.match(name)
+        if (m and m.group("base") in src_native
+                and (src_parents is None or src_parents.get(name) == m.group("base"))):
+            hints.setdefault(name, []).append(m.group("base"))
+    for std_key, entry in src.mapping_data.items():
+        mains = list(entry.get("main", ()))
+        for name in entry.get("aux", ()):
+            hints.setdefault(name, []).extend(mains)
+        dst_main = (dst.mapping_data.get(std_key) or {}).get("main", ()) if has_dst else ()
+        if not dst_main and std_key in AUX_PARENT:
+            parent_mains = (src.mapping_data.get(AUX_PARENT[std_key]) or {}).get("main", ())
+            for name in mains:
+                hints.setdefault(name, []).extend(parent_mains)
+    return hints
+
+
+def preset_bone_names(preset):
+    """Every bone name a preset lists (main and aux), or an empty set."""
+    mgr = BoneMapManager()
+    if not mgr.load_preset(preset):
+        return set()
+    return {n for entry in mgr.mapping_data.values()
+            for key in ("main", "aux") for n in entry.get(key, ())}
+
+
+def build_port_mapping(src_game, dst_game, src_bones, dst_bones, weighted=None,
+                       src_preset=None, dst_preset=None, fixed=()):
+    """The mesh port's bone mapping: ``(core.port_mapping.PortMapping, CrossGameBoneMap)``.
+
+    *src_bones* / *dst_bones* are ``port_mapping.Bone`` lists (the source rig, the
+    target reference).  The presets are the override layer and supply the
+    merge hints; either may be None (a rig from no supported game has no source
+    preset, and maps on body parts, names and positions alone).  The returned
+    ``CrossGameBoneMap`` carries the *mapped* rows only -- the shape the rest of the
+    port (correction derivation, insert planning) already consumes; the MERGE / DROP
+    decisions travel separately, as ``mapping.merges()`` and ``mapping.dropped()``.
+
+    The chain port still uses :func:`build_cross_game_map`.
+    """
+    from . import port_mapping
+
+    src_native = native_bones(src_game) if src_game else frozenset()
+    dst_native = native_bones(dst_game) if dst_game else frozenset()
+    overrides = (explicit_preset_pairs(src_preset, dst_preset) or {}) if (
+        src_preset and dst_preset) else {}
+    known = set(src_native) | (preset_bone_names(src_preset) if src_preset else set())
+    joints = set(dst_native) | (preset_bone_names(dst_preset) if dst_preset else set())
+    hints = (preset_merge_hints(src_preset, dst_preset, src_native,
+                                {b.name: b.parent for b in src_bones})
+             if src_preset else {})
+    mapping = port_mapping.suggest(
+        src_bones, dst_bones, weighted or {}, overrides=overrides, known=known,
+        target_joints=joints or None, merge_hints=hints, fixed=fixed)
+    cross = CrossGameBoneMap(src_game, dst_game)
+    for row in mapping.rows:
+        if row.mapped:
+            cross.mapping[row.source] = row.target
+    for src_name, dst_name in cross.mapping.items():
+        cross.collapsed.setdefault(dst_name, []).append(src_name)
+    cross.collapsed = {k: sorted(v) for k, v in cross.collapsed.items() if len(v) > 1}
+    return mapping, cross
+
+
 def build_cross_game_map(src_preset, dst_preset):
     """组合两份骨骼预设，返回 CrossGameBoneMap。
 
