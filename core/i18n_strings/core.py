@@ -379,6 +379,9 @@ STRINGS = {
         "ZH": "REE转Tpose完成 ({game}): {bones} 根骨骼, {meshes} 个网格"},
     "core.pose_ops.recorded_transform": {
         "EN": "Recorded transforms for {n} bone(s) -> {filename}", "ZH": "已录制 {n} 根骨骼的变换 -> {filename}"},
+    "core.pose_ops.level_no_inverse": {
+        "EN": "This preset levels the arms by measuring the model; it has no reverse. Use Undo instead",
+        "ZH": "这个预设按模型实测把手臂转平，没有逆向；要恢复请撤销"},
     "core.pose_ops.transform_done": {
         "EN": "Transform complete ({direction}): {bones} bone(s), {meshes} mesh(es)",
         "ZH": "变换完成 ({direction}): {bones} 根骨骼, {meshes} 个网格"},
