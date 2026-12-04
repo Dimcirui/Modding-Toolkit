@@ -4,7 +4,7 @@ Ported from kagenocookie/RE-Engine-Lib's TexFile.cs (the "Modern"/GDeflate heade
 layout) + the Legacy layout from the Noesis RE Engine plugin (fmt_RE_MESH.py):
 RE7/RE2/DMC5/RE3 ship a *Legacy* .tex header that is structurally different from
 the Modern one used by MHRS/RE4/MHWS/RE9 -- so this module supports both, chosen
-by the tex version number (version <= LEGACY_TEX_MAX_VERSION uses Legacy).
+by the tex version number (see is_legacy_tex_version).
 
 Critical difference from RE Mesh Editor's own tex writer: the DXGI format is
 stored here as a raw integer taken directly from the source DDS's DX10 header,
@@ -27,8 +27,27 @@ TEX_MAGIC = 0x00584554  # "TEX\0"
 # TexSerializerVersion.GDeflate tier).
 GDEFLATE_VERSIONS = {241106027, 250813143}  # MHWILDS, RE9
 
-#: Versions <= this use the *Legacy* header (RE7/RE2/DMC5/RE3, e.g. DMC5's .tex.11).
+#: Versions <= this use the *Legacy* header (RE7/RE2/DMC5, e.g. DMC5's .tex.11).
 LEGACY_TEX_MAX_VERSION = 27
+
+#: RE3's .tex version.  RE3 ships the Legacy header under a date-style version
+#: number, so ``<= LEGACY_TEX_MAX_VERSION`` alone would read it as Modern.  RE
+#: Mesh Editor's file_re_tex.py special-cases the same number.
+RE3_TEX_VERSION = 190820018
+
+#: Up to this version the two bytes after ``depth`` are mipCount, imageCount.
+#: Later Legacy versions store imageCount, mipHeaderSize (= mipCount * 16), the
+#: Modern order; RE3 keeps the old order (RE Mesh Editor, file_re_tex.py).
+_LEGACY_MIP_COUNT_FIRST_MAX = 11
+
+
+def is_legacy_tex_version(version):
+    """True when *version* uses the 32-byte Legacy header."""
+    return version <= LEGACY_TEX_MAX_VERSION or version == RE3_TEX_VERSION
+
+
+def _mip_count_first(version):
+    return version <= _LEGACY_MIP_COUNT_FIRST_MAX or version == RE3_TEX_VERSION
 
 # Modern header (40 bytes): magic, version, width, height, depth, imageCount,
 # mipHeaderSize, format, swizzleControl, cubemapMarker, flags,
@@ -41,7 +60,7 @@ _HEADER_STRUCT = struct.Struct('<I i h h h B B i i I I B B H H H')
 # the two layouts differ only in what follows it (Modern appends five swizzle /
 # trailer fields) and in the mipCount/imageCount byte order:
 #   magic(u32) version(u32) width(u16) height(u16) depth(u16)
-#   mipCount(u8) imageCount(u8) format(i32)
+#   mipCount(u8) imageCount(u8) format(i32)     (12..27: imageCount, mipHeaderSize)
 #   swizzleControl(i32) cubemapMarker(u32) flags(u32)
 # These fields used to be named unk00/unk2/unk3/unk4 here, which is how a
 # from-scratch Legacy file came to be written with depth 0 and swizzleControl 0
@@ -104,7 +123,7 @@ def _build_uncompressed(dds, tex_version):
 
 
 def _build_legacy_uncompressed(dds, tex_version):
-    """Build the Legacy (version<=27) .tex byte layout: 32-byte header + mip table + raw mip data.
+    """Build the Legacy (is_legacy_tex_version) .tex byte layout: 32-byte header + mip table + raw mip data.
     No 256-row padding and no GDeflate (Legacy stores mips raw, sized per the mip header),
     matching the Noesis RE Engine plugin's format for RE7/RE2/DMC5/RE3.
 
@@ -118,9 +137,13 @@ def _build_legacy_uncompressed(dds, tex_version):
     such field for a Texture2D, so only the DX12 path ever saw the bad value.
     """
     mip_count = len(dds.mips)
+    if _mip_count_first(tex_version):
+        count_bytes = (mip_count, 1)                        # mipCount, imageCount = 1
+    else:
+        count_bytes = (1, mip_count * MIP_HEADER_SIZE)      # imageCount = 1, mipHeaderSize
     header_bytes = _LEGACY_HEADER_STRUCT.pack(
         TEX_MAGIC, tex_version, dds.width, dds.height, 1,   # depth = 1 (no volume textures)
-        mip_count, 1, dds.dxgi_format,                      # mipCount, imageCount = 1
+        *count_bytes, dds.dxgi_format,
         -1, 0, 0,                                           # swizzleControl=-1, cubemapMarker=0, flags=0
     )
     mip_table_size = mip_count * MIP_HEADER_SIZE
@@ -167,7 +190,7 @@ def _apply_gdeflate(header_bytes, mip_table_bytes, mip_records, body, level=gdef
 
 def build_tex_from_dds(dds, tex_version):
     """Pack a dds_file.DDSFile into RE Engine .tex container bytes for tex_version."""
-    if tex_version <= LEGACY_TEX_MAX_VERSION:
+    if is_legacy_tex_version(tex_version):
         header_bytes, mip_table_bytes, body = _build_legacy_uncompressed(dds, tex_version)
         return header_bytes + mip_table_bytes + body
     header_bytes, mip_table_bytes, mip_records, body = _build_uncompressed(dds, tex_version)
@@ -210,7 +233,7 @@ def read_tex_size(filepath):
     magic, version = struct.unpack_from('<II', head, 0)
     if magic != TEX_MAGIC:
         return None
-    if version <= LEGACY_TEX_MAX_VERSION:
+    if is_legacy_tex_version(version):
         # Legacy: width/height are UShorts at offset 8.
         width, height = struct.unpack_from('<HH', head, 8)
         return (width, height)
@@ -220,12 +243,13 @@ def read_tex_size(filepath):
 
 
 def _read_legacy_tex_to_dds(data):
-    """Parse a Legacy (version<=27) .tex into a dds_file.DDSFile."""
+    """Parse a Legacy (is_legacy_tex_version) .tex into a dds_file.DDSFile."""
     from . import dds_file
-    (magic, version, width, height, _depth, mip_count, _image_count,
+    (magic, version, width, height, _depth, count_a, count_b,
      dxgi_fmt, _swizzle_control, _cubemap_marker, _flags) = _LEGACY_HEADER_STRUCT.unpack_from(data, 0)
     if magic != TEX_MAGIC:
         raise ValueError("Not a .tex file")
+    mip_count = count_a if _mip_count_first(version) else count_b // MIP_HEADER_SIZE
     header_size = _LEGACY_HEADER_STRUCT.size
     mips = []
     for level in range(mip_count):
@@ -264,7 +288,7 @@ def read_tex_to_dds(filepath, all_mips=False):
     magic, version = struct.unpack_from('<II', data, 0)
     if magic != TEX_MAGIC:
         raise ValueError(f"Not a .tex file: {filepath}")
-    if version <= LEGACY_TEX_MAX_VERSION:
+    if is_legacy_tex_version(version):
         return _read_legacy_tex_to_dds(data)
 
     (magic, version, width, height, _depth, _image_count, mip_header_size,
