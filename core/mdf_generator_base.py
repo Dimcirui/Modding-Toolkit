@@ -28,7 +28,7 @@ from .mdf_tex_processor_base import (
     BASE_SLOT_CHANNEL_MAPS, BASE_NULL_TEX_BY_TYPE, BASE_TEXTURE_TYPE_ABBREV,
     SRGB_SLOT_TYPES, PBR_DEFAULTS, PBR_TYPES, PBR_CHANNEL_SELECTABLE, _CH,
     _import_tex_utils, _compose_channels, channel_maps_consume_ao,
-    make_mdf_path, make_disk_path,
+    make_mdf_path, make_disk_path, octahedral_slots,
 )
 from .slot_sources import (
     find_slot_sources, stage_source_file,
@@ -1686,7 +1686,11 @@ def _detect_max_tex_size(material):
             if node.type == 'TEX_IMAGE' and node.image:
                 w, h = node.image.size
                 max_size = max(max_size, w, h)
-    return max_size if max_size > 0 else BAKE_SIZE_DEFAULT
+    if max_size <= 0:
+        return BAKE_SIZE_DEFAULT
+    # Bake at a size the game takes, rather than leave the export to resample.
+    from .tex_size import snap_to_power_of_two
+    return snap_to_power_of_two(max_size)
 
 
 _PBR_CHANNELS = ('color', 'normal', 'roughness', 'metallic', 'alpha', 'emissive')
@@ -1701,6 +1705,7 @@ def detect_native_sizes(mat, strategies):
     DIRECT → size of the source image if loaded in bpy.data.images,
              otherwise falls back to the material's max texture size
     """
+    from .tex_size import snap_to_power_of_two
     mat_max = _detect_max_tex_size(mat)
     sizes = {}
     for ch in _PBR_CHANNELS:
@@ -1718,7 +1723,7 @@ def detect_native_sizes(mat, strategies):
                     if bpy.path.abspath(img.filepath) == path and img.size[0] > 0:
                         img_size = max(img.size[0], img.size[1])
                         break
-            sizes[ch] = img_size if img_size > 0 else mat_max
+            sizes[ch] = snap_to_power_of_two(img_size) if img_size > 0 else mat_max
     return sizes
 
 
@@ -2681,6 +2686,8 @@ class MdfGenProcessBase(bpy.types.Operator):
     # a SkinMap slot too, bound to its own engine texture, and MHWS's skin tone
     # must not land in a Rise mod.
     _placeholder_slots = frozenset()
+    # See MdfTexProcessBase._octahedral_slot_types: per game, none here.
+    _octahedral_slot_types = frozenset()
     _log_tag           = "MDF Gen"
     _bake_size         = BAKE_SIZE_DEFAULT
 
@@ -2869,7 +2876,7 @@ class MdfGenProcessBase(bpy.types.Operator):
             channel_maps=cls._channel_maps, null_for=_null,
             placeholder_slots=cls._placeholder_slots,
             keep_unlisted=_keep_unlisted, placeholder=_placeholder,
-            compose_extra=dict(octahedral=getattr(settings, 'octahedral_normals', False)),
+            compose_extra=dict(octahedral=octahedral_slots(cls, settings)),
             mat_entry=mat_entry, settings=settings)
 
         # Create MDF2 material from preset and update texture binding paths

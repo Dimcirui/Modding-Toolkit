@@ -30,6 +30,11 @@ RE4_TEXTURE_TYPE_ABBREV = {
 # carries cavity data, confirmed by the user; an earlier version of this
 # override wrongly forced it to a constant). Only RE4's own OcclusionMap
 # slot (AO packed into RGB) needs adding.
+#: The slot types RE4 decodes as hemi-octahedral normals, for the processor and the
+#: generator (mdf_tex_processor_base.octahedral_slots): NormalRoughnessCavityMap (its
+#: NormalRoughnessMap is a plain normal).
+RE4_OCTAHEDRAL_SLOT_TYPES = frozenset({'NormalRoughnessCavityMap'})
+
 RE4_SLOT_CHANNEL_MAPS = {
     **BASE_SLOT_CHANNEL_MAPS,
     'OcclusionMap': {
@@ -140,6 +145,7 @@ class RE4_OT_MdfTexProcess(MdfTexProcessBase):
     _null_tex_by_type = RE4_NULL_TEX_BY_TYPE
     _slot_nulls       = SLOT_NULLS
     _channel_maps     = RE4_SLOT_CHANNEL_MAPS
+    _octahedral_slot_types = RE4_OCTAHEDRAL_SLOT_TYPES
     _tex_version      = RE4_TEX_VERSION
     _abbrev_map       = RE4_TEXTURE_TYPE_ABBREV
     _use_art_prefix    = False

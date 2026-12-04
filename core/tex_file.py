@@ -242,6 +242,32 @@ def read_tex_size(filepath):
     return (max(0, width), max(0, height))
 
 
+def read_tex_info(filepath):
+    """``(width, height, mip_count, dxgi_format)`` from the header alone, or
+    ``None`` when the file cannot be read as a .tex.  Header only, like
+    read_tex_size: the export check runs it over every custom texture."""
+    try:
+        with open(filepath, 'rb') as f:
+            head = f.read(_HEADER_STRUCT.size)
+    except OSError:
+        return None
+    if len(head) < _LEGACY_HEADER_STRUCT.size:
+        return None
+    magic, version = struct.unpack_from('<II', head, 0)
+    if magic != TEX_MAGIC:
+        return None
+    if is_legacy_tex_version(version):
+        (_m, _v, width, height, _d, count_a, count_b, dxgi_fmt,
+         _s, _c, _f) = _LEGACY_HEADER_STRUCT.unpack_from(head, 0)
+        mips = count_a if _mip_count_first(version) else count_b // MIP_HEADER_SIZE
+        return (width, height, mips, dxgi_fmt)
+    if len(head) < _HEADER_STRUCT.size:
+        return None
+    fields = _HEADER_STRUCT.unpack_from(head, 0)
+    width, height, mip_header_size, dxgi_fmt = fields[2], fields[3], fields[6], fields[7]
+    return (max(0, width), max(0, height), mip_header_size // MIP_HEADER_SIZE, dxgi_fmt)
+
+
 def _read_legacy_tex_to_dds(data):
     """Parse a Legacy (is_legacy_tex_version) .tex into a dds_file.DDSFile."""
     from . import dds_file

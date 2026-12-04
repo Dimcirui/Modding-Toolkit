@@ -6,7 +6,7 @@ from ...core.mdf_tex_processor_base import _CH_ENUM_ITEMS, octahedral_normals_pr
 from .mdf_tex_processor import (
     SLOT_NULLS,
     MHRS_SLOT_CHANNEL_MAPS, MHRS_NULL_TEX_BY_TYPE, MHRS_TEXTURE_TYPE_ABBREV,
-    MHRS_TEX_VERSION,
+    MHRS_TEX_VERSION, MHRS_OCTAHEDRAL_SLOT_TYPES,
 )
 from ...core.mdf_generator_base import (
     get_shader_source_items, shader_source_update,
@@ -188,6 +188,7 @@ class MHRS_OT_MdfGenProcess(MdfGenProcessBase):
     _use_art_prefix    = False
     _abbrev_map        = MHRS_TEXTURE_TYPE_ABBREV
     _channel_maps      = MHRS_SLOT_CHANNEL_MAPS
+    _octahedral_slot_types = MHRS_OCTAHEDRAL_SLOT_TYPES
     _null_tex_by_type  = MHRS_NULL_TEX_BY_TYPE
     _slot_nulls        = SLOT_NULLS
     _log_tag           = "MHRS Gen"

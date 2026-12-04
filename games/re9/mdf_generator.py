@@ -6,7 +6,7 @@ from ...core.mdf_tex_processor_base import _CH_ENUM_ITEMS, octahedral_normals_pr
 from .mdf_tex_processor import (
     SLOT_NULLS,
     RE9_SLOT_CHANNEL_MAPS, RE9_NULL_TEX_BY_TYPE, RE9_TEXTURE_TYPE_ABBREV,
-    RE9_TEX_VERSION,
+    RE9_TEX_VERSION, RE9_OCTAHEDRAL_SLOT_TYPES,
 )
 from ...core.mdf_generator_base import (
     get_shader_source_items, shader_source_update,
@@ -188,6 +188,7 @@ class RE9_OT_MdfGenProcess(MdfGenProcessBase):
     _use_art_prefix   = False
     _abbrev_map       = RE9_TEXTURE_TYPE_ABBREV
     _channel_maps     = RE9_SLOT_CHANNEL_MAPS
+    _octahedral_slot_types = RE9_OCTAHEDRAL_SLOT_TYPES
     _null_tex_by_type = RE9_NULL_TEX_BY_TYPE
     _slot_nulls        = SLOT_NULLS
     _log_tag          = "RE9 Gen"

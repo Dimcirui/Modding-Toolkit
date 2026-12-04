@@ -1,80 +1,77 @@
 """Hemi-octahedral normal packing for RE Engine's 3-in-1 normal slots.
 
-RE Engine's NormalRoughnessOcclusionMap / NormalRoughnessCavityMap (and their
-MHRS/RE9 siblings sharing the same layout) pack Roughness in R and a second
-independent quantity (AO, cavity, ...) in B — which leaves only G and A to
-carry the normal. A plain two-channel normal (reconstruct Z from X/Y in R/G,
-B free) can't do that, since B is already taken. RE Engine's answer is to
-encode the tangent-space X/Y as a *rotated, sign-preserving-squared* pair
-first: squaring pulls both components toward 0, which after a 45-degree
-rotation redistributes their range so the pair still reconstructs a valid Z
-via the usual sqrt(1 - x^2 - y^2) — freeing B for something else.
+NormalRoughnessOcclusionMap / NormalRoughnessCavityMap / NormalRoughness-
+TranslucentMap pack roughness in R and a third quantity (AO, cavity,
+translucency) in B, so the normal has to fit in G and A.  The game's shader
+decodes that pair as
 
-This is *not* game-specific: RE Mesh Editor's own texture packer applies the
-identical transform (NRMRToNRRX/NRRXToNRMR in its texturepacker/image_utils.py)
-for any slot that needs the third channel, and applies a plain copy for the
-plain two-channel NormalRoughness/NormalRoughnessMap slot that doesn't. Ported
-and adapted from that reference (MIT), not re-derived — round-tripping this by
-hand from the decode side alone is easy to get subtly wrong (signs, rotation
-direction), so this mirrors RE Mesh Editor's own forward (encode) and reverse
-(decode) functions rather than inverting one to get the other.
+    u = 2G - 1,  v = 2A - 1
+    p = sign(u) * u^2,  q = sign(v) * v^2
+    X = (p + q) / 2,  Y = (p - q) / 2,  Z = 1 - |X| - |Y|
+    n = normalize(X, Y, Z)
 
-Only concerns the G/A pair; R (roughness) and B (the third quantity) pass
-through a plain per-channel copy same as any other slot and are untouched here.
+i.e. an octahedral (L1-normalised) encoding rotated 45 degrees, stored
+sign-sqrt.  ``encode_normal_ga`` is the exact inverse of that.
+
+An earlier version copied RE Mesh Editor's packer (45-degree rotation and
+sign-sqrt, no L1 normalisation).  Decoded by the formula above, its output
+comes back flatter than the source: 15 degrees read as 12.6, 80 as 66.4.
+Vanilla MHWS NRRO shows the encoding is the L1 one: about 2% of pixels have
+p^2 + q^2 > 1 (up to 2.0), which the rotation-only scheme cannot produce.
+
+Sign convention.  The plain normal maps this addon reads and writes are
+DirectX (+Y down); the packed slot's Y is the opposite sign, so a plain map's
+Y is negated on the way in and out.  That matches RE Mesh Editor's preview
+(it decodes the slot straight into Blender's OpenGL convention) and the
+convention the previous encoder used, so already-encoded textures keep their
+orientation.
+
+Only concerns the G/A pair; R and B pass through as a plain per-channel copy.
 """
 
 import numpy as np
 
-_COS45 = np.cos(np.deg2rad(45.0))
-_SIN45 = np.sin(np.deg2rad(45.0))
+
+def _signed_sqrt(v):
+    return np.sign(v) * np.sqrt(np.abs(v))
 
 
 def encode_normal_ga(green, alpha):
-    """Plain tangent-space normal (G=Y, A=X, both 0..1) -> RE Engine's packed
-    G/A pair for a 3-in-1 slot. Inverse of decode_normal_ga.
+    """Plain tangent-space normal (G = Y, A = X, both 0..1, DirectX) -> the
+    packed G/A pair of a 3-in-1 slot, both 0..1.  Inverse of decode_normal_ga.
 
-    ``green``/``alpha``: same-shape float arrays in 0..1 (a normal map's own G
-    and A... wait, R and G — see module docstring: X lives in the image's R
-    channel, Y in its G channel; the caller is expected to have already routed
-    those into these two arguments before the slot-side rotation happens).
-    Returns (new_green, new_alpha), both 0..1.
+    The caller routes the source normal map's G into ``green`` and its R into
+    ``alpha`` (that is what the slot's channel map does).  Z is rebuilt from X/Y,
+    so a source whose X/Y run past the unit circle is treated as horizontal.
     """
-    x = alpha * 2.0 - 1.0
-    # No sign correction here, deliberately: this function was already the
-    # inverse of *decoding into DirectX*, which is why the fix for the
-    # OpenGL/DirectX mismatch lives in decode_normal_ga alone. Negating here too
-    # would cancel it out and restore the bug.
-    y = green * 2.0 - 1.0
+    x = np.asarray(alpha, dtype=np.float64) * 2.0 - 1.0
+    y = -(np.asarray(green, dtype=np.float64) * 2.0 - 1.0)   # DirectX -> slot
+    z = np.sqrt(np.clip(1.0 - x * x - y * y, 0.0, None))
+    s = np.abs(x) + np.abs(y) + z
+    s = np.where(s > 0.0, s, 1.0)
+    ox, oy = x / s, y / s
+    p, q = ox + oy, ox - oy
+    new_green = np.clip((_signed_sqrt(p) + 1.0) * 0.5, 0.0, 1.0)
+    new_alpha = np.clip((_signed_sqrt(q) + 1.0) * 0.5, 0.0, 1.0)
+    return new_green.astype(np.float32), new_alpha.astype(np.float32)
 
-    nr_x = x * _COS45 - y * _SIN45
-    nr_y = x * _SIN45 + y * _COS45
 
-    nr_x = np.sign(nr_x) * np.sqrt(np.abs(nr_x))
-    nr_y = np.sign(nr_y) * np.sqrt(np.abs(nr_y))
-
-    new_green = np.clip((nr_x + 1.0) * 0.5, 0.0, 1.0)
-    new_alpha = np.clip((nr_y + 1.0) * 0.5, 0.0, 1.0)
-    return new_green, new_alpha
+def decode_normal_xyz(green, alpha):
+    """The packed G/A pair (0..1) -> unit normal (x, y, z) as the game reads it,
+    with y in the DirectX convention of a plain normal map.  z >= 0."""
+    u = np.asarray(green, dtype=np.float64) * 2.0 - 1.0
+    v = np.asarray(alpha, dtype=np.float64) * 2.0 - 1.0
+    p, q = np.sign(u) * u * u, np.sign(v) * v * v
+    x, y = (p + q) * 0.5, (p - q) * 0.5
+    z = np.clip(1.0 - np.abs(x) - np.abs(y), 0.0, None)
+    n = np.sqrt(x * x + y * y + z * z)
+    n = np.where(n > 0.0, n, 1.0)
+    return x / n, -y / n, z / n
 
 
 def decode_normal_ga(green, alpha):
-    """RE Engine's packed G/A pair (0..1) -> plain tangent-space normal X/Y in
-    -1..1. Inverse of encode_normal_ga. Z is not this function's job — the
-    caller reconstructs it with sqrt(clip(1 - x*x - y*y, 0, None)), same as any
-    two-channel normal map, since rotation preserves length in the XY-plane.
-    """
-    nx = green * 2.0 - 1.0
-    ny = -(alpha * 2.0 - 1.0)
-
-    nx = np.sign(nx) * nx * nx
-    ny = np.sign(ny) * ny * ny
-
-    x = nx * _COS45 - ny * _SIN45
-    y = nx * _SIN45 + ny * _COS45
-    # RE Mesh Editor's NRRXToNRMR, which this mirrors, exists to feed Blender's
-    # *preview*, so it stops here and hands back an OpenGL-convention normal
-    # (+Y up). Every texture this addon writes is consumed by the game, which is
-    # DirectX (+Y down) -- the two differ in exactly this one sign. Without the
-    # flip, encode_normal_ga is not the inverse of this function: round-tripping
-    # a vanilla MHWS NRRO came back off by 0.280 per channel, and 0.0007 with it.
-    return x, -y
+    """The packed G/A pair (0..1) -> plain tangent-space X/Y in -1..1
+    (DirectX).  Inverse of encode_normal_ga.  The result is already a unit
+    vector's X/Y, so the caller's usual sqrt(1 - x^2 - y^2) gives its Z."""
+    x, y, _z = decode_normal_xyz(green, alpha)
+    return x, y

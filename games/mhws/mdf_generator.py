@@ -5,7 +5,8 @@ from ...core.mdf_tex_processor_base import (
     _CH_ENUM_ITEMS,
     octahedral_normals_prop, mip_strategy_prop,
 )
-from .mdf_tex_processor import NULL_TEX_BY_TYPE, SLOT_NULLS, PLACEHOLDER_SLOT_TYPES
+from .mdf_tex_processor import (NULL_TEX_BY_TYPE, SLOT_NULLS, PLACEHOLDER_SLOT_TYPES,
+                                MHWS_OCTAHEDRAL_SLOT_TYPES)
 from ...core.mdf_generator_base import (
     get_shader_source_items, shader_source_update,
     load_preset_enum_items,
@@ -192,6 +193,7 @@ class MHWS_OT_MdfGenProcess(MdfGenProcessBase):
     _use_art_prefix   = True
     _abbrev_map       = BASE_TEXTURE_TYPE_ABBREV
     _channel_maps     = BASE_SLOT_CHANNEL_MAPS
+    _octahedral_slot_types = MHWS_OCTAHEDRAL_SLOT_TYPES
     # MHWS's own table, not the shared one: the shared table lacks its
     # MasterMaterial/ entries (MP_noise, PanoramaMap ...).
     _null_tex_by_type = NULL_TEX_BY_TYPE

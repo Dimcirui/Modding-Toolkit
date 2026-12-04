@@ -733,6 +733,70 @@ class MODDER_OT_ApplyTransformInverse(bpy.types.Operator):
         return _apply_transform(self, context, inverse=True)
 
 
+#: ``level_arms`` 预设的各段：每段从这根骨的头部指向下一根骨的头部。
+LEVEL_ARM_SEGMENTS = ("upperarm", "forearm", "hand", "middle_01")
+
+
+def level_arms(arm_obj, mapper, segments=LEVEL_ARM_SEGMENTS):
+    """把两臂逐段转成水平：上臂 -> 前臂、前臂 -> 手、手 -> 中指根各沿世界 ±X。
+
+    每段只做最小旋转（不改绕骨轴的扭转，掌心朝向不变），从根到梢依次做，子段跟着
+    父段走完再量自己。按当前骨架实测，所以 A-pose 角度不同的模型都能转平；录制的
+    固定旋转做不到这一点（终末地 A转Tpose 只转上臂和手指，部分模型转完手臂不水平）。
+
+    *mapper* 是已载入来源骨架 import 预设的 ``BoneMapManager``。返回转动的骨数。
+    """
+    mw3 = arm_obj.matrix_world.to_3x3()
+    mw3_inv = mw3.inverted()
+    pose_bones = arm_obj.pose.bones
+    count = 0
+    for side, sign in (("L", 1.0), ("R", -1.0)):
+        names = [mapper.get_matches_for_standard(arm_obj, "%s_%s" % (k, side))[0]
+                 for k in segments]
+        for bone_name, child_name in zip(names, names[1:]):
+            if bone_name not in pose_bones or child_name not in pose_bones:
+                break
+            pb = pose_bones[bone_name]
+            vec = mw3 @ (pose_bones[child_name].head - pb.head)
+            if vec.length < 1e-8:
+                continue
+            rot_world = vec.normalized().rotation_difference(
+                mathutils.Vector((sign, 0.0, 0.0))).to_matrix()
+            rot = (mw3_inv @ rot_world @ mw3).to_4x4()
+            current = pb.matrix.copy()
+            new = rot @ current
+            new.translation = current.translation
+            pb.matrix = new
+            bpy.context.view_layer.update()
+            count += 1
+    return count
+
+
+def _apply_level_arms(operator, context, arm_obj, data, inverse):
+    if inverse:
+        operator.report({'ERROR'}, T("core.pose_ops.level_no_inverse"))
+        return {'CANCELLED'}
+    settings = context.scene.mhw_suite_settings
+    mapper = BoneMapManager()
+    preset, _err = resolve_preset(settings.pose_import_preset_enum, arm_obj, True)
+    if not (preset and mapper.load_preset(preset, is_import_x=True)):
+        fallback = data.get("import_preset")
+        if not (fallback and mapper.load_preset(fallback, is_import_x=True)):
+            operator.report({'ERROR'}, T("core.pose_ops.cannot_load_armature_preset"))
+            return {'CANCELLED'}
+    bpy.ops.object.mode_set(mode='POSE')
+    bpy.ops.pose.select_all(action='DESELECT')
+    count = level_arms(arm_obj, mapper, tuple(data.get("segments") or LEVEL_ARM_SEGMENTS))
+    if count == 0:
+        bpy.ops.object.mode_set(mode='OBJECT')
+        operator.report({'ERROR'}, T("core.pose_ops.no_matching_bones"))
+        return {'CANCELLED'}
+    mesh_count = _apply_and_rebind(arm_obj)
+    operator.report({'INFO'}, T("core.pose_ops.transform_done").format(
+        direction="A->T", bones=count, meshes=mesh_count))
+    return {'FINISHED'}
+
+
 def _apply_transform(operator, context, inverse=False):
     """应用相对变换的核心逻辑 (正向或逆向)"""
     settings = context.scene.mhw_suite_settings
@@ -759,6 +823,9 @@ def _apply_transform(operator, context, inverse=False):
     except Exception as e:
         operator.report({'ERROR'}, T("core.pose_ops.read_failed").format(err=e))
         return {'CANCELLED'}
+
+    if data.get("type") == "level_arms":
+        return _apply_level_arms(operator, context, arm_obj, data, inverse)
 
     transforms = data.get("transforms", {})
     if not transforms:

@@ -39,7 +39,7 @@ from .bone_mapper import BoneMapManager, auto_detect_preset, build_cross_game_ma
 from . import twist_chain
 from .i18n import T
 from . import poll_msg
-from .mesh_port import PLUMBING_BONES, build_port_plan, origin_shift
+from .mesh_port import PLUMBING_BONES, build_port_plan, insert_rules_for, origin_shift
 from .ref_skeleton import get_reference_skeleton_items, import_reference_armature
 from . import weight_utils
 from .weight_utils import merge_weights_and_delete_bones
@@ -122,6 +122,11 @@ def _preset_main_names(fname):
     if not mgr.load_preset(fname):
         return set()
     return {n for entry in mgr.mapping_data.values() for n in entry.get("main", ())}
+
+
+def _preset_all_names(mgr):
+    return {n for entry in (mgr.mapping_data or {}).values()
+            for key in ("main", "aux") for n in entry.get(key, ())}
 
 
 def duplicate_mesh_collection(col, arm_obj, suffix):
@@ -603,7 +608,7 @@ def apply_corrections(arm_obj, correction_set):
     return changed
 
 
-def _sync_topology(arm_obj, plan, ref_arm):
+def _sync_topology(arm_obj, plan, ref_arm, native_names=()):
     """Give the bones the port produced the parent the target game's rig gives them.
 
     Renaming a bone carries its weights but not its place in the hierarchy, and the
@@ -613,9 +618,12 @@ def _sync_topology(arm_obj, plan, ref_arm):
     with the wrong parent accumulates the wrong rotation even though its name hash
     resolves.
 
-    Deliberately narrow: only bones this port itself produced (renamed or inserted)
-    are touched, and only when the reference gives them a parent that exists here.
-    The model's own hair and cloth bones are in neither set, so nothing the user
+    Covers the bones this port produced (renamed or inserted) and every bone that
+    keeps a name the target game's native rig also has (*native_names*).  The
+    second set is what the shared-native identity keeps as is, and the two rigs do
+    not always hang it the same way: MHWilds puts ``L_Shin`` under ``L_Knee``, RE4
+    under ``L_Thigh``.  Only when the reference gives a parent that exists here;
+    the model's own hair and cloth bones are in neither set, so nothing the user
     built gets re-hung.
     """
     if ref_arm is None:
@@ -623,35 +631,50 @@ def _sync_topology(arm_obj, plan, ref_arm):
     ref_bones = ref_arm.data.bones
     produced = {dst for _src, dst in plan.renames}
     produced |= {name for name, _r, _a in plan.inserts}
+    native_names = set(native_names or ())
+    produced |= {b.name for b in arm_obj.data.bones if b.name in native_names}
     if not produced:
         return 0
+
+    def _depth(name):
+        ref, d = ref_bones.get(name), 0
+        while ref is not None and ref.parent is not None:
+            d, ref = d + 1, ref.parent
+        return d
+    order = sorted(produced, key=lambda n: (_depth(n), n))
 
     bpy.context.view_layer.objects.active = arm_obj
     bpy.ops.object.mode_set(mode='EDIT')
     eb = arm_obj.data.edit_bones
     changed = 0
     try:
-        for name in sorted(produced):
-            bone = eb.get(name)
-            ref = ref_bones.get(name)
-            if bone is None or ref is None or ref.parent is None:
-                continue
-            want = eb.get(ref.parent.name)
-            # Compared by name: Blender hands out a fresh wrapper per RNA access, so
-            # ``bone.parent is want`` is False even for the same bone.
-            if want is None or want.name == name:
-                continue
-            if bone.parent is not None and bone.parent.name == want.name:
-                continue
-            # A cycle would be silently accepted and then corrupt the rig.
-            walk = want
-            while walk is not None and walk.name != name:
-                walk = walk.parent
-            if walk is not None:
-                continue
-            bone.parent = want
-            bone.use_connect = False
-            changed += 1
+        # A move refused as a cycle can become legal once another bone has moved.
+        for _pass in range(3):
+            moved = 0
+            for name in order:
+                bone = eb.get(name)
+                ref = ref_bones.get(name)
+                if bone is None or ref is None or ref.parent is None:
+                    continue
+                want = eb.get(ref.parent.name)
+                # Compared by name: Blender hands out a fresh wrapper per RNA access,
+                # so ``bone.parent is want`` is False even for the same bone.
+                if want is None or want.name == name:
+                    continue
+                if bone.parent is not None and bone.parent.name == want.name:
+                    continue
+                # A cycle would be silently accepted and then corrupt the rig.
+                walk = want
+                while walk is not None and walk.name != name:
+                    walk = walk.parent
+                if walk is not None:
+                    continue
+                bone.parent = want
+                bone.use_connect = False
+                moved += 1
+            changed += moved
+            if not moved:
+                break
     finally:
         bpy.ops.object.mode_set(mode='OBJECT')
     return changed
@@ -680,7 +703,8 @@ def _apply_splits(arm_obj, splits):
     return weight_utils.distribute_and_remove(arm_obj, splits)
 
 
-def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=None):
+def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=None,
+                 native_names=None):
     """Run *plan* on *arm_obj* (already a copy).  Returns a counts dict."""
     counts = {"merged": 0, "renamed": 0, "inserted": 0, "corrected": 0, "synced": 0,
               "reparented": 0, "split": 0}
@@ -705,7 +729,7 @@ def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=No
     # After the insertions: a split's targets are the destination game's twist bones,
     # which is exactly what the insert rules just built.
     counts["split"] = _apply_splits(arm_obj, plan.splits)
-    counts["reparented"] = _sync_topology(arm_obj, plan, ref_arm)
+    counts["reparented"] = _sync_topology(arm_obj, plan, ref_arm, native_names)
 
     # Last, and only when the convention actually changed: the non-base bones follow
     # the base bones they hang off.  Runs after the renames so *base_names* -- which
@@ -915,7 +939,8 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
         cross = build_cross_game_map(src, dst)
         if cross is None:
             return None, None
-        extra = mhws_insert_rules() if self.target_game == "MHWS" else None
+        extra = {}
+        src_native = ref_model.load_base_bones(self.source_game)
 
         # 扭转链需要**两具**骨架的几何：链的成员按结构找、按归一化位置 t 排序，
         # 而 t 只能从真实骨架量。所以没有参考骨架时这一步整个跳过，预检也就看不到
@@ -926,18 +951,31 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
             src_m, dst_m = BoneMapManager(), BoneMapManager()
             if src_m.load_preset(src) and dst_m.load_preset(dst):
                 segments = twist_chain.segments_from_presets(src_m, dst_m)
+                # 源侧只认游戏自己的扭转骨（原生骨架或预设里有的）；模型自加的、
+                # 名字带 twist 的骨原样保留。
+                src_known = set(src_native or ()) | _preset_all_names(src_m)
+                ref_rig = _rig_data(ref_arm)
                 twist_transfer, self._twist_reports = twist_chain.plan_transfers(
-                    _rig_data(arm), _rig_data(ref_arm), segments)
+                    _rig_data(arm), ref_rig, segments,
+                    src_filter=lambda n: twist_chain.is_twist_name(n) and n in src_known)
+                # 目标扭转骨源里没有时按参考骨架插入（名字和位置逐角色不同，只能
+                # 从参考骨架量）。规则表里已有的（RE9 的三等分）优先。
+                table = insert_rules_for(self.target_game)
+                extra.update((n, r) for n, r in
+                             twist_chain.reference_insert_rules(ref_rig, segments).items()
+                             if n not in table)
+        if self.target_game == "MHWS":
+            extra.update(mhws_insert_rules())
 
         plan = build_port_plan(
             [b.name for b in arm.data.bones], cross,
             src_main_names=_preset_main_names(src),
             dst_bones=({b.name for b in ref_arm.data.bones}
                        if ref_arm is not None else None),
-            extra_rules=extra,
+            extra_rules=extra or None,
             src_parents={b.name: (b.parent.name if b.parent else None)
                          for b in arm.data.bones},
-            src_native_bones=ref_model.load_base_bones(self.source_game),
+            src_native_bones=src_native,
             twist_transfer=twist_transfer)
         return plan, cross
 
@@ -1183,7 +1221,16 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                 return {'CANCELLED'}
 
             base_names = set(cross.mapping.values()) | {n for n, _r, _a in plan.inserts}
-            counts = execute_port(arm, plan, ref_arm, correction_set, base_names)
+            counts = execute_port(arm, plan, ref_arm, correction_set, base_names,
+                                  ref_model.load_base_bones(self.target_game))
+            # Merges and splits add influences per vertex; the target's export limit
+            # (RE4 8, MHWS 12) is applied here, the same way the export autofix does,
+            # so what the user sees after the port is what will be written.
+            from . import export_autofix
+            limit = export_autofix.max_influences(self.target_game)
+            for obj in pose_bake.attached_meshes(arm):
+                if obj.type == 'MESH':
+                    export_autofix._clean_weights(obj, limit)
             if self.target_game == "RE9":
                 # The port above put the rig in RE9's file axes, as it always has.
                 # Where the installed REME can convert them back on export, show it

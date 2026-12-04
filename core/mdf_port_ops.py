@@ -37,7 +37,7 @@ from . import mdf_port_tex
 from .mdf_material_convert_base import (
     _load_vanilla_art_paths, is_custom_tex_path, migrate_property_value)
 from .mdf_tex_processor_base import (
-    mdf_collection_poll, _import_tex_utils, octahedral_normals_prop)
+    mdf_collection_poll, _import_tex_utils)
 from .mdf_generator_base import import_read_preset_json, _resolve_placeholder_slot
 from .placeholder_tex import PLACEHOLDER_SLOT_TYPES, PREFAB_PATH_FALLBACK
 from .port_consent import gate
@@ -312,9 +312,6 @@ class MODDER_OT_PortMdfMaterialCrossGame(bpy.types.Operator):
     #: the game the user asked to port to), so this hop has to be told where
     #: those files actually are instead of guessing at ``mhws_natives_root``.
     source_natives_root_override: StringProperty(default="", options={'HIDDEN'})
-    #: Same opt-in as the processors and generators carry, and off for the same
-    #: reason -- see octahedral_normals_prop.
-    octahedral_normals: octahedral_normals_prop()
     #: Off by default, unlike the params above: the target preset's flags are a
     #: deliberate choice by whoever authored it, so overwriting them is opt-in.
     #: Offered here and *not* on the same-game convert for the same reason --
@@ -379,7 +376,6 @@ class MODDER_OT_PortMdfMaterialCrossGame(bpy.types.Operator):
             # source_game has no picker anywhere in this dialog (it's a HIDDEN
             # prop, fixed by which UI section opened this dialog) -- label it
             # here or this row reads as belonging to nothing in particular.
-            box.prop(self, "octahedral_normals", text=T("core.octahedral_normals.label"))
             box.label(text=T("core.mdf_port_ops.source_game_label").format(game=self.source_game))
             src_cfg = mdf_port_tex.get_game_tex_config(self.source_game)
             if src_cfg is not None:
@@ -612,8 +608,7 @@ class MODDER_OT_PortMdfMaterialCrossGame(bpy.types.Operator):
                             ported = mdf_port_tex.repack_slot(
                                 src_disk_path, tex_type, dst_slot_type, temp_dir, tex_name,
                                 src_channel_maps=src_cfg["channel_maps"],
-                                dst_channel_maps=dst_cfg["channel_maps"],
-                                octahedral=self.octahedral_normals)
+                                dst_channel_maps=dst_cfg["channel_maps"])
                             mdf_path, written = mdf_port_tex.write_ported_tex(
                                 ported, dst_slot_type, dst_cfg, tex_name,
                                 dst_natives_root, dst_base_path, temp_dir)

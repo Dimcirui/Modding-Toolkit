@@ -24,6 +24,8 @@ which is what the user actually typed.
 import os
 import re
 
+from .tex_size import is_power_of_two, MIN_SIDE, vanilla_mip_count
+
 #: Blender's own de-duplication suffix -- ``.001``, never anything else.
 _DEDUP_SUFFIX = re.compile(r'\.\d{3}$')
 
@@ -71,6 +73,9 @@ TEX_FOUND = 'found'        # the user's own asset, present under the mod root
 #: file there" but "is the file itself built right".
 TEXF_OK = 'ok'
 TEXF_NOT_POW2 = 'not_pow2'      # a side that is not a power of two
+TEXF_TOO_SMALL = 'too_small'    # a side under 8 px (crashes MH Wilds, breaks quest loading)
+TEXF_RGBA8 = 'rgba8'            # R8G8B8A8: tool-made ones carry a layout vanilla does not
+TEXF_MIPS = 'mips'              # mips past the level whose shorter side is 8 px
 TEXF_UNREADABLE = 'unreadable'  # no readable .tex header -- often a renamed .png/.dds
 
 #: What the whole texture scan adds up to.
@@ -556,13 +561,13 @@ def classify_tex_binding(path, vanilla_set, exists_fn):
     return TEX_FOUND if exists_fn(path) else TEX_MISSING
 
 
-def is_power_of_two(v):
-    return v > 0 and (v & (v - 1)) == 0
+#: DXGI R8G8B8A8_UNORM / _SRGB.
+_RGBA8_FORMATS = (28, 29)
 
 
 def classify_tex_size(size):
-    """``TEXF_OK`` / ``TEXF_NOT_POW2`` / ``TEXF_UNREADABLE`` for one resolved
-    texture, given ``(width, height)`` or ``None``.
+    """``TEXF_OK`` / ``TEXF_NOT_POW2`` / ``TEXF_TOO_SMALL`` / ``TEXF_UNREADABLE``
+    for one resolved texture, given ``(width, height)`` or ``None``.
 
     Both sides have to be a power of two.  The looser rule the block formats
     actually enforce is "a multiple of four", but every non-power-of-two size is
@@ -576,7 +581,34 @@ def classify_tex_size(size):
     if size is None:
         return TEXF_UNREADABLE
     w, h = size
-    return TEXF_OK if (is_power_of_two(w) and is_power_of_two(h)) else TEXF_NOT_POW2
+    if not (is_power_of_two(w) and is_power_of_two(h)):
+        return TEXF_NOT_POW2
+    return TEXF_TOO_SMALL if min(w, h) < MIN_SIDE else TEXF_OK
+
+
+def classify_tex_info(info):
+    """Every file verdict that applies to one resolved texture, given
+    ``tex_file.read_tex_info``'s ``(w, h, mips, dxgi)`` or ``None``:
+    ``[TEXF_UNREADABLE]``, ``[]`` when it is fine, else any of the size
+    verdict, ``TEXF_RGBA8`` and ``TEXF_MIPS``.
+
+    RGBA8: texconv + RE Mesh Editor write it with a full mip chain and 32-byte
+    row padding below 8 px, which vanilla's few RGBA8 textures do not have, and
+    it can crash the game on AMD cards.  Mips: vanilla stops at the level whose
+    shorter side is 8 px.  Fewer is fine (a 1-mip SkinMap is vanilla too).
+    """
+    if info is None:
+        return [TEXF_UNREADABLE]
+    w, h, mips, dxgi = info
+    out = []
+    size = classify_tex_size((w, h))
+    if size != TEXF_OK:
+        out.append(size)
+    if dxgi in _RGBA8_FORMATS:
+        out.append(TEXF_RGBA8)
+    if mips and w and h and mips > vanilla_mip_count(w, h):
+        out.append(TEXF_MIPS)
+    return out
 
 
 def classify_tex_path(path, vanilla_set, exists_fn):

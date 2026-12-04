@@ -341,11 +341,16 @@ def segments_from_presets(src_mapper, dst_mapper, sides=("L", "R")):
     return out
 
 
-def plan_transfers(src_rig, dst_rig, segments, name_filter=is_twist_name):
+def plan_transfers(src_rig, dst_rig, segments, name_filter=is_twist_name,
+                   src_filter=None):
     """对整具骨架规划扭转链转移。
 
     *src_rig* / *dst_rig* : ``{"positions": {...}, "parents": {...}}``。
     *segments*            : :func:`segments_from_presets` 的返回值。
+    *src_filter*          : 源侧的成员判据，缺省同 *name_filter*。跨游戏移植传
+                            "名字像扭转骨**且**是源游戏骨架/预设里的骨"：模型自己加的
+                            骨即使名字带 twist 也不是游戏的扭转链，应原样保留，而不是
+                            被重采样进目标链、权重被拆走。
 
     返回 ``(transfer, reports)``：
 
@@ -360,7 +365,7 @@ def plan_transfers(src_rig, dst_rig, segments, name_filter=is_twist_name):
     dst_parents = dst_rig["parents"]
     for label, (sh, st), (dh, dt), role in segments:
         src_chain = chain_for_segment(src_rig["positions"], src_rig["parents"],
-                                      sh, st, name_filter)
+                                      sh, st, src_filter or name_filter)
         if not src_chain:
             continue
         dst_chain = chain_for_segment(dst_rig["positions"], dst_rig["parents"],
@@ -393,6 +398,21 @@ def plan_transfers(src_rig, dst_rig, segments, name_filter=is_twist_name):
         rep["dst_chain"] = dst_chain
         reports[label] = rep
     return transfer, reports
+
+
+def reference_insert_rules(dst_rig, segments, name_filter=is_twist_name):
+    """目标参考骨架上每段扭转链成员的插骨规则 ``{骨名: ("fraction", (段首, 段尾, t))}``。
+
+    目标游戏的扭转骨名字和位置逐角色不同（见模块文档），所以不能写成表，只能从
+    当次选的参考骨架量：*t* 是该骨在参考骨架上的归一化位置，按 fraction 规则放到
+    本模型自己的段上，随模型比例缩放。父骨由插骨时按参考骨架取。
+    """
+    rules = {}
+    for _label, _src, (dh, dt), _role in segments:
+        for name, t in chain_for_segment(dst_rig["positions"], dst_rig["parents"],
+                                         dh, dt, name_filter):
+            rules.setdefault(name, ("fraction", (dh, dt, round(t, 4))))
+    return rules
 
 
 #: 标准化路径用的扭转槽位键模板。序号上限与 ``bone_mapper.AUX_BONE_NAMES`` 一致；

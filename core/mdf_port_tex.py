@@ -166,7 +166,7 @@ def decode_tex_to_png(tex_path, temp_dir):
 
 # ── Channel unpack (inverse of _compose_channels) ───────────────────────────
 
-def unpack_channels(png_path, slot_type, channel_maps=None, octahedral=False):
+def unpack_channels(png_path, slot_type, channel_maps=None, octahedral=True):
     """A decoded slot PNG -> ``{pbr_type: (h, w, 4) float32}``, one plane per
     semantic channel group the slot actually carries. Mirrors
     mdf_tex_processor_base._compose_channels in reverse, including the
@@ -284,7 +284,7 @@ def alpha_is_opaque(bindings, channel_maps, is_custom, disk_path_for, temp_dir):
 # ── Orchestration ────────────────────────────────────────────────────────────
 
 def repack_slot(src_tex_path, src_slot_type, dst_slot_type, temp_dir, tex_name,
-                src_channel_maps=None, dst_channel_maps=None, octahedral=False):
+                src_channel_maps=None, dst_channel_maps=None, octahedral=True):
     """A source .tex, ported onto a (possibly different) destination slot type.
 
     Returns ``(kind, payload)``:
@@ -301,6 +301,12 @@ def repack_slot(src_tex_path, src_slot_type, dst_slot_type, temp_dir, tex_name,
       ``_compose_channels`` writes (a TGA since the PNG round trip was dropped),
       and nothing dispatches on it beyond "is this already a .tex" --
       ``slot_resolver.write_slot_tex`` goes by the real extension.
+
+    *octahedral* (default on): a source NRRO/NRRC/NRRT is decoded from the
+    hemi-octahedral G/A pair and a destination one encoded into it.  A game
+    texture in those slots is always encoded -- the shader decodes it that way
+    -- and decode-then-encode is lossless, so there is no case for turning it
+    off beyond tests.
     """
     from .mdf_tex_processor_base import BASE_SLOT_CHANNEL_MAPS, _compose_channels
 

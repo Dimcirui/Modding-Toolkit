@@ -168,18 +168,15 @@ def _run_texconv(dll, file, args, out_dir, verbose=False, allow_slow_codec=False
 #: exactly 8 on the short side (non-square ones at 8x16 / 16x8), whatever the
 #: format; the rest are single-mip or special cases.  Some games crash on the
 #: 1-4 px levels a full chain adds.
-MIN_MIP_SIDE = 8
+from .tex_size import MIN_SIDE as MIN_MIP_SIDE  # noqa: E402
 
 
 def mip_level_count(width, height):
     """How many levels a chain from (width, height) gets under MIN_MIP_SIDE:
     halve until the shorter side is MIN_MIP_SIDE.  A texture already at or
     below it keeps mip 0 only."""
-    n, side = 1, min(int(width), int(height))
-    while side > MIN_MIP_SIDE:
-        side //= 2
-        n += 1
-    return n
+    from .tex_size import vanilla_mip_count
+    return vanilla_mip_count(width, height)
 
 
 def _read_image_size(filepath):
@@ -352,8 +349,7 @@ def convert_to_raw_rgba(filepath, out_dir, verbose=False, allow_slow_codec=False
         shutil.rmtree(work, ignore_errors=True)
 
 
-def _is_pot(v):
-    return v > 0 and (v & (v - 1)) == 0
+from .tex_size import is_power_of_two as _is_pot  # noqa: E402
 
 
 def convert_to_dds_area_mips(filepath, dxgi_format_name, out_dir, size=None,

@@ -84,16 +84,36 @@ PBR_CHANNEL_SELECTABLE = {'alpha', 'roughness', 'metallic', 'ao', 'cavity', 'tra
                           'sss'}
 
 # Slot types that should be converted as BC7_UNORM_SRGB (colour / emissive data)
-SRGB_SLOT_TYPES = {'BaseDielectricMap', 'BaseAlphaMap', 'EmissiveMap', 'Emissive_ColorMap', 'BaseShiftMap'}
+# SkinMap: vanilla's SkinMap01_skin_ALB is BC1 sRGB (format 72).
+SRGB_SLOT_TYPES = {'BaseDielectricMap', 'BaseAlphaMap', 'EmissiveMap', 'Emissive_ColorMap', 'BaseShiftMap',
+                   'SkinMap'}
 
-# Slot types whose G/A pair needs the hemi-octahedral encode (core/re_normal_pack.py)
-# rather than a plain channel copy -- the ones that pack a third quantity (AO,
-# cavity) into B, leaving no room for a conventional two-channel normal.
-# NormalRoughness/NormalRoughnessMap/NRMR_NRRTMap keep their normal in R/G and
-# are correctly a plain copy already; not game-specific, RE Mesh Editor's own
-# texture packer branches on this same slot distinction, not on which game.
+# The NRR? slot types: G/A hold a hemi-octahedral normal (core/re_normal_pack.py)
+# because B carries a third quantity (AO, cavity, translucency).  The vocabulary
+# only -- which of them a game's processor and generator actually encode is the
+# game's own ``_octahedral_slot_types`` (see octahedral_slots).  The MDF port goes
+# by this set directly: it decodes and re-encodes whatever the shader decodes.
+# NormalRoughness/NormalRoughnessMap/NRMR_NRRTMap keep a plain normal in R/G.
 NORMAL_OCTAHEDRAL_SLOT_TYPES = {'NormalRoughnessOcclusionMap', 'NormalRoughnessCavityMap',
                                 'NormalRoughnessTranslucentMap', 'NormalRoughnessTranlucentMap'}
+
+
+def octahedral_slots(owner, settings):
+    """The slot types *owner* (a processor or generator class) encodes as
+    hemi-octahedral with *settings*: what its game declares in
+    ``_octahedral_slot_types``, or none with the toggle off.  A game that
+    declares none gets plain copies whatever the toggle says."""
+    if not getattr(settings, 'octahedral_normals', True):
+        return frozenset()
+    return frozenset(getattr(owner, '_octahedral_slot_types', ()))
+
+
+def _octahedral_set(octahedral):
+    """_compose_channels' *octahedral*: a set of slot types, or a bool -- True is
+    the whole NRR? vocabulary (the MDF port), False none."""
+    if octahedral is True:
+        return NORMAL_OCTAHEDRAL_SLOT_TYPES
+    return octahedral or ()
 
 #: MHWS spells this slot without the second s -- the engine's own typo, measured
 #: across all 1310 vanilla bindings (2026-10-12). Every table keyed by slot type
@@ -116,14 +136,16 @@ def mip_strategy_prop():
 
 
 def octahedral_normals_prop():
-    """The "my normals are hemi-octahedral encoded" opt-in, shared verbatim by
-    every processor, every generator and the MDF port.
+    """Encode plain normal maps into the hemi-octahedral G/A layout of the
+    NRRO / NRRC / NRRT slots -- shared by every processor and generator.
 
-    **Default off, and that is the point** (user's decision, 2026-08-15): the
-    encoding is real and the engine does use it, but hardly anyone authoring for
-    these games applies it -- they feed an ordinary normal map into the slot and
-    never notice. Encoding by default would silently mangle that common case,
-    so this is opt-in for the people who know they need it.
+    **On by default**, but it only reaches the slots the game declares in its
+    processor's and generator's ``_octahedral_slot_types`` (octahedral_slots);
+    a game that declares none is unaffected.  The game decodes those slots as
+    octahedral (core/re_normal_pack.py), so an ordinary normal map stored there
+    plain renders flattened and skewed.  It used to be off (2026-08-15), when
+    the encoder itself was wrong; turn it off only for an input that is
+    already encoded.
 
     The description carries both languages: a BoolProperty's tooltip is baked at
     registration, before the UI language is known, so it cannot go through T().
@@ -131,14 +153,12 @@ def octahedral_normals_prop():
     return bpy.props.BoolProperty(
         name="Hemi-Octahedral Normals",
         description=(
-            "Do not enable this if you do not know what it is.\n"
-            "From Wilds onward, the non-standard normal slots (NRRO, NRRC, NRRT) hold "
-            "hemi-octahedral encoded normals, which preserve normal detail better.\n"
-            "如果你不知道这是什么，不要勾选。\n"
-            "从荒野起，NRRO、NRRC、NRRT 等非常规法线槽都使用半八面体编码的法线，"
-            "这会让法线的细节表现更好。"
+            "Encode the normal map into the hemi-octahedral layout the game decodes "
+            "in NRRO, NRRC and NRRT slots. Turn off only if your normal map is already encoded.\n"
+            "把法线贴图编码为游戏在 NRRO、NRRC、NRRT 槽中解码的半八面体布局。"
+            "只有输入的法线已经编码过时才关闭。"
         ),
-        default=False,
+        default=True,
     )
 
 _CH           = {'R': 0, 'G': 1, 'B': 2, 'A': 3}
@@ -564,19 +584,27 @@ def _ImageListToDDS(imageConvertList, outDir, generateMipMaps, mipQuality='FAST'
     """mipQuality: 'FAST' (texconv's own recursive CUBIC pass) or 'QUALITY'
     (core.texconv_native.convert_to_dds_area_mips -- box-averages every level
     straight from the source instead of recursively re-filtering, see that
-    function's docstring). QUALITY needs power-of-two dimensions; falls back
-    to FAST automatically otherwise (that requirement is already the norm for
-    these game textures, so this is the rare case, not the common one)."""
+    function's docstring). QUALITY needs a source already at a legal size;
+    one that has to be resized takes FAST."""
     from . import texconv_native
+    from .tex_size import legal_size
     for in_path, dds_format in imageConvertList:
         try:
-            if generateMipMaps and mipQuality == 'QUALITY':
+            # Every slot texture goes through here, composed or baked or
+            # copied: one place to make its sides powers of two and >= 8 px.
+            dims = texconv_native._read_image_size(in_path)
+            size = None
+            if dims and legal_size(*dims) != tuple(dims):
+                size = legal_size(*dims)
+                print(f"[tex size] {os.path.basename(in_path)} {dims[0]}x{dims[1]} -> {size[0]}x{size[1]}")
+            if generateMipMaps and mipQuality == 'QUALITY' and size is None:
                 try:
                     texconv_native.convert_to_dds_area_mips(in_path, dds_format, outDir)
                     continue
                 except ValueError as err:
                     print(f"[mip quality] falling back to Fast for {in_path}: {err}")
-            texconv_native.convert_to_dds(in_path, dds_format, outDir, generate_mips=generateMipMaps)
+            texconv_native.convert_to_dds(in_path, dds_format, outDir, generate_mips=generateMipMaps,
+                                          size=size)
         except Exception as err:
             print(f"Failed to convert {in_path} - {err}")
 
@@ -767,7 +795,7 @@ def _compose_channels(slot_type, pbr_paths, pbr_channels, temp_dir, tex_name, pb
                 data = 1.0 - data
             result[:, :, out_i] = data
 
-    if octahedral and slot_type in NORMAL_OCTAHEDRAL_SLOT_TYPES:
+    if slot_type in _octahedral_set(octahedral):
         # These pack a third quantity (AO/cavity) into B, which a plain
         # two-channel normal has no room for -- see core/re_normal_pack.py.
         # Runs after normal_flip_g above, so that toggle still corrects a
@@ -1287,6 +1315,10 @@ class MdfTexProcessBase(bpy.types.Operator):
     # is not cosmetic: a colour texture written without the sRGB tag renders
     # washed out, see core/slot_resolver.resolve_slot_dds_format.)
     _srgb_slot_types  = SRGB_SLOT_TYPES
+    # The NRR? slot types this game's shaders decode as hemi-octahedral; see
+    # octahedral_slots.  Declared per game, empty here: a game that names none
+    # encodes nothing.
+    _octahedral_slot_types = frozenset()
     # natives/<platform>/ -- 'STM' everywhere except DMC5, which ships under
     # natives/x64.  A game that does not declare one keeps the old behaviour.
     _platform_segment  = "STM"
@@ -1458,7 +1490,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                         # without composing or encoding again.
                         key = processor_cache_key(slot, mode, feature_def, pbr_paths,
                                                   pbr_channels, pbr_inv, normal_flip_g,
-                                                  getattr(settings, 'octahedral_normals', False),
+                                                  slot.texture_type in octahedral_slots(cls, settings),
                                                   cls._channel_maps)
                         # Per-slot format override (FORMAT_AUTO unless the user picked
                         # one).  Resolved once here so the cache key and the write
@@ -1488,7 +1520,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                                     temp_dir, tex_name, pbr_inv,
                                     channel_maps=cls._channel_maps,
                                     normal_flip_g=normal_flip_g,
-                                    octahedral=getattr(settings, 'octahedral_normals', False))
+                                    octahedral=octahedral_slots(cls, settings))
                             if src_img is None:
                                 null_rel = nulls.null_for(slot.texture_type, mmtr, binding.path)
                                 if null_rel:
