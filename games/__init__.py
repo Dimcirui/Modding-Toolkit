@@ -1,4 +1,4 @@
-from . import mhwi, mhws, mhrs, re4, re9, oni
+from . import mhwi, mhws, mhrs, re4, re9, dmc5, oni
 
 modules = [
     mhwi,
@@ -6,6 +6,7 @@ modules = [
     mhrs,
     re4,
     re9,
+    dmc5,
     oni,
 ]
 

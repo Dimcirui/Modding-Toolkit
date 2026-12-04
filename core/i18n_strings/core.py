@@ -520,6 +520,7 @@ STRINGS = {
     "core.mdf_tex_processor_base.pbr_cavity": {"EN": "Cavity", "ZH": "Cavity (缝隙遮蔽)"},
     "core.mdf_tex_processor_base.pbr_translucency": {"EN": "Translucency", "ZH": "Translucency (透光)"},
     "core.mdf_tex_processor_base.pbr_sss": {"EN": "SSS", "ZH": "SSS (次表面散射)"},
+    "core.mdf_tex_processor_base.pbr_emissive_mask": {"EN": "Emissive Mask", "ZH": "自发光遮罩"},
 
     "core.mdf_tex_processor_base.prop_invert": {"EN": "Invert", "ZH": "反相"},
     "core.mdf_tex_processor_base.normal_flip_g_desc": {
@@ -554,6 +555,10 @@ STRINGS = {
     "core.mdf_tex_processor_ui_base.inputs_unread": {
         "EN": "Not read by this material's slots: {names}", "ZH": "本材质的槽位不读取：{names}"},
     "core.mdf_tex_processor_ui_base.fixed": {"EN": "fixed {v}", "ZH": "固定 {v}"},
+    "core.mdf_tex_processor_ui_base.normal_z": {"EN": "Normal Z", "ZH": "法线 Z"},
+    "core.mdf_tex_processor_ui_base.normal_z_rebuilt": {
+        "EN": "rebuilt from R/G (this game reads Z)",
+        "ZH": "由 R/G 重建（该游戏会用到 Z）"},
     "core.mdf_tex_processor_ui_base.neutral": {"EN": "no input, neutral {v}", "ZH": "无输入，中性值 {v}"},
     "core.mdf_tex_processor_ui_base.no_input": {"EN": "no input", "ZH": "无输入"},
     "core.mdf_tex_processor_ui_base.inverted_rule": {"EN": "(inverted by the slot)", "ZH": "（槽位规则反相）"},
@@ -1972,6 +1977,10 @@ STRINGS = {
         "EN": "No native skeleton is bundled for this game, so auxiliary bones "
               "cannot be told apart from base ones",
         "ZH": "本游戏未内置原生骨架，无法区分辅助骨与基础骨"},
+    "core.ref_model_ops.no_facial_rig": {
+        "EN": "This game's facial rig is a separate head skeleton, so the "
+              "reference body carries no facial bones to merge",
+        "ZH": "本游戏的表情骨架是独立的头部骨架，参考模型的身体骨架上没有可合并的表情骨"},
     "core.ref_model_ops.no_model": {
         "EN": "No reference model registered for this game",
         "ZH": "本游戏未登记参考模型"},
