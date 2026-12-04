@@ -827,6 +827,23 @@ class SchemeExporter:
 
 EXPORTER_WINDOW_WIDTH = 600
 
+#: EnumProperty items must outlive the callback -- the same rule
+#: SchemeExporter.__init__ follows with its per-game _scheme_cache.  The schemes
+#: dropdown has one, but the Collection and Armature pickers below were still
+#: rebuilding their list on every access.  Blender keeps no reference to a
+#: callback's item strings, so such a list can be collected mid-draw: the labels
+#: come out garbled, and a non-ASCII identifier read back in execute() raises
+#: UnicodeDecodeError (an ASCII name happens to survive, being valid UTF-8
+#: either way).  Same guard core/pre_export_check_ops.py and mdf_port_ops use.
+_enum_cache = {}
+
+
+def _cached(key, items):
+    cache = _enum_cache.setdefault(key, [])
+    cache.clear()
+    cache.extend(items)
+    return cache
+
 
 def _get_filtered_collections(suffix):
     result = []
@@ -848,7 +865,7 @@ def _get_filtered_collections(suffix):
             result.append((c.name, c.name, "", "OUTLINER_COLLECTION", len(result)))
     if not result:
         result.append(("NONE", "No matching collections", "", "ERROR", 0))
-    return result
+    return _cached(f"scheme_collection_{suffix}", result)
 
 
 def _get_armatures():
@@ -858,7 +875,7 @@ def _get_armatures():
             result.append((obj.name, obj.name, "", 'ARMATURE_DATA', len(result)))
     if not result:
         result.append(("NONE", "No armatures", "", "ERROR", 0))
-    return result
+    return _cached("scheme_armature", result)
 
 
 def group_supported_slots(scheme, group_name):

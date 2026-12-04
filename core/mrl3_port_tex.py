@@ -87,6 +87,7 @@ PBR_DEFAULTS = {
     'cavity':       (1.0, 1.0, 1.0, 1.0),
     'translucency': (0.0, 0.0, 0.0, 1.0),
     'sss':          (1.0, 1.0, 1.0, 1.0),
+    'emissive_mask': (0.0, 0.0, 0.0, 1.0),
 }
 
 _CHANNEL_INDEX = {'R': 0, 'G': 1, 'B': 2, 'A': 3}

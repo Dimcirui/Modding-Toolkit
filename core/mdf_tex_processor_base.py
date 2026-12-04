@@ -30,7 +30,7 @@ from .placeholder_tex import placeholder_dds, PLACEHOLDER_FALLBACK, is_prefab_bo
 #: both were a constant 1.0, so SSS had no input and a cross-game port
 #: silently dropped it.
 PBR_TYPES = ['color', 'alpha', 'emissive', 'normal', 'roughness', 'metallic', 'ao',
-             'cavity', 'translucency', 'sss']
+             'cavity', 'translucency', 'sss', 'emissive_mask']
 
 _PBR_TYPE_LABEL_KEYS = {
     'color':        "core.mdf_tex_processor_base.pbr_color",
@@ -43,6 +43,10 @@ _PBR_TYPE_LABEL_KEYS = {
     'cavity':       "core.mdf_tex_processor_base.pbr_cavity",
     'translucency': "core.mdf_tex_processor_base.pbr_translucency",
     'sss':          "core.mdf_tex_processor_base.pbr_sss",
+    # DMC5 only: the alpha channel of an ...EmissiveMap ATOS slot is a *mask*
+    # that multiplies BaseMetalMap.rgb x VAR_EmissiveColor -- not an emissive
+    # colour.  Kept as its own type so the two can never be fed into each other.
+    'emissive_mask': "core.mdf_tex_processor_base.pbr_emissive_mask",
 }
 
 class _LiveTranslatedLabels(dict):
@@ -77,11 +81,15 @@ PBR_DEFAULTS = {
     # 1-neutral: the constant both SSS channels were written with before they
     # had an input, so an unconnected SSS exports exactly as it used to.
     'sss':          [1.0, 1.0, 1.0, 1.0],
+    # 0-neutral, unlike sss: an unconnected emissive mask must switch emission
+    # off (0), not leave it on -- in DMC5 a whole-white mask would make the
+    # material emit everywhere.
+    'emissive_mask': [0.0, 0.0, 0.0, 1.0],
 }
 
 # Only these PBR types expose a per-channel selector in the UI
 PBR_CHANNEL_SELECTABLE = {'alpha', 'roughness', 'metallic', 'ao', 'cavity', 'translucency',
-                          'sss'}
+                          'sss', 'emissive_mask'}
 
 # Slot types that should be converted as BC7_UNORM_SRGB (colour / emissive data)
 # SkinMap: vanilla's SkinMap01_skin_ALB is BC1 sRGB (format 72).
@@ -987,6 +995,7 @@ class MdfTexPBRInputs(bpy.types.PropertyGroup):
     cavity:       bpy.props.StringProperty(name="Cavity",               subtype='FILE_PATH')
     translucency: bpy.props.StringProperty(name="Translucency",         subtype='FILE_PATH')
     sss:          bpy.props.StringProperty(name="SSS",                 subtype='FILE_PATH')
+    emissive_mask: bpy.props.StringProperty(name="Emissive Mask",       subtype='FILE_PATH')
     alpha_ch:        bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
     roughness_ch:    bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
     metallic_ch:     bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
@@ -994,6 +1003,7 @@ class MdfTexPBRInputs(bpy.types.PropertyGroup):
     cavity_ch:       bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
     translucency_ch: bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
     sss_ch:          bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
+    emissive_mask_ch: bpy.props.EnumProperty(name="", items=_CH_ENUM_ITEMS, default='R')
     alpha_inv:        bpy.props.BoolProperty(name="Invert", default=False)
     roughness_inv:    bpy.props.BoolProperty(name="Invert", default=False)
     metallic_inv:     bpy.props.BoolProperty(name="Invert", default=False)
@@ -1001,6 +1011,7 @@ class MdfTexPBRInputs(bpy.types.PropertyGroup):
     cavity_inv:       bpy.props.BoolProperty(name="Invert", default=False)
     translucency_inv: bpy.props.BoolProperty(name="Invert", default=False)
     sss_inv:          bpy.props.BoolProperty(name="Invert", default=False)
+    emissive_mask_inv: bpy.props.BoolProperty(name="Invert", default=False)
     normal_flip_g: bpy.props.BoolProperty(name="GL>DX", default=False,
                                           description="Flip the normal map's G channel when composing (OpenGL to DirectX)")
 
