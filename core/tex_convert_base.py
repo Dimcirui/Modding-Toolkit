@@ -42,9 +42,11 @@ def get_src_items(self=None, context=None):
 # Common entries listed in kagenocookie/REE-Content-Editor's priority order
 # (TextureViewer.DxgiFormats), then the formats it doesn't offer at all. The two
 # pinned entries carry a use-case hint; the rest are bare format codes.
+#
+# R8G8B8A8 sits at the very end: a mod texture never wants it (texconv writes a
+# mip chain to 1x1 with 32-byte row padding below 8 px, which vanilla's few
+# RGBA8 textures do not have, and it can crash the game on AMD cards).
 _FORMAT_COMMON = [
-    ('R8G8B8A8_UNORM',      'R8G8B8A8_Linear', ''),
-    ('R8G8B8A8_UNORM_SRGB', 'R8G8B8A8_sRGB', ''),
     ('BC1_UNORM',           'BC1_Linear', ''),
     ('BC1_UNORM_SRGB',      'BC1_sRGB', ''),
     ('BC2_UNORM',           'BC2_Linear', ''),
@@ -64,7 +66,25 @@ _FORMAT_EXTRA = [
     ('R8G8_UNORM',          'R8G8_Linear', ''),
     ('B8G8R8A8_UNORM_SRGB', 'B8G8R8A8_sRGB', ''),
     ('B8G8R8A8_UNORM',      'B8G8R8A8_Linear', ''),
+    ('R8G8B8A8_UNORM',      'R8G8B8A8_Linear', ''),
+    ('R8G8B8A8_UNORM_SRGB', 'R8G8B8A8_sRGB', ''),
 ]
+
+#: The enum stores an item's number, not its identifier, and the number used to
+#: be its position in this order.  Pinning each format to that number keeps a
+#: saved selection meaning the same format after the list was reordered.
+_FORMAT_NUMBERS = {fmt: i for i, fmt in enumerate((
+    'BC7_UNORM_SRGB', 'BC7_UNORM',
+    'R8G8B8A8_UNORM', 'R8G8B8A8_UNORM_SRGB',
+    'BC1_UNORM', 'BC1_UNORM_SRGB', 'BC2_UNORM', 'BC2_UNORM_SRGB',
+    'BC3_UNORM', 'BC3_UNORM_SRGB', 'BC4_UNORM', 'BC5_SNORM', 'BC5_UNORM',
+    'BC4_SNORM', 'BC6H_UF16', 'BC6H_SF16', 'R8_UNORM', 'A8_UNORM', 'R8G8_UNORM',
+    'B8G8R8A8_UNORM_SRGB', 'B8G8R8A8_UNORM',
+))}
+
+_FORMAT_ITEMS_CACHE = {}
+
+
 def get_format_items(self=None, context=None):
     """Dynamic items= callback: the pinned entries have translatable use-case
     hints, the rest are bare format codes with no hint text.
@@ -79,7 +99,12 @@ def get_format_items(self=None, context=None):
         ('BC7_UNORM_SRGB', T("core.tex_convert_base.format_bc7_srgb"), ''),
         ('BC7_UNORM', T("core.tex_convert_base.format_bc7_linear"), ''),
     ]
-    return pinned + _FORMAT_COMMON + _FORMAT_EXTRA
+    items = [(ident, name, desc, 'NONE', _FORMAT_NUMBERS[ident])
+             for ident, name, desc in pinned + _FORMAT_COMMON + _FORMAT_EXTRA]
+    # Same list object while the labels are unchanged: Blender keeps pointers
+    # into the strings of a dynamic enum's items.
+    key = tuple(it[1] for it in items[:2])
+    return _FORMAT_ITEMS_CACHE.setdefault(key, items)
 
 # Non-colour name hints. RE Engine slot abbreviations (_nrr/_nro packed normals,
 # _aco/_ato masks, trailing _n) come from REE-Content-Editor's
@@ -156,13 +181,14 @@ _PRESET_SETTINGS = {
 }
 
 #: Every game whose normal-roughness slots use the hemi-octahedral G/A packing
-#: (see core.mdf_tex_processor_base.NORMAL_OCTAHEDRAL_SLOT_TYPES) -- shared by
-#: MHWS/MHRS/RE4/RE9's BASE_SLOT_CHANNEL_MAPS. MHWI's MRL3 slots never pack a
-#: normal this way, so it keeps the plain "Non-Color / Normal Map" preset and
-#: never offers NRRO. 'DDS' (no specific game) offers it too: the encoding is
-#: a property of which shader will read the texture, not of whether this tool
-#: also wraps the result in a .tex container.
-_OCTAHEDRAL_TARGET_GAMES = {'DDS', 'MHWS', 'MHRS', 'RE4', 'RE9'}
+#: (see core.mdf_tex_processor_base.NORMAL_OCTAHEDRAL_SLOT_TYPES).  Not MHRS:
+#: its normal slot is the plain NRMR_NRRTMap, and vanilla binds its
+#: NormalRoughnessTranslucentMap only to the null (540 of 540) and
+#: NormalRoughnessOcclusionMap once.  Not MHWI either (MRL3 never packs a
+#: normal this way).  'DDS' (no specific game) offers it: the encoding is a
+#: property of which shader reads the texture, not of whether this tool also
+#: wraps the result in a .tex container.
+_OCTAHEDRAL_TARGET_GAMES = {'DDS', 'MHWS', 'RE4', 'RE9'}
 
 
 def _preset_needs_octahedral_encode(preset):
@@ -276,26 +302,8 @@ def image_size(path):
     return _size_cache[abspath]
 
 
-def is_power_of_two(v):
-    return v > 0 and (v & (v - 1)) == 0
-
-
-def snap_to_power_of_two(v, tolerance=0.15):
-    """Nearest power of two when it is within *tolerance*, otherwise the next
-    one up.
-
-    Snapping down is only worth a little lost detail when the source was
-    already almost the right size; anything further away is rounded up so the
-    conversion never throws pixels away to hit an arbitrary target.
-    """
-    if v <= 1:
-        return 1
-    lo = 1 << (int(v).bit_length() - 1)
-    hi = lo if lo == v else lo << 1
-    for candidate in (lo, hi):
-        if abs(v - candidate) / float(v) <= tolerance:
-            return candidate
-    return hi
+# One definition for every converter: powers of two, never under 8 px.
+from .tex_size import is_power_of_two, is_legal_size, legal_size, snap_to_power_of_two  # noqa: E402,F401
 
 
 def _source_size(s):
@@ -956,7 +964,7 @@ def draw_tex_convert(layout, s):
     size = output_size(s)
     if size:
         w, h = size
-        ok = is_power_of_two(w) and is_power_of_two(h)
+        ok = is_legal_size(w, h)
         row = layout.row()
         row.alert = not ok
         row.label(text=T("core.tex_convert_base.output_size_label").format(w=w, h=h),
@@ -1245,11 +1253,12 @@ class MT_PT_TexConvert(bpy.types.Panel):
 # ── Drag & drop: batch convert dropped images to DDS ─────────────────────────
 # Blender shows a chooser when several FileHandlers claim the same extension,
 # so this appears alongside the other addons' entries rather than replacing
-# them.  Unlike RE Mesh Editor's dialog this targets plain DDS only, and an
-# unrecognised filename falls back to BC7_UNORM_SRGB rather than linear:
-# a colour map wrongly tagged linear washes out visibly, while a mask wrongly
-# tagged sRGB is the quieter mistake to make.
-_DROP_FALLBACK_FORMAT = 'BC7_UNORM_SRGB'
+# them.  Unlike RE Mesh Editor's dialog this targets plain DDS only.  An
+# unrecognised filename falls back to linear BC7, as RE Mesh Editor and REE
+# Content Editor do: only colour data is sRGB, and a data texture (normal,
+# roughness, mask) gamma-encoded by mistake has every value wrong, which is
+# harder to spot than a washed-out colour map.
+_DROP_FALLBACK_FORMAT = 'BC7_UNORM'
 
 _DROP_EXTENSIONS = ".png;.tga;.jpg;.jpeg;.bmp;.tif;.tiff;.dds"
 
@@ -1328,15 +1337,22 @@ class MT_OT_TexDropToDDS(bpy.types.Operator):
             temp_dir = tempfile.mkdtemp(prefix="tex_drop_")
             try:
                 dds_path = None
+                # No size control in this batch, so an illegal size is snapped
+                # (powers of two, >= 8 px) rather than written as it is.
+                dims = texconv_native._read_image_size(src)
+                size = legal_size(*dims) if dims else None
+                if size == (tuple(dims) if dims else None):
+                    size = None
                 if (self.generate_mipmaps and self.mipmap_strategy == 'QUALITY'
-                        and entry.format in _QUALITY_MIP_FORMATS):
+                        and entry.format in _QUALITY_MIP_FORMATS and size is None):
                     try:
                         dds_path = texconv_native.convert_to_dds_area_mips(src, entry.format, temp_dir)
                     except ValueError:
-                        dds_path = None  # not power-of-two -- fall back to Fast below
+                        dds_path = None  # fall back to Fast below
                 if dds_path is None:
                     dds_path = texconv_native.convert_to_dds(
-                        src, entry.format, temp_dir, generate_mips=self.generate_mipmaps)
+                        src, entry.format, temp_dir, generate_mips=self.generate_mipmaps,
+                        size=size)
                 shutil.copy2(dds_path, out_path)
                 done += 1
             except Exception as err:

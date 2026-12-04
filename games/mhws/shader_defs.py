@@ -64,6 +64,7 @@ in BASE_NULL_TEX_BY_TYPE) and are carried the same way, content unknown.
 import math
 
 from ...core.shader_pack import (
+    octahedral_normal_nodes,
     ShaderPackSpec, SlotSocket, PBRSocket, ALPHA_SUFFIX,
 )
 
@@ -183,9 +184,6 @@ PBR = (
 )
 
 
-_COS45 = math.cos(math.radians(45.0))
-_SIN45 = math.sin(math.radians(45.0))
-
 
 def _plain_real(b, socket, row):
     """Plain tangent-space normal-map colour (0..1) -> real (x, y) in -1..1,
@@ -200,41 +198,12 @@ def _plain_real(b, socket, row):
 
 
 def _octahedral_real(b, green, alpha, row):
-    """RE Engine's 3-in-1 normal slot (NormalRoughnessOcclusionMap /
-    NormalRoughnessCavityMap): decode a packed (green, alpha) pair (0..1)
-    into real tangent-space (x, y) in -1..1.
-
-    Node-for-node translation of core/re_normal_pack.decode_normal_ga (see
-    that module for why the transform looks like this, and for the
-    export-side encode this is the preview counterpart of). Deliberately
-    returns *real* coordinates, not a half-scale "deviation" shortcut the way
-    MHWI's plain decode can -- the octahedral transform is not linear, so
-    there is no equivalent shortcut here; the caller must convert the loose
-    PBR panel's own input to real coordinates the same way before summing.
-    """
-    nx = b.math('MULTIPLY_ADD', green, 2.0, col=2, row=row)
-    nx.inputs[2].default_value = -1.0
-    ny = b.math('MULTIPLY_ADD', alpha, -2.0, col=2, row=row + 1)
-    ny.inputs[2].default_value = 1.0
-
-    nx_sign = b.math('SIGN', nx.outputs['Value'], col=3, row=row)
-    nx_sq   = b.math('MULTIPLY', nx.outputs['Value'], nx.outputs['Value'], col=3, row=row + 2)
-    nx2     = b.math('MULTIPLY', nx_sign.outputs['Value'], nx_sq.outputs['Value'], col=4, row=row)
-
-    ny_sign = b.math('SIGN', ny.outputs['Value'], col=3, row=row + 1)
-    ny_sq   = b.math('MULTIPLY', ny.outputs['Value'], ny.outputs['Value'], col=3, row=row + 3)
-    ny2     = b.math('MULTIPLY', ny_sign.outputs['Value'], ny_sq.outputs['Value'], col=4, row=row + 1)
-
-    # Rotate +45 degrees: x = nx2*cos45 - ny2*sin45, y = nx2*sin45 + ny2*cos45
-    term_x = b.math('MULTIPLY', nx2.outputs['Value'], _COS45, col=5, row=row)
-    x = b.math('MULTIPLY_ADD', ny2.outputs['Value'], -_SIN45, col=6, row=row)
-    b.link(term_x.outputs['Value'], x.inputs[2])
-
-    term_y = b.math('MULTIPLY', ny2.outputs['Value'], _COS45, col=5, row=row + 1)
-    y = b.math('MULTIPLY_ADD', nx2.outputs['Value'], _SIN45, col=6, row=row + 1)
-    b.link(term_y.outputs['Value'], y.inputs[2])
-
-    return x.outputs['Value'], y.outputs['Value']
+    """RE Engine's 3-in-1 normal slot: a packed (green, alpha) pair (0..1)
+    -> the unit normal's real tangent-space (x, y) in -1..1.  Real
+    coordinates, not a half-scale deviation, because the decode is not
+    linear; the caller converts the loose PBR panel's input the same way
+    before summing.  See core/shader_pack.octahedral_normal_nodes."""
+    return octahedral_normal_nodes(b, green, alpha, row)
 
 
 def _wire_normal(b, nrro_sep, row=7):

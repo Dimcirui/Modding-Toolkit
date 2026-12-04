@@ -132,6 +132,12 @@ def write_slot_tex(src_img, disk_path, temp_dir, *,
 
     if src_lower.endswith('.dds'):
         dds_to_tex([src_img], disk_path)
+        # Wrapped as it is, so whatever the author's tool made -- a side under
+        # 8 px, R8G8B8A8, a chain down to 1x1 -- is rebuilt here.
+        from . import tex_repair
+        version = tex_repair.header_version(disk_path)
+        if version is not None:
+            tex_repair.legalize(disk_path, version)
         return src_img
 
     # texconv names its output after the input, in out_dir.  Callers that pull

@@ -84,7 +84,9 @@ PBR_CHANNEL_SELECTABLE = {'alpha', 'roughness', 'metallic', 'ao', 'cavity', 'tra
                           'sss'}
 
 # Slot types that should be converted as BC7_UNORM_SRGB (colour / emissive data)
-SRGB_SLOT_TYPES = {'BaseDielectricMap', 'BaseAlphaMap', 'EmissiveMap', 'Emissive_ColorMap', 'BaseShiftMap'}
+# SkinMap: vanilla's SkinMap01_skin_ALB is BC1 sRGB (format 72).
+SRGB_SLOT_TYPES = {'BaseDielectricMap', 'BaseAlphaMap', 'EmissiveMap', 'Emissive_ColorMap', 'BaseShiftMap',
+                   'SkinMap'}
 
 # Slot types whose G/A pair needs the hemi-octahedral encode (core/re_normal_pack.py)
 # rather than a plain channel copy -- the ones that pack a third quantity (AO,
@@ -116,14 +118,14 @@ def mip_strategy_prop():
 
 
 def octahedral_normals_prop():
-    """The "my normals are hemi-octahedral encoded" opt-in, shared verbatim by
-    every processor, every generator and the MDF port.
+    """Encode plain normal maps into the hemi-octahedral G/A layout of the
+    NRRO / NRRC / NRRT slots -- shared by every processor and generator.
 
-    **Default off, and that is the point** (user's decision, 2026-08-15): the
-    encoding is real and the engine does use it, but hardly anyone authoring for
-    these games applies it -- they feed an ordinary normal map into the slot and
-    never notice. Encoding by default would silently mangle that common case,
-    so this is opt-in for the people who know they need it.
+    **On by default.**  The game always decodes those slots as octahedral
+    (core/re_normal_pack.py), so an ordinary normal map stored there plain
+    renders flattened and skewed.  It used to be off (2026-08-15), when the
+    encoder itself was wrong; turn it off only for an input that is already
+    encoded.
 
     The description carries both languages: a BoolProperty's tooltip is baked at
     registration, before the UI language is known, so it cannot go through T().
@@ -131,14 +133,12 @@ def octahedral_normals_prop():
     return bpy.props.BoolProperty(
         name="Hemi-Octahedral Normals",
         description=(
-            "Do not enable this if you do not know what it is.\n"
-            "From Wilds onward, the non-standard normal slots (NRRO, NRRC, NRRT) hold "
-            "hemi-octahedral encoded normals, which preserve normal detail better.\n"
-            "如果你不知道这是什么，不要勾选。\n"
-            "从荒野起，NRRO、NRRC、NRRT 等非常规法线槽都使用半八面体编码的法线，"
-            "这会让法线的细节表现更好。"
+            "Encode the normal map into the hemi-octahedral layout the game decodes "
+            "in NRRO, NRRC and NRRT slots. Turn off only if your normal map is already encoded.\n"
+            "把法线贴图编码为游戏在 NRRO、NRRC、NRRT 槽中解码的半八面体布局。"
+            "只有输入的法线已经编码过时才关闭。"
         ),
-        default=False,
+        default=True,
     )
 
 _CH           = {'R': 0, 'G': 1, 'B': 2, 'A': 3}
@@ -564,19 +564,27 @@ def _ImageListToDDS(imageConvertList, outDir, generateMipMaps, mipQuality='FAST'
     """mipQuality: 'FAST' (texconv's own recursive CUBIC pass) or 'QUALITY'
     (core.texconv_native.convert_to_dds_area_mips -- box-averages every level
     straight from the source instead of recursively re-filtering, see that
-    function's docstring). QUALITY needs power-of-two dimensions; falls back
-    to FAST automatically otherwise (that requirement is already the norm for
-    these game textures, so this is the rare case, not the common one)."""
+    function's docstring). QUALITY needs a source already at a legal size;
+    one that has to be resized takes FAST."""
     from . import texconv_native
+    from .tex_size import legal_size
     for in_path, dds_format in imageConvertList:
         try:
-            if generateMipMaps and mipQuality == 'QUALITY':
+            # Every slot texture goes through here, composed or baked or
+            # copied: one place to make its sides powers of two and >= 8 px.
+            dims = texconv_native._read_image_size(in_path)
+            size = None
+            if dims and legal_size(*dims) != tuple(dims):
+                size = legal_size(*dims)
+                print(f"[tex size] {os.path.basename(in_path)} {dims[0]}x{dims[1]} -> {size[0]}x{size[1]}")
+            if generateMipMaps and mipQuality == 'QUALITY' and size is None:
                 try:
                     texconv_native.convert_to_dds_area_mips(in_path, dds_format, outDir)
                     continue
                 except ValueError as err:
                     print(f"[mip quality] falling back to Fast for {in_path}: {err}")
-            texconv_native.convert_to_dds(in_path, dds_format, outDir, generate_mips=generateMipMaps)
+            texconv_native.convert_to_dds(in_path, dds_format, outDir, generate_mips=generateMipMaps,
+                                          size=size)
         except Exception as err:
             print(f"Failed to convert {in_path} - {err}")
 
@@ -1458,7 +1466,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                         # without composing or encoding again.
                         key = processor_cache_key(slot, mode, feature_def, pbr_paths,
                                                   pbr_channels, pbr_inv, normal_flip_g,
-                                                  getattr(settings, 'octahedral_normals', False),
+                                                  getattr(settings, 'octahedral_normals', True),
                                                   cls._channel_maps)
                         # Per-slot format override (FORMAT_AUTO unless the user picked
                         # one).  Resolved once here so the cache key and the write
@@ -1488,7 +1496,7 @@ class MdfTexProcessBase(bpy.types.Operator):
                                     temp_dir, tex_name, pbr_inv,
                                     channel_maps=cls._channel_maps,
                                     normal_flip_g=normal_flip_g,
-                                    octahedral=getattr(settings, 'octahedral_normals', False))
+                                    octahedral=getattr(settings, 'octahedral_normals', True))
                             if src_img is None:
                                 null_rel = nulls.null_for(slot.texture_type, mmtr, binding.path)
                                 if null_rel:

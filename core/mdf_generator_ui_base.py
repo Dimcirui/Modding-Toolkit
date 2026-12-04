@@ -230,7 +230,7 @@ class MdfGenDialogBase(bpy.types.Operator):
         on = []
         if settings.flip_normal_g:
             on.append("GL→DX")
-        if getattr(settings, "octahedral_normals", False):
+        if not getattr(settings, "octahedral_normals", True):
             on.append(T("core.mdf_generator_ui_base.opt_octahedral"))
         if settings.global_disable_mipmaps:
             on.append(T("core.mdf_generator_ui_base.opt_no_mip"))

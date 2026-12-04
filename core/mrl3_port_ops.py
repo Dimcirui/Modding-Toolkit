@@ -834,11 +834,9 @@ def relay(context, mhws_col, *, dest_base_path="", params_mode='BASIC',
     scratch directory, not the user's real MHWilds mod root, which this relay
     has no reason to touch or even require to be set.
 
-    ``octahedral_normals=True`` is not offered to the user for this hop: it is
-    not a choice, it is a fact about what ``run_port`` just wrote.
-    ``port_textures`` always composes MHWilds' octahedral normal slots (NRRO
-    and kin) with ``octahedral=True``, so decoding them back out here has to
-    agree.
+    The MDF port always decodes MHWilds' octahedral normal slots (NRRO and
+    kin), which agrees with ``port_textures`` composing them with
+    ``octahedral=True``.
 
     *paths_only* skips the byte read/write -- there is nothing at
     *src_scratch_root* to read -- and instead fills the final material's
@@ -857,7 +855,6 @@ def relay(context, mhws_col, *, dest_base_path="", params_mode='BASIC',
             'EXEC_DEFAULT', source_game=DST_GAME, target_game=_RELAY_TARGET,
             source_collection=mhws_col.name, convert_textures=not paths_only,
             source_natives_root_override=src_scratch_root or "",
-            octahedral_normals=True,
             dest_base_path=(dest_base_path or "").strip(),
             migrate_params=params_mode,
             # Only what this port actually wrote.  The rest of the intermediate is

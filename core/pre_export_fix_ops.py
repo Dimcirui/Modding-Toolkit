@@ -283,7 +283,8 @@ class MODDER_OT_PecUpdateOutdated(bpy.types.Operator):
 class MODDER_OT_PecFixTextures(bpy.types.Operator):
     """「修复贴图」 (docs/pre_export_check_plan.md §5.1): the texture files that
     are there but built wrong -- another game's version, a side that is not a
-    power of two, a DDS or image under a .tex name.  In place, no backups."""
+    power of two or is under 8 px, R8G8B8A8, mips past 8 px, a DDS or image
+    under a .tex name.  In place, no backups."""
     bl_idname = "modder.pec_fix_textures"
     bl_label = "Fix Textures"
     bl_options = {'REGISTER'}
@@ -309,8 +310,13 @@ class MODDER_OT_PecFixTextures(bpy.types.Operator):
             jobs.append((path, lambda p=path: tex_repair.rewrite_version(r['other'][p][1], version, r['disk'][p])))
         for path in r['header']:
             jobs.append((path, lambda p=path: tex_repair.rewrite_version(r['disk'][p], version, r['disk'][p])))
-        for path in r['not_pow2']:
-            jobs.append((path, lambda p=path: tex_repair.resize_pow2(r['disk'][p], version)))
+        # One job per file, whatever mix of size / RGBA8 / mip problems it has.
+        bad = {}
+        for key in ('not_pow2', 'too_small', 'rgba8', 'mips'):
+            for path, users in r[key].items():
+                bad.setdefault(path, users)
+        for path in bad:
+            jobs.append((path, lambda p=path: tex_repair.legalize(r['disk'][p], version)))
         for path, users in r['unreadable'].items():
             kind = r['kind'].get(path)
             if kind in tex_repair.CONVERTIBLE:

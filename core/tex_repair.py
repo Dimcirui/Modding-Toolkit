@@ -10,10 +10,11 @@ extra files are only more to clean up):
     Only the container changes: every mip is read and re-wrapped, pixels
     untouched (``mdf_port_tex.rewrite_tex_container``).  The wrongly versioned
     file itself is left alone -- it is the user's, not ours.
-``resize_pow2``
-    A side that is not a power of two: decoded, resized with the texture
-    converter's own rule (``tex_convert_base.snap_to_power_of_two``: nearest
-    within 15%, otherwise up), re-encoded in the file's original DXGI format.
+``legalize``
+    A side that is not a power of two or is under 8 px, R8G8B8A8, or mips past
+    the 8 px level: resized with ``tex_size.legal_size`` (nearest power of two
+    within 15%, otherwise up, never under 8), re-encoded in the file's own
+    format (BC7 for R8G8B8A8); extra mips alone are cut losslessly.
 ``convert_foreign``
     A file under a ``.tex`` name that is really a DDS (re-wrapped, lossless)
     or an image (PNG/JPG/BMP/TIFF/TGA, converted as the slot it is bound to wants
@@ -96,42 +97,77 @@ def rewrite_version(src, version, out):
     return out
 
 
-def _snap(size):
-    from .tex_convert_base import snap_to_power_of_two
-    return tuple(snap_to_power_of_two(v) for v in size)
-
-
 def _dxgi_name(path):
     with open(path, "rb") as fh:
         fields = tex_file._HEADER_STRUCT.unpack(fh.read(tex_file._HEADER_STRUCT.size))
     return DXGI_FORMAT_NAMES.get(fields[7])
 
 
-def resize_pow2(path, version):
-    """Re-encode *path* at power-of-two sides, same DXGI format.  Returns the
-    new ``(width, height)``."""
+#: R8G8B8A8 -> the block format a rebuild writes instead, keeping the colour
+#: space the author picked.
+_RGBA8_REPLACEMENT = {28: 'BC7_UNORM', 29: 'BC7_UNORM_SRGB'}
+
+
+def problems(path):
+    """The pre-export file verdicts of one .tex (``pre_export_check.classify_tex_info``)."""
+    from .pre_export_check import classify_tex_info
+    return classify_tex_info(tex_file.read_tex_info(path))
+
+
+def legalize(path, version):
+    """Rebuild *path* in place so the game takes it: sides snapped to powers
+    of two and at least 8 px (``tex_size.legal_size``), R8G8B8A8 replaced by
+    BC7 in the same colour space, mips cut at the level whose shorter side is
+    8 px.  Returns the verdicts it fixed.
+
+    A file whose only problem is extra mips is cut losslessly; anything else
+    is decoded and re-encoded once.
+    """
+    from . import pre_export_check as pc
+    from .tex_size import legal_size, vanilla_mip_count
+    info = tex_file.read_tex_info(path)
+    found = pc.classify_tex_info(info)
+    if not found or pc.TEXF_UNREADABLE in found:
+        return found
+    w, h, _mips, dxgi = info
+    tmp_out = path + ".mtk_tmp"
+    if found == [pc.TEXF_MIPS]:
+        dds = tex_file.read_tex_to_dds(path, all_mips=True)
+        dds.mips = dds.mips[:vanilla_mip_count(w, h)]
+        dds.mip_count = len(dds.mips)
+        with open(tmp_out, "wb") as fh:
+            fh.write(tex_file.build_tex_from_dds(dds, version))
+        os.replace(tmp_out, path)
+        return found
+
     from .mdf_port_tex import decode_tex_to_png
     from . import texconv_native
-    size = tex_file.read_tex_size(path)
-    fmt = _dxgi_name(path)
-    if size is None or not fmt:
+    fmt = _RGBA8_REPLACEMENT.get(dxgi) or _dxgi_name(path)
+    if not fmt:
         raise ValueError(f"cannot read {path}")
-    target = _snap(size)
     tmp = tempfile.mkdtemp(prefix="mtk_texfix_")
     try:
         png = decode_tex_to_png(path, tmp)
-        dds = texconv_native.convert_to_dds(png, fmt, tmp, generate_mips=True, size=target)
-        tex_file.write_tex_from_dds(dds, version, path + ".mtk_tmp")
-        os.replace(path + ".mtk_tmp", path)
+        target = legal_size(w, h)
+        dds = texconv_native.convert_to_dds(png, fmt, tmp, generate_mips=True,
+                                            size=None if target == (w, h) else target)
+        tex_file.write_tex_from_dds(dds, version, tmp_out)
+        os.replace(tmp_out, path)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    return target
+    return found
+
+
+def resize_pow2(path, version):
+    """Older name of ``legalize``; returns the new ``(width, height)``."""
+    legalize(path, version)
+    return tex_file.read_tex_size(path)
 
 
 def convert_foreign(path, kind, slot_type, version):
     """Turn a DDS or an image sitting under a .tex name into a real .tex for
-    *slot_type*.  Also snaps its sides to powers of two, since a renamed source
-    image rarely has them."""
+    *slot_type*, then ``legalize`` it: a renamed source rarely has legal sides,
+    and a DDS may be R8G8B8A8 or carry a full mip chain."""
     from .mdf_tex_processor_base import _import_tex_utils, SRGB_SLOT_TYPES
     from .slot_resolver import write_slot_tex, resolve_dds_format
     if kind not in CONVERTIBLE:
@@ -154,7 +190,7 @@ def convert_foreign(path, kind, slot_type, version):
         os.replace(out, path)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    size = tex_file.read_tex_size(path)
-    if size and _snap(size) != tuple(size):
-        resize_pow2(path, version)
+    # A DDS is wrapped as it is, so its size, format and mips are whatever the
+    # author's tool made; an image's size is too.
+    legalize(path, version)
     return path

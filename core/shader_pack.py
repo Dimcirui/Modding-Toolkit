@@ -279,6 +279,38 @@ class ShaderPackBuilder:
             socket.default_value = value
 
 
+def octahedral_normal_nodes(b, green, alpha, row):
+    """Node version of core/re_normal_pack.decode_normal_xyz for the preview:
+    a 3-in-1 normal slot's packed (green, alpha) pair (0..1) -> the unit
+    normal's real tangent-space (x, y), in Blender's OpenGL convention (the
+    slot's own Y sign, so no flip).  Returns two Value sockets."""
+    def signed_sq(src, r):
+        lin = b.math('MULTIPLY_ADD', src, 2.0, col=2, row=r)
+        lin.inputs[2].default_value = -1.0
+        sign = b.math('SIGN', lin.outputs['Value'], col=3, row=r)
+        sq = b.math('MULTIPLY', lin.outputs['Value'], lin.outputs['Value'], col=3, row=r + 2)
+        return b.math('MULTIPLY', sign.outputs['Value'], sq.outputs['Value'], col=4, row=r)
+
+    p = signed_sq(green, row)
+    q = signed_sq(alpha, row + 1)
+    x = b.math('ADD', p.outputs['Value'], q.outputs['Value'], col=5, row=row)
+    y = b.math('SUBTRACT', p.outputs['Value'], q.outputs['Value'], col=5, row=row + 1)
+    # Z = 1 - |X| - |Y| with X = (p+q)/2, Y = (p-q)/2; normalising the vector
+    # makes the common 1/2 irrelevant, so work in (p+q, p-q, 2 - |p+q| - |p-q|).
+    ax = b.math('ABSOLUTE', x.outputs['Value'], col=6, row=row)
+    ay = b.math('ABSOLUTE', y.outputs['Value'], col=6, row=row + 1)
+    axy = b.math('ADD', ax.outputs['Value'], ay.outputs['Value'], col=7, row=row)
+    z = b.math('SUBTRACT', 2.0, axy.outputs['Value'], clamp=False, col=8, row=row)
+    vec = b.node('ShaderNodeCombineXYZ', col=9, row=row)
+    b.link(x.outputs['Value'], vec.inputs[0])
+    b.link(y.outputs['Value'], vec.inputs[1])
+    b.link(z.outputs['Value'], vec.inputs[2])
+    unit = b.vector_math('NORMALIZE', vec.outputs[0], col=10, row=row)
+    sep = b.node('ShaderNodeSeparateXYZ', col=11, row=row)
+    b.link(unit.outputs['Vector'], sep.inputs[0])
+    return sep.outputs[0], sep.outputs[1]
+
+
 # ── Group construction ────────────────────────────────────────────────────────
 
 def _configure_numeric(sock, lo=None, hi=None, subtype=None):
