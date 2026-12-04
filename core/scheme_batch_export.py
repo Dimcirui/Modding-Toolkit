@@ -1,5 +1,5 @@
 """Scheme-driven batch export, shared by the games whose mods are a fixed set of part
-files: RE9 and Onimusha (ONI).
+files: RE9 and Onimusha (ONI), and built to take DMC5 (NLboom0258's fork) as a spec.
 
 A *scheme* (``assets/export_schemes/<game>/<character>.json``) lists a character's
 parts -- grouped by what they are (arm, hair, cloak...) -- and for each part the
@@ -25,6 +25,7 @@ import bpy
 from bpy.props import BoolProperty, CollectionProperty, IntProperty, StringProperty
 
 from .i18n import T
+from . import ui_text_wrap
 from .re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from .bone_utils import align_armatures_by_name
 from . import console_export
@@ -40,6 +41,11 @@ from . import optional_editors
 #: collection; ``.jcns`` likewise needs REE JCNS Editor.  Neither is in the scheme
 #: files: which parts ship one is core/optional_editors.entry_slots' table.
 SLOTS = ("mesh", "mdf2", "sfur", "chain2", "clsp")
+
+#: Every slot type an entry can name, ``SLOTS`` plus ``chain`` -- the older .chain
+#: (DMC5's, RE4's), exported by ``re_chain`` rather than ``re_chain2``.  A game's
+#: own subset is ``SchemeExportSpec.slots``.
+ALL_SLOTS = SLOTS + ("chain",)
 
 MESH_SETTINGS = {
     "exportAllLODs": True,
@@ -88,6 +94,29 @@ def do_export_fbxskel(filepath, armature_name):
     checked(filepath, lambda: bpy.ops.re_fbxskel.exportfile(filepath=filepath, targetArmature=armature_name))
 
 
+def do_export_fbxskel_rest(filepath, armature_name):
+    """do_export_fbxskel with every pose bone at rest for the call.
+
+    RE Mesh Editor's ``re_fbxskel.exportfile`` calls exportFBXSkelFile without
+    ``usePose``, whose default True multiplies each bone's ``matrix_basis`` in
+    (modules/fbxskel/blender_re_fbxskel.py) -- the file gets the current pose,
+    not the rest pose.  DMC5's per-part fbxskel must be the mod model's rest
+    shape (the fork's _do_export_fbxskel), so the pose is cleared and put back."""
+    from mathutils import Matrix
+    arm = bpy.data.objects.get(armature_name)
+    if arm is None or arm.type != 'ARMATURE':
+        raise RuntimeError(f"armature '{armature_name}' not found")
+    saved = {pb.name: pb.matrix_basis.copy() for pb in arm.pose.bones}
+    try:
+        for pb in arm.pose.bones:
+            pb.matrix_basis = Matrix.Identity(4)
+        do_export_fbxskel(filepath, armature_name)
+    finally:
+        for pb in arm.pose.bones:
+            if pb.name in saved:
+                pb.matrix_basis = saved[pb.name]
+
+
 def do_export_chain2(filepath, collection_name):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     checked(filepath, lambda: bpy.ops.re_chain2.exportfile(filepath=filepath, targetCollection=collection_name))
@@ -98,8 +127,41 @@ def do_export_clsp(filepath, collection_name):
     checked(filepath, lambda: bpy.ops.re_clsp.exportfile(filepath=filepath, targetCollection=collection_name))
 
 
-#: Physics slots an exporter writes itself, by type (RE4 adds "chain").
-PHYSICS_EXPORTERS = {"chain2": do_export_chain2, "clsp": do_export_clsp}
+def do_export_chain(filepath, collection_name):
+    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    checked(filepath, lambda: bpy.ops.re_chain.exportfile(filepath=filepath, targetCollection=collection_name))
+
+
+#: Physics slots an exporter writes itself, by type.
+PHYSICS_EXPORTERS = {"chain2": do_export_chain2, "clsp": do_export_clsp, "chain": do_export_chain}
+
+#: Exporter per collection-bound slot.
+SLOT_EXPORTERS = {"mesh": do_export_mesh, "mdf2": do_export_mdf2, "sfur": do_export_sfur,
+                  **PHYSICS_EXPORTERS}
+
+#: The ``SchemeExportSpec.blank_layout`` values.  ``"type"``: one blank per file
+#: type, ``blank_files/<dir>/blank.<type>`` (or an entry's own ``blank_mesh``).
+#: ``"mirror"``: one blank per game file, at the file's own natives path below
+#: ``blank_files/<dir>/`` with the platform folder left out -- DMC5's layout,
+#: where each part's blank keeps that part's joints.
+BLANK_LAYOUTS = ("type", "mirror")
+
+
+def entry_default_enabled(group, entry):
+    """Whether an entry's slots start ticked: the entry's ``enabled``, else its
+    group's ``default_enabled``, else True.  DMC5's weapon groups ship False, so
+    an untouched weapon is neither exported nor blanked and the game keeps the
+    vanilla one."""
+    return entry.get("enabled", group.get("default_enabled", True))
+
+
+def mirrored_blank_rel(natives_relpath, platform_segment):
+    """*natives_relpath* (below ``natives/``, ``/``-separated) with a leading
+    platform folder (``x64``, ``STM``) dropped: where "mirror" keeps its blank."""
+    segs = [s for s in natives_relpath.replace("\\", "/").split("/") if s]
+    if segs and platform_segment and segs[0].lower() == platform_segment.lower():
+        segs = segs[1:]
+    return "/".join(segs)
 
 
 def unlocked_slots(game, entry, exts):
@@ -153,13 +215,58 @@ class SchemeExportSpec:
     *unlock_setting* / *unlock_exts*  the "Ignore Slot Limits" toggle and the file
                        extensions (with version) of the slots it can add -- see
                        unlocked_slots().
+
+    Added for DMC5; each default is what RE9 and ONI did before it existed:
+
+    *slots*            the slot types this game's schemes bind, a subset of
+                       ``ALL_SLOTS`` (DMC5: mesh, mdf2, chain).  Copy / paste /
+                       clear-all walk these.
+    *blank_layout*     ``"type"`` or ``"mirror"``, see ``BLANK_LAYOUTS``.
+    *platform_segment* the natives platform folder a "mirror" blank path drops.
+    *no_blank_types*   types skipped instead of blanked.  Under "mirror" the
+                       file's presence decides, so DMC5 passes ``()``.
+    *entry_toggles*    draw a checkbox per slot in the normal-mode entry list.
+                       Without them an entry a scheme ships switched off
+                       (``enabled`` / ``default_enabled`` False) cannot be turned on.
+    *wrap_notes*       wrap an entry's ``note`` to the detail column (otherwise it
+                       is appended to the id and clipped at the box edge).
+    *has_simplified*   offer "Use Simplified Export" at all.
+    *fbxskel_rest_pose* write fbxskel from the rest pose: see do_export_fbxskel_rest.
+    *triangulate_setting* / *triangulate_game*  a mhw_suite_settings toggle and the
+                       core/export_prep game key: when the toggle is on, the head
+                       meshes among the bound mesh collections are triangulated for
+                       the export.
     """
 
     def __init__(self, code, op_prefix, key_prefix, title, scheme_dir, blank_dir,
                  natives_root_key, scheme_setting, blank_setting, fbxskel_base,
                  native_skeleton_dir=None, mdf_active_game=None,
                  check_game=None, autofix_game=None, sks_parts=(),
-                 unlock_setting=None, unlock_exts=None):
+                 unlock_setting=None, unlock_exts=None,
+                 slots=SLOTS, blank_layout="type", platform_segment=None,
+                 no_blank_types=None, entry_toggles=False, wrap_notes=False,
+                 has_simplified=True, fbxskel_rest_pose=False,
+                 triangulate_setting=None, triangulate_game=None):
+        unknown = set(slots) - set(ALL_SLOTS)
+        if unknown:
+            raise ValueError(f"{code}: unknown slot types {sorted(unknown)}")
+        if blank_layout not in BLANK_LAYOUTS:
+            raise ValueError(f"{code}: blank_layout {blank_layout!r} not in {BLANK_LAYOUTS}")
+        if blank_layout == "mirror" and not platform_segment:
+            raise ValueError(f"{code}: a mirrored blank layout needs platform_segment")
+        if bool(triangulate_setting) != bool(triangulate_game):
+            raise ValueError(f"{code}: triangulate_setting and triangulate_game go together")
+        self.slots = tuple(slots)
+        self.blank_layout = blank_layout
+        self.platform_segment = platform_segment
+        self.no_blank_types = frozenset(NO_BLANK_FILE_TYPES if no_blank_types is None
+                                        else no_blank_types)
+        self.entry_toggles = entry_toggles
+        self.wrap_notes = wrap_notes
+        self.has_simplified = has_simplified
+        self.fbxskel_rest_pose = fbxskel_rest_pose
+        self.triangulate_setting = triangulate_setting
+        self.triangulate_game = triangulate_game
         self.code = code
         self.op_prefix = op_prefix
         self.key_prefix = key_prefix
@@ -236,6 +343,15 @@ class SchemeExporter:
             versioned = []
         return os.path.join(d, versioned[0]) if versioned else plain
 
+    def mirrored_blank_path(self, natives_relpath):
+        """The "mirror" layout's blank for the game file at *natives_relpath*
+        (below ``natives/``): ``blank_files/<dir>/<that path minus the platform
+        folder>``.  No fallback to a generic blank -- a part without its own
+        blank is skipped, as DMC5's exporter does."""
+        rel = mirrored_blank_rel(natives_relpath, self.spec.platform_segment)
+        return os.path.join(_addon_dir(), "assets", "blank_files", self.spec.blank_dir,
+                            rel.replace("/", os.sep))
+
     # ── schemes ─────────────────────────────────────────────────────────────
 
     def _schemes_items(self):
@@ -271,8 +387,11 @@ class SchemeExporter:
     def _en_key(self, character_id, entry_id, suffix):
         return self._clean(f"{self.spec.key_prefix}en_{character_id}_{entry_id}_{suffix}")
 
-    def get_enabled(self, scene, character_id, entry_id, suffix):
-        return scene.get(self._en_key(character_id, entry_id, suffix), True)
+    def get_enabled(self, scene, character_id, entry_id, suffix, default=True):
+        """*default* is what an untouched slot reads as: entry_default_enabled()
+        for an entry's slots.  The toggle writes the key, so it must be called
+        with the same default the checkbox was drawn with."""
+        return scene.get(self._en_key(character_id, entry_id, suffix), default)
 
     def set_enabled(self, scene, character_id, entry_id, suffix, value):
         scene[self._en_key(character_id, entry_id, suffix)] = value
@@ -300,7 +419,7 @@ class SchemeExporter:
         return f"{self.spec.key_prefix}_use_simplified"
 
     def use_simplified(self, scene):
-        return scene.get(self.simplified_key, False)
+        return self.spec.has_simplified and scene.get(self.simplified_key, False)
 
     def unlocked(self, scene):
         settings = getattr(scene, "mhw_suite_settings", None)
@@ -332,10 +451,11 @@ class SchemeExporter:
             return "", ""  # "skip", or any future unknown value
 
         entry_id = entry["id"]
+        default = entry_default_enabled(group, entry)
         mesh_col = (self.get_binding(scene, character_id, entry_id, "mesh")
-                    if self.get_enabled(scene, character_id, entry_id, "mesh") else "")
+                    if self.get_enabled(scene, character_id, entry_id, "mesh", default) else "")
         mdf2_col = (self.get_binding(scene, character_id, entry_id, "mdf2")
-                    if self.get_enabled(scene, character_id, entry_id, "mdf2") else "")
+                    if self.get_enabled(scene, character_id, entry_id, "mdf2", default) else "")
         return mesh_col, mdf2_col
 
     def bound_pairs(self, scene, scheme, use_simplified):
@@ -444,10 +564,30 @@ class SchemeExporter:
                 mdf_panel.activeGame = prev_game
 
     def _export_with_shapekeys(self, op, context, scene, settings, natives_root, scheme, scheme_file):
-        """_export under this game's shape-key settings, then the SKS preset."""
+        """_export under this game's shape-key settings, then the SKS preset.
+        A game shapekey_export does not know (DMC5) exports without either;
+        with the spec's triangulate toggle on, the bound head meshes are
+        triangulated around all of it."""
         game = self.spec.code
         meshes = [mesh for _label, _mdf, mesh in
                   self.bound_pairs(scene, scheme, self.use_simplified(scene)) if mesh is not None]
+        tri = self.spec.triangulate_setting
+        if tri and getattr(settings, tri, False):
+            from .export_prep import triangulated_for_export
+            objects = {obj for collection in meshes for obj in collection.all_objects}
+            with triangulated_for_export(objects, self.spec.triangulate_game) as touched:
+                if touched:
+                    print(f"[{game}] triangulating {len(touched)} face mesh(es) for export")
+                return self._export_shapekey_session(op, context, scene, settings, natives_root,
+                                                     scheme, scheme_file, meshes)
+        return self._export_shapekey_session(op, context, scene, settings, natives_root,
+                                             scheme, scheme_file, meshes)
+
+    def _export_shapekey_session(self, op, context, scene, settings, natives_root, scheme,
+                                 scheme_file, meshes):
+        game = self.spec.code
+        if game not in shapekey_export.GAMES:
+            return self._export(op, context, scene, settings, natives_root, scheme)
         with shapekey_export.session(context, game, meshes, natives_root) as sk:
             result = self._export(op, context, scene, settings, natives_root, scheme)
             model = shapekey_export.GAMES[game].get("model")
@@ -509,7 +649,7 @@ class SchemeExporter:
                 skip_count += 1
                 return
             # Check target exists
-            if func == do_export_fbxskel:
+            if func in (do_export_fbxskel, do_export_fbxskel_rest):
                 if target not in bpy.data.objects or bpy.data.objects[target].type != 'ARMATURE':
                     print(f"{tag} SKIP {label}: armature '{target}' not found")
                     skip_count += 1
@@ -542,13 +682,19 @@ class SchemeExporter:
                 print(f"{tag} FAILED {label}: {err}")
                 fail_count += 1
 
+        natives_dir = os.path.join(natives_root, "natives")
+
         def try_blank(filetype, filepath, label, filename=None):
             nonlocal export_count, skip_count
-            if filetype in NO_BLANK_FILE_TYPES:
+            if filetype in spec.no_blank_types:
                 print(f"{tag} {label}: not bound, left as is (no blank for {filetype})")
                 skip_count += 1
                 return
-            blank_src = self.blank_path(filetype, filename)
+            if spec.blank_layout == "mirror":
+                blank_src = self.mirrored_blank_path(
+                    os.path.relpath(filepath, natives_dir).replace(os.sep, "/"))
+            else:
+                blank_src = self.blank_path(filetype, filename)
             if os.path.isfile(blank_src):
                 os.makedirs(os.path.dirname(filepath), exist_ok=True)
                 shutil.copy2(blank_src, filepath)
@@ -557,6 +703,8 @@ class SchemeExporter:
             else:
                 print(f"{tag} SKIP blank (file not found): {blank_src}")
                 skip_count += 1
+
+        fbxskel_func = do_export_fbxskel_rest if spec.fbxskel_rest_pose else do_export_fbxskel
 
         # --- FBXSKEL ---
         fbxskel_path = scheme.get("fbxskel", "")
@@ -613,7 +761,7 @@ class SchemeExporter:
                                 if o.name in bpy.data.objects:
                                     o.select_set(True)
                 else:
-                    try_export(do_export_fbxskel, full, fbx_arm, "FBXSKEL")
+                    try_export(fbxskel_func, full, fbx_arm, "FBXSKEL")
 
         # --- Per entry ---
         for group in scheme["groups"]:
@@ -627,6 +775,9 @@ class SchemeExporter:
                 # modes.  Onimusha's gauntlet (ch001_00_60) is one -- the user's
                 # finding, 2026-10-14: blanking it does not work in game.
                 entry_blank = use_blank and not entry.get("no_blank", False)
+                # What an untouched toggle reads as; True unless the scheme says
+                # otherwise.  Simplified mode has no toggles and ignores it.
+                en_default = entry_default_enabled(group, entry)
 
                 # gpuc: a cloth-sim cache with no Blender-side data, so the only
                 # thing a mod can put there is the blank -- written whenever the
@@ -636,7 +787,7 @@ class SchemeExporter:
                     # A cloth bound per entry is exported in its place (below).
                     if (not use_simplified and optional_editors.available("gpuc")
                             and self.get_binding(scene, character_id, entry_id, "gpuc")
-                            and self.get_enabled(scene, character_id, entry_id, "gpuc")):
+                            and self.get_enabled(scene, character_id, entry_id, "gpuc", en_default)):
                         return
                     for g in _as_list(entry["gpuc"]):
                         try_blank("gpuc", make_full(g, grp_bp), f"GPUC {entry_id}")
@@ -661,6 +812,9 @@ class SchemeExporter:
                             if entry.get("chain2"):
                                 for c in _as_list(entry["chain2"]):
                                     try_blank("chain2", make_full(c, grp_bp), f"CHAIN2 {entry_id}")
+                            if entry.get("chain"):
+                                for c in _as_list(entry["chain"]):
+                                    try_blank("chain", make_full(c, grp_bp), f"CHAIN {entry_id}")
                             if entry.get("gpuc"):
                                 blank_gpuc()
                             continue
@@ -714,6 +868,23 @@ class SchemeExporter:
                                 for c in _as_list(entry["clsp"]):
                                     try_export(do_export_clsp, make_full(c, grp_bp), clsp_col, f"CLSP {entry_id}")
 
+                    # chain (.chain): the same rules, under "simplified_chain"
+                    rule_chain = entry.get("simplified_chain", simp)
+                    if rule_chain == "user" and entry.get("chain"):
+                        chain_col = self.get_group_binding(scene, character_id, group_name, "chain")
+                        if chain_col:
+                            for c in _as_list(entry["chain"]):
+                                try_export(do_export_chain, make_full(c, grp_bp), chain_col, f"CHAIN {entry_id}")
+                    elif rule_chain == "empty" and entry.get("chain"):
+                        if entry_blank:
+                            for c in _as_list(entry["chain"]):
+                                try_blank("chain", make_full(c, grp_bp), f"CHAIN {entry_id}")
+                        else:
+                            chain_col = self.get_empty_binding(scene, character_id, "chain")
+                            if chain_col:
+                                for c in _as_list(entry["chain"]):
+                                    try_export(do_export_chain, make_full(c, grp_bp), chain_col, f"CHAIN {entry_id}")
+
                     # Export mesh
                     if entry.get("mesh"):
                         if mesh_col:
@@ -743,7 +914,7 @@ class SchemeExporter:
                     # Normal mode: use per-entry bindings
                     mesh_col, mdf2_col = self.resolve_mesh_mdf2(scene, character_id, group, entry, use_simplified)
 
-                    mesh_en = self.get_enabled(scene, character_id, entry_id, "mesh")
+                    mesh_en = self.get_enabled(scene, character_id, entry_id, "mesh", en_default)
                     if entry.get("mesh"):
                         if mesh_en and mesh_col:
                             try_export(do_export_mesh, make_full(entry["mesh"], grp_bp), mesh_col, f"MESH {entry_id}")
@@ -755,7 +926,7 @@ class SchemeExporter:
                             if entry.get("gpuc"):
                                 blank_gpuc()
 
-                    mdf2_en = self.get_enabled(scene, character_id, entry_id, "mdf2")
+                    mdf2_en = self.get_enabled(scene, character_id, entry_id, "mdf2", en_default)
                     if entry.get("mdf2"):
                         if mdf2_en and mdf2_col:
                             for m in entry["mdf2"]:
@@ -764,7 +935,7 @@ class SchemeExporter:
                             for m in entry["mdf2"]:
                                 try_blank("mdf2", make_full(m, grp_bp), f"MDF2 {entry_id}")
 
-                    sfur_en = self.get_enabled(scene, character_id, entry_id, "sfur")
+                    sfur_en = self.get_enabled(scene, character_id, entry_id, "sfur", en_default)
                     sfur_col = self.get_binding(scene, character_id, entry_id, "sfur")
                     if entry.get("sfur"):
                         if sfur_en and sfur_col:
@@ -772,7 +943,7 @@ class SchemeExporter:
                         elif sfur_en and entry_blank:
                             try_blank("sfur", make_full(entry["sfur"], grp_bp), f"SFUR {entry_id}")
 
-                    chain2_en = self.get_enabled(scene, character_id, entry_id, "chain2")
+                    chain2_en = self.get_enabled(scene, character_id, entry_id, "chain2", en_default)
                     chain2_col = self.get_binding(scene, character_id, entry_id, "chain2")
                     if entry.get("chain2"):
                         if chain2_en and chain2_col:
@@ -782,7 +953,7 @@ class SchemeExporter:
                             for c in _as_list(entry["chain2"]):
                                 try_blank("chain2", make_full(c, grp_bp), f"CHAIN2 {entry_id}")
 
-                    clsp_en = self.get_enabled(scene, character_id, entry_id, "clsp")
+                    clsp_en = self.get_enabled(scene, character_id, entry_id, "clsp", en_default)
                     clsp_col = self.get_binding(scene, character_id, entry_id, "clsp")
                     if entry.get("clsp"):
                         if clsp_en and clsp_col:
@@ -792,13 +963,34 @@ class SchemeExporter:
                             for c in _as_list(entry["clsp"]):
                                 try_blank("clsp", make_full(c, grp_bp), f"CLSP {entry_id}")
 
+                    # .chain -- one file or a list (DMC5's shinmajin wings ship two)
+                    chain_en = self.get_enabled(scene, character_id, entry_id, "chain", en_default)
+                    chain_col = self.get_binding(scene, character_id, entry_id, "chain")
+                    if entry.get("chain"):
+                        if chain_en and chain_col:
+                            for c in _as_list(entry["chain"]):
+                                try_export(do_export_chain, make_full(c, grp_bp), chain_col, f"CHAIN {entry_id}")
+                        elif chain_en and entry_blank:
+                            for c in _as_list(entry["chain"]):
+                                try_blank("chain", make_full(c, grp_bp), f"CHAIN {entry_id}")
+
+                    # A part's own fbxskel (DMC5: body and head each ship one),
+                    # from the armature bound to that entry -- a copy without the
+                    # physics bones, typically.  Written only when bound; it has no
+                    # toggle and no blank, as in DMC5's exporter.
+                    if entry.get("fbxskel"):
+                        fbx_arm = self.get_binding(scene, character_id, entry_id, "fbxskel")
+                        if fbx_arm:
+                            try_export(fbxskel_func, make_full(entry["fbxskel"], grp_bp), fbx_arm,
+                                       f"FBXSKEL {os.path.basename(entry['fbxskel'])}")
+
                     # jcns / gpuc the vanilla part ships, while their editor is
                     # installed.  Per entry only: each file belongs to one part.
                     # An unbound one is left alone (a vanilla gpuc is blanked
                     # with the mesh, above).
                     for slot, path in optional_editors.entry_slots(spec.scheme_dir, entry.get("mesh")):
                         col = self.get_binding(scene, character_id, entry_id, slot)
-                        if col and self.get_enabled(scene, character_id, entry_id, slot):
+                        if col and self.get_enabled(scene, character_id, entry_id, slot, en_default):
                             try_export(optional_editors.EXPORTERS[optional_editors.slot_type(slot)],
                                        os.path.join(natives_root, "natives", path.replace("/", os.sep)),
                                        col, f"{optional_editors.slot_label(slot)} {entry_id}")
@@ -807,7 +999,7 @@ class SchemeExporter:
                     if self.unlocked(scene):
                         for slot, rel in unlocked_slots(spec.scheme_dir, entry, spec.unlock_exts):
                             col = self.get_binding(scene, character_id, entry_id, slot)
-                            if col and self.get_enabled(scene, character_id, entry_id, slot):
+                            if col and self.get_enabled(scene, character_id, entry_id, slot, en_default):
                                 func = PHYSICS_EXPORTERS.get(slot) or optional_editors.EXPORTERS[slot]
                                 try_export(func, make_full(rel, grp_bp), col,
                                            f"{optional_editors.slot_label(slot)} {entry_id}")
@@ -848,9 +1040,10 @@ def _cached(key, items):
 def _get_filtered_collections(suffix):
     result = []
     type_map = {"mesh": "RE_MESH_COLLECTION", "mdf2": "RE_MDF_COLLECTION", "sfur": "RE_SFUR_COLLECTION", "chain2": "RE_CHAIN_COLLECTION",
+                "chain": "RE_CHAIN_COLLECTION",
                 **{ft: optional_editors.collection_type(ft) for ft in optional_editors.EDITORS}}
     name_sfx_map = {"mesh": ".mesh", "mdf2": ".mdf2", "sfur": ".sfur", "chain2": ".chain", "clsp": ".clsp",
-                    "jcns": ".jcns", "gpuc": ".gpuc"}
+                    "chain": ".chain", "jcns": ".jcns", "gpuc": ".gpuc"}
     target_type = type_map.get(suffix, "")
     name_sfx = name_sfx_map.get(suffix, "")
     for c in bpy.data.collections:
@@ -879,7 +1072,7 @@ def _get_armatures():
 
 
 def group_supported_slots(scheme, group_name):
-    """Which of the 5 slots a group actually shows a picker for, mirroring
+    """Which slots a group actually shows a picker for, mirroring
     _draw_group_detail_simplified's own gating -- needed again by paste, so it
     can skip a slot the target group has no picker for at all."""
     group = next((g for g in scheme["groups"] if g["name"] == group_name), None) if scheme else None
@@ -897,6 +1090,8 @@ def group_supported_slots(scheme, group_name):
                      for e in entries),
         "clsp": any(e.get("clsp") and e.get("simplified_clsp", e.get("simplified", "user")) != "skip"
                    for e in entries),
+        "chain": any(e.get("chain") and e.get("simplified_chain", e.get("simplified", "user")) != "skip"
+                    for e in entries),
     }
 
 
@@ -953,9 +1148,14 @@ def build_classes(exp):
         character_id: StringProperty()
         entry_id: StringProperty()
         suffix: StringProperty()
+        #: What the untouched slot reads as (entry_default_enabled).  It must be
+        #: the default the checkbox was drawn with, or the first click on a slot a
+        #: scheme ships unticked reads True, writes False and seems to do nothing.
+        default_enabled: BoolProperty(default=True)
 
         def execute(self, context):
-            current = exp.get_enabled(context.scene, self.character_id, self.entry_id, self.suffix)
+            current = exp.get_enabled(context.scene, self.character_id, self.entry_id, self.suffix,
+                                      self.default_enabled)
             exp.set_enabled(context.scene, self.character_id, self.entry_id, self.suffix, not current)
             return {'FINISHED'}
 
@@ -1016,6 +1216,8 @@ def build_classes(exp):
         bl_options = {'INTERNAL'}
         bl_property = "armature_name"
         character_id: StringProperty()
+        #: "_fbxskel" is the scheme's own fbxskel; an entry id, that part's.
+        entry_id: StringProperty(default="_fbxskel")
         armature_name: bpy.props.EnumProperty(name="Armature",
                                               items=lambda self, ctx: _get_armatures())
 
@@ -1025,7 +1227,8 @@ def build_classes(exp):
 
         def execute(self, context):
             if self.armature_name != "NONE":
-                exp.set_binding(context.scene, self.character_id, "_fbxskel", "fbxskel", self.armature_name)
+                exp.set_binding(context.scene, self.character_id, self.entry_id or "_fbxskel",
+                                "fbxskel", self.armature_name)
             return {'FINISHED'}
 
     class ClearSimplifiedGroup(bpy.types.Operator):
@@ -1066,7 +1269,7 @@ def build_classes(exp):
             global _group_clipboard
             scene = context.scene
             clip = {}
-            for slot in SLOTS:
+            for slot in spec.slots:
                 cur = exp.get_group_binding(scene, self.character_id, self.group_name, slot)
                 if cur:
                     clip[slot] = cur
@@ -1142,17 +1345,19 @@ def build_classes(exp):
             scene = context.scene
             exp.set_binding(scene, char_id, "_fbxskel", "fbxskel", "")
             for group in scheme["groups"]:
-                for sfx in SLOTS:
+                for sfx in spec.slots:
                     exp.set_group_binding(scene, char_id, group["name"], sfx, "")
                 for entry in group["entries"]:
-                    for sfx in SLOTS:
+                    for sfx in spec.slots:
                         exp.set_binding(scene, char_id, entry["id"], sfx, "")
+                    if entry.get("fbxskel"):
+                        exp.set_binding(scene, char_id, entry["id"], "fbxskel", "")
                     for sfx, _path in optional_editors.entry_slots(spec.scheme_dir, entry.get("mesh"),
                                                                    list(optional_editors.EDITORS)):
                         exp.set_binding(scene, char_id, entry["id"], sfx, "")
                     for sfx in spec.unlock_exts:
                         exp.set_binding(scene, char_id, entry["id"], sfx, "")
-            for sfx in SLOTS:
+            for sfx in spec.slots:
                 exp.set_empty_binding(scene, char_id, sfx, "")
             self.report({'INFO'}, "All bindings for this scheme cleared")
             return {'FINISHED'}
@@ -1185,7 +1390,14 @@ def build_classes(exp):
         group_index: IntProperty()
 
         def invoke(self, context, event):
+            self._ui_scale = ui_text_wrap.ui_scale(context)
+            self._metrics = None   # measured on the first draw that wraps a note
             return context.window_manager.invoke_props_dialog(self, width=EXPORTER_WINDOW_WIDTH)
+
+        def _note_metrics(self, context):
+            if getattr(self, "_metrics", None) is None:
+                self._metrics = ui_text_wrap.measure(context, getattr(self, "_ui_scale", 1.0))
+            return self._metrics
 
         def _sync_groups(self, scheme, scheme_file):
             """Repopulate the group list only when the selected character scheme
@@ -1239,11 +1451,12 @@ def build_classes(exp):
             self._sync_groups(scheme, scheme_file)
 
             # Simplified toggle
-            layout.separator()
-            row = layout.row()
-            simp_icon = 'CHECKBOX_HLT' if use_simplified else 'CHECKBOX_DEHLT'
-            row.operator(OPS.toggle_simplified, text="", icon=simp_icon, emboss=False)
-            row.label(text="Use Simplified Export", icon='SORTBYEXT')
+            if spec.has_simplified:
+                layout.separator()
+                row = layout.row()
+                simp_icon = 'CHECKBOX_HLT' if use_simplified else 'CHECKBOX_DEHLT'
+                row.operator(OPS.toggle_simplified, text="", icon=simp_icon, emboss=False)
+                row.label(text="Use Simplified Export", icon='SORTBYEXT')
 
             # --- FBXSKEL (always shown) ---
             fbxskel_path = scheme.get("fbxskel", "")
@@ -1280,8 +1493,12 @@ def build_classes(exp):
                 layout.prop(settings, spec.unlock_setting, text=T("ui.prop.ignore_slot_limits"), icon='UNLOCKED')
             if spec.autofix_game is not None:
                 export_autofix.draw_toggle(layout, settings, spec.autofix_game)
-            shapekey_export.draw(layout, scene, spec.code,
-                                 [m for _p, _d, m in exp.bound_pairs(scene, scheme, use_simplified) if m is not None], natives_root)
+            if spec.triangulate_setting:
+                layout.prop(settings, spec.triangulate_setting,
+                            text=T("core.export_autofix.item_triangulate"))
+            if spec.code in shapekey_export.GAMES:
+                shapekey_export.draw(layout, scene, spec.code,
+                                     [m for _p, _d, m in exp.bound_pairs(scene, scheme, use_simplified) if m is not None], natives_root)
 
             # Run the check before the list draws, so each row can carry its own
             # issue icon; the summary line at the bottom reuses the same result.
@@ -1321,7 +1538,7 @@ def build_classes(exp):
                 if use_simplified:
                     self._draw_group_detail_simplified(box, scene, character_id, selected_group)
                 else:
-                    self._draw_group_detail_normal(box, scene, character_id, selected_group)
+                    self._draw_group_detail_normal(box, context, scene, character_id, selected_group)
 
             if spec.check_game is not None:
                 pec.draw_summary_row(self, layout)
@@ -1365,6 +1582,8 @@ def build_classes(exp):
                 slot_row("chain2", "CHAIN2:", 'PHYSICS')
             if supported.get("clsp"):
                 slot_row("clsp", "CLSP:", 'PHYSICS')
+            if supported.get("chain"):
+                slot_row("chain", "CHAIN:", 'PHYSICS')
 
             info = [f"{len(user_entries)} user"]
             if empty_count: info.append(f"{empty_count} empty")
@@ -1372,17 +1591,23 @@ def build_classes(exp):
             layout.separator()
             layout.label(text=f"Entries: {', '.join(info)}")
 
-        def _draw_group_detail_normal(self, layout, scene, character_id, group):
+        def _draw_group_detail_normal(self, layout, context, scene, character_id, group):
             layout.label(text=group["name"], icon='FILE_FOLDER')
             for entry in group["entries"]:
                 entry_id = entry["id"]
-                header = entry_id
+                en_default = entry_default_enabled(group, entry)
                 note = entry.get("note", "")
-                if note:
-                    header += f"  [{note}]"
                 entry_box = layout.box()
-                entry_box.label(text=header)
+                if note and spec.wrap_notes:
+                    # A label never wraps and the popup never widens, so the
+                    # note is broken into labels by its measured width.
+                    for line in ui_text_wrap.note_lines(entry_id, note, self._note_metrics(context),
+                                                        getattr(self, "_ui_scale", 1.0)):
+                        entry_box.label(text=line)
+                else:
+                    entry_box.label(text=f"{entry_id}  [{note}]" if note else entry_id)
 
+                n_chain = len(_as_list(entry.get("chain") or []))
                 # Label on its own row, picker+clear on the next: a long
                 # collection name sharing a row with the label gets clipped.
                 for slot, label, base_icon in (
@@ -1390,7 +1615,8 @@ def build_classes(exp):
                         ("mdf2", f"MDF2 x{len(entry.get('mdf2') or [])}", 'MATERIAL'),
                         ("sfur", "SFUR", 'OUTLINER_OB_CURVES'),
                         ("chain2", "CHAIN2", 'PHYSICS'),
-                        ("clsp", "CLSP", 'PHYSICS')):
+                        ("clsp", "CLSP", 'PHYSICS'),
+                        ("chain", f"CHAIN x{n_chain}" if n_chain > 1 else "CHAIN", 'CONSTRAINT_BONE')):
                     if not entry.get(slot):
                         continue
                     cur = exp.get_binding(scene, character_id, entry_id, slot)
@@ -1399,7 +1625,16 @@ def build_classes(exp):
                         ct = bpy.data.collections[cur].color_tag
                         if ct != "NONE":
                             ic = f"COLLECTION_{ct}"
-                    entry_box.label(text=label, icon=ic)
+                    if spec.entry_toggles:
+                        head = entry_box.row(align=True)
+                        en = exp.get_enabled(scene, character_id, entry_id, slot, en_default)
+                        op_t = head.operator(OPS.toggle_entry, text="",
+                                             icon='CHECKBOX_HLT' if en else 'CHECKBOX_DEHLT', emboss=False)
+                        op_t.character_id = character_id; op_t.entry_id = entry_id; op_t.suffix = slot
+                        op_t.default_enabled = en_default
+                        head.label(text=label, icon=ic)
+                    else:
+                        entry_box.label(text=label, icon=ic)
                     row = entry_box.row(align=True)
                     op_p = row.operator(OPS.pick_binding,
                                         text=cur if cur else "Select...", icon='DOWNARROW_HLT')
@@ -1432,6 +1667,16 @@ def build_classes(exp):
                 if entry.get("gpuc") and "gpuc" not in optional:
                     entry_box.label(text="GPUC: " + T("core.scheme_batch_export.gpuc_blank"),
                                     icon='FILE_BLANK')
+                if entry.get("fbxskel"):
+                    cur = exp.get_binding(scene, character_id, entry_id, "fbxskel")
+                    entry_box.label(text="FBXSKEL", icon='ARMATURE_DATA')
+                    row = entry_box.row(align=True)
+                    op_p = row.operator(OPS.pick_armature, text=cur if cur else "Select armature...",
+                                        icon='DOWNARROW_HLT')
+                    op_p.character_id = character_id; op_p.entry_id = entry_id
+                    if cur:
+                        op_c = row.operator(OPS.clear_normal_binding, text="", icon='X')
+                        op_c.character_id = character_id; op_c.entry_id = entry_id; op_c.suffix = "fbxskel"
 
         def execute(self, context):
             getattr(getattr(bpy.ops, spec.op_prefix), "batch_export")()
