@@ -794,10 +794,10 @@ _OPT_SPINE1_BONES = ['Spine_1', 'Spine_1_HJ_00']
 _OPT_SPINE2_BONES = ['Spine_2', 'Spine_2_HJ_00']
 # 需要与 Hip 同点的骨骼
 _OPT_SPINE0_BONES = ['Spine_0', 'Spine_0_HJ_00']
-# Instep / Toe 在鞋底以上的高度 (原版 0.028)。
-# 腿部 IK 把 Toe 骨放在原版动画中的脚尖高度，骨到鞋底的距离与原版不同，脚就会浮起或陷入地面。
-# 量不到鞋底时按鞋底在 0 处理。
-_OPT_INSTEP_ABOVE_SOLE = 0.028
+# Instep / Toe 的高度 (原版 0.028)。
+# 腿部 IK 把 Toe 骨放在原版动画中的脚尖高度；脚部网格的最低点约定在 Z = 0 (root 平面)，
+# 骨低于 0.028 时脚浮起，高于时脚陷入地面。
+_OPT_INSTEP_Z = 0.028
 # Instep / Toe 相对 Foot 头部的水平偏移，取左侧 (前 = -Y，向内 = -X)，右侧 X 取反。
 # 数值取自原版骨架 (assets/reference_skeletons/mhws/MHWilds_Female.bones.json)。
 # 腿部 IK 把 Toe 钉在原版动画的脚尖位置，没有沿脚方向的偏移参数，
@@ -851,77 +851,16 @@ def _opt_leg_lateral_axis(edit_bones, side):
     return thigh.head.copy(), axis.normalized()
 
 
-def _opt_foot_families(edit_bones):
-    """每侧 Foot 及其全部子孙骨的骨名集合。缺 Foot 的一侧不出现。"""
-    families = {}
-    for side in ('L', 'R'):
-        foot = edit_bones.get(f'{side}_Foot')
-        if foot is not None:
-            families[side] = {foot.name} | {b.name for b in foot.children_recursive}
-    return families
+def _opt_place_feet(edit_bones):
+    """Instep、Toe 的水平位置 = Foot 头部 + 原版偏移，高度 0.028 (两者同高)。
 
-
-def _opt_sole_heights(mesh_entries, families):
-    """每侧鞋底高度：以该侧 Foot 骨族为主要权重的顶点中最低的 Z。
-
-    mesh_entries 为 [(网格物体, 4x4 矩阵)]，矩阵把网格局部坐标变换到骨架局部坐标
-    (编辑骨骼所在的空间；骨架物体无变换时即世界坐标)。
-    主要权重：该侧骨族的权重之和不小于任何一个族外顶点组的权重。
-    量不到的一侧不出现在结果中。
-    """
-    import numpy as np
-    soles = {}
-    for obj, matrix in mesh_entries:
-        verts = obj.data.vertices
-        n = len(verts)
-        if n == 0:
-            continue
-        group_side = {}
-        for vg in obj.vertex_groups:
-            for side, names in families.items():
-                if vg.name in names:
-                    group_side[vg.index] = side
-        if not group_side:
-            continue
-        co = np.empty(n * 3, dtype=np.float32)
-        verts.foreach_get('co', co)
-        m = np.array(matrix, dtype=np.float64)
-        z = co.reshape(n, 3).astype(np.float64) @ m[2, :3] + m[2, 3]
-        wanted = set(group_side.values())
-        # 按高度从低到高找，每侧第一个主要权重落在该侧骨族的顶点即为该网格的鞋底
-        for i in np.argsort(z, kind='stable'):
-            sums = {}
-            other = 0.0
-            for g in verts[int(i)].groups:
-                side = group_side.get(g.group)
-                if side is None:
-                    other = max(other, g.weight)
-                else:
-                    sums[side] = sums.get(side, 0.0) + g.weight
-            if not sums:
-                continue
-            side, total = max(sums.items(), key=lambda kv: kv[1])
-            if side not in wanted or total <= 0.0 or total < other:
-                continue
-            wanted.discard(side)
-            vz = float(z[i])
-            if side not in soles or vz < soles[side]:
-                soles[side] = vz
-            if not wanted:
-                break
-    return soles
-
-
-def _opt_place_feet(edit_bones, soles):
-    """Instep、Toe 的水平位置 = Foot 头部 + 原版偏移，高度 = 该侧鞋底 + 0.028 (两者同高)。
-
-    soles 缺少的一侧按鞋底 0 处理。先放 Instep (Toe 是它的子骨，随之平移)，再按绝对位置放 Toe。
+    先放 Instep (Toe 是它的子骨，随之平移)，再按绝对位置放 Toe。
     """
     for side, sign in (('L', 1.0), ('R', -1.0)):
         foot_bone = edit_bones.get(f'{side}_Foot')
         if foot_bone is None:
             continue
-        z = soles.get(side, 0.0) + _OPT_INSTEP_ABOVE_SOLE
+        z = _OPT_INSTEP_Z
         for name in ('Instep', 'Toe'):
             dx, dy = _OPT_FOOT_OFFSETS[name]
             _opt_move_with_descendants(
@@ -1029,15 +968,7 @@ class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
             for name in _OPT_SPINE2_BONES:
                 _opt_move_head_keep_direction(edit_bones, name, center)
 
-        # 鞋底：绑定到本骨架的网格中，主要权重在 Foot 骨族上的最低顶点 (左右各自)
-        families = _opt_foot_families(edit_bones)
-        arm_inv = arm_obj.matrix_world.inverted()
-        mesh_entries = [
-            (o, arm_inv @ o.matrix_world) for o in bpy.data.objects
-            if o.type == 'MESH' and o.find_armature() == arm_obj
-        ]
-        soles = _opt_sole_heights(mesh_entries, families)
-        _opt_place_feet(edit_bones, soles)
+        _opt_place_feet(edit_bones)
         clamped = _opt_place_knees(edit_bones)
 
         # Spine_0 应与 Hip 同点，避免骑乘时臀部顶起
@@ -1049,18 +980,12 @@ class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
 
         bpy.ops.object.mode_set(mode='OBJECT')
         parts = [T("mhws.operators.optimize_skeleton_done")]
-        for side in sorted(families):
-            if side in soles:
-                parts.append(T("mhws.operators.optimize_skeleton_sole").format(
-                    side=side, mm=soles[side] * 1000.0))
-            else:
-                parts.append(T("mhws.operators.optimize_skeleton_no_sole").format(side=side))
         for side in ('L', 'R'):
             if side in clamped:
                 parts.append(T("mhws.operators.optimize_skeleton_knee_clamped").format(
                     side=side,
                     bones=", ".join(f"{name} {fwd * 1000.0:.1f} mm" for name, fwd in clamped[side])))
-        level = 'WARNING' if clamped or len(soles) < len(families) else 'INFO'
+        level = 'WARNING' if clamped else 'INFO'
         self.report({level}, "; ".join(parts))
         return {'FINISHED'}
 
