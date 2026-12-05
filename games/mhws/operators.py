@@ -2,6 +2,7 @@ import os
 import sys
 import time
 import bpy
+from mathutils import Vector
 from ...core.i18n import T
 from ...core import mesh_utils
 from ...core import poll_msg
@@ -795,6 +796,16 @@ _OPT_SPINE2_BONES = ['Spine_2', 'Spine_2_HJ_00']
 _OPT_SPINE0_BONES = ['Spine_0', 'Spine_0_HJ_00']
 # 脚背贴地 Z 坐标 (与 MBT 一致)
 _OPT_INSTEP_Z = 0.019999
+# Instep / Toe 相对 Foot 头部的水平偏移，取左侧 (前 = -Y，向内 = -X)，右侧 X 取反。
+# 数值取自原版骨架 (assets/reference_skeletons/mhws/MHWilds_Female.bones.json)。
+# 腿部 IK 把 Toe 钉在原版动画的脚尖位置，没有沿脚方向的偏移参数，
+# Toe 离脚踝近了，脚踝就会被推到前面。
+_OPT_FOOT_OFFSETS = {
+    'Instep': (-0.020, -0.080),
+    'Toe': (-0.005, -0.135),
+}
+# 判断 Knee/Shin 是否已在髋踝连线所在竖直面内的容差 (米)
+_OPT_KNEE_PLANE_TOL = 1e-4
 
 
 def _opt_move_head_keep_direction(edit_bones, bone_name, new_head):
@@ -809,6 +820,29 @@ def _opt_move_head_keep_direction(edit_bones, bone_name, new_head):
     direction = (bone.tail - bone.head).normalized()
     bone.head = new_head
     bone.tail = bone.head + direction * original_length
+
+
+def _opt_move_with_descendants(edit_bones, bone_name, new_head):
+    """平移骨骼使头部到 new_head，方向长度不变，全部子孙骨按同一位移平移。"""
+    bone = edit_bones.get(bone_name)
+    if bone is None:
+        return
+    delta = Vector(new_head) - bone.head
+    for b in [bone] + list(bone.children_recursive):
+        b.head = b.head + delta
+        b.tail = b.tail + delta
+
+
+def _opt_leg_lateral_axis(edit_bones, side):
+    """髋踝连线的侧向单位轴：同时垂直于 Thigh→Foot 连线与前向 (-Y)。缺骨或退化时返回 None。"""
+    thigh = edit_bones.get(f'{side}_Thigh')
+    foot = edit_bones.get(f'{side}_Foot')
+    if thigh is None or foot is None:
+        return None, None
+    axis = (foot.head - thigh.head).cross(Vector((0.0, -1.0, 0.0)))
+    if axis.length < 1e-6:
+        return None, None
+    return thigh.head.copy(), axis.normalized()
 
 
 class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
@@ -849,31 +883,32 @@ class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
             for name in _OPT_SPINE2_BONES:
                 _opt_move_head_keep_direction(edit_bones, name, center)
 
-        # Instep 应位于 Foot 与 Toe 的中点，且 Z 坐标与 Toe 平齐（脚底贴地）
-        for side in ('L', 'R'):
+        # Instep、Toe 的水平位置 = Foot 头部 + 原版偏移，高度贴地 (两者同高)。
+        # 先放 Instep (Toe 是它的子骨，随之平移)，再按绝对位置放 Toe。
+        for side, sign in (('L', 1.0), ('R', -1.0)):
             foot_bone = edit_bones.get(f'{side}_Foot')
-            toe_bone = edit_bones.get(f'{side}_Toe')
-            if foot_bone and toe_bone:
-                _opt_move_head_keep_direction(
-                    edit_bones, f'{side}_Toe',
-                    (toe_bone.head.x, toe_bone.head.y, _OPT_INSTEP_Z)
+            if foot_bone is None:
+                continue
+            for name in ('Instep', 'Toe'):
+                dx, dy = _OPT_FOOT_OFFSETS[name]
+                _opt_move_with_descendants(
+                    edit_bones, f'{side}_{name}',
+                    (foot_bone.head.x + sign * dx, foot_bone.head.y + dy, _OPT_INSTEP_Z)
                 )
-                center = (
-                    (foot_bone.head.x + toe_bone.head.x) / 2,
-                    (foot_bone.head.y + toe_bone.head.y) / 2,
-                    toe_bone.head.z,
-                )
-                _opt_move_head_keep_direction(edit_bones, f'{side}_Instep', center)
 
         # Knee 对齐到膝关节，Shin 在其正下方 0.01：
         # universal_snap 已把 Shin 头对齐到膝关节位置，先把 Knee 平移到该点（保持自身方向长度），
         # 再把 Shin 整体下移 0.01，使 Knee 恰在 Shin 正上方（仅 Z 相差），与 MBT 一致。
-        # 该操作不是幂等的（每次都会再下移 0.01），反复点击会让两骨越移越低——
-        # 先判断是否已满足目标关系，满足则整侧跳过。
+        # 随后去掉 Knee、Shin 相对 Thigh→Foot 连线的侧向分量（沿连线与前后的分量保留）：
+        # 腿部 IK 伸直腿时把 Thigh/Knee/Shin/Foot 拉成直线，膝的侧向偏移在伸直时变成膝内曲，
+        # 微屈时把弯曲平面带偏、膝向外撇。原版骨架的 Knee、Shin 都在连线上。
+        # 下移 0.01 每次执行都会再移一次，所以先判断是否已就位，就位则跳过这一步：
+        # 旧版本处理过的 (Knee 正好在 Shin 上方 0.01)，或 Knee、Shin 都已在连线竖直面内且 Knee 在上 (含原版骨架)。
         for side in ('L', 'R'):
             shin = edit_bones.get(f'{side}_Shin')
             if shin is None:
                 continue
+            origin, lateral = _opt_leg_lateral_axis(edit_bones, side)
             knee = edit_bones.get(f'{side}_Knee')
             if knee is not None:
                 already_aligned = (
@@ -881,13 +916,29 @@ class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
                     and abs(knee.head.y - shin.head.y) < 1e-4
                     and abs((knee.head.z - shin.head.z) - 0.01) < 1e-4
                 )
-                if already_aligned:
+                if not already_aligned and lateral is not None:
+                    already_aligned = (
+                        abs((knee.head - origin).dot(lateral)) < _OPT_KNEE_PLANE_TOL
+                        and abs((shin.head - origin).dot(lateral)) < _OPT_KNEE_PLANE_TOL
+                        and knee.head.z > shin.head.z
+                    )
+                if not already_aligned:
+                    offset = shin.head - knee.head
+                    knee.tail = knee.tail + offset
+                    knee.head = shin.head.copy()
+                    shin.head.z -= 0.01
+                    shin.tail.z -= 0.01
+            else:
+                shin.head.z -= 0.01
+                shin.tail.z -= 0.01
+            if lateral is None:
+                continue
+            for bone in (knee, shin):
+                if bone is None:
                     continue
-                offset = shin.head - knee.head
-                knee.tail = knee.tail + offset
-                knee.head = shin.head.copy()
-            shin.head.z -= 0.01
-            shin.tail.z -= 0.01
+                side_dist = (bone.head - origin).dot(lateral)
+                _opt_move_head_keep_direction(
+                    edit_bones, bone.name, bone.head - lateral * side_dist)
 
         # Spine_0 应与 Hip 同点，避免骑乘时臀部顶起
         hip_bone = edit_bones.get('Hip')

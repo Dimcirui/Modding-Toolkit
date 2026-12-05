@@ -1,0 +1,22 @@
+"""Resident Evil 4 (remake)'s fixed facts (core/game_profile.py).  Not read by the
+code yet; tests/test_game_profiles.py holds it to the tables that still are."""
+
+from ...core.game_profile import GameProfile, NativesLayout, RE_ENGINE, register
+
+PROFILE = register(GameProfile(
+    code="RE4",
+    engine=RE_ENGINE,
+    file_versions={"mesh": 221108797, "mdf2": 32, "tex": 143221013, "chain": 53},
+    chain_format="chain",
+    chain_header=None,
+    max_weights_per_vertex=8,
+    weight_widths=(8,),
+    max_deform_bones=256,
+    role_family="re_classic",
+    bone_axes="A",
+    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
+                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    octahedral_slots=frozenset({"NormalRoughnessCavityMap"}),
+    natives=NativesLayout(root_key="re4_natives_root", natives_dir="natives",
+                          platform="STM", tex_prefix="_Chainsaw/Character/ch"),
+))

@@ -25,6 +25,11 @@ import bpy
 from bpy.props import StringProperty
 
 from .i18n_strings import STRINGS
+from .i18n_strings import port_mapping as _port_mapping_strings
+
+# A table added after the per-area modules were frozen for the open fork; merged
+# here instead of in i18n_strings/__init__.py so that file stays untouched.
+STRINGS.update(_port_mapping_strings.STRINGS)
 
 
 _LANG = "EN"          # current language: 'EN' / 'ZH'

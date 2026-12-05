@@ -101,7 +101,10 @@ SILENT_WHEN_OFF = {'TEX_PATHS', 'MAT_NAMES'}
 #: influences per vertex (6 plus an extended buffer).  Every other game gets 8
 #: and no extended buffer, and a 9th influence is not trimmed but refused
 #: (``MaxWeightsPerVertexExceeded``, ``blender_re_mesh.py:1013-1025/1622-1625``).
-MAX_INFLUENCES = {'MHWS': 12}
+#: Onimusha is in neither upstream set -- upstream does not export it at all --
+#: but the RE-Mesh-Editor-BlendShape fork, the only exporter that does, puts it in
+#: both (``ONIWOTS``), so 12 as well.
+MAX_INFLUENCES = {'MHWS': 12, 'ONI': 12}
 DEFAULT_INFLUENCES = 8
 
 

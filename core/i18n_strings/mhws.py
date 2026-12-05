@@ -128,9 +128,15 @@ STRINGS = {
 
     # ── MHWS_OT_OptimizeSkeleton ─────────────────────────────────────────────
     "mhws.operators.optimize_skeleton_desc": {
-        "EN": "Adjust certain bone positions to alleviate bent-leg issues, etc. Not recommended for non-anime-style "
-              "models",
-        "ZH": "调整部分骨骼的位置，以缓解曲腿等问题，非二次元模型不建议使用"},
+        "EN": "Adjust bone positions for the in-game leg IK: Instep and Toe go to the vanilla offsets from Foot "
+              "(Instep 8 cm forward and 2 cm inward, Toe 13.5 cm forward and 0.5 cm inward, both at height 0.02); "
+              "Knee goes to the knee joint with Shin 1 cm below it, and both lose any sideways offset from the "
+              "Thigh–Foot line. Also places Neck_1, Spine_1, Spine_2 and Spine_0. Not recommended for "
+              "non-anime-style models",
+        "ZH": "按游戏内腿部 IK 调整骨位：Instep、Toe 放在 Foot 前方的原版位置（Instep 前 8 cm、向内 2 cm，"
+              "Toe 前 13.5 cm、向内 0.5 cm，高度均为 0.02）；Knee 放到膝关节，Shin 在其下 1 cm，"
+              "两者去掉相对 Thigh–Foot 连线的侧向偏移。另调整 Neck_1、Spine_1、Spine_2、Spine_0 的位置。"
+              "非二次元模型不建议使用"},
     "mhws.operators.optimize_skeleton_label": {"EN": "Optimize Wilds Skeleton", "ZH": "优化荒野骨架"},
     "mhws.operators.optimize_skeleton_done": {
         "EN": "Wilds skeleton optimization complete", "ZH": "荒野骨架优化完成"},
