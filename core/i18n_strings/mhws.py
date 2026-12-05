@@ -129,17 +129,28 @@ STRINGS = {
     # ── MHWS_OT_OptimizeSkeleton ─────────────────────────────────────────────
     "mhws.operators.optimize_skeleton_desc": {
         "EN": "Adjust bone positions for the in-game leg IK: Instep and Toe go to the vanilla offsets from Foot "
-              "(Instep 8 cm forward and 2 cm inward, Toe 13.5 cm forward and 0.5 cm inward, both at height 0.02); "
-              "Knee goes to the knee joint with Shin 1 cm below it, and both lose any sideways offset from the "
-              "Thigh–Foot line. Also places Neck_1, Spine_1, Spine_2 and Spine_0. Not recommended for "
+              "(Instep 8 cm forward and 2 cm inward, Toe 13.5 cm forward and 0.5 cm inward), 0.028 above the "
+              "shoe sole (the lowest vertex weighted mainly to Foot and its children, measured per side; 0.028 "
+              "when no bound mesh has one); Knee goes to the knee joint with Shin 1 cm below it, both lose any "
+              "sideways offset from the Thigh–Foot line, and a forward offset over 1 cm is cut to 1 cm and "
+              "reported. Also places Neck_1, Spine_1, Spine_2 and Spine_0. Not recommended for "
               "non-anime-style models",
         "ZH": "按游戏内腿部 IK 调整骨位：Instep、Toe 放在 Foot 前方的原版位置（Instep 前 8 cm、向内 2 cm，"
-              "Toe 前 13.5 cm、向内 0.5 cm，高度均为 0.02）；Knee 放到膝关节，Shin 在其下 1 cm，"
-              "两者去掉相对 Thigh–Foot 连线的侧向偏移。另调整 Neck_1、Spine_1、Spine_2、Spine_0 的位置。"
-              "非二次元模型不建议使用"},
+              "Toe 前 13.5 cm、向内 0.5 cm），高度为鞋底以上 0.028（鞋底取主要权重在 Foot 及其子骨上的最低顶点，"
+              "左右分别计算；绑定的网格中没有这样的顶点时取 0.028）；Knee 放到膝关节，Shin 在其下 1 cm，"
+              "两者去掉相对 Thigh–Foot 连线的侧向偏移，前向偏移超过 1 cm 时截到 1 cm 并在报告中列出。"
+              "另调整 Neck_1、Spine_1、Spine_2、Spine_0 的位置。非二次元模型不建议使用"},
     "mhws.operators.optimize_skeleton_label": {"EN": "Optimize Wilds Skeleton", "ZH": "优化荒野骨架"},
     "mhws.operators.optimize_skeleton_done": {
         "EN": "Wilds skeleton optimization complete", "ZH": "荒野骨架优化完成"},
+    "mhws.operators.optimize_skeleton_sole": {
+        "EN": "{side} sole at {mm:.1f} mm", "ZH": "{side} 鞋底高 {mm:.1f} mm"},
+    "mhws.operators.optimize_skeleton_no_sole": {
+        "EN": "{side} sole not found in the bound meshes, Instep/Toe at 0.028",
+        "ZH": "绑定的网格中找不到 {side} 鞋底，Instep/Toe 取 0.028"},
+    "mhws.operators.optimize_skeleton_knee_clamped": {
+        "EN": "{side} knee forward offset cut to 10 mm (was {bones})",
+        "ZH": "{side} 膝前向偏移截到 10 mm（原为 {bones}）"},
 
     # ── MHWS_OT_OptimizeAuxBones ─────────────────────────────────────────────
     "mhws.operators.optimize_aux_bones_desc": {
