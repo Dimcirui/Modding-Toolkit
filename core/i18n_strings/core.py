@@ -2079,6 +2079,13 @@ STRINGS = {
               "armature that has that bone; RE Chain Editor refuses to export them otherwise",
         "ZH": "给写了骨骼、却没设目标骨架的 chain / clsp 骨骼约束补上含这根骨的骨架；"
               "否则 RE Chain Editor 拒绝导出"},
+    "core.export_autofix.item_phys_exe": {
+        "EN": "chain2 Last Exe Order", "ZH": "chain2 Last Exe Order 补齐"},
+    "core.export_autofix.tip_phys_exe": {
+        "EN": "Raise a chain2 header's Last Exe Order to the highest group Exe Order; "
+              "a group above it never moves in game",
+        "ZH": "把 chain2 Header 的 Last Exe Order 提到各组 Exe Order 的最大值；"
+              "Exe Order 比它大的组在游戏里不动"},
     "core.export_autofix.item_legacy": {"EN": "Compat: Legacy Cleanup", "ZH": "兼容：旧版清理"},
     "core.export_autofix.tip_legacy": {
         "EN": "Make Weight Cleanup run RE Mesh Editor's own four cleanup operators instead, "
@@ -2092,6 +2099,7 @@ STRINGS = {
     "core.export_autofix.n_slots": {"EN": "{n} slot(s)", "ZH": "{n} 个槽位"},
     "core.export_autofix.n_names": {"EN": "{n} name(s)", "ZH": "{n} 处名字"},
     "core.export_autofix.n_constraints": {"EN": "{n} constraint(s)", "ZH": "{n} 个约束"},
+    "core.export_autofix.n_groups": {"EN": "{n} group(s)", "ZH": "{n} 个组"},
 
     # ══════════════════════════════════════════════════════════════════════
     # core/pre_export_physics.py -- the report's physics lines

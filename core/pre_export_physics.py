@@ -781,6 +781,42 @@ def target_fixes(physics, armatures=()):
     return out
 
 
+def exe_order_fixes(physics):
+    """``[(header_pg, last_exe, groups)]`` for chain2 headers whose Last Exe
+    Order is below a group's Exe Order: those groups never step in game.
+    *groups* are the names of the groups above it; raising ``rotationOrder`` to
+    *last_exe* (the highest group Exe Order) makes them step."""
+    from .chain_convert import chain_file_type_for
+    out = []
+    seen = set()
+    for p in physics or []:
+        col = p.chain
+        # In a .chain the header's rotationOrder is a rotation order, not a batch.
+        if col is None or col.name in seen or chain_file_type_for(col.name) == "chain":
+            continue
+        seen.add(col.name)
+        objs = _objs(col)
+        header = next((o for o in objs if kind(o) == HEADER), None)
+        hpg = getattr(header, "re_chain_header", None)
+        if hpg is None:
+            continue
+        try:
+            last = int(getattr(hpg, "rotationOrder", 0))
+        except (TypeError, ValueError):
+            continue
+        exes = {}
+        for grp, _nodes in chain_groups(col):
+            g = getattr(grp, "re_chain_chaingroup", None)
+            try:
+                exes[grp.name] = int(getattr(g, "rotationOrder", 0))
+            except (TypeError, ValueError):
+                continue
+        above = sorted(n for n, e in exes.items() if e > last)
+        if above:
+            out.append((hpg, max(exes.values()), above))
+    return out
+
+
 def overlap_plan(physics):
     """Group names 「清除重复链」 deletes: the dropped duplicates and the
     contained chains, per chain2 collection."""

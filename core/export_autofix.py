@@ -48,15 +48,16 @@ ITEMS = (
     ('VCOLOR',      "core.export_autofix.item_vcolor",      "core.export_autofix.tip_vcolor",      32, True),
     ('MAT_NAMES',   "core.export_autofix.item_mat_names",   "core.export_autofix.tip_mat_names",   128, True),
     ('PHYS_TARGET', "core.export_autofix.item_phys_target", "core.export_autofix.tip_phys_target", 256, True),
+    ('PHYS_EXE',    "core.export_autofix.item_phys_exe",    "core.export_autofix.tip_phys_exe",    512, True),
     ('LEGACY',      "core.export_autofix.item_legacy",      "core.export_autofix.tip_legacy",      64, False),
 )
 LABEL_KEYS = {i: label for i, label, _tip, _bit, _on in ITEMS}
 
-#: The items each game offers.  MHRS / RE4 / RE9 leave out two:
+#: The items each game offers.  MHRS / RE4 / RE9 leave out three:
 #: - VCOLOR: the near-black fill it prevents is upstream's and game-independent,
 #:   but what it writes instead (world normals, MHW Model Editor's encoding) was
 #:   only decided for MHWS; nobody has checked what these games' shaders read.
-#: - PHYS_TARGET: their dialogs do not hand the physics bindings over yet.
+#: - PHYS_TARGET, PHYS_EXE: their dialogs do not hand the physics bindings over yet.
 _PORTABLE = ('TRIANGULATE', 'WEIGHTS', 'MIRROR', 'TEX_PATHS', 'TEX_EMPTY', 'MAT_NAMES', 'LEGACY')
 GAME_ITEMS = {
     'MHWS': tuple(i for i, *_rest in ITEMS),
@@ -409,6 +410,7 @@ class Plan:
         self.mirror_fixable = set()     # object names
         self.empty_fixable = set()      # (material object name, slot)
         self.target_fixable = set()     # chain object names
+        self.exe_fixable = set()        # chain group names above Last Exe Order
         self.weights_refused = 0        # meshes the exporter would refuse as they are
 
     def pending(self, ids):
@@ -460,6 +462,10 @@ def plan(context, game, pairs, physics=None):
         from .pre_export_physics import target_fixes
         p.target_fixable = {o.name for o, _c, _a in target_fixes(physics, _armatures(mesh_cols, physics))}
     p.counts['PHYS_TARGET'] = len(p.target_fixable)
+    if physics:
+        from .pre_export_physics import exe_order_fixes
+        p.exe_fixable = {n for _h, _last, names in exe_order_fixes(physics) for n in names}
+    p.counts['PHYS_EXE'] = len(p.exe_fixable)
     # An item the game does not offer is neither pending nor fixable.
     offered = GAME_ITEMS.get(game, ())
     for i in p.counts:
@@ -642,6 +648,14 @@ def apply(context, game, pairs, ids, physics=None):
         for _obj, con, arm in fixes:
             con.target = arm
         done['PHYS_TARGET'] = len(fixes)
+
+    if 'PHYS_EXE' in ids and physics:
+        from .pre_export_physics import exe_order_fixes
+        n = 0
+        for hpg, last, names in exe_order_fixes(physics):
+            hpg.rotationOrder = last
+            n += len(names)
+        done['PHYS_EXE'] = n
 
     if any(done.values()):
         bpy.ops.ed.undo_push(message="Auto-fix Before Export")

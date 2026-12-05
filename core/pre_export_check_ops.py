@@ -929,7 +929,7 @@ def _skipped_notes(game_code, natives_root, any_without_mesh):
 
 #: Auto-fix items whose problem is a real error when left unfixed; the rest
 #: (triangulation, weight tidying, vertex colour fill) are notes.
-_AUTOFIX_SEVERE = {'MIRROR', 'TEX_EMPTY', 'PHYS_TARGET'}
+_AUTOFIX_SEVERE = {'MIRROR', 'TEX_EMPTY', 'PHYS_TARGET', 'PHYS_EXE'}
 
 
 def _autofix_severe(item_id, fx_plan):
@@ -947,6 +947,7 @@ _AUTOFIX_UNITS = {
     'TEX_EMPTY':   "core.export_autofix.n_slots",
     'MAT_NAMES':   "core.export_autofix.n_names",
     'PHYS_TARGET': "core.export_autofix.n_constraints",
+    'PHYS_EXE':    "core.export_autofix.n_groups",
 }
 
 
@@ -968,6 +969,8 @@ def _apply_autofix_plan(findings, fx_plan, enabled):
             continue
         if (f['sub'] == 'phys_structure' and f['key'][2:] == ('constraint_no_target',)
                 and f['key'][1] in fx_plan.target_fixable):
+            continue
+        if f['key'][:1] == ('val',) and f['key'][2:] == ('exe_order',)                 and f['key'][1] in fx_plan.exe_fixable:
             continue
         kept.append(f)
 
