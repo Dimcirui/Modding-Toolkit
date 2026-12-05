@@ -164,7 +164,7 @@ def bound_physics(scene, armor_id, variant, armor_set=None):
     for part_id, part_name in MHWS_PARTS:
         if not (mask & (1 << (int(part_id) - 1))):
             continue
-        fts = _resolve_part_file_types(armor_set, part_id) if armor_set else DEFAULT_FILE_TYPES
+        fts = vanilla_slots(armor_set, variant, part_id)
         if ignore_slot_limits(scene):
             fts = list(fts) + ["chain2", "clsp"]
 
@@ -236,14 +236,16 @@ def ignore_slot_limits(scene):
 def vanilla_slots(armor_set, variant, part_id):
     """The slots a variant's vanilla part ships, the files its prefab loads.
 
-    The armor set's table gives mesh / mdf2 / chain2 / clsp.  gpuc and jcns come
-    from the variant's own lists (scripts/build_mhws_vanilla_slots.py, read off the
-    vanilla file list): male and female models differ there.  A variant the list
-    did not know keeps the table's gpuc, and has no jcns."""
+    The armor set's table gives mesh / mdf2.  chain2, clsp, gpuc and jcns come from
+    the variant's own lists (scripts/build_vanilla_slots.py, read off the vanilla
+    file list): the variants of one armor differ there -- Doshaguma alpha female
+    ships no chain2 at all, its beta ships one per part.  A variant the list did
+    not know keeps the table's chain2 / clsp / gpuc, and has no jcns."""
     fts = list(_resolve_part_file_types(armor_set, part_id) if armor_set else DEFAULT_FILE_TYPES)
     vd = (armor_set or {}).get("variants", {}).get(variant) or {}
-    if "gpuc" in vd:
-        fts = [ft for ft in fts if ft != "gpuc"] + (["gpuc"] if part_id in vd["gpuc"] else [])
+    for kind in ("chain2", "clsp", "gpuc"):
+        if kind in vd:
+            fts = [ft for ft in fts if ft != kind] + ([kind] if part_id in vd[kind] else [])
     fts += [optional_editors.jcns_slot(s) for s in vd.get("jcns", {}).get(part_id, [])]
     return fts
 
