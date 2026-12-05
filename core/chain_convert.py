@@ -141,6 +141,30 @@ CHAIN2_HEADER_BY_GAME = {
     },
 }
 
+#: The table above uses upstream RE-Chain-Editor's field names.  The DimFork
+#: renamed two of them after what they hold (its ``RENAMED_FIELDS``): the +0x72
+#: ushort upstream calls ``highFPSCalculateMode`` is ``restartDampingHoldIterations``
+#: there, and the +0x74 byte upstream calls ``wilds_unkn1`` is the enum
+#: ``highFpsCalculateMode``.  Same bytes, same values; :func:`header_field` picks
+#: whichever name the installed editor has.
+HEADER_FIELD_ALIASES = {
+    "highFPSCalculateMode": "restartDampingHoldIterations",
+    "wilds_unkn1": "highFpsCalculateMode",
+}
+
+
+def header_field(header_pg, field):
+    """The name *field* goes by on *header_pg*: itself, or its DimFork name when
+    only that one exists (:data:`HEADER_FIELD_ALIASES`)."""
+    try:
+        props = header_pg.bl_rna.properties
+    except AttributeError:
+        return field
+    if field in props:
+        return field
+    alias = HEADER_FIELD_ALIASES.get(field)
+    return alias if alias is not None and alias in props else field
+
 #: chain2 games whose vanilla settings carry *no* subdata, so the MHWilds-style
 #: backfill below must not run for them.  Both vanilla ONI files have
 #: ``subDataCount`` 0 on every settings entry.
@@ -255,21 +279,27 @@ def apply_header_values(header_pg, values):
     Returns ``(changed, failed)``; *failed* names the fields that could not be
     written, so a caller can report them instead of leaving the source values in
     place unnoticed.  Enum fields take their identifier string ("3"), so ints are
-    converted -- ``setattr(pg, "calculateMode", 3)`` raises TypeError.
+    converted -- ``setattr(pg, "calculateMode", 3)`` raises TypeError.  A field
+    that is an enum in one editor and an int in the other (DimFork's
+    ``restartDampingHoldIterations``) is converted the other way.
     """
     changed, failed = 0, []
-    for field, value in (values or {}).items():
+    for name, value in (values or {}).items():
+        field = header_field(header_pg, name)
         try:
-            if header_pg.bl_rna.properties[field].type == 'ENUM':
+            ptype = header_pg.bl_rna.properties[field].type
+            if ptype == 'ENUM':
                 value = str(value)
-        except (AttributeError, KeyError, TypeError):
+            elif ptype == 'INT' and isinstance(value, str):
+                value = int(value)
+        except (AttributeError, KeyError, TypeError, ValueError):
             pass
         try:
             if getattr(header_pg, field) != value:
                 setattr(header_pg, field, value)
                 changed += 1
         except (AttributeError, TypeError, ValueError):
-            failed.append(field)
+            failed.append(name)
     return changed, failed
 
 

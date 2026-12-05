@@ -602,8 +602,10 @@ def value_problems(col, header_values=None):
     header = next((o for o in objs if kind(o) == HEADER), None)
     hpg = getattr(header, "re_chain_header", None)
     if hpg is not None and header_values:
+        from .chain_convert import header_field
         diff = []
-        for attr, want in header_values.items():
+        for name, want in header_values.items():
+            attr = header_field(hpg, name)
             have = getattr(hpg, attr, None)
             try:
                 same = have is not None and _near(have, want)
