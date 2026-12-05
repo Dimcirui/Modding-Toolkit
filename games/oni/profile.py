@@ -10,9 +10,10 @@ PROFILE = register(GameProfile(
                    "chain2": 17, "clsp": 3},
     chain_format="chain2+clsp",
     chain_header="ONI",
-    # REasy: packed 10-bit, 6 or 12 per vertex; the Toolkit still cuts to 8 before
-    # export (export_autofix has no ONI entry), which the 12-wide layout stores.
-    max_weights_per_vertex=8,
+    # REasy: packed 10-bit, 6 or 12 per vertex.  Of the mesh exporters only the
+    # RE-Mesh-Editor-BlendShape fork writes ONI at all, and it writes 6 plus the
+    # extended buffer, so 12.
+    max_weights_per_vertex=12,
     weight_widths=(6, 12),
     max_deform_bones=1024,
     role_family="re_classic",

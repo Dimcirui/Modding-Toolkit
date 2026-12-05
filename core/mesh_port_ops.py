@@ -1104,6 +1104,12 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                 extra.update((n, r) for n, r in
                              twist_chain.reference_insert_rules(ref_rig, segments).items()
                              if n not in table)
+        # 源链比目标链短（MHRise 2 节脊柱 1 节颈 → 3 + 2 节，或只有 1 节颈的非 RE 骨架）：
+        # 两端对两端后，目标链中间的骨没有来源。动画照样驱动它们，子骨的动画相对父骨，
+        # 缺一节头就会偏，所以按参考骨架的比例插在相邻两节之间。规则表已有的优先。
+        table = insert_rules_for(self.target_game)
+        extra.update((name, ("fraction", gap)) for name, gap in mapping.chain_gaps().items()
+                     if name not in table and name not in extra)
         if self.target_game == "MHWS":
             extra.update(mhws_insert_rules())
 

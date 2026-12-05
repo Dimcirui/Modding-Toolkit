@@ -124,6 +124,9 @@ class PortMapping:
     rows: list = field(default_factory=list)
     families: tuple = ()              # (source family, target family) when roles resolved
     conflicts: list = field(default_factory=list)
+    #: The target's trunk in order -- hips, spine chain, neck chain, head -- when its
+    #: roles resolved; what :meth:`chain_gaps` walks.
+    trunk: tuple = ()
 
     def __post_init__(self):
         self._rows = {row.source: row for row in self.rows}
@@ -181,6 +184,41 @@ class PortMapping:
         return max(max(h[i] for h in heads) - min(h[i] for h in heads) for i in range(3))
 
     # ── results ──────────────────────────────────────────────────────────────
+
+    def chain_gaps(self):
+        """``{target bone: (before, after, t)}`` for trunk bones no source bone lands on.
+
+        A source chain shorter than the target's -- MHRise's 2 spine bones and 1 neck
+        onto the 3 + 2 of MHWilds / RE4 / RE9, or a single-neck rig such as Endfield's
+        -- is paired end to end, which leaves the target's middle bones without a
+        source.  The game animates them all the same, and each child's motion is
+        relative to its parent, so a missing ``Neck_1`` shifts the head.  Each gap is
+        to be inserted between its nearest landed neighbours along the trunk, at the
+        fraction *t* the target reference puts it (by position when both neighbours
+        have one, else evenly by index).  Gaps at either end of the trunk have no
+        neighbour on one side and are left out.
+        """
+        landed = {row.target for row in self.rows if row.mapped}
+        trunk = list(self.trunk)
+        out = {}
+        for i, name in enumerate(trunk):
+            if name in landed:
+                continue
+            before = next((j for j in range(i - 1, -1, -1) if trunk[j] in landed), None)
+            after = next((j for j in range(i + 1, len(trunk)) if trunk[j] in landed), None)
+            if before is None or after is None:
+                continue
+            a, b = trunk[before], trunk[after]
+            t = (i - before) / (after - before)
+            heads = [self.target[n].head if n in self.target else None for n in (a, name, b)]
+            if all(h is not None for h in heads):
+                ha, hn, hb = heads
+                axis = [y - x for x, y in zip(ha, hb)]
+                length = sum(c * c for c in axis)
+                if length > 0:
+                    t = sum((y - x) * c for x, y, c in zip(ha, hn, axis)) / length
+            out[name] = (a, b, min(1.0, max(0.0, t)))
+        return out
 
     def mapping(self):
         """``{source: target}`` for every row that lands on a target bone: the mapped
@@ -321,6 +359,8 @@ def suggest(source, target, weighted=None, *, overrides=None, known=(), target_j
     fallback_pairs = []
     if src_roles and dst_roles:
         mapping.families = (src_roles.family.name, dst_roles.family.name)
+        mapping.trunk = tuple(dst_roles.bones("hips")[:1] + dst_roles.bones("spine")
+                              + dst_roles.bones("neck") + dst_roles.bones("head")[:1])
         for bone, joint, direct in skeleton_roles.role_pairs_tagged(src_roles, dst_roles, table):
             row = mapping.row(bone)
             if row is None or row.mapped or joint not in mapping.target:

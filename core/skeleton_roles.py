@@ -22,7 +22,8 @@ Chains
 proximal first by hierarchy depth inside the chain, then pattern rank, then distance
 from the anchor role (hips for the spine, the hand for fingers).  Spine and neck are
 *proportional*: a 3-bone spine paired with a 2-bone spine maps by
-``found[round(i * scale)]``, so the ends stay the ends.  Fingers are aligned from the
+``found[round(i * scale)]``, so the ends stay the ends (.5 rounds up here; REasy
+rounds half to even).  Fingers are aligned from the
 tip (a rig without metacarpals drops the first bone, not the last).
 """
 
@@ -264,7 +265,7 @@ def role_pairs_tagged(source, target, table=None):
         if found and role in table.chains:
             if role in table.proportional:
                 scale = (len(found) - 1) / (len(bones) - 1) if len(bones) > 1 else 0.0
-                pairs.extend((bone, found[_round_half_even(i * scale)], True)
+                pairs.extend((bone, found[_round_half_up(i * scale)], True)
                              for i, bone in enumerate(bones))
                 continue
             offset = len(found) - len(bones)
@@ -284,11 +285,14 @@ def role_pairs_tagged(source, target, table=None):
     return pairs
 
 
-def _round_half_even(x):
-    """Python's ``round`` -- named, because REasy's proportional pairing depends on
-    banker's rounding at .5 (a 2-bone neck onto 3 maps 0->0, 1->2), and a reader
-    porting this to another language should not "fix" it to round-half-up."""
-    return round(x)
+def _round_half_up(x):
+    """Round .5 up -- *not* Python's ``round``, which REasy uses.
+
+    The two differ only when a chain's middle bone lands exactly half-way: a 3-bone
+    spine onto 2 puts ``Spine_1`` at 0.5.  Banker's rounding sends it down to the
+    lower spine bone, half-up to the upper one; the upper one is what was chosen
+    (author's decision, 2026-12-04).  *x* is never negative here."""
+    return math.floor(x + 0.5)
 
 
 def _fallback(role, side, target, table):
