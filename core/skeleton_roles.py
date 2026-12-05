@@ -22,9 +22,9 @@ Chains
 proximal first by hierarchy depth inside the chain, then pattern rank, then distance
 from the anchor role (hips for the spine, the hand for fingers).  Spine and neck are
 *proportional*: a 3-bone spine paired with a 2-bone spine maps by
-``found[round(i * scale)]``, so the ends stay the ends (.5 rounds up here; REasy
-rounds half to even).  Fingers are aligned from the
-tip (a rig without metacarpals drops the first bone, not the last).
+``found[round(i * scale)]``, so the ends stay the ends (a bone exactly half-way goes
+to the lower one).  Fingers are aligned from the tip (a rig without metacarpals drops
+the first bone, not the last).
 """
 
 import json
@@ -265,7 +265,7 @@ def role_pairs_tagged(source, target, table=None):
         if found and role in table.chains:
             if role in table.proportional:
                 scale = (len(found) - 1) / (len(bones) - 1) if len(bones) > 1 else 0.0
-                pairs.extend((bone, found[_round_half_up(i * scale)], True)
+                pairs.extend((bone, found[_round_half_down(i * scale)], True)
                              for i, bone in enumerate(bones))
                 continue
             offset = len(found) - len(bones)
@@ -285,14 +285,15 @@ def role_pairs_tagged(source, target, table=None):
     return pairs
 
 
-def _round_half_up(x):
-    """Round .5 up -- *not* Python's ``round``, which REasy uses.
+def _round_half_down(x):
+    """Round to the nearest index, a tie going to the lower bone.
 
-    The two differ only when a chain's middle bone lands exactly half-way: a 3-bone
-    spine onto 2 puts ``Spine_1`` at 0.5.  Banker's rounding sends it down to the
-    lower spine bone, half-up to the upper one; the upper one is what was chosen
-    (author's decision, 2026-12-04).  *x* is never negative here."""
-    return math.floor(x + 0.5)
+    A tie is a source bone exactly half-way between two target bones: a 3-bone spine
+    onto 2 puts ``Spine_1`` at 0.5, and it goes down to the lower spine bone
+    (author's decision, 2026-12-04).  Not Python's ``round``, which REasy uses:
+    banker's rounding agrees at 0.5 but sends 1.5 *up* to 2 (5 bones onto 3), so the
+    rule would depend on where in the chain the tie falls.  *x* is never negative."""
+    return math.ceil(x - 0.5)
 
 
 def _fallback(role, side, target, table):
