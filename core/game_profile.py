@@ -1,13 +1,15 @@
-"""One declarative record per supported game: what the code today spreads over a
-dozen per-module tables.
+"""One declarative record per supported game: the per-game facts the code used to
+spread over a dozen per-module tables.
 
 ``games/<g>/profile.py`` builds its game's :class:`GameProfile` and registers it.
-:func:`get` / :func:`codes` import every ``games/*/profile.py`` the first time they
+:func:`get` / :func:`codes` load every ``games/*/profile.py`` the first time they
 are asked about a game not registered yet, so a caller never imports a profile
-module itself.  Most of the tables it duplicates are still the authority, and
-``tests/test_game_profiles.py`` checks every field against them so the two cannot
-drift apart before the code is switched over.  Where each value is read today is
-listed on the field below.
+module itself; a module inside ``games/<g>/`` may ``from .profile import PROFILE``.
+The chain, auto-fix, face-lookup, axis-family, mod-root-key and slot-set tables
+are now read from here.  A few copies remain (the batch exporters' extension
+tables, the export schemes' paths, each processor's ``*_TEX_VERSION`` and its
+``register_game_tex_config`` layout), and ``tests/test_game_profiles.py`` checks
+them against the profile.  Where each value is read is listed on the field below.
 
 Every field is required: a profile missing one fails at construction, and a code
 that has no profile fails at lookup.  There is no default game and no fallback

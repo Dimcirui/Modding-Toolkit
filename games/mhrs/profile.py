@@ -1,5 +1,4 @@
-"""Monster Hunter Rise: Sunbreak's fixed facts (core/game_profile.py).  Not read by
-the code yet; tests/test_game_profiles.py holds it to the tables that still are."""
+"""Monster Hunter Rise: Sunbreak's fixed facts (core/game_profile.py)."""
 
 from ...core.game_profile import GameProfile, NativesLayout, RE_ENGINE, register
 

@@ -1,6 +1,4 @@
-"""Devil May Cry 5's fixed facts (core/game_profile.py).  The cross-game mesh port
-reads it as a target (weight limit); tests/test_game_profiles.py holds the rest to
-the tables that are still the authority."""
+"""Devil May Cry 5's fixed facts (core/game_profile.py)."""
 
 from ...core.game_profile import GameProfile, NativesLayout, RE_ENGINE, register
 
