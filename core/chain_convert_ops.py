@@ -23,17 +23,18 @@ from .chain_convert import (apply_target_game_settings, duplicate_chain_collecti
                             weighted_bones)
 from .i18n import T
 from . import poll_msg
-from .mesh_port_ops import collection_armatures, is_mesh_collection, mesh_collections
+from .mesh_port_ops import (_PRESET_CODE_ALIASES, collection_armatures, is_mesh_collection,
+                            mesh_collections)
 from .port_consent import gate
 
 #: Games this is offered for, keyed by the ``game_code`` in the bone preset -- which
 #: is **not** always the section key, though it now agrees for every game here.
 #: Keying off the preset is what makes ``_preset_by_game()`` resolve.
 #:
-#: Deliberately three, not five:
+#: Left out:
 #: * **MHWI** is not RE Engine at all -- its physics goes through mhw_ctc, and its
 #:   chain code is off-limits per the refactor backlog.
-#: * **SF6 / DMC5** have no reference skeleton to validate against.
+#: * **SF6** has no reference skeleton to validate against.
 #:
 #: MHRS joined on 2026-08-16, once it had a native bone table and a reference
 #: skeleton.  It is the first entry that writes ``.chain`` v48 rather than a
@@ -44,9 +45,13 @@ from .port_consent import gate
 #: translated -- it differs in header values and file version (17), and only the
 #: RidogFork of RE-Chain-Editor can write that version; see _exporter_writes.
 #:
+#: DMC5 joined on 2026-12-05 as a target, with reference skeletons and the same
+#: ``.chain`` container as MHRS (version 21).  Offline only: no DMC5 file it writes
+#: has been loaded in game.
+#:
 #: The mapping layer already handles all of them (`build_cross_game_map` composes any
 #: pair); this list is only about which ones have been *validated end to end*.
-PORTABLE_GAMES = ("MHWS", "RE4", "RE9", "MHRS", "ONI")
+PORTABLE_GAMES = ("MHWS", "RE4", "RE9", "MHRS", "ONI", "DMC5")
 
 
 def _exporter_writes(idname, version):
@@ -101,6 +106,9 @@ def _preset_by_game():
         # mhwi_world_legacy), and the alternates are not what we want here
         if code and code not in out:
             out[code] = (fname, info.get("name") or code)
+    for alias, code in _PRESET_CODE_ALIASES.items():
+        if alias in out:
+            out[code] = out[alias]
     return out
 
 

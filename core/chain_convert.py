@@ -85,7 +85,7 @@ BONE_CONSTRAINT = "BoneName"
 #: RE4R is simply the wrong file.  Confirmed against docs/chain_chain2_plan.md and
 #: against all three reference characters in the project's own scene.
 CHAIN_EXT_BY_GAME = {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
-                     "MHRS": ".chain", "ONI": ".chain2"}
+                     "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"}
 
 #: File version each game's exporter writes, from RE-Chain-Editor's own export
 #: dropdowns (``__init__.py`` ``ExportREChain.filename_ext`` /
@@ -95,7 +95,9 @@ CHAIN_EXT_BY_GAME = {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
 #: ONI's 17 is only in the RidogFork of RE-Chain-Editor (its header is 112 bytes:
 #: the collisionAttr/extraData offsets are gone).  Upstream and the MHWilds fork
 #: cannot write it.
-CHAIN_VERSION_BY_GAME = {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17}
+#:
+#: DMC5's 21 is what its export schemes name (assets/export_schemes/dmc5/).
+CHAIN_VERSION_BY_GAME = {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21}
 
 #: ``colliderFilterInfoPath`` is a **path into the game's own files**, so it can
 #: only ever be correct for the game it names.  MHWilds is the only supported
@@ -113,6 +115,8 @@ COLLIDER_FILTER_BY_GAME = {
     "MHRS": "",
     # Every settings entry of both vanilla ch001_00 chain2 files is empty.
     "ONI": "",
+    # Older than MHRS's 48, so no collider filter either.
+    "DMC5": "",
 }
 
 #: chain2 header fields a game needs set to its own values, by field name on

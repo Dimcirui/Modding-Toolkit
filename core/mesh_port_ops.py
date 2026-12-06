@@ -67,13 +67,20 @@ FAMILY_A = frozenset({"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"})
 #: table; it is the first member whose rig origin is not on the ground, which is what
 #: RIG_ORIGIN and origin_shift() exist for.
 #:
-#: ONI is a port *target* only for now: no UI section offers it as a source, and it
-#: has no native bone table, which the source side needs to tell rig furniture from
-#: the model's own bones.
-PORTABLE_GAMES = ("MHWS", "RE4", "RE9", "MHRS", "ONI")
+#: ONI and DMC5 are port *targets* only for now: no UI section offers them as a
+#: source, and they have no native bone table, which the source side needs to tell
+#: rig furniture from the model's own bones.
+PORTABLE_GAMES = ("MHWS", "RE4", "RE9", "MHRS", "ONI", "DMC5")
 
 #: Reference skeletons live under assets/reference_skeletons/<lowercased game_code>/.
-_REF_DIRS = {"MHWS": "mhws", "RE4": "re4", "RE9": "re9", "MHRS": "mhrs", "ONI": "oni"}
+_REF_DIRS = {"MHWS": "mhws", "RE4": "re4", "RE9": "re9", "MHRS": "mhrs", "ONI": "oni",
+             "DMC5": "dmc5"}
+
+#: The preset a port uses for a game when it is not the one carrying the game's own
+#: code.  DMC5's real rig is named by ``dmc5_alt.json`` (game_code DMC5_ALT); the
+#: ``dmc5.json`` that says DMC5 uses L_Arm_01 / L_Finger_00 names, which resolve 0/38
+#: against an actual DMC5 skeleton.
+_PRESET_CODE_ALIASES = {"DMC5_ALT": "DMC5"}
 
 _TEMP_PREFIX = "__port_tmp__"
 
@@ -116,6 +123,9 @@ def _preset_by_game():
         code = info.get("game_code")
         if code and code not in out:
             out[code] = fname
+    for alias, code in _PRESET_CODE_ALIASES.items():
+        if alias in out:
+            out[code] = out[alias]
     return out
 
 
