@@ -38,6 +38,7 @@ from .bone_correction import (DEFAULT_TOLERANCE_DEG, derive_bone_correction,
 from .bone_mapper import BoneMapManager, auto_detect_preset, build_port_mapping
 from . import port_mapping
 from . import twist_chain
+from . import port_frames
 from .i18n import T
 from . import poll_msg
 from .mesh_port import PLUMBING_BONES, build_port_plan, insert_rules_for, origin_shift
@@ -817,10 +818,15 @@ def _apply_splits(arm_obj, splits):
 
 
 def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=None,
-                 native_names=None):
-    """Run *plan* on *arm_obj* (already a copy).  Returns a counts dict."""
+                 native_names=None, reframe=None):
+    """Run *plan* on *arm_obj* (already a copy).  Returns a counts dict.
+
+    *reframe*, when given, is called with *arm_obj* once the rig has the target's names
+    and hierarchy, and returns ``core.port_frames.match_reference_frames``' result;
+    its report lands in ``counts["frames"]``.
+    """
     counts = {"merged": 0, "renamed": 0, "inserted": 0, "corrected": 0, "synced": 0,
-              "reparented": 0, "split": 0, "dropped": 0}
+              "reparented": 0, "split": 0, "dropped": 0, "reframed": 0}
 
     if getattr(plan, "drops", None):
         counts["dropped"] = _drop_bones(arm_obj, plan.drops)
@@ -846,6 +852,16 @@ def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=No
     # which is exactly what the insert rules just built.
     counts["split"] = _apply_splits(arm_obj, plan.splits)
     counts["reparented"] = _sync_topology(arm_obj, plan, ref_arm, native_names)
+
+    # The target's own frames on the bones its reference holds at a tilt (thumbs,
+    # clavicles, spine, neck, head; core/port_frames.py).  Needs the final names and
+    # hierarchy, which is why it is here; before the sync below, so in RE9 the bones
+    # hanging off a re-framed bone follow its new frame.
+    if reframe is not None:
+        _deltas, colliders, report = reframe(arm_obj)
+        counts["reframed"] = len(report)
+        counts["frames"] = report
+        counts["frame_colliders"] = colliders
 
     # Last, and only when the convention actually changed: the non-base bones follow
     # the base bones they hang off.  Runs after the renames so *base_names* -- which
@@ -1464,8 +1480,21 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                     return {'CANCELLED'}
 
             base_names = set(cross.mapping.values()) | {n for n, _r, _a in plan.inserts}
+            reframe = None
+            if ref_arm is not None:
+                tposed = [cross_convention]
+
+                def reframe(rig):
+                    # The reference is T-posed already when the convention changed
+                    # (the C derivation needs it); otherwise only now, after the
+                    # insert rules have read it as imported.
+                    if not tposed[0]:
+                        _tpose(context, ref_arm)
+                        tposed[0] = True
+                    return port_frames.match_reference_frames(context, rig, ref_arm, _tpose)
             counts = execute_port(arm, plan, ref_arm, correction_set, base_names,
-                                  ref_model.load_base_bones(self.target_game))
+                                  ref_model.load_base_bones(self.target_game),
+                                  reframe=reframe)
             # Merges and splits add influences per vertex; the target's export limit
             # (RE4 8, MHWS 12) is applied here, the same way the export autofix does,
             # so what the user sees after the port is what will be written.
@@ -1502,7 +1531,18 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
             msg += " " + T("core.mesh_port_ops.twist_clamped").format(
                 n=len(clamped), residual=round(worst, 3),
                 names=", ".join(b for b, _r in clamped[:3]))
-        if clamped or (correction_set is not None and correction_set.rejected):
+        frames = counts.get("frames") or {}
+        if frames:
+            names = sorted(frames)
+            msg += " " + T("core.mesh_port_ops.reframed").format(
+                n=len(names), names=", ".join(names[:6]) + (" ..." if len(names) > 6 else ""))
+            print("[Modding Toolkit] reference frames (deg): "
+                  + ", ".join(f"{n} {frames[n]}" for n in names))
+        jcns = port_frames.jcns_references(frames)
+        if jcns:
+            msg += " " + T("core.mesh_port_ops.reframed_jcns").format(
+                names=", ".join(f"{b} ({', '.join(c)})" for b, c in sorted(jcns.items())[:4]))
+        if clamped or jcns or (correction_set is not None and correction_set.rejected):
             if correction_set is not None and correction_set.rejected:
                 msg += " " + T("core.mesh_port_ops.rejected").format(
                     n=len(correction_set.rejected),

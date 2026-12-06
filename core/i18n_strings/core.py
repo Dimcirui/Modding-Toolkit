@@ -1604,6 +1604,12 @@ STRINGS = {
         "EN": "{n} bone(s) kept the source convention (no trustworthy correction): "
               "{names}",
         "ZH": "{n} 根骨骼保留了源约定（没有可信的修正矩阵）：{names}"},
+    "core.mesh_port_ops.reframed": {
+        "EN": "{n} bone(s) took the reference skeleton's orientation: {names}",
+        "ZH": "{n} 根骨骼的朝向改为参考骨架的朝向：{names}"},
+    "core.mesh_port_ops.reframed_jcns": {
+        "EN": "jcns naming re-oriented bones, check them in the target game: {names}",
+        "ZH": "以下 jcns 用到了改过朝向的骨骼，请在目标游戏中检查：{names}"},
 
     # --- mhwi_port_ops: MHWI -> MHWS rebuild --------------------------------------
     "core.mhwi_port_ops.desc": {

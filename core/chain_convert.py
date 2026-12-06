@@ -17,15 +17,20 @@ hashes, are already identical in the target game.  Measured on shipped files:
 24/24 collider attach points resolve to standard skeleton bones, while 0/196
 terminate-node hashes resolve against 5272 pooled bones from 21 armatures.
 
-**Every other collider parameter is inherited verbatim, including the local offset.**
-No axis-convention correction is applied even when crossing convention families, and
-that is deliberate: a collider is positioned from **joint coordinates only** -- bone
-rotation and twist do not enter -- and a capsule's axis comes from the positions of
-its two joints (``jointNameHash`` and ``pairJointNameHash``), not from any rotation.
-So the only thing that has to be right is that the bone a collider lands on means the
-same body part, which is what the mapping above guarantees.  Positions need not match
-a hand-made port exactly; colliders are coarse volumes (measured radii 37-144 mm) and
-the small residual is the user's to nudge if it ever matters.
+**A collider's offset and rotation are re-expressed in the target bone's frame; every
+other parameter is inherited verbatim.**  RE-Chain-Editor stores the file's pos /
+rotOffset (a capsule end's position, a plane's normal, a box's axes) as the object's own
+transform in its bone's space, so they mean the same place only while the bone means
+the same axes.  The port changes bone frames in two ways -- the cross-convention C
+(RE9), and the target reference's own frames on the bones it holds at a tilt
+(``core.port_frames``: thumbs, clavicles, spine, neck, head) -- so
+``remap_collider_attachments`` keeps each collider where it was in the world by the
+same rule ``relocalise_node_frames`` uses for angle limits.  Within one convention
+family on bones whose frames did not change it is an identity.  (Until 2026-12 this
+docstring argued colliders were placed from joint positions only; that holds for a
+zero offset and nothing else -- Karin's Neck_0 shoulder capsules moved about 1 cm
+when only the frames changed.)  Positions need not match a hand-made port exactly;
+colliders are coarse volumes (measured radii 37-144 mm).
 
 **That argument covers colliders and nothing else, and reading it as a rule about the
 whole file was a bug** (found 2026-08-16).  A node's *angle limit* is a rotation stored
@@ -47,7 +52,7 @@ import re
 
 import bpy
 
-from .bone_correction import mat3_mul, relocalise_frame
+from .bone_correction import mat3_mul, mat3_transpose, relocalise_frame
 
 #: Collider object markers RE-Chain-Editor puts in ``obj["TYPE"]``.  Planes and
 #: boxes are their own markers in RE-Chain-Editor-DimFork (``re_chain_shapes.py``);
@@ -753,6 +758,8 @@ class RemapReport:
         self.unmapped = []
         self.missing_in_target = []
         self.collapsed = {}
+        #: [(obj_name, new_bone)] whose transform was re-expressed in the new frame
+        self.relocalised = []
 
     @property
     def ok(self):
@@ -860,9 +867,10 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
     surfaces only in-game -- where, per the MHWmodfixer findings, broken chain
     physics fails *at boot only* and no static check catches it.
 
-    Only the bone binding is rewritten.  Offsets, radii and every other parameter stay
-    as authored -- see the module docstring for why an axis correction is neither
-    applied nor needed here.
+    The bone binding is rewritten, and the collider's own transform (its offset and
+    rotation in the bone's space) is re-expressed so it stays put in the world when the
+    target bone's frame differs from the source bone's -- see the module docstring.
+    Radii and every other parameter stay as authored.
 
     With ``dry_run=True`` nothing is written; the report says what would happen.
     Use that to inspect a conversion before touching the scene.
@@ -906,6 +914,9 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
         # (only the name is hashed) but the shape follows the wrong armature in the
         # viewport and breaks outright if that rig is later deleted.
         if not dry_run and target_armature is not None:
+            if _relocalise_collider(obj, getattr(con, "target", None), old,
+                                    target_armature, new):
+                report.relocalised.append((obj.name, new))
             con.target = target_armature
 
         report.collapsed.setdefault(new, [])
@@ -914,7 +925,60 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
 
     report.collapsed = {new: sorted(olds)
                         for new, olds in report.collapsed.items() if len(olds) > 1}
+    _sync_capsule_offsets(report.relocalised)
     return report
+
+
+def _pose_rot(arm_obj, bone_name):
+    """``_bone_rot``, or None for anything that is not a posable armature."""
+    if arm_obj is None or getattr(arm_obj, "pose", None) is None:
+        return None
+    return _bone_rot(arm_obj, bone_name)
+
+
+def _relocalise_collider(obj, src_arm, src_bone, dst_arm, dst_bone, eps=1e-6):
+    """Turn *obj*'s transform from *src_bone*'s frame into *dst_bone*'s; True if changed.
+
+    ``T' = R_dst^-1 @ R_src @ T`` keeps the collider's world rotation and its offset's
+    world direction.  Nothing happens without both rotations (no source rig, or a rig
+    that is not an armature) or when they agree.
+    """
+    src_rot = _pose_rot(src_arm, src_bone)
+    dst_rot = _pose_rot(dst_arm, dst_bone)
+    if src_rot is None or dst_rot is None:
+        return False
+    d = mat3_mul(mat3_transpose(dst_rot), src_rot)
+    if all(abs(d[r][c] - (1.0 if r == c else 0.0)) < eps for r in range(3) for c in range(3)):
+        return False
+    from mathutils import Matrix
+    obj.matrix_basis = Matrix(d).to_4x4() @ obj.matrix_basis
+    return True
+
+
+def _sync_capsule_offsets(relocalised):
+    """Keep a capsule root's offset properties equal to its ends' positions.
+
+    RE-Chain-Editor's export copies them from the ends anyway (syncCollisionOffsets);
+    this keeps the scene consistent for anything that reads the properties.
+    """
+    for name, _bone in relocalised:
+        obj = bpy.data.objects.get(name)
+        if obj is None:
+            continue
+        kind = obj.get("TYPE")
+        if kind == "RE_CHAIN_COLLISION_SINGLE":
+            pg = getattr(obj, "re_chain_chaincollision", None)
+            if pg is not None:
+                pg.collisionOffset = obj.location
+            continue
+        root = obj.parent
+        pg = getattr(root, "re_chain_chaincollision", None) if root is not None else None
+        if pg is None:
+            continue
+        if kind == "RE_CHAIN_COLLISION_CAPSULE_START":
+            pg.collisionOffset = obj.location
+        elif kind == "RE_CHAIN_COLLISION_CAPSULE_END":
+            pg.endCollisionOffset = obj.location
 
 
 #: Chain properties that hold an *object name* and therefore need remapping when a
