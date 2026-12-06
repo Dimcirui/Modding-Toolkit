@@ -20,17 +20,18 @@ terminate-node hashes resolve against 5272 pooled bones from 21 armatures.
 **A collider's offset and rotation are re-expressed in the target bone's frame; every
 other parameter is inherited verbatim.**  RE-Chain-Editor stores the file's pos /
 rotOffset (a capsule end's position, a plane's normal, a box's axes) as the object's own
-transform in its bone's space, so they mean the same place only while the bone means
-the same axes.  The port changes bone frames in two ways -- the cross-convention C
-(RE9), and the target reference's own frames on the bones it holds at a tilt
-(``core.port_frames``: thumbs, clavicles, spine, neck, head) -- so
-``remap_collider_attachments`` keeps each collider where it was in the world by the
-same rule ``relocalise_node_frames`` uses for angle limits.  Within one convention
-family on bones whose frames did not change it is an identity.  (Until 2026-12 this
-docstring argued colliders were placed from joint positions only; that holds for a
-zero offset and nothing else -- Karin's Neck_0 shoulder capsules moved about 1 cm
-when only the frames changed.)  Positions need not match a hand-made port exactly;
-colliders are coarse volumes (measured radii 37-144 mm).
+transform in its bone's space, so they mean the same place only while the bone has the
+same head and axes.  A port changes both: frames through the cross-convention C (RE9)
+and the target reference's own frames on the bones it holds at a tilt
+(``core.port_frames``: thumbs, clavicles, spine, neck, head); heads where several
+source bones collapse onto one target bone (MHWilds' Spine_0..2 onto MHRS / DMC5's two
+spine bones, 120-160 mm apart; RE4's Hip_HJ_00 onto Hip, 17 mm).  So
+``remap_collider_attachments`` keeps each collider where it was on the body, in the rig
+pose the port left.  Within one convention family on a bone of the same name, head and
+frame it is an identity.  (Until 2026-12 this docstring argued colliders were placed
+from joint positions only, and the offset was copied as authored; that holds for a zero
+offset on an unchanged bone and nothing else -- Karin's Neck_0 shoulder capsules moved
+about 1 cm when only the frames changed.)
 
 **That argument covers colliders and nothing else, and reading it as a rule about the
 whole file was a bug** (found 2026-08-16).  A node's *angle limit* is a rotation stored
@@ -52,7 +53,7 @@ import re
 
 import bpy
 
-from .bone_correction import mat3_mul, mat3_transpose, relocalise_frame
+from .bone_correction import mat3_mul, relocalise_frame
 
 #: Collider object markers RE-Chain-Editor puts in ``obj["TYPE"]``.  Planes and
 #: boxes are their own markers in RE-Chain-Editor-DimFork (``re_chain_shapes.py``);
@@ -746,10 +747,9 @@ class RemapReport:
     missing_in_target: [(obj_name, new_bone)] -- mapped, but the target armature
                       has no such bone (stale preset, or wrong armature passed)
     collapsed       : {new_bone: [old_bone, ...]} -- several distinct attach
-                      points merged onto one target bone.  Their local offsets
-                      may need compensating; measured ~28 mm for MHWilds
-                      L_Knee/L_Shin, about 40 % of a typical capsule radius.
-                      Must be measured per asset -- the sign flips between rigs.
+                      points merged onto one target bone.  Their offsets are
+                      re-expressed so they keep their place at rest, but they
+                      now all move with the one bone in animation.
     """
 
     def __init__(self):
@@ -929,29 +929,40 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
     return report
 
 
-def _pose_rot(arm_obj, bone_name):
-    """``_bone_rot``, or None for anything that is not a posable armature."""
+def _bone_frame(arm_obj, bone_name):
+    """*bone_name*'s posed frame as a 4x4 Matrix in the armature's space, turned by the
+    object's rotation but not moved by its location; None without a posable bone.
+
+    The location is left out on purpose: a port moves the whole rig by object
+    location (``mesh_port_ops._translate_rig``), and a collider must travel with the
+    body, not stay where the source rig stood.
+    """
     if arm_obj is None or getattr(arm_obj, "pose", None) is None:
         return None
-    return _bone_rot(arm_obj, bone_name)
+    pb = arm_obj.pose.bones.get(bone_name)
+    if pb is None:
+        return None
+    rot = arm_obj.matrix_world.to_3x3().normalized().to_4x4()
+    return rot @ pb.matrix
 
 
 def _relocalise_collider(obj, src_arm, src_bone, dst_arm, dst_bone, eps=1e-6):
     """Turn *obj*'s transform from *src_bone*'s frame into *dst_bone*'s; True if changed.
 
-    ``T' = R_dst^-1 @ R_src @ T`` keeps the collider's world rotation and its offset's
-    world direction.  Nothing happens without both rotations (no source rig, or a rig
-    that is not an armature) or when they agree.
+    ``T' = M_dst^-1 @ M_src @ T`` keeps the collider where it was on the body, in
+    rotation and in position: the bones' orientations may differ (another game's
+    rig, a re-oriented bone), and so may their heads (several source bones collapsed
+    onto one target bone -- MHWilds' Spine_0..2 onto DMC5's Stomach / Chest, 120-160
+    mm apart).  Nothing happens without both bones or when the frames agree.
     """
-    src_rot = _pose_rot(src_arm, src_bone)
-    dst_rot = _pose_rot(dst_arm, dst_bone)
-    if src_rot is None or dst_rot is None:
+    src = _bone_frame(src_arm, src_bone)
+    dst = _bone_frame(dst_arm, dst_bone)
+    if src is None or dst is None:
         return False
-    d = mat3_mul(mat3_transpose(dst_rot), src_rot)
-    if all(abs(d[r][c] - (1.0 if r == c else 0.0)) < eps for r in range(3) for c in range(3)):
+    d = dst.inverted_safe() @ src
+    if all(abs(d[r][c] - (1.0 if r == c else 0.0)) < eps for r in range(4) for c in range(4)):
         return False
-    from mathutils import Matrix
-    obj.matrix_basis = Matrix(d).to_4x4() @ obj.matrix_basis
+    obj.matrix_basis = d @ obj.matrix_basis
     return True
 
 
