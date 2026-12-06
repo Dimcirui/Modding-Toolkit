@@ -25,4 +25,6 @@ PROFILE = register(GameProfile(
                                 "NormalRoughnessTranslucentMap", "NormalRoughnessTranlucentMap"}),
     natives=NativesLayout(root_key="mhrs_natives_root", natives_dir="natives",
                           platform="STM", tex_prefix=""),
+    null_table_key="MHRSB",
+    autofix_items="portable",
 ))

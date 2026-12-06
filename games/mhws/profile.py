@@ -36,4 +36,6 @@ PROFILE = register(GameProfile(
                                 "NormalRoughnessTranlucentMap"}),
     natives=NativesLayout(root_key="mhws_natives_root", natives_dir="natives",
                           platform="STM", tex_prefix=""),
+    null_table_key="MHWILDS",
+    autofix_items="all",
 ))

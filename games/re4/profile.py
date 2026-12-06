@@ -21,4 +21,6 @@ PROFILE = register(GameProfile(
     octahedral_slots=frozenset({"NormalRoughnessCavityMap"}),
     natives=NativesLayout(root_key="re4_natives_root", natives_dir="natives",
                           platform="STM", tex_prefix="_Chainsaw/Character/ch"),
+    null_table_key="RE4",
+    autofix_items="portable",
 ))

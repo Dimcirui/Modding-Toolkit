@@ -127,12 +127,16 @@ def game_items():
     af = _harness.load("mtk.core.export_autofix", "core/export_autofix.py", "mtk.core")
 
     ids = [i for i, *_rest in af.ITEMS]
-    assert set(af.GAME_ITEMS['MHWS']) == set(ids), "MHWS 提供全部项"
+    assert af.autofix_games() == ('MHRS', 'MHWS', 'RE4', 'RE9'), af.autofix_games()
+    assert set(af.offered_items('MHWS')) == set(ids), "MHWS 提供全部项"
     for g in ('MHRS', 'RE4', 'RE9'):
-        assert set(af.GAME_ITEMS[g]) == set(ids) - {'VCOLOR', 'PHYS_TARGET', 'PHYS_EXE'}, g
+        assert set(af.offered_items(g)) == set(ids) - {'VCOLOR', 'PHYS_TARGET', 'PHYS_EXE'}, g
+    for g in ('ONI', 'DMC5', 'MHWI', ''):
+        assert af.offered_items(g) is None, g
     bits = {i: bit for i, _k, _t, bit, _on in af.ITEMS}
     assert len(set(bits.values())) == len(bits), "位不重复"
-    for g, offered in af.GAME_ITEMS.items():
+    for g in af.autofix_games():
+        offered = af.offered_items(g)
         mask = af.default_mask(g)
         on = {i for i in offered if mask & bits[i]}
         assert on == {i for i, _k, _t, _b, dflt in af.ITEMS if dflt and i in offered}, g
@@ -143,7 +147,7 @@ def game_items():
 
     # 动态 items 的 ENUM_FLAG 带非零 default 会让 Blender 报 "unused bits"（它拿空的静态项表校验），
     # 所以 5.0+ 改用 get_transform：未设置时读出默认掩码，设置过就原样返回存储值
-    for g in af.GAME_ITEMS:
+    for g in af.autofix_games():
         mask = af.default_mask(g)
         _bpy.app.version = (4, 3, 0)
         assert af.default_kwargs(g) == {'default': mask}, g

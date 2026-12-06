@@ -17,9 +17,9 @@ Every item has two halves:
     it (face triangulation rides on a modifier, filled vertex colours on a layer
     that is removed afterwards).
 
-Scope: MHWS, MHRS, RE4, RE9 (``GAME_ITEMS``).  The other three get every item
-whose rule does not depend on the game; ``enabled_items`` returns None for any
-other game, which keeps its exporter on its own toggles.
+Scope: the games whose profile sets ``autofix_items`` (MHWS all items; MHRS,
+RE4, RE9 every item whose rule does not depend on the game).  ``enabled_items``
+returns None for any other game, which keeps its exporter on its own toggles.
 """
 
 import json
@@ -53,24 +53,35 @@ ITEMS = (
 )
 LABEL_KEYS = {i: label for i, label, _tip, _bit, _on in ITEMS}
 
-#: The items each game offers.  MHRS / RE4 / RE9 leave out three:
+#: What a profile's ``autofix_items`` stands for.  "portable" leaves out three:
 #: - VCOLOR: the near-black fill it prevents is upstream's and game-independent,
 #:   but what it writes instead (world normals, MHW Model Editor's encoding) was
-#:   only decided for MHWS; nobody has checked what these games' shaders read.
-#: - PHYS_TARGET, PHYS_EXE: their dialogs do not hand the physics bindings over yet.
+#:   only decided for MHWS; nobody has checked what other games' shaders read.
+#: - PHYS_TARGET, PHYS_EXE: those dialogs do not hand the physics bindings over yet.
 _PORTABLE = ('TRIANGULATE', 'WEIGHTS', 'MIRROR', 'TEX_PATHS', 'TEX_EMPTY', 'MAT_NAMES', 'LEGACY')
-GAME_ITEMS = {
-    'MHWS': tuple(i for i, *_rest in ITEMS),
-    'MHRS': _PORTABLE,
-    'RE4':  _PORTABLE,
-    'RE9':  _PORTABLE,
-}
+_ITEMS_BY_TIER = {'all': tuple(i for i, *_rest in ITEMS), 'portable': _PORTABLE}
+
+
+def offered_items(game):
+    """The item ids *game* offers, from its profile's ``autofix_items``; None for
+    a game without auto-fix, and for ``""`` (no check has run, so no game)."""
+    if not game:
+        return None
+    from . import game_profile
+    tier = game_profile.get(game).autofix_items
+    return None if tier is None else _ITEMS_BY_TIER[tier]
+
+
+def autofix_games():
+    """Every game with auto-fix, in profile code order."""
+    from . import game_profile
+    return tuple(c for c in game_profile.codes() if offered_items(c) is not None)
 
 
 def default_mask(game):
     """The ENUM_FLAG default for *game*'s settings property: the items that are
     on by default, among those the game offers."""
-    offered = GAME_ITEMS.get(game, ())
+    offered = offered_items(game) or ()
     return sum(bit for i, _k, _t, bit, on in ITEMS if on and i in offered)
 
 
@@ -122,9 +133,6 @@ MIRROR_MAX_RESIDUAL = 2.0
 #: and plan() stops calling them fixable (it would only fail again).
 MIRROR_FAILED = set()
 
-#: Game code -> key in upstream's tex_bindings_null.json.
-_NULL_TABLE_GAME = {'MHWS': 'MHWILDS', 'RE4': 'RE4', 'RE9': 'RE9', 'MHRS': 'MHRSB'}
-
 _enum_cache = {}
 
 
@@ -132,7 +140,9 @@ def enum_items_for(game):
     """The items callback for *game*'s gear ENUM_FLAG dropdown, translated at
     draw time.  Cached module-side: Blender keeps no reference to a callback's
     strings."""
-    offered = GAME_ITEMS[game]
+    offered = offered_items(game)
+    if offered is None:
+        raise ValueError(f"{game} has no auto-fix items")
 
     def items(self, context):
         from .i18n import T
@@ -148,7 +158,7 @@ def enum_items_for(game):
 def enabled_items(context, game):
     """The set of item ids switched on for *game*, or None when *game* has no
     auto-fix (its exporter keeps its own toggles)."""
-    offered = GAME_ITEMS.get(game)
+    offered = offered_items(game)
     if offered is None:
         return None
     s = context.scene.mhw_suite_settings
@@ -302,7 +312,9 @@ def null_path(game, slot):
     """Upstream's null texture for *slot* in *game*, falling back to its
     ``generic`` entry the way ``re_mdf.nullify_texture_bindings`` does."""
     entry = _null_table().get(slot) or {}
-    return entry.get(_NULL_TABLE_GAME.get(game, ''), entry.get('generic'))
+    from . import game_profile
+    key = game_profile.get(game).null_table_key
+    return entry.get(key, entry.get('generic')) if key else entry.get('generic')
 
 
 def _has_vcolor(obj):
@@ -467,7 +479,7 @@ def plan(context, game, pairs, physics=None):
         p.exe_fixable = {n for _h, _last, names in exe_order_fixes(physics) for n in names}
     p.counts['PHYS_EXE'] = len(p.exe_fixable)
     # An item the game does not offer is neither pending nor fixable.
-    offered = GAME_ITEMS.get(game, ())
+    offered = offered_items(game) or ()
     for i in p.counts:
         if i not in offered:
             p.counts[i] = 0

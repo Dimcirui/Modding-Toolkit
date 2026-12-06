@@ -41,4 +41,7 @@ PROFILE = register(GameProfile(
                                 "NormalRoughnessTranslucentMap", "NormalRoughnessTranlucentMap"}),
     natives=NativesLayout(root_key="oni_natives_root", natives_dir="natives",
                           platform="STM", tex_prefix=""),
+    # Upstream's table has an "ONI2" key, not confirmed to be this game: generic only.
+    null_table_key=None,
+    autofix_items=None,
 ))

@@ -24,4 +24,6 @@ PROFILE = register(GameProfile(
     octahedral_slots=frozenset(),
     natives=NativesLayout(root_key="mhwi_natives_root", natives_dir="nativePC",
                           platform=None, tex_prefix=""),
+    null_table_key=None,
+    autofix_items=None,
 ))

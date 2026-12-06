@@ -23,4 +23,6 @@ PROFILE = register(GameProfile(
     octahedral_slots=frozenset({"NormalRoughnessCavityMap"}),
     natives=NativesLayout(root_key="re9_natives_root", natives_dir="natives",
                           platform="STM", tex_prefix=""),
+    null_table_key="RE9",
+    autofix_items="portable",
 ))

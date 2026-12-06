@@ -41,6 +41,10 @@ CHAIN_FORMATS = ("chain", "chain2+clsp", "ctc+ccl")
 #: orientation at all (every bone the same rest frame).
 BONE_AXES = ("A", "RE9", "MHWI")
 
+#: ``autofix_items`` values: which of export_autofix's items the game offers.
+#: "all", or "portable" -- the items whose rule does not depend on the game.
+AUTOFIX_TIERS = ("all", "portable")
+
 #: Keys ``file_versions`` may hold: the extension, without the version number.
 FILE_TYPES = ("mesh", "mdf2", "tex", "chain", "chain2", "clsp")
 
@@ -116,6 +120,11 @@ class GameProfile:
                       processor's ``_octahedral_slot_types``; for ONI, which has no
                       processor, what the MDF port encodes: the whole NRR? family).
     *natives*         :class:`NativesLayout`.
+    *null_table_key*  the game's key in RE Mesh Editor's ``tex_bindings_null.json``
+                      (export_autofix.null_path; MHWS is ``MHWILDS``, MHRS
+                      ``MHRSB``).  None: only the ``generic`` entries apply.
+    *autofix_items*   ``AUTOFIX_TIERS`` (export_autofix.offered_items); None for a
+                      game whose exporter keeps its own toggles.
     """
     code: str
     engine: str
@@ -132,6 +141,8 @@ class GameProfile:
     srgb_slots: frozenset
     octahedral_slots: frozenset
     natives: NativesLayout
+    null_table_key: object
+    autofix_items: object
 
     def __post_init__(self):
         where = f"profile {self.code!r}"
@@ -184,6 +195,11 @@ class GameProfile:
         if self.srgb_slots & self.octahedral_slots:
             raise ValueError(f"{where}: slots both sRGB and octahedral: "
                              f"{sorted(self.srgb_slots & self.octahedral_slots)}")
+        if self.null_table_key is not None and not (
+                isinstance(self.null_table_key, str) and self.null_table_key):
+            raise ValueError(f"{where}: null_table_key {self.null_table_key!r}")
+        if self.autofix_items is not None and self.autofix_items not in AUTOFIX_TIERS:
+            raise ValueError(f"{where}: autofix_items {self.autofix_items!r} not in {AUTOFIX_TIERS}")
         if not isinstance(self.natives, NativesLayout):
             raise ValueError(f"{where}: natives must be a NativesLayout")
         versions = dict(self.file_versions)

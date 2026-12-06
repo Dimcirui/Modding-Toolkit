@@ -36,6 +36,9 @@ OLD = {
     "_GAME_BONE_PRESET": {"mhws": "mhws.json", "mhrs": "mhwr.json", "re4": "re4.json",
                           "re9": "re9.json", "oni": "oni.json", "dmc5": "dmc5.json"},
     "FAMILY_A": {"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"},
+    "_NULL_TABLE_GAME": {"MHWS": "MHWILDS", "RE4": "RE4", "RE9": "RE9", "MHRS": "MHRSB"},
+    # export_autofix.GAME_ITEMS: MHWS every item, three games the _PORTABLE ones
+    "GAME_ITEMS": {"MHWS": "all", "MHRS": "portable", "RE4": "portable", "RE9": "portable"},
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -284,6 +287,16 @@ def run():
         assert info["game_code"] == code, (code, prof.bone_preset, info["game_code"])
         assert prep.head_bone_names(code.lower()), (code, "no head bone")
     assert "_GAME_BONE_PRESET" not in _src("core/export_prep.py")
+
+    # ── auto-fix: upstream null-table key, offered items ────────────────────
+    # (export_autofix.null_path / offered_items read these; test_export_autofix
+    # checks the item lists themselves)
+    keys = {c: pr.null_table_key for c, pr in profiles.items() if pr.null_table_key}
+    assert keys == OLD["_NULL_TABLE_GAME"], keys
+    tiers = {c: pr.autofix_items for c, pr in profiles.items() if pr.autofix_items}
+    assert tiers == OLD["GAME_ITEMS"], tiers
+    for name in ("_NULL_TABLE_GAME", "GAME_ITEMS"):
+        assert name not in _src("core/export_autofix.py"), name
 
     # ── bone axes ───────────────────────────────────────────────────────────
     # mesh_port_ops.in_family_a reads bone_axes.  The old set also held SF6, which
