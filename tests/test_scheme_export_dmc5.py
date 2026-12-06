@@ -129,11 +129,13 @@ def _run(bpy, sbe, wrap, calls, tmp):
         export.__name__ = f"do_export_{kind}"
         return export
 
-    for kind in ("mesh", "mdf2", "sfur", "chain2", "clsp", "chain", "fbxskel"):
+    for kind in ("mesh", "mdf2", "sfur", "chain2", "clsp", "chain"):
         setattr(sbe, f"do_export_{kind}", recorder(kind))
 
-    # rest-pose wrapper: still the real one, around the recording fbxskel
+    # fbxskel: the real do_export_fbxskel, around a recording operator call.
+    # rest_seen holds each call's pose tags and whether usePose=False was passed.
     rest_seen = []
+    use_pose = {"has": False}
 
     class PB:
         def __init__(self, name):
@@ -147,12 +149,14 @@ def _run(bpy, sbe, wrap, calls, tmp):
             self.name = name
             self.pose = types.SimpleNamespace(bones=[PB("root"), PB("spine")])
 
-    rec_fbx = sbe.do_export_fbxskel
+    rec_fbx = recorder("fbxskel")
 
-    def fbx_watch(filepath, target):
-        rest_seen.append([pb.matrix_basis.tag for pb in bpy.data.objects[target].pose.bones])
+    def fbx_watch(filepath, target, **kw):
+        rest_seen.append([pb.matrix_basis.tag for pb in bpy.data.objects[target].pose.bones]
+                         + (["usePose=False"] if kw == {"usePose": False} else []))
         rec_fbx(filepath, target)
-    sbe.do_export_fbxskel = fbx_watch
+    sbe._write_fbxskel = fbx_watch
+    sbe._fbxskel_has_use_pose = lambda: use_pose["has"]
 
     bpy.data.collections = Cols({n: Col(n, [f"{n}_obj"]) for n in
                             ("body.mesh", "body.mdf2", "body.chain", "wing.chain", "vfx.mdf2",
@@ -173,7 +177,6 @@ def _run(bpy, sbe, wrap, calls, tmp):
         fbxskel_base="x64/character/player",
         slots=("mesh", "mdf2", "chain"), blank_layout="mirror", platform_segment="x64",
         no_blank_types=(), entry_toggles=True, wrap_notes=True, has_simplified=False,
-        fbxskel_rest_pose=True,
         # DMC5's real spec triangulates through auto-fix; the toggle is the
         # framework's, exercised here under DMC5's old setting name.
         triangulate_setting="dmc5_triangulate_face", triangulate_game="dmc5",
@@ -326,7 +329,7 @@ def _run(bpy, sbe, wrap, calls, tmp):
     d = sbe.SchemeExportSpec(**base)
     assert d.slots == sbe.SLOTS and d.blank_layout == "type" and d.has_simplified
     assert d.no_blank_types == frozenset(sbe.NO_BLANK_FILE_TYPES)
-    assert not (d.entry_toggles or d.wrap_notes or d.fbxskel_rest_pose or d.triangulate_setting)
+    assert not (d.entry_toggles or d.wrap_notes or d.triangulate_setting)
     dexp = sbe.SchemeExporter(d)
     os.makedirs(os.path.join(addon, "assets", "blank_files", "x"))
     open(os.path.join(addon, "assets", "blank_files", "x", "blank.mesh"), "w").write("GENERIC")
@@ -346,8 +349,16 @@ def _run(bpy, sbe, wrap, calls, tmp):
     mesh_out = os.path.join(natives_root, "natives", "stm", "character", "e", "e.mesh.1")
     assert open(mesh_out).read() == "GENERIC"
     assert got["natives/stm/character/e/e.chain2.15"] == ("chain2", "c.chain2")
-    # fbxskel from the current pose, as before
-    assert rest_seen == [["posed", "posed"]], rest_seen
+    # every game writes fbxskel from the rest pose now: an old REME has its
+    # pose cleared for the call and put back ...
+    assert rest_seen == [["I", "I"]], rest_seen
+    assert [pb.matrix_basis.tag for pb in arm.pose.bones] == ["posed", "posed"]
+    # ... and a REME with usePose is told instead, the pose left alone
+    use_pose["has"] = True
+    written.clear(); rest_seen.clear()
+    dexp._export(op, types.SimpleNamespace(scene=scene2), scene2, s2, natives_root, scheme2)
+    assert rest_seen == [["posed", "posed", "usePose=False"]], rest_seen
+    use_pose["has"] = False
     # a "chain" key is only written for games that bind it -- unbound, no blank
     assert not os.path.exists(os.path.join(natives_root, "natives", "stm", "character", "e", "e.chain.53"))
     assert calls["tri"] == []

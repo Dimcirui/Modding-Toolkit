@@ -89,19 +89,32 @@ def do_export_sfur(filepath, collection_name):
     checked(filepath, lambda: bpy.ops.re_sfur.exportfile(filepath=filepath, targetCollection=collection_name))
 
 
-def do_export_fbxskel(filepath, armature_name):
+def _fbxskel_has_use_pose():
+    """True when ``re_fbxskel.exportfile`` takes ``usePose`` (RE-Mesh-Editor-MeshFixes;
+    upstream and the 4.3 RE-Mesh-Editor do not)."""
+    try:
+        return "usePose" in bpy.ops.re_fbxskel.exportfile.get_rna_type().properties.keys()
+    except (AttributeError, KeyError, RuntimeError):
+        return False
+
+
+def _write_fbxskel(filepath, armature_name, **kw):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
-    checked(filepath, lambda: bpy.ops.re_fbxskel.exportfile(filepath=filepath, targetArmature=armature_name))
+    checked(filepath, lambda: bpy.ops.re_fbxskel.exportfile(
+        filepath=filepath, targetArmature=armature_name, **kw))
 
 
-def do_export_fbxskel_rest(filepath, armature_name):
-    """do_export_fbxskel with every pose bone at rest for the call.
+def do_export_fbxskel(filepath, armature_name):
+    """Write *armature_name* to *filepath* from its rest pose, which is what the
+    meshes are bound to.
 
-    RE Mesh Editor's ``re_fbxskel.exportfile`` calls exportFBXSkelFile without
-    ``usePose``, whose default True multiplies each bone's ``matrix_basis`` in
-    (modules/fbxskel/blender_re_fbxskel.py) -- the file gets the current pose,
-    not the rest pose.  DMC5's per-part fbxskel must be the mod model's rest
-    shape (the fork's _do_export_fbxskel), so the pose is cleared and put back."""
+    ``re_fbxskel.exportfile`` writes the current pose by default (``usePose``
+    True, which multiplies each bone's ``matrix_basis`` in).  Where the operator
+    has ``usePose`` it is passed False; an older RE Mesh Editor has no such
+    option, so every pose bone is put at rest for the call and restored after."""
+    if _fbxskel_has_use_pose():
+        _write_fbxskel(filepath, armature_name, usePose=False)
+        return
     from mathutils import Matrix
     arm = bpy.data.objects.get(armature_name)
     if arm is None or arm.type != 'ARMATURE':
@@ -110,7 +123,7 @@ def do_export_fbxskel_rest(filepath, armature_name):
     try:
         for pb in arm.pose.bones:
             pb.matrix_basis = Matrix.Identity(4)
-        do_export_fbxskel(filepath, armature_name)
+        _write_fbxskel(filepath, armature_name)
     finally:
         for pb in arm.pose.bones:
             if pb.name in saved:
@@ -231,7 +244,6 @@ class SchemeExportSpec:
     *wrap_notes*       wrap an entry's ``note`` to the detail column (otherwise it
                        is appended to the id and clipped at the box edge).
     *has_simplified*   offer "Use Simplified Export" at all.
-    *fbxskel_rest_pose* write fbxskel from the rest pose: see do_export_fbxskel_rest.
     *triangulate_setting* / *triangulate_game*  a mhw_suite_settings toggle and the
                        core/export_prep game key: when the toggle is on, the head
                        meshes among the bound mesh collections are triangulated for
@@ -261,7 +273,7 @@ class SchemeExportSpec:
                  unlock_setting=None, unlock_exts=None,
                  slots=SLOTS, blank_layout="type", platform_segment=None,
                  no_blank_types=None, entry_toggles=False, wrap_notes=False,
-                 has_simplified=True, fbxskel_rest_pose=False,
+                 has_simplified=True,
                  simplified_default=False, scheme_fbxskel_last=False,
                  triangulate_setting=None, triangulate_game=None, op_ids=None):
         unknown = set(slots) - set(ALL_SLOTS)
@@ -287,7 +299,6 @@ class SchemeExportSpec:
         self.has_simplified = has_simplified
         self.simplified_default = simplified_default
         self.scheme_fbxskel_last = scheme_fbxskel_last
-        self.fbxskel_rest_pose = fbxskel_rest_pose
         self.triangulate_setting = triangulate_setting
         self.triangulate_game = triangulate_game
         self.code = code
@@ -755,7 +766,7 @@ class SchemeExporter:
                                 if o.name in bpy.data.objects:
                                     o.select_set(True)
                 else:
-                    run.try_export(run.fbxskel_func, full, fbx_arm, "FBXSKEL")
+                    run.try_export(do_export_fbxskel, full, fbx_arm, "FBXSKEL")
 
     # ── dialog ──────────────────────────────────────────────────────────────
 
@@ -815,7 +826,7 @@ class SchemeExporter:
                 skip_count += 1
                 return
             # Check target exists
-            if func in (do_export_fbxskel, do_export_fbxskel_rest):
+            if func is do_export_fbxskel:
                 if target not in bpy.data.objects or bpy.data.objects[target].type != 'ARMATURE':
                     print(f"{tag} SKIP {label}: armature '{target}' not found")
                     skip_count += 1
@@ -870,8 +881,6 @@ class SchemeExporter:
                 print(f"{tag} SKIP blank (file not found): {blank_src}")
                 skip_count += 1
 
-        fbxskel_func = do_export_fbxskel_rest if spec.fbxskel_rest_pose else do_export_fbxskel
-
         def count(kind):
             nonlocal export_count, fail_count, skip_count
             if kind == "export":
@@ -882,8 +891,7 @@ class SchemeExporter:
                 skip_count += 1
 
         #: What export_scheme_fbxskel gets to write with.
-        run = _Run(try_export=try_export, try_blank=try_blank, make_full=make_full, count=count,
-                   fbxskel_func=fbxskel_func)
+        run = _Run(try_export=try_export, try_blank=try_blank, make_full=make_full, count=count)
 
         if not spec.scheme_fbxskel_last:
             self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
@@ -1115,7 +1123,7 @@ class SchemeExporter:
                     if entry.get("fbxskel"):
                         fbx_arm = self.get_binding(scene, character_id, entry_id, "fbxskel")
                         if fbx_arm:
-                            try_export(fbxskel_func, make_full(entry["fbxskel"], grp_bp), fbx_arm,
+                            try_export(do_export_fbxskel, make_full(entry["fbxskel"], grp_bp), fbx_arm,
                                        f"FBXSKEL {os.path.basename(entry['fbxskel'])}")
 
                     # jcns / gpuc the vanilla part ships, while their editor is

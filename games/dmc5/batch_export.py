@@ -32,7 +32,7 @@ SPEC = SchemeExportSpec(
     check_game="DMC5", autofix_game="DMC5",
     slots=("mesh", "mdf2", "chain"),
     blank_layout="mirror", platform_segment=PROFILE.natives.platform, no_blank_types=(),
-    entry_toggles=True, wrap_notes=True, has_simplified=False, fbxskel_rest_pose=True,
+    entry_toggles=True, wrap_notes=True, has_simplified=False,
     op_ids={"clear_normal_binding": "dmc5.clear_entry_binding"},
 )
 EXPORTER = SchemeExporter(SPEC)
