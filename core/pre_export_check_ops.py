@@ -548,10 +548,6 @@ def _check_vertex_groups(meshes, part, arm):
     return out
 
 
-#: Upstream's weighted-bone limit per .mesh (SIX_WEIGHT_GAMES get 1024).
-_MAX_WEIGHTED_BONES = {'MHWS': 1024}
-
-
 def _check_structure(mesh_col, meshes, part, game_code):
     """What makes upstream refuse the whole .mesh: more than one armature in
     the collection, vertex groups with no armature to map them to, a submesh
@@ -582,8 +578,11 @@ def _check_structure(mesh_col, meshes, part, game_code):
         for obj in meshes:
             names = {vg.index: vg.name for vg in obj.vertex_groups if vg.name in bones}
             weighted.update(names[gi] for gi in weight_table.groups_with_weight(obj.data, names))
-        limit = _MAX_WEIGHTED_BONES.get(game_code, 256)
-        if len(weighted) > limit:
+        # Bones one .mesh can weight: the profile's max_deform_bones (1024 for the
+        # packed 10-bit index layout, 256 for 8-bit, DMC5 255).  None: unknown.
+        from . import game_profile
+        limit = game_profile.get(game_code).max_deform_bones
+        if limit is not None and len(weighted) > limit:
             out.append(pr.finding('bone', 'mesh_structure',
                                   T(_K + "item_too_many_bones").format(col=label, n=len(weighted),
                                                                        limit=limit),

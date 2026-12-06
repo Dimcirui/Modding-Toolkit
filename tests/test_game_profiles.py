@@ -54,6 +54,9 @@ OLD = {
                            "BaseShiftMap", "SkinMap", "BaseMetalMap", "TimeLock_EmissiveColor"}),
         "MHWI": frozenset({"AlbedoMap", "EmissiveMap"}),
     },
+    # replaced by the output-changing fix commit, not by a structural one
+    "_OCTAHEDRAL_TARGET_GAMES": {"DDS", "MHWS", "RE4", "RE9"},
+    "_MAX_WEIGHTED_BONES": {"MHWS": 1024},      # anything else 256
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -236,6 +239,9 @@ def run():
     assert profiles["MHWI"].collider_filter == ""
     assert {c: cc.chain2_header(c) for c in ree if cc.chain2_header(c)} == OLD["CHAIN2_HEADER_BY_GAME"]
     assert cc.chain2_header("MHWI") == {}
+    # The MHWI ctc port no longer gives a target without a header MHWS's (MHRS:
+    # .chain, where the header tuning is never written anyway).
+    assert 'chain2_header("MHWS")' not in _src("core/ctc_port_ops.py")
     try:
         profiles["MHWS"].chain2_header["calculateMode"] = 1
         raise AssertionError("chain2_header is writable")
@@ -249,6 +255,12 @@ def run():
                 if profiles[c].engine == gp.RE_ENGINE}
     assert game_tex == OLD["_GAME_TEX_VERSION"], game_tex
     assert "_GAME_TEX_VERSION" not in _src("core/tex_convert_base.py")
+    # 贴图处理's NRMR / NRRO split is offered where the profile has octahedral
+    # slots.  Deliberate change: MHRS joins (its processor already encodes its
+    # NRR? slots octahedral; only the tool's NONCOLOR label differs).
+    octa_targets = {"DDS"} | {c for c in targets if profiles[c].octahedral_slots}
+    assert octa_targets == OLD["_OCTAHEDRAL_TARGET_GAMES"] | {"MHRS"}, octa_targets
+    assert "_OCTAHEDRAL_TARGET_GAMES" not in _src("core/tex_convert_base.py")
     own_tex = {"MHWS": ("games/mhws/mdf_tex_processor.py", "MHWS_TEX_VERSION"),
                "MHRS": ("games/mhrs/mdf_tex_processor.py", "MHRS_TEX_VERSION"),
                "RE4": ("games/re4/mdf_tex_processor.py", "RE4_TEX_VERSION"),
@@ -312,6 +324,14 @@ def run():
     assert tiers == OLD["GAME_ITEMS"], tiers
     for name in ("_NULL_TABLE_GAME", "GAME_ITEMS"):
         assert name not in _src("core/export_autofix.py"), name
+
+    # ── bones one .mesh can weight: the pre-export check's limit ────────────
+    # Deliberate change: DMC5 255 (REasy) instead of the old default 256.  ONI
+    # and MHWI have no check.
+    checked = ("MHWS", "MHRS", "RE4", "RE9", "DMC5")
+    old = {c: OLD["_MAX_WEIGHTED_BONES"].get(c, 256) for c in checked}
+    assert {c: profiles[c].max_deform_bones for c in checked} == {**old, "DMC5": 255}
+    assert "_MAX_WEIGHTED_BONES" not in _src("core/pre_export_check_ops.py")
 
     # ── bone axes ───────────────────────────────────────────────────────────
     # mesh_port_ops.in_family_a reads bone_axes.  The old set also held SF6, which

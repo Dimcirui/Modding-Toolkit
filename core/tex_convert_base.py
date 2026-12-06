@@ -181,15 +181,18 @@ _PRESET_SETTINGS = {
     'UI':       ('BC7_UNORM_SRGB', False),
 }
 
-#: Every game whose normal-roughness slots use the hemi-octahedral G/A packing
-#: (see core.mdf_tex_processor_base.NORMAL_OCTAHEDRAL_SLOT_TYPES).  Not MHRS:
-#: its normal slot is the plain NRMR_NRRTMap, and vanilla binds its
-#: NormalRoughnessTranslucentMap only to the null (540 of 540) and
-#: NormalRoughnessOcclusionMap once.  Not MHWI either (MRL3 never packs a
-#: normal this way).  'DDS' (no specific game) offers it: the encoding is a
-#: property of which shader reads the texture, not of whether this tool also
-#: wraps the result in a .tex container.
-_OCTAHEDRAL_TARGET_GAMES = {'DDS', 'MHWS', 'RE4', 'RE9'}
+def _offers_octahedral(target):
+    """Whether *target* has slots that use the hemi-octahedral G/A packing:
+    its profile's ``octahedral_slots`` is not empty, the same set its processor
+    encodes with.  MHRS is one (its NRR? slots; its main normal NRMR_NRRTMap is
+    plain, which is what the NONCOLOR label then names); MHWI is not (MRL3 never
+    packs a normal this way).  'DDS' (no specific game) offers it: the encoding is
+    a property of which shader reads the texture, not of whether this tool also
+    wraps the result in a .tex container."""
+    if target == 'DDS':
+        return True
+    from . import game_profile
+    return bool(game_profile.get(target).octahedral_slots)
 
 
 def _preset_needs_octahedral_encode(preset):
@@ -210,7 +213,7 @@ def get_preset_items(self=None, context=None):
     it's for, which is enough signal, and a user's mistake there is silently
     wrong pixels, not a silently wrong format/mipmap combo.
     """
-    if getattr(self, 'target', 'DDS') in _OCTAHEDRAL_TARGET_GAMES:
+    if _offers_octahedral(getattr(self, 'target', 'DDS')):
         noncolor = ('NONCOLOR', T("core.tex_convert_base.preset_noncolor_nrmr"),
                                T("core.tex_convert_base.preset_noncolor_nrmr_desc"))
     else:
