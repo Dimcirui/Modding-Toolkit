@@ -126,11 +126,16 @@ def invert_correction_table(table, name_map):
     Measured on the three-game dataset, that is exactly the damage the supplement was
     written to prevent, reappearing: ``R_Arm_Clavicle`` 179.8 degrees out, thumbs
     89-106, against 1 rejected bone going the other way and 10 coming back.
+
+    Several bones can map onto one (RE9's ``L_Leg_Ankle`` and ``L_Leg_Foot`` both
+    become family A's ``L_Foot``), and their C differ.  The first entry wins, so the
+    caller lists the bone whose axes the target should take first -- ``_fallback_table``
+    puts the T-pose table before the supplement, which keeps ``L_Foot`` on the ankle's C.
     """
     out = {}
     for name, matrix in (table or {}).items():
         target = (name_map or {}).get(name)
-        if target is None:
+        if target is None or target in out:
             continue
         out[target] = mat3_transpose(as_matrix3(matrix))
     return out
