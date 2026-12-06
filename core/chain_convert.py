@@ -796,6 +796,9 @@ class RemapReport:
                       pass-through is fine, collider-side is not.
     missing_in_target: [(obj_name, new_bone)] -- mapped, but the target armature
                       has no such bone (stale preset, or wrong armature passed)
+    rerouted        : [(obj_name, preset_bone, used_bone)] -- the presets' bone is
+                      not on the target rig; bound instead to the bone the mesh port
+                      gave the same body part
     collapsed       : {new_bone: [old_bone, ...]} -- several distinct attach
                       points merged onto one target bone.  Their offsets are
                       re-expressed so they keep their place at rest, but they
@@ -807,6 +810,7 @@ class RemapReport:
         self.unchanged = 0
         self.unmapped = []
         self.missing_in_target = []
+        self.rerouted = []
         self.collapsed = {}
         #: [(obj_name, new_bone)] whose transform was re-expressed in the new frame
         self.relocalised = []
@@ -822,6 +826,8 @@ class RemapReport:
             parts.append(f"{len(self.unmapped)} UNMAPPED")
         if self.missing_in_target:
             parts.append(f"{len(self.missing_in_target)} MISSING IN TARGET")
+        if self.rerouted:
+            parts.append(f"{len(self.rerouted)} rerouted by body part")
         if self.collapsed:
             parts.append(f"{len(self.collapsed)} merged target bone(s)")
         return ", ".join(parts)
@@ -926,6 +932,7 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
     Use that to inspect a conversion before touching the scene.
     """
     report = RemapReport()
+    role_cache = {}
     target_bones = None
     if target_armature is not None and target_armature.type == 'ARMATURE':
         target_bones = set(target_armature.data.bones.keys())
@@ -948,8 +955,18 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
                 continue
 
         if target_bones is not None and new not in target_bones:
-            report.missing_in_target.append((obj.name, new))
-            continue
+            # The presets name a bone the ported rig does not have; the mesh port
+            # decided by body part instead (core.port_mapping), so ask the same
+            # question it did.  RE9 / MHRS -> MHWilds: the presets put the toe on
+            # L_Toe, which only a rig with a toe-end joint gets; the mesh port put the
+            # toe's weights on L_Instep (toe -> ball).
+            alt = _role_counterpart(getattr(con, "target", None), old, target_armature,
+                                    role_cache)
+            if alt is None or alt not in target_bones:
+                report.missing_in_target.append((obj.name, new))
+                continue
+            report.rerouted.append((obj.name, new, alt))
+            new = alt
 
         if new == old:
             report.unchanged += 1
@@ -977,6 +994,36 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
                         for new, olds in report.collapsed.items() if len(olds) > 1}
     _sync_capsule_offsets(report.relocalised)
     return report
+
+
+class _RoleBone:
+    __slots__ = ("name", "parent", "head")
+
+    def __init__(self, name, parent, head):
+        self.name, self.parent, self.head = name, parent, head
+
+
+def _roles(arm_obj):
+    from . import skeleton_roles
+    mw = arm_obj.matrix_world
+    return skeleton_roles.resolve([
+        _RoleBone(b.name, b.parent.name if b.parent else "", tuple(mw @ b.head_local))
+        for b in arm_obj.data.bones])
+
+
+def _role_counterpart(src_arm, bone, dst_arm, cache):
+    """The bone of *dst_arm* that has *bone*'s body part on *src_arm*, by the role
+    pairs the mesh port maps with (a missing part falls back: toe -> ball -> ankle);
+    None when either rig does not resolve or the bone has no role."""
+    from . import skeleton_roles
+    if (src_arm is None or dst_arm is None or getattr(src_arm, "type", "") != 'ARMATURE'
+            or dst_arm.type != 'ARMATURE'):
+        return None
+    key = (src_arm.name, dst_arm.name)
+    if key not in cache:
+        a, b = _roles(src_arm), _roles(dst_arm)
+        cache[key] = dict(skeleton_roles.role_pairs(a, b)) if a and b else {}
+    return cache[key].get(bone)
 
 
 def _bone_frame(arm_obj, bone_name):

@@ -1414,6 +1414,9 @@ STRINGS = {
     "core.chain_convert_ops.missing": {
         "EN": "{n} bone(s) absent from this armature: {names}. Wrong body part?",
         "ZH": "{n} 根骨骼在此骨架上不存在：{names}。是否选错了部位？"},
+    "core.chain_convert_ops.rerouted": {
+        "EN": "{n} collider(s) bound by body part where the target rig lacks the preset's bone, e.g. {example}",
+        "ZH": "{n} 个碰撞体的预设骨在目标骨架上不存在，已按身体部位改挂，例如 {example}"},
     "core.chain_convert_ops.merged": {
         "EN": "{n} target bone(s) merged, e.g. {example} — lossy, not reversible",
         "ZH": "{n} 根目标骨发生合并，例如 {example} —— 有损，不可逆"},

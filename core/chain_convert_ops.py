@@ -397,6 +397,10 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
                 n=len(names), names=", ".join(names[:4]))))
         if rep.ok:
             self._lines.append(('CHECKMARK', T("core.chain_convert_ops.all_resolved")))
+        if rep.rerouted:
+            _o, want, used = rep.rerouted[0]
+            self._lines.append(('INFO', T("core.chain_convert_ops.rerouted").format(
+                n=len(rep.rerouted), example=f"{want} -> {used}")))
         if rep.collapsed:
             tgt, srcs = sorted(rep.collapsed.items())[0]
             self._lines.append(('ERROR', T("core.chain_convert_ops.merged").format(
@@ -430,6 +434,10 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
                 pruned = prune_groups_by_weights(col, weighted_bones(meshes))
 
         rep = remap_collider_attachments(col, cross_map, target_armature=arm)
+        if rep.rerouted:
+            _o, want, used = rep.rerouted[0]
+            self.report({'INFO'}, T("core.chain_convert_ops.rerouted").format(
+                n=len(rep.rerouted), example=f"{want} -> {used}"))
 
         # Colliders are bound by bone *name*; a node's angle limit is a rotation
         # stored relative to its bone, so it needs the bone's new orientation, not
