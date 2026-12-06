@@ -27,7 +27,7 @@ from bpy.props import BoolProperty, CollectionProperty, IntProperty, StringPrope
 from .i18n import T
 from . import ui_text_wrap
 from .re_mesh_compat import call_re_mesh_op, re_mesh_op_available
-from .bone_utils import align_armatures_by_name
+from .bone_utils import align_armatures_by_name, keep_unmatched_relative
 from . import console_export
 from . import mod_root
 from .export_verify import checked
@@ -313,6 +313,31 @@ class SchemeExporter:
         if not self.spec.native_skeleton_dir:
             return ""
         return os.path.join(_addon_dir(), "assets", "native_skeletons", self.spec.native_skeleton_dir)
+
+    def port_armature(self, scene, scheme, character_id):
+        """The armature of a bound mesh collection that a cross-game port made for
+        this game, or None.
+
+        Stands in for an unbound scheme fbxskel.  A ported body keeps the source
+        model's proportions, so leaving the vanilla skeleton file in place gives the
+        game's joint positions under the model's bind poses: shoulders, spine and
+        fingers come out displaced (RE9, measured in game).  A body that was not
+        ported is left alone -- writing a skeleton file is the user's call there.
+        """
+        from .mesh_port_ops import PORT_TARGET_PROP
+        for group in scheme.get("groups", ()):
+            for entry in group.get("entries", ()):
+                if not entry.get("mesh"):
+                    continue
+                col = bpy.data.collections.get(
+                    self.get_binding(scene, character_id, entry["id"], "mesh") or "")
+                if col is None:
+                    continue
+                for obj in col.all_objects:
+                    arm = obj if obj.type == 'ARMATURE' else obj.find_armature()
+                    if arm is not None and arm.data.get(PORT_TARGET_PROP) == self.spec.code:
+                        return arm
+        return None
 
     def native_skeleton_for(self, fbxskel_path):
         d = self.native_skeletons_dir()
@@ -711,6 +736,11 @@ class SchemeExporter:
         if fbxskel_path:
             fbx_enabled = self.get_enabled(scene, character_id, "_fbxskel", "fbxskel")
             fbx_arm = self.get_binding(scene, character_id, "_fbxskel", "fbxskel")
+            if fbx_enabled and not fbx_arm:
+                port_arm = self.port_armature(scene, scheme, character_id)
+                if port_arm is not None:
+                    fbx_arm = port_arm.name
+                    print(f"{tag} FBXSKEL: unbound, using the ported body's armature {fbx_arm}")
             if fbx_enabled and fbx_arm:
                 full = os.path.join(natives_root, "natives", spec.fbxskel_base.replace("/", os.sep),
                                     fbxskel_path.replace("/", os.sep))
@@ -742,7 +772,14 @@ class SchemeExporter:
                             source_copy = file_axes_copy(user_arm_obj)
                             # 仅对齐位置/朝向，不生成假骨骼——把原生骨架（含仅存在于原生骨架
                             # 中的骨骼）整体对齐到用户绑定的骨架比例上，再导出对齐后的副本
-                            align_armatures_by_name(source_copy or user_arm_obj, native_copy, mode='FULL')
+                            src = source_copy or user_arm_obj
+                            before = {b.name: b.matrix_local.copy() for b in native_copy.data.bones}
+                            align_armatures_by_name(src, native_copy, mode='FULL')
+                            # 原生骨架独有的骨（RE9 的 L_Wep/R_Wep、ToesEnd）保持它对父骨的原生
+                            # 相对变换：对齐只带着它平移，父骨一转（A-Pose 原生骨架对到 T-Pose
+                            # 身体上）它就对父骨歪了，武器挂点实测偏 66°。
+                            keep_unmatched_relative(
+                                native_copy, {b.name for b in src.data.bones}, before)
                             print(f"{tag} FBXSKEL (对齐原生骨架): {fbx_arm} -> {os.path.basename(full)}")
                             do_export_fbxskel(full, native_copy.name)
                             export_count += 1
@@ -1473,6 +1510,11 @@ def build_classes(exp):
                 op_p = row.operator(OPS.pick_armature, text=cur_arm if cur_arm else "Select armature...",
                                     icon='DOWNARROW_HLT')
                 op_p.character_id = character_id
+                if not cur_arm:
+                    port_arm = exp.port_armature(scene, scheme, character_id)
+                    if port_arm is not None:
+                        box.label(text=T("core.scheme_batch_export.port_armature_default").format(
+                            name=port_arm.name), icon='INFO')
 
                 native_path = exp.native_skeleton_for(fbxskel_path)
                 row2 = box.row(align=True)

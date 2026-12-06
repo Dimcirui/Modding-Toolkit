@@ -1414,6 +1414,9 @@ STRINGS = {
     "core.chain_convert_ops.missing": {
         "EN": "{n} bone(s) absent from this armature: {names}. Wrong body part?",
         "ZH": "{n} 根骨骼在此骨架上不存在：{names}。是否选错了部位？"},
+    "core.chain_convert_ops.rerouted": {
+        "EN": "{n} collider(s) bound by body part where the target rig lacks the preset's bone, e.g. {example}",
+        "ZH": "{n} 个碰撞体的预设骨在目标骨架上不存在，已按身体部位改挂，例如 {example}"},
     "core.chain_convert_ops.merged": {
         "EN": "{n} target bone(s) merged, e.g. {example} — lossy, not reversible",
         "ZH": "{n} 根目标骨发生合并，例如 {example} —— 有损，不可逆"},
@@ -1462,6 +1465,9 @@ STRINGS = {
         "EN": "Collision filters set the {game} way: {colliders} collider(s), "
               "{groups} group(s), {nodes} node(s)",
         "ZH": "已按 {game} 的方式设置碰撞过滤位：{colliders} 个碰撞体、{groups} 个组、{nodes} 个节点"},
+    "core.chain_convert_ops.clsp_restored": {
+        "EN": "{n} group(s) collide with {game}'s .clsp colliders again",
+        "ZH": "{n} 个组恢复为与 {game} 的 .clsp 碰撞体碰撞"},
     "core.chain_convert_ops.own_no_mask": {
         "EN": "{n} group(s) have CLSP Flags A 0 or -1 and will not collide in {game}: {names}",
         "ZH": "{n} 个组的 CLSP Flags A 为 0 或 -1，在 {game} 中不会碰撞：{names}"},
@@ -1486,6 +1492,9 @@ STRINGS = {
 
     "core.scheme_batch_export.will_align_native_skeleton": {
         "EN": "Will align to native skeleton: {name}", "ZH": "将对齐原生骨架: {name}"},
+    "core.scheme_batch_export.port_armature_default": {
+        "EN": "None picked: the ported body's armature {name} is used",
+        "ZH": "未选择：使用移植产出的骨架 {name}"},
     "core.scheme_batch_export.native_skeleton_not_found": {
         "EN": "Native skeleton file not found; the selected armature will be exported directly",
         "ZH": "未找到原生骨架文件，将直接导出选中骨架"},
@@ -1604,6 +1613,12 @@ STRINGS = {
         "EN": "{n} bone(s) kept the source convention (no trustworthy correction): "
               "{names}",
         "ZH": "{n} 根骨骼保留了源约定（没有可信的修正矩阵）：{names}"},
+    "core.mesh_port_ops.reframed": {
+        "EN": "{n} bone(s) took the reference skeleton's orientation: {names}",
+        "ZH": "{n} 根骨骼的朝向改为参考骨架的朝向：{names}"},
+    "core.mesh_port_ops.reframed_jcns": {
+        "EN": "jcns naming re-oriented bones, check them in the target game: {names}",
+        "ZH": "以下 jcns 用到了改过朝向的骨骼，请在目标游戏中检查：{names}"},
 
     # --- mhwi_port_ops: MHWI -> MHWS rebuild --------------------------------------
     "core.mhwi_port_ops.desc": {

@@ -38,6 +38,7 @@ from .bone_correction import (DEFAULT_TOLERANCE_DEG, derive_bone_correction,
 from .bone_mapper import BoneMapManager, auto_detect_preset, build_port_mapping
 from . import port_mapping
 from . import twist_chain
+from . import port_frames
 from .i18n import T
 from . import poll_msg
 from .mesh_port import PLUMBING_BONES, build_port_plan, insert_rules_for, origin_shift
@@ -59,6 +60,12 @@ from .port_consent import gate
 #:
 #: ONI is measured: 172 bones shared with MHWilds by name, all 172 at 0 degrees rest
 #: orientation difference (vanilla ch001_00_00 vs an MHWilds body, 2026-10-14).
+#: Set on a port's output armature data to the target game code.  The scheme
+#: exporters read it: a ported body has the source model's proportions, so the
+#: target's vanilla skeleton file (RE9 refskel, ONI fbxskel) would put the game's
+#: joints under the model's bind poses -- it has to be written along with the mesh.
+PORT_TARGET_PROP = "mt_port_target"
+
 FAMILY_A = frozenset({"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"})
 
 #: Ported rigs are offered for the games with a reference skeleton to derive against.
@@ -66,13 +73,20 @@ FAMILY_A = frozenset({"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"})
 #: table; it is the first member whose rig origin is not on the ground, which is what
 #: RIG_ORIGIN and origin_shift() exist for.
 #:
-#: ONI is a port *target* only for now: no UI section offers it as a source, and it
-#: has no native bone table, which the source side needs to tell rig furniture from
-#: the model's own bones.
-PORTABLE_GAMES = ("MHWS", "RE4", "RE9", "MHRS", "ONI")
+#: ONI and DMC5 are port *targets* only for now: no UI section offers them as a
+#: source, and they have no native bone table, which the source side needs to tell
+#: rig furniture from the model's own bones.
+PORTABLE_GAMES = ("MHWS", "RE4", "RE9", "MHRS", "ONI", "DMC5")
 
 #: Reference skeletons live under assets/reference_skeletons/<lowercased game_code>/.
-_REF_DIRS = {"MHWS": "mhws", "RE4": "re4", "RE9": "re9", "MHRS": "mhrs", "ONI": "oni"}
+_REF_DIRS = {"MHWS": "mhws", "RE4": "re4", "RE9": "re9", "MHRS": "mhrs", "ONI": "oni",
+             "DMC5": "dmc5"}
+
+#: The preset a port uses for a game when it is not the one carrying the game's own
+#: code.  DMC5's real rig is named by ``dmc5_alt.json`` (game_code DMC5_ALT); the
+#: ``dmc5.json`` that says DMC5 uses L_Arm_01 / L_Finger_00 names, which resolve 0/38
+#: against an actual DMC5 skeleton.
+_PRESET_CODE_ALIASES = {"DMC5_ALT": "DMC5"}
 
 _TEMP_PREFIX = "__port_tmp__"
 
@@ -115,6 +129,9 @@ def _preset_by_game():
         code = info.get("game_code")
         if code and code not in out:
             out[code] = fname
+    for alias, code in _PRESET_CODE_ALIASES.items():
+        if alias in out:
+            out[code] = out[alias]
     return out
 
 
@@ -220,6 +237,9 @@ def _preset_all_names(mgr):
 def duplicate_mesh_collection(col, arm_obj, suffix):
     """Copy a whole .mesh collection, and return the copy's armature.
 
+    The rig and the meshes in the collection bound to it; not a mesh bound to the rig
+    from outside the collection.
+
     A ported model is a *second model*, so it belongs in its own collection sitting
     next to the original -- that is how the importers deliver them and how the
     exporters expect to find them.  Dropping the copies into the original's
@@ -241,8 +261,11 @@ def duplicate_mesh_collection(col, arm_obj, suffix):
     for parent in parents:
         parent.children.link(new_col)
 
+    # Only the meshes the collection holds: a mesh bound to the rig but kept out of
+    # its .mesh collection is kept out of the export on purpose (Karin's fur shell,
+    # whose material the .mdf2 does not have), and the port's copy is exported.
     new_arm = bone_utils.duplicate_armature_with_meshes(
-        arm_obj, f"{arm_obj.name}_{suffix}")
+        arm_obj, f"{arm_obj.name}_{suffix}", only=set(col.all_objects))
     # attached_meshes, not find_armature(): a mesh parented to the rig whose Armature
     # modifier has an empty target is deformed by nothing, so find_armature() does not
     # see it -- and it would be copied by the line above but never linked into the new
@@ -817,10 +840,15 @@ def _apply_splits(arm_obj, splits):
 
 
 def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=None,
-                 native_names=None):
-    """Run *plan* on *arm_obj* (already a copy).  Returns a counts dict."""
+                 native_names=None, reframe=None):
+    """Run *plan* on *arm_obj* (already a copy).  Returns a counts dict.
+
+    *reframe*, when given, is called with *arm_obj* once the rig has the target's names
+    and hierarchy, and returns ``core.port_frames.match_reference_frames``' result;
+    its report lands in ``counts["frames"]``.
+    """
     counts = {"merged": 0, "renamed": 0, "inserted": 0, "corrected": 0, "synced": 0,
-              "reparented": 0, "split": 0, "dropped": 0}
+              "reparented": 0, "split": 0, "dropped": 0, "reframed": 0}
 
     if getattr(plan, "drops", None):
         counts["dropped"] = _drop_bones(arm_obj, plan.drops)
@@ -846,6 +874,16 @@ def execute_port(arm_obj, plan, ref_arm=None, correction_set=None, base_names=No
     # which is exactly what the insert rules just built.
     counts["split"] = _apply_splits(arm_obj, plan.splits)
     counts["reparented"] = _sync_topology(arm_obj, plan, ref_arm, native_names)
+
+    # The target's own frames on the bones its reference holds at a tilt (thumbs,
+    # clavicles, spine, neck, head; core/port_frames.py).  Needs the final names and
+    # hierarchy, which is why it is here; before the sync below, so in RE9 the bones
+    # hanging off a re-framed bone follow its new frame.
+    if reframe is not None:
+        _deltas, colliders, report = reframe(arm_obj)
+        counts["reframed"] = len(report)
+        counts["frames"] = report
+        counts["frame_colliders"] = colliders
 
     # Last, and only when the convention actually changed: the non-base bones follow
     # the base bones they hang off.  Runs after the renames so *base_names* -- which
@@ -1389,6 +1427,9 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
         if self.reference_skeleton and self.reference_skeleton != "NONE":
             ref_arm = import_reference_armature(_REF_DIRS.get(self.target_game, ""),
                                                 self.reference_skeleton)
+        # Its rest frames as imported: the T-pose overwrites the feet and hands, and
+        # the re-framing step compares those on what they were before.
+        ref_rest = port_frames.rest_frames(ref_arm) if ref_arm is not None else None
         try:
             plan, cross, _mapping = self._plan_for(arm, ref_arm)
             if plan is None:
@@ -1464,8 +1505,23 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                     return {'CANCELLED'}
 
             base_names = set(cross.mapping.values()) | {n for n, _r, _a in plan.inserts}
+            reframe = None
+            if ref_arm is not None:
+                tposed = [cross_convention]
+
+                def reframe(rig):
+                    # The reference is T-posed already when the convention changed
+                    # (the C derivation needs it); otherwise only now, after the
+                    # insert rules have read it as imported.
+                    if not tposed[0]:
+                        _tpose(context, ref_arm)
+                        tposed[0] = True
+                    return port_frames.match_reference_frames(context, rig, ref_arm, _tpose,
+                                                              ref_rest=ref_rest)
             counts = execute_port(arm, plan, ref_arm, correction_set, base_names,
-                                  ref_model.load_base_bones(self.target_game))
+                                  ref_model.load_base_bones(self.target_game),
+                                  reframe=reframe)
+            arm.data[PORT_TARGET_PROP] = self.target_game
             # Merges and splits add influences per vertex; the target's export limit
             # (RE4 8, MHWS 12) is applied here, the same way the export autofix does,
             # so what the user sees after the port is what will be written.
@@ -1502,7 +1558,18 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
             msg += " " + T("core.mesh_port_ops.twist_clamped").format(
                 n=len(clamped), residual=round(worst, 3),
                 names=", ".join(b for b, _r in clamped[:3]))
-        if clamped or (correction_set is not None and correction_set.rejected):
+        frames = counts.get("frames") or {}
+        if frames:
+            names = sorted(frames)
+            msg += " " + T("core.mesh_port_ops.reframed").format(
+                n=len(names), names=", ".join(names[:6]) + (" ..." if len(names) > 6 else ""))
+            print("[Modding Toolkit] reference frames (deg): "
+                  + ", ".join(f"{n} {frames[n]}" for n in names))
+        jcns = port_frames.jcns_references(frames)
+        if jcns:
+            msg += " " + T("core.mesh_port_ops.reframed_jcns").format(
+                names=", ".join(f"{b} ({', '.join(c)})" for b, c in sorted(jcns.items())[:4]))
+        if clamped or jcns or (correction_set is not None and correction_set.rejected):
             if correction_set is not None and correction_set.rejected:
                 msg += " " + T("core.mesh_port_ops.rejected").format(
                     n=len(correction_set.rejected),

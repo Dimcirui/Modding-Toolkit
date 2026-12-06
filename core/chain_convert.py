@@ -17,15 +17,21 @@ hashes, are already identical in the target game.  Measured on shipped files:
 24/24 collider attach points resolve to standard skeleton bones, while 0/196
 terminate-node hashes resolve against 5272 pooled bones from 21 armatures.
 
-**Every other collider parameter is inherited verbatim, including the local offset.**
-No axis-convention correction is applied even when crossing convention families, and
-that is deliberate: a collider is positioned from **joint coordinates only** -- bone
-rotation and twist do not enter -- and a capsule's axis comes from the positions of
-its two joints (``jointNameHash`` and ``pairJointNameHash``), not from any rotation.
-So the only thing that has to be right is that the bone a collider lands on means the
-same body part, which is what the mapping above guarantees.  Positions need not match
-a hand-made port exactly; colliders are coarse volumes (measured radii 37-144 mm) and
-the small residual is the user's to nudge if it ever matters.
+**A collider's offset and rotation are re-expressed in the target bone's frame; every
+other parameter is inherited verbatim.**  RE-Chain-Editor stores the file's pos /
+rotOffset (a capsule end's position, a plane's normal, a box's axes) as the object's own
+transform in its bone's space, so they mean the same place only while the bone has the
+same head and axes.  A port changes both: frames through the cross-convention C (RE9)
+and the target reference's own frames on the bones it holds at a tilt
+(``core.port_frames``: thumbs, clavicles, spine, neck, head); heads where several
+source bones collapse onto one target bone (MHWilds' Spine_0..2 onto MHRS / DMC5's two
+spine bones, 120-160 mm apart; RE4's Hip_HJ_00 onto Hip, 17 mm).  So
+``remap_collider_attachments`` keeps each collider where it was on the body, in the rig
+pose the port left.  Within one convention family on a bone of the same name, head and
+frame it is an identity.  (Until 2026-12 this docstring argued colliders were placed
+from joint positions only, and the offset was copied as authored; that holds for a zero
+offset on an unchanged bone and nothing else -- Karin's Neck_0 shoulder capsules moved
+about 1 cm when only the frames changed.)
 
 **That argument covers colliders and nothing else, and reading it as a rule about the
 whole file was a bug** (found 2026-08-16).  A node's *angle limit* is a rotation stored
@@ -79,7 +85,7 @@ BONE_CONSTRAINT = "BoneName"
 #: RE4R is simply the wrong file.  Confirmed against docs/chain_chain2_plan.md and
 #: against all three reference characters in the project's own scene.
 CHAIN_EXT_BY_GAME = {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
-                     "MHRS": ".chain", "ONI": ".chain2"}
+                     "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"}
 
 #: File version each game's exporter writes, from RE-Chain-Editor's own export
 #: dropdowns (``__init__.py`` ``ExportREChain.filename_ext`` /
@@ -89,7 +95,9 @@ CHAIN_EXT_BY_GAME = {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
 #: ONI's 17 is only in the RidogFork of RE-Chain-Editor (its header is 112 bytes:
 #: the collisionAttr/extraData offsets are gone).  Upstream and the MHWilds fork
 #: cannot write it.
-CHAIN_VERSION_BY_GAME = {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17}
+#:
+#: DMC5's 21 is what its export schemes name (assets/export_schemes/dmc5/).
+CHAIN_VERSION_BY_GAME = {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21}
 
 #: ``colliderFilterInfoPath`` is a **path into the game's own files**, so it can
 #: only ever be correct for the game it names.  MHWilds is the only supported
@@ -107,6 +115,8 @@ COLLIDER_FILTER_BY_GAME = {
     "MHRS": "",
     # Every settings entry of both vanilla ch001_00 chain2 files is empty.
     "ONI": "",
+    # Older than MHRS's 48, so no collider filter either.
+    "DMC5": "",
 }
 
 #: chain2 header fields a game needs set to its own values, by field name on
@@ -335,6 +345,48 @@ def own_collider_settings_attr(attr):
     if attr & _CHAIN_CHARACTER:
         return (attr & ~_CHAIN_CHARACTER) | _CHAIN_MODEL
     return attr
+
+
+_CHAIN2_CHARACTER = GROUP_ATTR_FLAGS_CHAIN2["CollisionCharacter"]   # 65536
+_CHAIN2_MODEL = GROUP_ATTR_FLAGS_CHAIN2["CollisionModel"]           # 32
+
+
+def restore_clsp_collision(collection):
+    """Undo :func:`apply_own_collider_filters` for a port back to a ``.clsp`` game.
+
+    The forward step keeps each group's CLSP Flags A (``clspFlags0``) and turns
+    CollisionCharacter into CollisionModel; the way back has to turn it round again,
+    or a Wilds -> RE4 -> Wilds model's hair stops colliding with the body's clsp.
+    The nodes it gave their group's mask go back to -1, what a chain2 node holds.
+    Runs on chain2-vocabulary values, after :func:`translate_group_attr`.  A group
+    whose mask is 0 or -1 has no clsp selection to restore and is left as is.
+
+    Returns the number of groups changed.
+    """
+    changed = 0
+    for obj in collection.all_objects:
+        pg = getattr(obj, "re_chain_chaingroup", None)
+        if obj.get("TYPE") != "RE_CHAIN_CHAINGROUP" or pg is None:
+            continue
+        if not hasattr(pg, "clspFlags0") or not hasattr(pg, "attrFlags"):
+            continue
+        attr = int(pg.attrFlags)
+        mask = int(pg.clspFlags0)
+        if mask in (0, -1) or not attr & _CHAIN2_MODEL:
+            continue
+        pg.attrFlags = (attr & ~_CHAIN2_MODEL) | _CHAIN2_CHARACTER
+        for node in _chain_nodes(obj):
+            npg = getattr(node, "re_chain_chainnode", None)
+            if npg is not None and int(npg.collisionFilterFlags) == mask:
+                npg.collisionFilterFlags = -1
+        changed += 1
+    for obj in collection.all_objects:
+        pg = getattr(obj, "re_chain_chainsettings", None)
+        if obj.get("TYPE") == _SETTINGS_TYPE and hasattr(pg, "groupDefaultAttr"):
+            attr = int(pg.groupDefaultAttr)
+            if attr & _CHAIN2_MODEL:
+                pg.groupDefaultAttr = (attr & ~_CHAIN2_MODEL) | _CHAIN2_CHARACTER
+    return changed
 
 
 def _chain_nodes(group_obj):
@@ -719,13 +771,17 @@ def apply_target_game_settings(collection, target_game, source_game=None):
             header_failed += [f for f in failed if f not in header_failed]
 
     own = None
+    restored = None
     if target_game in CHAIN_OWN_COLLIDER_GAMES:
         own = apply_own_collider_filters(collection)
+    elif source_game in CHAIN_OWN_COLLIDER_GAMES and is_chain2(target_game):
+        restored = restore_clsp_collision(collection)
 
     return {'filter_set': filter_set, 'subdata_added': subdata_added,
             'filter_path': path, 'attr_translated': attr_translated,
             'attr_dropped': attr_dropped, 'header_set': header_set,
-            'header_failed': header_failed, 'own_colliders': own}
+            'header_failed': header_failed, 'own_colliders': own,
+            'clsp_restored': restored}
 
 
 class RemapReport:
@@ -740,11 +796,13 @@ class RemapReport:
                       pass-through is fine, collider-side is not.
     missing_in_target: [(obj_name, new_bone)] -- mapped, but the target armature
                       has no such bone (stale preset, or wrong armature passed)
+    rerouted        : [(obj_name, preset_bone, used_bone)] -- the presets' bone is
+                      not on the target rig; bound instead to the bone the mesh port
+                      gave the same body part
     collapsed       : {new_bone: [old_bone, ...]} -- several distinct attach
-                      points merged onto one target bone.  Their local offsets
-                      may need compensating; measured ~28 mm for MHWilds
-                      L_Knee/L_Shin, about 40 % of a typical capsule radius.
-                      Must be measured per asset -- the sign flips between rigs.
+                      points merged onto one target bone.  Their offsets are
+                      re-expressed so they keep their place at rest, but they
+                      now all move with the one bone in animation.
     """
 
     def __init__(self):
@@ -752,7 +810,10 @@ class RemapReport:
         self.unchanged = 0
         self.unmapped = []
         self.missing_in_target = []
+        self.rerouted = []
         self.collapsed = {}
+        #: [(obj_name, new_bone)] whose transform was re-expressed in the new frame
+        self.relocalised = []
 
     @property
     def ok(self):
@@ -765,6 +826,8 @@ class RemapReport:
             parts.append(f"{len(self.unmapped)} UNMAPPED")
         if self.missing_in_target:
             parts.append(f"{len(self.missing_in_target)} MISSING IN TARGET")
+        if self.rerouted:
+            parts.append(f"{len(self.rerouted)} rerouted by body part")
         if self.collapsed:
             parts.append(f"{len(self.collapsed)} merged target bone(s)")
         return ", ".join(parts)
@@ -860,14 +923,16 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
     surfaces only in-game -- where, per the MHWmodfixer findings, broken chain
     physics fails *at boot only* and no static check catches it.
 
-    Only the bone binding is rewritten.  Offsets, radii and every other parameter stay
-    as authored -- see the module docstring for why an axis correction is neither
-    applied nor needed here.
+    The bone binding is rewritten, and the collider's own transform (its offset and
+    rotation in the bone's space) is re-expressed so it stays put in the world when the
+    target bone's frame differs from the source bone's -- see the module docstring.
+    Radii and every other parameter stay as authored.
 
     With ``dry_run=True`` nothing is written; the report says what would happen.
     Use that to inspect a conversion before touching the scene.
     """
     report = RemapReport()
+    role_cache = {}
     target_bones = None
     if target_armature is not None and target_armature.type == 'ARMATURE':
         target_bones = set(target_armature.data.bones.keys())
@@ -890,8 +955,18 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
                 continue
 
         if target_bones is not None and new not in target_bones:
-            report.missing_in_target.append((obj.name, new))
-            continue
+            # The presets name a bone the ported rig does not have; the mesh port
+            # decided by body part instead (core.port_mapping), so ask the same
+            # question it did.  RE9 / MHRS -> MHWilds: the presets put the toe on
+            # L_Toe, which only a rig with a toe-end joint gets; the mesh port put the
+            # toe's weights on L_Instep (toe -> ball).
+            alt = _role_counterpart(getattr(con, "target", None), old, target_armature,
+                                    role_cache)
+            if alt is None or alt not in target_bones:
+                report.missing_in_target.append((obj.name, new))
+                continue
+            report.rerouted.append((obj.name, new, alt))
+            new = alt
 
         if new == old:
             report.unchanged += 1
@@ -906,6 +981,9 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
         # (only the name is hashed) but the shape follows the wrong armature in the
         # viewport and breaks outright if that rig is later deleted.
         if not dry_run and target_armature is not None:
+            if _relocalise_collider(obj, getattr(con, "target", None), old,
+                                    target_armature, new):
+                report.relocalised.append((obj.name, new))
             con.target = target_armature
 
         report.collapsed.setdefault(new, [])
@@ -914,7 +992,101 @@ def remap_collider_attachments(collection, cross_map, target_armature=None,
 
     report.collapsed = {new: sorted(olds)
                         for new, olds in report.collapsed.items() if len(olds) > 1}
+    _sync_capsule_offsets(report.relocalised)
     return report
+
+
+class _RoleBone:
+    __slots__ = ("name", "parent", "head")
+
+    def __init__(self, name, parent, head):
+        self.name, self.parent, self.head = name, parent, head
+
+
+def _roles(arm_obj):
+    from . import skeleton_roles
+    mw = arm_obj.matrix_world
+    return skeleton_roles.resolve([
+        _RoleBone(b.name, b.parent.name if b.parent else "", tuple(mw @ b.head_local))
+        for b in arm_obj.data.bones])
+
+
+def _role_counterpart(src_arm, bone, dst_arm, cache):
+    """The bone of *dst_arm* that has *bone*'s body part on *src_arm*, by the role
+    pairs the mesh port maps with (a missing part falls back: toe -> ball -> ankle);
+    None when either rig does not resolve or the bone has no role."""
+    from . import skeleton_roles
+    if (src_arm is None or dst_arm is None or getattr(src_arm, "type", "") != 'ARMATURE'
+            or dst_arm.type != 'ARMATURE'):
+        return None
+    key = (src_arm.name, dst_arm.name)
+    if key not in cache:
+        a, b = _roles(src_arm), _roles(dst_arm)
+        cache[key] = dict(skeleton_roles.role_pairs(a, b)) if a and b else {}
+    return cache[key].get(bone)
+
+
+def _bone_frame(arm_obj, bone_name):
+    """*bone_name*'s posed frame as a 4x4 Matrix in the armature's space, turned by the
+    object's rotation but not moved by its location; None without a posable bone.
+
+    The location is left out on purpose: a port moves the whole rig by object
+    location (``mesh_port_ops._translate_rig``), and a collider must travel with the
+    body, not stay where the source rig stood.
+    """
+    if arm_obj is None or getattr(arm_obj, "pose", None) is None:
+        return None
+    pb = arm_obj.pose.bones.get(bone_name)
+    if pb is None:
+        return None
+    rot = arm_obj.matrix_world.to_3x3().normalized().to_4x4()
+    return rot @ pb.matrix
+
+
+def _relocalise_collider(obj, src_arm, src_bone, dst_arm, dst_bone, eps=1e-6):
+    """Turn *obj*'s transform from *src_bone*'s frame into *dst_bone*'s; True if changed.
+
+    ``T' = M_dst^-1 @ M_src @ T`` keeps the collider where it was on the body, in
+    rotation and in position: the bones' orientations may differ (another game's
+    rig, a re-oriented bone), and so may their heads (several source bones collapsed
+    onto one target bone -- MHWilds' Spine_0..2 onto DMC5's Stomach / Chest, 120-160
+    mm apart).  Nothing happens without both bones or when the frames agree.
+    """
+    src = _bone_frame(src_arm, src_bone)
+    dst = _bone_frame(dst_arm, dst_bone)
+    if src is None or dst is None:
+        return False
+    d = dst.inverted_safe() @ src
+    if all(abs(d[r][c] - (1.0 if r == c else 0.0)) < eps for r in range(4) for c in range(4)):
+        return False
+    obj.matrix_basis = d @ obj.matrix_basis
+    return True
+
+
+def _sync_capsule_offsets(relocalised):
+    """Keep a capsule root's offset properties equal to its ends' positions.
+
+    RE-Chain-Editor's export copies them from the ends anyway (syncCollisionOffsets);
+    this keeps the scene consistent for anything that reads the properties.
+    """
+    for name, _bone in relocalised:
+        obj = bpy.data.objects.get(name)
+        if obj is None:
+            continue
+        kind = obj.get("TYPE")
+        if kind == "RE_CHAIN_COLLISION_SINGLE":
+            pg = getattr(obj, "re_chain_chaincollision", None)
+            if pg is not None:
+                pg.collisionOffset = obj.location
+            continue
+        root = obj.parent
+        pg = getattr(root, "re_chain_chaincollision", None) if root is not None else None
+        if pg is None:
+            continue
+        if kind == "RE_CHAIN_COLLISION_CAPSULE_START":
+            pg.collisionOffset = obj.location
+        elif kind == "RE_CHAIN_COLLISION_CAPSULE_END":
+            pg.endCollisionOffset = obj.location
 
 
 #: Chain properties that hold an *object name* and therefore need remapping when a
