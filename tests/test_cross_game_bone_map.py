@@ -175,22 +175,27 @@ def run():
     # 8b. One spelling for MH Rise, everywhere. It used to be three: the preset said
     #    "MHR", FAMILY_A said "MHR"/"MHWR", and everything else said "MHRS".
     #    build_cross_game_map keys CrossGameBoneMap off preset_info.game_code while
-    #    FAMILY_A and mesh_port._INSERT_RULES key off the other spelling, so a
+    #    the axis family (now mesh_port_ops.in_family_a, read from the game
+    #    profile) and mesh_port._INSERT_RULES key off the other spelling, so a
     #    mismatch produces a silently EMPTY mapping -- no exception, no report, just
     #    nothing mapped. Pinned here because nothing else fails loudly on it.
     mgr = bm.BoneMapManager()
     assert mgr.load_preset("mhwr.json")
     assert mgr.preset_info.get("game_code") == "MHRS", mgr.preset_info
-    family_a = _harness.read_literal("core/mesh_port_ops.py", "FAMILY_A")
-    assert "MHRS" in family_a, family_a
+    gp = _harness.load_standalone("game_profile", "core/game_profile.py")
+    assert gp.get("MHRS").bone_axes == "A"
     for stale in ("MHR", "MHWR"):
-        assert stale not in family_a, f"{stale} is the old spelling; use MHRS"
+        try:
+            gp.get(stale)
+            raise AssertionError(f"{stale} is the old spelling; use MHRS")
+        except KeyError:
+            pass
     # and the composition it exists to enable must actually produce something
     for other in ("mhws.json", "re4.json", "re9.json"):
         for a, b in ((("mhwr.json"), other), (other, "mhwr.json")):
             cm = bm.build_cross_game_map(a, b)
             assert cm and len(cm) > 0, f"{a} -> {b} produced nothing"
-    print("  MH Rise spelling pinned     OK -> MHRS in preset and FAMILY_A")
+    print("  MH Rise spelling pinned     OK -> MHRS in preset and profile")
 
     # 9. Every game pair must compose without blowing up, and every mapped name
     #    must land on a bone the target preset actually knows.

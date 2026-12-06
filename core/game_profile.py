@@ -36,7 +36,7 @@ ENGINES = (RE_ENGINE, MT_FRAMEWORK)
 CHAIN_FORMATS = ("chain", "chain2+clsp", "ctc+ccl")
 
 #: ``bone_axes`` values.  "A": the shared REE convention (core/mesh_port_ops.py
-#: FAMILY_A; a port between two members needs no axis correction).  "RE9": RE9's
+#: in_family_a; a port between two members needs no axis correction).  "RE9": RE9's
 #: own, a signed permutation away from A.  "MHWI": MT Framework bones carry no
 #: orientation at all (every bone the same rest frame).
 BONE_AXES = ("A", "RE9", "MHWI")
@@ -104,7 +104,7 @@ class GameProfile:
                       ``MeshGameProfile.max_deform_bones``).  None where unknown.
     *role_family*     the ``assets/skeleton_roles.json`` family the game's native rig
                       resolves to (``core.skeleton_roles``); None where none does.
-    *bone_axes*       ``BONE_AXES`` (mesh_port_ops.FAMILY_A).
+    *bone_axes*       ``BONE_AXES`` (mesh_port_ops.in_family_a).
     *bone_preset*     the file under ``assets/presets/bone/`` naming the game's own
                       bones (export_prep reads its ``head`` entry).  Not always
                       the game code: MH Rise's is ``mhwr.json``, kept for existing

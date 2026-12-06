@@ -35,6 +35,7 @@ OLD = {
     "DEFAULT_INFLUENCES": 8,
     "_GAME_BONE_PRESET": {"mhws": "mhws.json", "mhrs": "mhwr.json", "re4": "re4.json",
                           "re9": "re9.json", "oni": "oni.json", "dmc5": "dmc5.json"},
+    "FAMILY_A": {"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"},
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -285,9 +286,13 @@ def run():
     assert "_GAME_BONE_PRESET" not in _src("core/export_prep.py")
 
     # ── bone axes ───────────────────────────────────────────────────────────
-    family_a = _assigned("core/mesh_port_ops.py", "FAMILY_A")
-    for code, prof in profiles.items():
-        assert (prof.bone_axes == "A") == (code in family_a), (code, "FAMILY_A")
+    # mesh_port_ops.in_family_a reads bone_axes.  The old set also held SF6, which
+    # has no profile and is no port's source or target (no section offers one).
+    family_a = {c for c, pr in profiles.items() if pr.bone_axes == "A"}
+    assert family_a == OLD["FAMILY_A"] - {"SF6"}, family_a
+    port_games = set(re.findall(r"'port': _port\('(\w+)'\)", _src("ui/game_sections.py")))
+    assert port_games and "SF6" not in port_games and port_games <= set(profiles), port_games
+    assert "FAMILY_A" not in _src("core/mesh_port_ops.py")
     assert profiles["RE9"].bone_axes == "RE9" and profiles["MHWI"].bone_axes == "MHWI"
 
     # ── sRGB / octahedral: the processors' own class attributes ─────────────

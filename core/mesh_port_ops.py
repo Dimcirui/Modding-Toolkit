@@ -47,26 +47,32 @@ from . import weight_utils
 from .weight_utils import merge_weights_and_delete_bones
 from .port_consent import gate
 
-#: Games sharing one axis convention: a port between any two of them needs no C.
-#: RE9 is the only registered member of the other family.
-#:
-#: These are ``game_code`` values, matched against a preset's own
-#: ``preset_info.game_code`` -- so they must be spelled the way the presets spell
-#: them.  MH Rise used to appear here as ``MHR``/``MHWR`` while the rest of the
-#: addon said ``MHRS``, which is not a cosmetic split: build_cross_game_map keys
-#: CrossGameBoneMap off the preset while this set and mesh_port._INSERT_RULES key
-#: off the other spelling, so a mismatch yields a silently *empty* mapping rather
-#: than an error.  One spelling, everywhere.
-#:
-#: ONI is measured: 172 bones shared with MHWilds by name, all 172 at 0 degrees rest
-#: orientation difference (vanilla ch001_00_00 vs an MHWilds body, 2026-10-14).
 #: Set on a port's output armature data to the target game code.  The scheme
 #: exporters read it: a ported body has the source model's proportions, so the
 #: target's vanilla skeleton file (RE9 refskel, ONI fbxskel) would put the game's
 #: joints under the model's bind poses -- it has to be written along with the mesh.
 PORT_TARGET_PROP = "mt_port_target"
 
-FAMILY_A = frozenset({"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"})
+
+
+def in_family_a(game_code):
+    """True when *game_code* shares the one REE axis convention ("A") a port
+    between any two members needs no C for: its profile's ``bone_axes``.  RE9 is
+    the only RE Engine game outside it; MHWI's bones carry no orientation.
+
+    *game_code* is a ``game_code`` as the presets spell it (``preset_info.
+    game_code``).  MH Rise used to appear here as ``MHR``/``MHWR`` while the rest
+    of the addon said ``MHRS``, which is not a cosmetic split: build_cross_game_map
+    keys CrossGameBoneMap off the preset while this test and mesh_port._INSERT_RULES
+    key off the other spelling, so a mismatch yields a silently *empty* mapping
+    rather than an error.  A code without a profile is now a KeyError.
+
+    ONI is measured: 172 bones shared with MHWilds by name, all 172 at 0 degrees
+    rest orientation difference (vanilla ch001_00_00 vs an MHWilds body,
+    2026-10-14)."""
+    from . import game_profile
+    return game_profile.get(game_code).bone_axes == "A"
+
 
 #: Ported rigs are offered for the games with a reference skeleton to derive against.
 #: MHRS joined once it had one (assets/reference_skeletons/mhrs/) and a native bone
@@ -1260,8 +1266,8 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
         # rigs first" half stopped being true five commits after it was written --
         # the port T-poses throwaway copies itself.  Following it meant running a
         # rest-level change on your own rig for nothing.
-        cross_convention = (self.target_game not in FAMILY_A
-                            or self.source_game not in FAMILY_A)
+        cross_convention = not (in_family_a(self.target_game)
+                                and in_family_a(self.source_game))
         if cross_convention and (not self.reference_skeleton
                                  or self.reference_skeleton == "NONE"):
             self._lines.append(('ERROR', T("core.mesh_port_ops.need_reference")))
@@ -1426,8 +1432,7 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                     detail="; ".join(plan.uninsertable)))
                 return {'CANCELLED'}
 
-            cross_convention = (self.source_game in FAMILY_A) != (
-                self.target_game in FAMILY_A)
+            cross_convention = in_family_a(self.source_game) != in_family_a(self.target_game)
             correction_set = None
             if cross_convention:
                 if ref_arm is None:

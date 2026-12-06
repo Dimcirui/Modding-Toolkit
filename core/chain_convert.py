@@ -1312,7 +1312,7 @@ def relocalise_node_frames(collection, target_armature, dry_run=False):
     rotation.  Within one convention family the two bone rotations are equal and the
     product collapses to the original -- that is why this can run unconditionally
     instead of being gated on a family check that would then have to be kept in step
-    with ``mesh_port_ops.FAMILY_A``.
+    with ``mesh_port_ops.in_family_a``.
 
     **The source rotation comes from the constraint's own target**, not from a
     parameter: after a port the copied nodes are still constrained to the rig they came

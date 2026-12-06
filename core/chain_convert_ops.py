@@ -491,8 +491,8 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
         if frames['relocalised']:
             self.report({'INFO'}, T("core.chain_convert_ops.frames_relocalised").format(
                 n=frames['relocalised'], kept=frames['unchanged']))
-        from .mesh_port_ops import FAMILY_A
-        crossing = (self.source_game in FAMILY_A) != (self.target_game in FAMILY_A)
+        from .mesh_port_ops import in_family_a
+        crossing = in_family_a(self.source_game) != in_family_a(self.target_game)
         if crossing and frames.get('same_rig'):
             # The angle limits of these nodes kept the source convention: their
             # constraints already named the (converted) target rig, so there was
