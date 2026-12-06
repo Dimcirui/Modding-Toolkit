@@ -65,9 +65,9 @@ ADDED_ALL_GAMES_REF = {"modder.import_reference_model"}
 ADDED_ALL_GAMES = {"mtk.convert_to_packed_shader"}
 
 #: Shape-key configuration: under every game the batch export's shape-key
-#: filters exist for (the RE-Mesh-Editor-BlendShape games bar RE9, at the
-#: user's request), last in the rig group.
-ADDED_SHAPEKEY_GAMES = ("mhws", "re4", "mhrs", "oni")
+#: filters exist for (the RE-Mesh-Editor-BlendShape games), last among the
+#: rig group's shared buttons.  RE9 was left out at first and added later.
+ADDED_SHAPEKEY_GAMES = ("mhws", "re4", "mhrs", "re9", "oni")
 ADDED_SHAPEKEY = {"mt.sks_configure_shape_keys"}
 
 #: Buttons deliberately moved out of the per-game sections. The texture
@@ -122,7 +122,9 @@ EXPECTED_REE = {
     're9': {
         'io': ["modder.import_reference_model", "modder.pre_export_check",
                "re9.batch_export_dialog"],
-        'rig': ["mhw.mmd_face_weights", "re9.add_facial_bones", "re9.sync_child_orientation"],
+        # Shape-key configuration: added after COMMON.
+        'rig': ["mhw.mmd_face_weights", "re9.add_facial_bones", "mt.sks_configure_shape_keys",
+                "re9.sync_child_orientation"],
         'material': ["mtk.convert_to_packed_shader", "re9.mdf_tex_processor_dialog",
                      "re9.mdf_generator_dialog", "re9.mdf_convert_material_dialog"],
         'physics': ["re9.auto_create_chains"],
