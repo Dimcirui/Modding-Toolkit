@@ -1462,6 +1462,9 @@ STRINGS = {
         "EN": "Collision filters set the {game} way: {colliders} collider(s), "
               "{groups} group(s), {nodes} node(s)",
         "ZH": "已按 {game} 的方式设置碰撞过滤位：{colliders} 个碰撞体、{groups} 个组、{nodes} 个节点"},
+    "core.chain_convert_ops.clsp_restored": {
+        "EN": "{n} group(s) collide with {game}'s .clsp colliders again",
+        "ZH": "{n} 个组恢复为与 {game} 的 .clsp 碰撞体碰撞"},
     "core.chain_convert_ops.own_no_mask": {
         "EN": "{n} group(s) have CLSP Flags A 0 or -1 and will not collide in {game}: {names}",
         "ZH": "{n} 个组的 CLSP Flags A 为 0 或 -1，在 {game} 中不会碰撞：{names}"},

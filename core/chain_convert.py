@@ -343,6 +343,48 @@ def own_collider_settings_attr(attr):
     return attr
 
 
+_CHAIN2_CHARACTER = GROUP_ATTR_FLAGS_CHAIN2["CollisionCharacter"]   # 65536
+_CHAIN2_MODEL = GROUP_ATTR_FLAGS_CHAIN2["CollisionModel"]           # 32
+
+
+def restore_clsp_collision(collection):
+    """Undo :func:`apply_own_collider_filters` for a port back to a ``.clsp`` game.
+
+    The forward step keeps each group's CLSP Flags A (``clspFlags0``) and turns
+    CollisionCharacter into CollisionModel; the way back has to turn it round again,
+    or a Wilds -> RE4 -> Wilds model's hair stops colliding with the body's clsp.
+    The nodes it gave their group's mask go back to -1, what a chain2 node holds.
+    Runs on chain2-vocabulary values, after :func:`translate_group_attr`.  A group
+    whose mask is 0 or -1 has no clsp selection to restore and is left as is.
+
+    Returns the number of groups changed.
+    """
+    changed = 0
+    for obj in collection.all_objects:
+        pg = getattr(obj, "re_chain_chaingroup", None)
+        if obj.get("TYPE") != "RE_CHAIN_CHAINGROUP" or pg is None:
+            continue
+        if not hasattr(pg, "clspFlags0") or not hasattr(pg, "attrFlags"):
+            continue
+        attr = int(pg.attrFlags)
+        mask = int(pg.clspFlags0)
+        if mask in (0, -1) or not attr & _CHAIN2_MODEL:
+            continue
+        pg.attrFlags = (attr & ~_CHAIN2_MODEL) | _CHAIN2_CHARACTER
+        for node in _chain_nodes(obj):
+            npg = getattr(node, "re_chain_chainnode", None)
+            if npg is not None and int(npg.collisionFilterFlags) == mask:
+                npg.collisionFilterFlags = -1
+        changed += 1
+    for obj in collection.all_objects:
+        pg = getattr(obj, "re_chain_chainsettings", None)
+        if obj.get("TYPE") == _SETTINGS_TYPE and hasattr(pg, "groupDefaultAttr"):
+            attr = int(pg.groupDefaultAttr)
+            if attr & _CHAIN2_MODEL:
+                pg.groupDefaultAttr = (attr & ~_CHAIN2_MODEL) | _CHAIN2_CHARACTER
+    return changed
+
+
 def _chain_nodes(group_obj):
     out, stack = [], list(group_obj.children)
     while stack:
@@ -725,13 +767,17 @@ def apply_target_game_settings(collection, target_game, source_game=None):
             header_failed += [f for f in failed if f not in header_failed]
 
     own = None
+    restored = None
     if target_game in CHAIN_OWN_COLLIDER_GAMES:
         own = apply_own_collider_filters(collection)
+    elif source_game in CHAIN_OWN_COLLIDER_GAMES and is_chain2(target_game):
+        restored = restore_clsp_collision(collection)
 
     return {'filter_set': filter_set, 'subdata_added': subdata_added,
             'filter_path': path, 'attr_translated': attr_translated,
             'attr_dropped': attr_dropped, 'header_set': header_set,
-            'header_failed': header_failed, 'own_colliders': own}
+            'header_failed': header_failed, 'own_colliders': own,
+            'clsp_restored': restored}
 
 
 class RemapReport:

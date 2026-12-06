@@ -527,6 +527,9 @@ class MODDER_OT_ConvertChainCrossGame(bpy.types.Operator):
                 self.report({'WARNING'}, T("core.chain_convert_ops.own_no_mask").format(
                     n=len(own['no_mask']), game=self.target_game,
                     names=", ".join(own['no_mask'][:4])))
+        if applied.get('clsp_restored'):
+            self.report({'INFO'}, T("core.chain_convert_ops.clsp_restored").format(
+                n=applied['clsp_restored'], game=self.target_game))
         # The container is chosen by which operator the user runs, and nothing in
         # the scene decides it -- so saying which one is part of the result.
         self.report({'INFO'}, T("core.chain_convert_ops.export_with").format(
