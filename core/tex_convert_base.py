@@ -117,23 +117,24 @@ _NORMAL_NAME_HINTS = ('_nm', '_nrm', '_nrr', '_nro', '_normal', 'normal_',
 _COLOR_NAME_HINTS  = ('_alb', '_albd', '_bml', '_emi', '_diffuse', '_basecolor',
                       '_col', 'albedo')
 
-# .tex container version per game (RE Engine games only; MHWI uses its own
-# MRL3-era format written by the external MHW Model Editor addon instead).
-_GAME_TEX_VERSION = {
-    'MHWS': 241106027,
-    'MHRS': 28,
-    'RE4':  143221013,
-    'RE9':  250813143,
-}
+#: Conversion targets after 'DDS', in dropdown order.  The dropdown is an items
+#: callback, so Blender stores the selection as an index: append, never reorder.
+TEX_TARGET_GAMES = ('MHWI', 'MHWS', 'MHRS', 'RE4', 'RE9')
+
+
+def _tex_version(game):
+    """*game*'s .tex container version, from its profile.  RE Engine targets
+    only: MHWI's MRL3-era .tex is written by the external MHW Model Editor."""
+    from . import game_profile
+    return game_profile.get(game).file_versions['tex']
+
+
 #: Conversion target. Everything runs through the same DXGI/mipmap pipeline and
 #: produces a DDS; the game entries then wrap that DDS in the game's .tex
 #: container, and 'DDS' simply stops one step earlier.
 def get_target_items(self=None, context=None):
-    return [
-        ('DDS',  T("core.tex_convert_base.target_dds"), T("core.tex_convert_base.target_dds_desc")),
-        ('MHWI', 'MHWI', ''), ('MHWS', 'MHWS', ''), ('MHRS', 'MHRS', ''),
-        ('RE4', 'RE4', ''), ('RE9', 'RE9', ''),
-    ]
+    dds = ('DDS', T("core.tex_convert_base.target_dds"), T("core.tex_convert_base.target_dds_desc"))
+    return [dds] + [(code, code, '') for code in TEX_TARGET_GAMES]
 
 
 def guess_dxgi_format(filepath):
@@ -1026,7 +1027,7 @@ class MT_OT_TexConvertDialog(bpy.types.Operator):
         elif s.target == 'MHWI':
             ext = '.tex'
         else:
-            ext = f'.tex.{_GAME_TEX_VERSION[s.target]}'
+            ext = f'.tex.{_tex_version(s.target)}'
         default_filename = src_stem + ext
 
         if s.output_path:
@@ -1142,7 +1143,7 @@ class MT_OT_TexConvertDialog(bpy.types.Operator):
                 fn([dds_path], out_path)
             else:
                 from . import tex_file
-                tex_file.write_tex_from_dds(dds_path, _GAME_TEX_VERSION[s.target], out_path)
+                tex_file.write_tex_from_dds(dds_path, _tex_version(s.target), out_path)
 
             self.report({'INFO'}, T("core.tex_convert_base.generated").format(name=os.path.basename(out_path)))
             return {'FINISHED'}

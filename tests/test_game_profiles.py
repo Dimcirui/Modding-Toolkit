@@ -19,6 +19,14 @@ GAMES = {"mhws": "MHWS", "mhrs": "MHRS", "re4": "RE4", "re9": "RE9", "oni": "ONI
          "dmc5": "DMC5"}
 ROOT = _harness.ROOT
 
+#: The per-module tables phase 4 step 3 replaced with profile lookups, as they
+#: stood before (main 25e0764).  Each derivation is checked against its old table,
+#: so a structural commit cannot change a value unnoticed; a deliberate change
+#: edits the entry here and says so.
+OLD = {
+    "_GAME_TEX_VERSION": {"MHWS": 241106027, "MHRS": 28, "RE4": 143221013, "RE9": 250813143},
+}
+
 
 def _src(rel):
     return open(os.path.join(ROOT, rel), encoding="utf-8").read()
@@ -194,8 +202,13 @@ def run():
         assert prof.chain_header == (code if code in headers else None), (code, "CHAIN2_HEADER_BY_GAME")
     assert set(headers) <= {c for c, pr in profiles.items() if pr.chain_header}
 
-    # ── tex versions: tex_convert_base and each game's own constant ─────────
-    game_tex = _assigned("core/tex_convert_base.py", "_GAME_TEX_VERSION")
+    # ── tex versions: tex_convert_base derives them; each game's own constant ─
+    targets = _assigned("core/tex_convert_base.py", "TEX_TARGET_GAMES")
+    assert targets == ("MHWI", "MHWS", "MHRS", "RE4", "RE9"), targets   # dropdown order is stored
+    game_tex = {c: profiles[c].file_versions["tex"] for c in targets
+                if profiles[c].engine == gp.RE_ENGINE}
+    assert game_tex == OLD["_GAME_TEX_VERSION"], game_tex
+    assert "_GAME_TEX_VERSION" not in _src("core/tex_convert_base.py")
     own_tex = {"MHWS": ("games/mhws/mdf_tex_processor.py", "MHWS_TEX_VERSION"),
                "MHRS": ("games/mhrs/mdf_tex_processor.py", "MHRS_TEX_VERSION"),
                "RE4": ("games/re4/mdf_tex_processor.py", "RE4_TEX_VERSION"),
