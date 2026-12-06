@@ -32,6 +32,7 @@ PROFILE = register(GameProfile(
     max_deform_bones=1024,
     role_family="re_classic",
     bone_axes="A",
+    bone_preset="oni.json",
     # ONI has no processor of its own: these are what the MDF port, its only
     # texture writer, uses for a destination game.
     srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",

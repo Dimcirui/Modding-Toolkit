@@ -15,6 +15,7 @@ PROFILE = register(GameProfile(
     max_deform_bones=256,
     role_family="re_classic",
     bone_axes="A",
+    bone_preset="re4.json",
     srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
                           "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
     octahedral_slots=frozenset({"NormalRoughnessCavityMap"}),

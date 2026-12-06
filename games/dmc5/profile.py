@@ -18,6 +18,7 @@ PROFILE = register(GameProfile(
     max_deform_bones=255,
     role_family="re_classic",
     bone_axes="A",
+    bone_preset="dmc5.json",
     srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
                           "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
                           "BaseMetalMap", "TimeLock_EmissiveColor"}),

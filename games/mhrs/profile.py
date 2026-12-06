@@ -16,6 +16,8 @@ PROFILE = register(GameProfile(
     max_deform_bones=256,
     role_family="re_mhr",
     bone_axes="A",
+    # Not mhrs.json: the file keeps its old name for existing user presets.
+    bone_preset="mhwr.json",
     srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
                           "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
     # The NRR? slots of the shared channel maps; not checked against vanilla.

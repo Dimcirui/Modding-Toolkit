@@ -17,6 +17,8 @@ PROFILE = register(GameProfile(
     max_deform_bones=None,
     role_family=None,
     bone_axes="MHWI",
+    # Two presets (MhBone_ names, legacy bonefunction_ names), neither the game's.
+    bone_preset=None,
     srgb_slots=frozenset({"AlbedoMap", "EmissiveMap"}),
     # MRL3 normals are plain; the processor composes with octahedral=False.
     octahedral_slots=frozenset(),

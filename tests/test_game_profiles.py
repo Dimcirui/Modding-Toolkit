@@ -33,6 +33,8 @@ OLD = {
                                 "RE4": "", "RE9": "", "MHRS": "", "ONI": "", "DMC5": ""},
     "MAX_INFLUENCES": {"MHWS": 12, "ONI": 12},
     "DEFAULT_INFLUENCES": 8,
+    "_GAME_BONE_PRESET": {"mhws": "mhws.json", "mhrs": "mhwr.json", "re4": "re4.json",
+                          "re9": "re9.json", "oni": "oni.json", "dmc5": "dmc5.json"},
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -267,6 +269,20 @@ def run():
     for code, prof in profiles.items():
         assert prof.max_weights_per_vertex == old.get(code, OLD["DEFAULT_INFLUENCES"]), code
     assert "MAX_INFLUENCES" not in _src("core/export_autofix.py")
+
+    # ── bone preset: export_prep's head lookup ──────────────────────────────
+    prep = _harness.load("mtk.core.export_prep", "core/export_prep.py", "mtk.core")
+    presets = {c.lower(): pr.bone_preset for c, pr in profiles.items() if pr.bone_preset}
+    assert presets == OLD["_GAME_BONE_PRESET"], presets
+    for code, prof in profiles.items():
+        if prof.bone_preset is None:
+            assert prep.head_bone_names(code.lower()) == set(), code
+            continue
+        with open(os.path.join(ROOT, "assets", "presets", "bone", prof.bone_preset), encoding="utf-8") as f:
+            info = json.load(f)["preset_info"]
+        assert info["game_code"] == code, (code, prof.bone_preset, info["game_code"])
+        assert prep.head_bone_names(code.lower()), (code, "no head bone")
+    assert "_GAME_BONE_PRESET" not in _src("core/export_prep.py")
 
     # ── bone axes ───────────────────────────────────────────────────────────
     family_a = _assigned("core/mesh_port_ops.py", "FAMILY_A")

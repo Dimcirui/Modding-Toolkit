@@ -30,26 +30,15 @@ from contextlib import contextmanager
 #: meshes count as "the face" is decided by the presence of a vertex group
 #: named after the game's head bone, because the head geometry can live in any
 #: object with any name.
-#: Keyed by the lowercase *section* key, not by ``game_code``.  MH Rise's preset
-#: file is still called ``mhwr.json`` for compatibility with existing user presets
-#: even though its ``game_code`` is ``MHRS`` -- the filename is not a game code and
-#: nothing derives one from it.
-_GAME_BONE_PRESET = {
-    'mhws': 'mhws.json',
-    'mhrs': 'mhwr.json',
-    're4':  're4.json',
-    're9':  're9.json',
-    'oni':  'oni.json',
-    'dmc5': 'dmc5.json',
-}
-
 _MODIFIER_NAME = "MTK_ExportTriangulate"
 
 
 def head_bone_names(game):
-    """Head bone names for *game*, read from its bone preset rather than
-    hard-coded, so editing the preset keeps this in step."""
-    filename = _GAME_BONE_PRESET.get(game)
+    """Head bone names for *game* (the section key, ``mhws``), read from the bone
+    preset its profile names rather than hard-coded, so editing the preset keeps
+    this in step.  Empty for a game whose profile names none (MHWI)."""
+    from . import game_profile
+    filename = game_profile.get(game.upper()).bone_preset
     if not filename:
         return set()
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -105,6 +105,10 @@ class GameProfile:
     *role_family*     the ``assets/skeleton_roles.json`` family the game's native rig
                       resolves to (``core.skeleton_roles``); None where none does.
     *bone_axes*       ``BONE_AXES`` (mesh_port_ops.FAMILY_A).
+    *bone_preset*     the file under ``assets/presets/bone/`` naming the game's own
+                      bones (export_prep reads its ``head`` entry).  Not always
+                      the game code: MH Rise's is ``mhwr.json``, kept for existing
+                      user presets.  None where no one preset is the game's.
     *srgb_slots*      texture slot types written as sRGB (the processor's
                       ``_srgb_slot_types``; mdf_tex_processor_base.SRGB_SLOT_TYPES
                       for the REE games, MHWI_SRGB_SLOT_TYPES for MHWI).
@@ -124,6 +128,7 @@ class GameProfile:
     max_deform_bones: object
     role_family: object
     bone_axes: str
+    bone_preset: object
     srgb_slots: frozenset
     octahedral_slots: frozenset
     natives: NativesLayout
@@ -165,6 +170,10 @@ class GameProfile:
         if self.max_deform_bones is not None and not (
                 isinstance(self.max_deform_bones, int) and self.max_deform_bones > 0):
             raise ValueError(f"{where}: max_deform_bones {self.max_deform_bones!r}")
+        if self.bone_preset is not None and not (
+                isinstance(self.bone_preset, str) and self.bone_preset.endswith(".json")
+                and os.path.basename(self.bone_preset) == self.bone_preset):
+            raise ValueError(f"{where}: bone_preset {self.bone_preset!r}: a file name or None")
         if self.role_family is not None and not (
                 isinstance(self.role_family, str) and self.role_family):
             raise ValueError(f"{where}: role_family {self.role_family!r}")
