@@ -180,7 +180,7 @@ class MHW_OT_ShapeKeyToWeights(bpy.types.Operator):
 # scheme tables below, so one row can be fed by several alternative keys.
 _MMD_FACE_ENTRIES = [
     ("eye_l", ( 0,  0, -1), "l_upper_eyelid", "MhBone_321", "L_UpEyeLid_LOD01",    "L_U_Eyelid3",   "L_UprLdEdge_02",   "face_joint343"),
-    ("eye_l", ( 0,  0,  1), "l_lower_eyelid", "MhBone_325", "L_LoEyeLid_LOD01",    "L_D_Eyelid3",   "L_LwrLdEdge_02",   "face_joint34"),
+    ("eye_l", ( 0,  0,  1), "l_lower_eyelid", "MhBone_325", "L_LoEyeLid_LOD01",    "L_D_Eyelid3",   "L_LwrLdEdge_02",   "face_joint278"),
     ("eye_r", ( 0,  0, -1), "r_upper_eyelid", "MhBone_334", "R_UpEyeLid_LOD01",    "R_U_Eyelid3",   "R_UprLdEdge_02",   "face_joint342"),
     ("eye_r", ( 0,  0,  1), "r_lower_eyelid", "MhBone_338", "R_LoEyeLid_LOD01",    "R_D_Eyelid3",   "R_LwrLdEdge_02",   "face_joint179"),
     ("mouth", ( 0,  0,  1), "upper_lip",      "MhBone_381", "C_upLip_T_LOD01",     "C_UpperLip",    "C_UprLp_02",       "face_joint83"),
@@ -273,14 +273,13 @@ def _mmd_pick_scheme(obj, basis_kb, lookup, rows, schemes):
             break
     return best[2], best[1]
 _MMD_FACE_GAME_COL = {'MHWI': 3, 'MHWS': 4, 'RE4': 5, 'RE9': 6, 'ONI': 7}
-# Onimusha's face bones carry numbers only, so its column was read off the vanilla
-# Musashi face (ch001_00_10.mesh) and one of his face motions (elc0312_50 pl000
-# face motlist).  Eyelids: each is the one bone that dominates its lid edge and
-# every lash of that lid, and the upper two move ~12 mm in the motion (the blink).
-# Lips: 83 and 101 are the centre bones on the lip line, above and below; 101
-# follows the jaw, up to 21 mm.  Corners: 82 / 232 sit on the lip line at +-23 mm
-# (96 / 221, at +-34 mm, are the cheek beside it).  The eyelids are certain; the
-# mouth is the best reading of the rig, not yet seen in game.
+# Onimusha's face bones carry numbers only.  Its column follows ShapeKeySystem's
+# Onimusha face table (builtin/onimusha_wots/face.json): eyeClose -> 343 / 342,
+# lowerLidRaise -> 278 / 179, lowerLipDrop -> 101, mouthCorner* -> 82 / 232.  The
+# vanilla face jcns (ch001_00_10_eyelid_02) agrees on the eyelids: all four follow
+# their eyeball's pitch.  It also drives 34, a second left lower-lid bone; 278 is
+# the one that mirrors 179.  No table covers the upper lip: 83 is the centre bone
+# on the lip line above 101, read off the vanilla Musashi face (ch001_00_10.mesh).
 # The RE4 skeleton carries two complete sets of eyelid bones -- L_U_Eyelid01-04
 # and L_U_Eyelid1-4 -- and every reference character has both. Which set the
 # shipped model is actually skinned to differs per character: Leon uses the
