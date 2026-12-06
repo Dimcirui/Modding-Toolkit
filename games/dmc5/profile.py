@@ -9,8 +9,8 @@ PROFILE = register(GameProfile(
     file_versions={"mesh": 1808282334, "mdf2": 10, "tex": 11, "chain": 21},
     chain_format="chain",
     chain2_header=None,
-    # Older than MHRS's 48, so no collider filter either.
-    collider_filter="",
+    # RE-Chain-Editor's "DMC5 Character CFIL" (re_chain.set_cfil_path).
+    collider_filter="Collision/CollisionFilter/Chain/ChainCloth.cfil",
     max_weights_per_vertex=8,
     weight_widths=(8,),
     max_deform_bones=255,

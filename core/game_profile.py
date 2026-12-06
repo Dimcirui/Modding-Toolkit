@@ -104,7 +104,7 @@ class GameProfile:
                       (chain_convert.chain2_header); None where there is none.
     *collider_filter* the chain ``colliderFilterInfoPath`` a port writes: a path
                       into the game's own files, so only ever right for the game
-                      it names.  "" for none -- every game but MHWS.  A path that
+                      it names.  "" for none (RE4, RE9, MHRS, ONI).  A path that
                       does not resolve in the game stops the model loading.
     *max_weights_per_vertex*  export_autofix.max_influences: the limit the Toolkit
                       cuts to before export, and the cross-game port's target limit.

@@ -111,14 +111,19 @@ def chain_version(game_code):
     from . import game_profile
     return game_profile.get(game_code).file_versions[chain_ext(game_code).lstrip(".")]
 
+def _same_filter_folder(a, b):
+    """True when two collider filter paths sit in the same folder (both non-empty)."""
+    return bool(a) and bool(b) and a.rpartition("/")[0].lower() == b.rpartition("/")[0].lower()
+
+
 def collider_filter(game_code):
     """The ``colliderFilterInfoPath`` a port to *game_code* writes, from its
     profile.  It is a **path into the game's own files**, so it can only ever be
-    correct for the game it names: MHWilds is the only supported game that uses
-    one, every other game must have it empty, and a path that does not resolve in
-    the target game stops the model loading correctly.  The profile field is
-    required, so a game added later says "" itself rather than inheriting
-    MHWilds' path because nobody updated a table."""
+    correct for the game it names: MHWilds and DMC5 use one each, every other
+    game must have it empty, and a path that does not resolve in the target game
+    stops the model loading correctly.  The profile field is required, so a game
+    added later says "" itself rather than inheriting another game's path because
+    nobody updated a table."""
     from . import game_profile
     return game_profile.get(game_code).collider_filter
 
@@ -297,13 +302,15 @@ def apply_header_values(header_pg, values):
 
 
 #: Games whose ``.chain`` carries the body colliders itself instead of reading a
-#: ``.clsp``.  RE4 vanilla (hub re4-skill 01 section 4): every collider holds one
+#: ``.clsp``.  DMC5 is one too (the author, 2026-12-06): its .chain predates
+#: .clsp, and the bit rule below is RE4's, measured there.  RE4 vanilla
+#: (hub re4-skill 01 section 4): every collider holds one
 #: bit in ``collisionFilterFlags``, nodes hold the mask of the colliders they hit,
 #: groups hold -1; a group that collides has CollisionModel (32) and no
 #: CollisionCharacter (131072).  A Wilds port carries the same information as the
 #: collider's clsp slot bit (``clspBitFlag0``) and the group's CLSP Flags A
 #: (``clspFlags0``), so it moves across rather than being guessed.
-CHAIN_OWN_COLLIDER_GAMES = frozenset({"RE4"})
+CHAIN_OWN_COLLIDER_GAMES = frozenset({"RE4", "DMC5"})
 
 _CHAIN_CHARACTER = GROUP_ATTR_FLAGS_CHAIN["CollisionCharacter"]     # 131072
 _CHAIN_MODEL = GROUP_ATTR_FLAGS_CHAIN["CollisionModel"]             # 32
@@ -646,12 +653,13 @@ def apply_target_game_settings(collection, target_game, source_game=None):
 
         The two directions are **not** symmetric.  Porting to a game that uses no
         filter clears every entry, unconditionally -- any value at all is wrong
-        there.  Porting to a game that does use one only fills the entries that
-        are *empty*, because the game's own assets do not all share one path:
-        a real MHWilds chain uses ``Character_Chain.cfil`` for most settings and
-        ``Character_Chain_Player.cfil`` for others, and overwriting would flatten
-        a distinction the author made.  Only MHWilds writes these paths at all,
-        so any non-empty value already came from it and is worth keeping.
+        there.  Porting to a game that does use one keeps an entry already in that
+        game's filter folder and replaces every other, because the game's own
+        assets do not all share one path: a real MHWilds chain uses
+        ``Character_Chain.cfil`` for most settings and ``Character_Chain_Player.cfil``
+        for others, and overwriting would flatten a distinction the author made.
+        A path in another folder is another game's (MHWilds' and DMC5's share
+        none) and is replaced.
     chain2 ``subDataList``
         Only exists in the ``.chain2`` container, so a port from a ``.chain`` game
         has none -- and RE-Chain-Editor's own backfill only runs at version 12.
@@ -718,8 +726,8 @@ def apply_target_game_settings(collection, target_game, source_game=None):
         if pg is None:
             continue
         current = getattr(pg, "colliderFilterInfoPath", "") or ""
-        # Clearing is unconditional; filling never overwrites -- see the docstring.
-        if not path or not current:
+        # Clearing is unconditional; filling keeps the target's own -- see the docstring.
+        if not path or not _same_filter_folder(current, path):
             try:
                 if current != path:
                     pg.colliderFilterInfoPath = path

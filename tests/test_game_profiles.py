@@ -30,7 +30,9 @@ OLD = {
                           "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"},
     "CHAIN_VERSION_BY_GAME": {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21},
     "COLLIDER_FILTER_BY_GAME": {"MHWS": "System/Collision/Filter/Character/Character_Chain.cfil",
-                                "RE4": "", "RE9": "", "MHRS": "", "ONI": "", "DMC5": ""},
+                                "RE4": "", "RE9": "", "MHRS": "", "ONI": "",
+                                # Deliberate change (2026-12-06): RE-Chain-Editor's DMC5 cfil.
+                                "DMC5": "Collision/CollisionFilter/Chain/ChainCloth.cfil"},
     "MAX_INFLUENCES": {"MHWS": 12, "ONI": 12},
     "DEFAULT_INFLUENCES": 8,
     "_GAME_BONE_PRESET": {"mhws": "mhws.json", "mhrs": "mhwr.json", "re4": "re4.json",

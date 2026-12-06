@@ -427,8 +427,8 @@ GROUP_DEFAULTS = {
 #:
 #: ``id`` is deliberately absent: RE-Chain-Editor assigns it at export.
 #: ``colliderFilterInfoPath`` is deliberately absent too -- it is a path into
-#: MHWilds' own files and its game profile (``chain_convert.collider_filter``) is
-#: already the single place that knows it.  A second copy here is a second thing to keep right.
+#: the target game's own files and its game profile (``chain_convert.collider_filter``)
+#: is already the single place that knows it.  A second copy here is a second thing to keep right.
 SETTINGS_DEFAULTS = {
     "settingsAttrFlags": 1,             # Default
     "gravity": (0.0, -9.8, 0.0),

@@ -315,13 +315,14 @@ def run():
     assert cc.export_operator_for("RE4") == ("re_chain.exportfile", 53)
     print("  container per game           OK -> operator + version, both directions")
 
-    # ── collider filter: only MHWilds has one ────────────────────────────────
+    # ── collider filter: MHWilds and DMC5 have one each ──────────────────────
     # The failure this pins is not cosmetic: colliderFilterInfoPath names a file
     # inside the game, so MHWilds' path in an RE4/RE9 build stops the model
     # loading. An unknown game gets no value at all, never MHWilds' path.
     assert cc.collider_filter("RE4") == ""
     assert cc.collider_filter("RE9") == ""
     assert cc.collider_filter("MHWS").endswith(".cfil")
+    assert cc.collider_filter("DMC5") == "Collision/CollisionFilter/Chain/ChainCloth.cfil"
     try:
         cc.collider_filter("SF6")
         raise AssertionError("a game without a profile got a collider filter")
@@ -385,6 +386,14 @@ def run():
     s_player2 = SettingsObj("SPlayer2", path=player)
     cc.apply_target_game_settings(Col([s_player2]), "RE4")
     assert s_player2.re_chain_chainsettings.colliderFilterInfoPath == ""
+
+    # Another game's path is replaced, not kept: MHWilds -> DMC5 and back.
+    s_w = SettingsObj("SW", path=player)
+    out = cc.apply_target_game_settings(Col([s_w]), "DMC5")
+    assert s_w.re_chain_chainsettings.colliderFilterInfoPath == cc.collider_filter("DMC5")
+    assert out['filter_set'] == 1, out
+    cc.apply_target_game_settings(Col([s_w]), "MHWS")
+    assert s_w.re_chain_chainsettings.colliderFilterInfoPath == cc.collider_filter("MHWS")
     assert [i.values for i in s3.re_chain_chainsettings.subDataList_items] == \
         list(cc.CHAIN2_SUBDATA_DEFAULT)
 
