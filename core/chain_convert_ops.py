@@ -23,8 +23,7 @@ from .chain_convert import (apply_target_game_settings, duplicate_chain_collecti
                             weighted_bones)
 from .i18n import T
 from . import poll_msg
-from .mesh_port_ops import (_PRESET_CODE_ALIASES, collection_armatures, is_mesh_collection,
-                            mesh_collections)
+from .mesh_port_ops import collection_armatures, is_mesh_collection, mesh_collections
 from .port_consent import gate
 
 #: Games this is offered for, keyed by the ``game_code`` in the bone preset -- which
@@ -106,9 +105,6 @@ def _preset_by_game():
         # mhwi_world_legacy), and the alternates are not what we want here
         if code and code not in out:
             out[code] = (fname, info.get("name") or code)
-    for alias, code in _PRESET_CODE_ALIASES.items():
-        if alias in out:
-            out[code] = out[alias]
     return out
 
 

@@ -5,10 +5,8 @@
    "e9facd0b6000519b3468985ec5e375c839537272"
   ],
   "assets/presets/bone/dmc5.json": [
-   "5c1f006fda49b2316930215a3796f120ab132ee1"
-  ],
-  "assets/presets/bone/dmc5_alt.json": [
-   "244c4d8bd596e936fc2f4881f817ba364bf8e799"
+   "5c1f006fda49b2316930215a3796f120ab132ee1",
+   "8c79cfb1a86c75e5517e224a2bd5946e3ec9cee7"
   ],
   "assets/presets/bone/hd2.json": [
    "4c4edf5038c370fc9e10e6aa3828fb240355eabc",
@@ -76,10 +74,8 @@
    "4818ee6d6a84a12a6f95b6c34d1046f5fa5d3416"
   ],
   "assets/presets/import/dmc5.json": [
+   "24aa85631b57448aec2f02ceeae171f15e8a3485",
    "6900ca8769dc6235c34865e015c99b640acac563"
-  ],
-  "assets/presets/import/dmc5_alt.json": [
-   "e2ddd3f17ee792dc906695c27e319f73f935995c"
   ],
   "assets/presets/import/gbf.json": [
    "6c414baa55f74c77303d6c31813e998815c2f2d2"
