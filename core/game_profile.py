@@ -47,6 +47,14 @@ BONE_AXES = ("A", "RE9", "MHWI")
 #: "all", or "portable" -- the items whose rule does not depend on the game.
 AUTOFIX_TIERS = ("all", "portable")
 
+#: ``ui_tools`` values: the shared RE Engine buttons a game offers
+#: (ui/game_sections.py COMMON).  The reference model, the batch export and the
+#: texture processor are every RE Engine game's, so they are not listed.
+#: "facial" is the MMD face weights and the facial-bone graft together.
+UI_TOOLS = ("batch_import", "pre_export_check", "facial", "shape_keys",
+            "packed_shader", "mdf_generator", "mdf_convert", "auto_chain",
+            "port_source")
+
 #: Keys ``file_versions`` may hold: the extension, without the version number.
 FILE_TYPES = ("mesh", "mdf2", "tex", "chain", "chain2", "clsp")
 
@@ -127,6 +135,9 @@ class GameProfile:
                       ``MHRSB``).  None: only the ``generic`` entries apply.
     *autofix_items*   ``AUTOFIX_TIERS`` (export_autofix.offered_items); None for a
                       game whose exporter keeps its own toggles.
+    *ui_tools*        frozenset of ``UI_TOOLS``: which shared buttons the game's
+                      sidebar section draws (ui/game_sections.py COMMON).  Empty
+                      for MHWI, whose section is its own table.
     """
     code: str
     engine: str
@@ -145,6 +156,7 @@ class GameProfile:
     natives: NativesLayout
     null_table_key: object
     autofix_items: object
+    ui_tools: frozenset
 
     def __post_init__(self):
         where = f"profile {self.code!r}"
@@ -202,6 +214,11 @@ class GameProfile:
             raise ValueError(f"{where}: null_table_key {self.null_table_key!r}")
         if self.autofix_items is not None and self.autofix_items not in AUTOFIX_TIERS:
             raise ValueError(f"{where}: autofix_items {self.autofix_items!r} not in {AUTOFIX_TIERS}")
+        if (not isinstance(self.ui_tools, frozenset)
+                or not self.ui_tools <= set(UI_TOOLS)):
+            raise ValueError(f"{where}: ui_tools {self.ui_tools!r}: a frozenset of {UI_TOOLS}")
+        if self.engine == MT_FRAMEWORK and self.ui_tools:
+            raise ValueError(f"{where}: the shared buttons are RE Engine's")
         if not isinstance(self.natives, NativesLayout):
             raise ValueError(f"{where}: natives must be a NativesLayout")
         versions = dict(self.file_versions)

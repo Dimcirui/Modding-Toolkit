@@ -19,7 +19,11 @@ One game is active at a time (the picker at the top of the sidebar, stored in
 the addon preferences), and each group is a native sub-panel of the root
 panel.  Because only one game is drawn, five panel classes cover every game:
 each one looks the active game up in this table, and its ``poll`` hides it when
-that game has nothing in the group -- which is why Onimusha shows two groups.
+that game has nothing in the group.
+
+The RE Engine games' buttons come from one shared table, COMMON, filtered by
+what each game's profile offers (``ui_tools``), followed by the game's own
+entries; see ``_common_entries``.
 
 Dependency guards stay per entry: several tools only work when one of the
 upstream addons is installed, and a disabled button plus one explanatory line
@@ -235,14 +239,122 @@ SECTIONS = {
                'EXPORT', needs='mhw_model'),
         ],
     },
-    'mhws': {
-        'io': [
-            _ref_model('MHWS'),
-            op("mhws.batch_import_dialog", "ui.main_panel.btn_batch_import",
-               'IMPORT', needs='re_mesh_import'),
-            _pre_export_check('MHWS'),
-            _batch_export('mhws', "ui.main_panel.btn_batch_export"),
-        ],
+}
+
+
+# ── RE Engine games: COMMON plus each game's own entries ─────────────────────
+# The six RE Engine games share most of their buttons.  Written out per game they
+# drifted (a button missing from one game, the same buttons in another order), so
+# the shared ones are one table: each group's COMMON entries come first, in the
+# order below, for every game whose profile lists the tool (core/game_profile.py
+# ``ui_tools``); the game's own entries follow.  MHWI is not RE Engine and keeps
+# its own table above.
+
+def _batch_import(game_code):
+    return op(f"{game_code.lower()}.batch_import_dialog", "ui.main_panel.btn_batch_import",
+              'IMPORT', needs='re_mesh_import')
+
+
+#: Batch export's label names the game, except MHWilds', which keeps the plain
+#: label from before the other games had one.
+_BATCH_EXPORT_LABEL = {
+    "MHWS": "ui.main_panel.btn_batch_export",
+    "RE4":  "ui.game_sections.btn_batch_export_re4",
+    "MHRS": "ui.game_sections.btn_batch_export_mhrs",
+    "RE9":  "ui.game_sections.btn_batch_export_re9",
+    "DMC5": "ui.game_sections.btn_batch_export_dmc5",
+    "ONI":  "ui.game_sections.btn_batch_export_oni",
+}
+
+
+def _batch_export_for(game_code):
+    return _batch_export(game_code.lower(), _BATCH_EXPORT_LABEL[game_code])
+
+
+def _add_facial_bones(game_code):
+    return op(f"{game_code.lower()}.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
+              'SHAPEKEY_DATA')
+
+
+#: Games with one material archetype: the converter is pinned to the game, with
+#: nothing to choose and so no dialog (MHRS: games/mhrs/shader_defs.py).
+_PACKED_SINGLE_ARCHETYPE = {"MHRS"}
+
+
+def _packed_shader(game_code):
+    """Above the processor/generator pair because that is the order it is used in:
+    convert the materials first, then generate from them.  One button, not one per
+    archetype -- MTK_OT_ConvertToPackedShader's own dialog (use_prefab checkbox +
+    preset dropdown) resolves which spec to use, scoped to the game's bundled
+    prefabs by ``family``."""
+    if game_code in _PACKED_SINGLE_ARCHETYPE:
+        props = {'game': game_code, 'scope': 'SELECTED', 'show_dialog': False}
+    else:
+        props = {'scope': 'SELECTED', 'family': game_code}
+    return op("mtk.convert_to_packed_shader", "ui.main_panel.btn_convert_packed_shader",
+              'NODETREE', props=props, only_if=lambda: MTK_SHADER_AVAILABLE)
+
+
+def _mdf_convert(game_code):
+    """Below the processor/generator pair: convert an existing MDF material to a
+    different preset, migrating custom textures."""
+    return op(f"{game_code.lower()}.mdf_convert_material_dialog",
+              "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH')
+
+
+def _processor(game_code, tools):
+    """Every RE Engine game has a processor; the generator, where there is one,
+    sits beside it as a pair."""
+    g = game_code.lower()
+    if 'mdf_generator' in tools:
+        return _mdf_pair(g)
+    return op(f"{g}.mdf_tex_processor_dialog", "ui.main_panel.btn_mdf_tex_processor",
+              'TEXTURE')
+
+
+#: The shared RE Engine buttons, group by group, in drawing order:
+#: (``ui_tools`` name, or None for every RE Engine game; build(game_code, tools)
+#: -> one entry, a pair as a list, or a tuple of several entries).
+COMMON = {
+    'io': (
+        (None,               lambda c, t: _ref_model(c)),
+        ('batch_import',     lambda c, t: _batch_import(c)),
+        ('pre_export_check', lambda c, t: _pre_export_check(c)),
+        (None,               lambda c, t: _batch_export_for(c)),
+    ),
+    'rig': (
+        ('facial',           lambda c, t: _face_weights(c)),
+        ('facial',           lambda c, t: _add_facial_bones(c)),
+        ('shape_keys',       lambda c, t: _configure_shape_keys(c)),
+    ),
+    'material': (
+        ('packed_shader',    lambda c, t: _packed_shader(c)),
+        (None,               _processor),
+        ('mdf_convert',      lambda c, t: _mdf_convert(c)),
+    ),
+    'physics': (
+        ('auto_chain',       lambda c, t: _re_chain(c.lower())),
+    ),
+    'port': (
+        # The source is the game whose section it is; the dialog picks the target.
+        ('port_source',      lambda c, t: tuple(_port(c))),
+    ),
+}
+
+
+def _common_entries(game_code, group, tools):
+    """COMMON's entries of *group* for a game offering *tools*, in order."""
+    out = []
+    for tool, build in COMMON[group]:
+        if tool is None or tool in tools:
+            got = build(game_code, tools)
+            out.extend(got if isinstance(got, tuple) else (got,))
+    return out
+
+
+#: The RE Engine games' own entries, drawn after COMMON's in each group.
+OWN_ENTRIES = {
+    'MHWS': {
         'rig': [
             op("mhws.preprocess_model", "ui.main_panel.btn_mhws_preprocess",
                'ARMATURE_DATA'),
@@ -250,149 +362,42 @@ SECTIONS = {
                'MOD_ARMATURE'),
             op("mhws.optimize_aux_bones", "ui.main_panel.btn_mhws_optimize_aux",
                'GROUP_VERTEX'),
-            _face_weights('MHWS'),
-            op("mhws.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
-               'SHAPEKEY_DATA'),
-            _configure_shape_keys('MHWS'),
         ],
-        'material': [
-            # Above the processor/generator pair for the same reason as MHWI:
-            # convert the materials first, then generate from them. One
-            # button, not one per archetype -- MTK_OT_ConvertToPackedShader's
-            # own dialog (use_prefab checkbox + preset dropdown) resolves which
-            # spec/preset to use, so no game needs presetting here.
-            op("mtk.convert_to_packed_shader",
-               "ui.main_panel.btn_convert_packed_shader", 'NODETREE',
-               props={'scope': 'SELECTED', 'family': 'MHWS'},
-               only_if=lambda: MTK_SHADER_AVAILABLE),
-            _mdf_pair('mhws'),
-            # Below the processor/generator pair: convert an existing MDF
-            # material to a different preset, migrating custom textures.
-            op("mhws.mdf_convert_material_dialog",
-               "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH'),
-        ],
-        'physics': [_re_chain('mhws')],
-        'port': _port('MHWS'),
     },
-    're4': {
-        'io': [_ref_model('RE4'), _pre_export_check('RE4'),
-               _batch_export('re4', "ui.game_sections.btn_batch_export_re4")],
-        'rig': [
-            op("re4.fakebone_one_click", "ui.main_panel.btn_gen_fakebone",
-               'ARMATURE_DATA', needs='re_fbxskel'),
-            _face_weights('RE4'),
-            op("re4.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
-               'SHAPEKEY_DATA'),
-            _configure_shape_keys('RE4'),
-        ],
-        'material': [
-            # Above the processor/generator pair for the same reason as
-            # MHWI/MHWS: convert the materials first, then generate from
-            # them. Same use_prefab/preset_choice dialog as MHWS, scoped to
-            # RE4's three bundled prefabs (assets/mdf_presets/re4/) via
-            # `family`.
-            op("mtk.convert_to_packed_shader",
-               "ui.main_panel.btn_convert_packed_shader", 'NODETREE',
-               props={'scope': 'SELECTED', 'family': 'RE4'},
-               only_if=lambda: MTK_SHADER_AVAILABLE),
-            _mdf_pair('re4'),
-            # Below the processor/generator pair, same placement and same
-            # shared label as MHWS: convert an existing MDF material to a
-            # different preset, migrating custom textures.
-            op("re4.mdf_convert_material_dialog",
-               "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH'),
-        ],
-        'physics': [_re_chain('re4')],
-        'port': _port('RE4'),
+    'RE4': {
+        'rig': [op("re4.fakebone_one_click", "ui.main_panel.btn_gen_fakebone",
+                   'ARMATURE_DATA', needs='re_fbxskel')],
     },
-    'mhrs': {
-        'io': [_ref_model('MHRS'),
-               op("mhrs.batch_import_dialog", "ui.main_panel.btn_batch_import",
-                  'IMPORT', needs='re_mesh_import'),
-               _pre_export_check('MHRS'),
-               _batch_export('mhrs', "ui.game_sections.btn_batch_export_mhrs")],
-        'rig': [_configure_shape_keys('MHRS')],
-        'material': [
-            # MHRS has only one archetype (see games/mhrs/shader_defs.py's
-            # module docstring), so this is pinned like MHWI's button --
-            # nothing to choose, no dialog.
-            op("mtk.convert_to_packed_shader",
-               "ui.main_panel.btn_convert_packed_shader", 'NODETREE',
-               props={'game': 'MHRS', 'scope': 'SELECTED', 'show_dialog': False},
-               only_if=lambda: MTK_SHADER_AVAILABLE),
-            _mdf_pair('mhrs'),
-        ],
-        'physics': [_re_chain('mhrs')],
-        'port': _port('MHRS'),
+    'RE9': {
+        'rig': [op("re9.sync_child_orientation",
+                   "ui.main_panel.btn_sync_child_orientation", 'CON_ROTLIKE')],
     },
-    're9': {
-        'io': [_ref_model('RE9'), _pre_export_check('RE9'),
-               _batch_export('re9', "ui.game_sections.btn_batch_export_re9")],
-        'rig': [
-            op("re9.sync_child_orientation",
-               "ui.main_panel.btn_sync_child_orientation", 'CON_ROTLIKE'),
-            _face_weights('RE9'),
-            op("re9.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
-               'SHAPEKEY_DATA'),
-        ],
-        'material': [
-            # Same use_prefab/preset_choice dialog as MHWS/RE4, scoped to
-            # RE9's four bundled prefabs (assets/mdf_presets/re9/).
-            op("mtk.convert_to_packed_shader",
-               "ui.main_panel.btn_convert_packed_shader", 'NODETREE',
-               props={'scope': 'SELECTED', 'family': 'RE9'},
-               only_if=lambda: MTK_SHADER_AVAILABLE),
-            _mdf_pair('re9'),
-            # Below the processor/generator pair, same placement and same
-            # shared label as MHWS: convert an existing MDF material to a
-            # different preset, migrating custom textures.
-            op("re9.mdf_convert_material_dialog",
-               "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH'),
-        ],
-        'physics': [_re_chain('re9')],
-        'port': _port('RE9'),
+    'DMC5': {
+        # Below the processor: the processor fills textures into the material list,
+        # this builds that list from one template material per mesh material name.
+        # (The RE-format mesh rename moved to Basic Tools > Mesh, mhw.rename_mesh_re_format:
+        # it only normalizes a name the game never reads.)
+        'material': [op("dmc5.mdf_bulk_generate",
+                        "ui.game_sections.btn_mdf_bulk_generate", 'DUPLICATE')],
     },
-    'dmc5': {
-        'io': [_ref_model('DMC5'), _pre_export_check('DMC5'),
-               _batch_export('dmc5', "ui.game_sections.btn_batch_export_dmc5")],
-        # The RE-format mesh rename moved to Basic Tools > Mesh (core/mesh_ops.py,
-        # mhw.rename_mesh_re_format): it only normalizes a name the game never
-        # reads, so there is nothing DMC5-specific about it.
-        'rig': [],
-        'material': [
-            # convert_to_packed_shader / mdf_generator 依赖 assets/mdf_presets/dmc5 +
-            # _FAMILY_CONFIG['DMC5'] + mdf_generator(均延后) -- 暂不放进 DMC5 section。
-            op("dmc5.mdf_tex_processor_dialog",
-               "ui.main_panel.btn_mdf_tex_processor", 'TEXTURE'),
-            # Below the processor: the processor fills textures into the material list,
-            # this builds that list from one template material per mesh material name.
-            op("dmc5.mdf_bulk_generate",
-               "ui.game_sections.btn_mdf_bulk_generate", 'DUPLICATE'),
-        ],
-        'physics': [],
-        'port': _port('DMC5'),
-    },
-    # A port *target* only (see mesh_port_ops.PORTABLE_GAMES), so no port group --
-    # the port buttons live in the source game's section.
-    'oni': {
-        'io': [_ref_model('ONI'),
-               _batch_export('oni', "ui.game_sections.btn_batch_export_oni")],
-        'rig': [
-            op("oni.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
-               'SHAPEKEY_DATA'),
-            _configure_shape_keys('ONI'),
-        ],
-        'material': [
-            op("mtk.convert_to_packed_shader",
-               "ui.main_panel.btn_convert_packed_shader", 'NODETREE',
-               props={'scope': 'SELECTED', 'family': 'ONI'},
-               only_if=lambda: MTK_SHADER_AVAILABLE),
-            _mdf_pair('oni'),
-            op("oni.mdf_convert_material_dialog",
-               "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH'),
-        ],
+    'ONI': {
+        'rig': [_add_facial_bones('ONI')],
     },
 }
+
+#: RE Engine games in table order.
+RE_ENGINE_GAMES = ("MHWS", "RE4", "MHRS", "RE9", "DMC5", "ONI")
+
+
+def _ree_section(game_code):
+    from ..core import game_profile
+    tools = game_profile.get(game_code).ui_tools
+    own = OWN_ENTRIES.get(game_code, {})
+    return {group: _common_entries(game_code, group, tools) + list(own.get(group, ()))
+            for group in GROUP_ORDER}
+
+
+SECTIONS.update({code.lower(): _ree_section(code) for code in RE_ENGINE_GAMES})
 
 
 # ── Active game ───────────────────────────────────────────────────────────────

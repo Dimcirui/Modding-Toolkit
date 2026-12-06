@@ -25,4 +25,5 @@ PROFILE = register(GameProfile(
                           platform=None, tex_prefix=""),
     null_table_key=None,
     autofix_items=None,
+    ui_tools=frozenset(),
 ))

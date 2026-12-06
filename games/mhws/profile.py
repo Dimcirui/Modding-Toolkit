@@ -37,4 +37,7 @@ PROFILE = register(GameProfile(
                           platform="STM", tex_prefix=""),
     null_table_key="MHWILDS",
     autofix_items="all",
+    ui_tools=frozenset({"batch_import", "pre_export_check", "facial", "shape_keys",
+                        "packed_shader", "mdf_generator", "mdf_convert", "auto_chain",
+                        "port_source"}),
 ))

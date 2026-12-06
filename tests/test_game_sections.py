@@ -82,6 +82,78 @@ MOVED_OUT = {"mt.tex_convert_dialog"}
 MERGED_AWAY = {"mhwi.batch_rename_physics_bones"}
 
 
+#: Every RE Engine game's buttons, group by group, in drawing order (op ids; a
+#: processor/generator pair is its two ids in a row).  Moving the six games onto
+#: COMMON (ui/game_sections.py) changed only the order of the rig group; a
+#: button added since is listed with the commit that added it.
+EXPECTED_REE = {
+    'mhws': {
+        'io': ["modder.import_reference_model", "mhws.batch_import_dialog",
+               "modder.pre_export_check", "mhws.batch_export_dialog"],
+        'rig': ["mhw.mmd_face_weights", "mhws.add_facial_bones", "mt.sks_configure_shape_keys",
+                "mhws.preprocess_model", "mhws.optimize_skeleton", "mhws.optimize_aux_bones"],
+        'material': ["mtk.convert_to_packed_shader", "mhws.mdf_tex_processor_dialog",
+                     "mhws.mdf_generator_dialog", "mhws.mdf_convert_material_dialog"],
+        'physics': ["mhws.auto_create_chains"],
+        'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
+                 "modder.port_mdf_material_cross_game"],
+    },
+    're4': {
+        'io': ["modder.import_reference_model", "modder.pre_export_check",
+               "re4.batch_export_dialog"],
+        'rig': ["mhw.mmd_face_weights", "re4.add_facial_bones", "mt.sks_configure_shape_keys",
+                "re4.fakebone_one_click"],
+        'material': ["mtk.convert_to_packed_shader", "re4.mdf_tex_processor_dialog",
+                     "re4.mdf_generator_dialog", "re4.mdf_convert_material_dialog"],
+        'physics': ["re4.auto_create_chains"],
+        'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
+                 "modder.port_mdf_material_cross_game"],
+    },
+    'mhrs': {
+        'io': ["modder.import_reference_model", "mhrs.batch_import_dialog",
+               "modder.pre_export_check", "mhrs.batch_export_dialog"],
+        'rig': ["mt.sks_configure_shape_keys"],
+        'material': ["mtk.convert_to_packed_shader", "mhrs.mdf_tex_processor_dialog",
+                     "mhrs.mdf_generator_dialog"],
+        'physics': ["mhrs.auto_create_chains"],
+        'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
+                 "modder.port_mdf_material_cross_game"],
+    },
+    're9': {
+        'io': ["modder.import_reference_model", "modder.pre_export_check",
+               "re9.batch_export_dialog"],
+        'rig': ["mhw.mmd_face_weights", "re9.add_facial_bones", "re9.sync_child_orientation"],
+        'material': ["mtk.convert_to_packed_shader", "re9.mdf_tex_processor_dialog",
+                     "re9.mdf_generator_dialog", "re9.mdf_convert_material_dialog"],
+        'physics': ["re9.auto_create_chains"],
+        'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
+                 "modder.port_mdf_material_cross_game"],
+    },
+    'dmc5': {
+        'io': ["modder.import_reference_model", "modder.pre_export_check",
+               "dmc5.batch_export_dialog"],
+        'rig': [],
+        'material': ["dmc5.mdf_tex_processor_dialog", "dmc5.mdf_bulk_generate"],
+        'physics': [],
+        'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
+                 "modder.port_mdf_material_cross_game"],
+    },
+    'oni': {
+        'io': ["modder.import_reference_model", "oni.batch_export_dialog"],
+        'rig': ["mt.sks_configure_shape_keys", "oni.add_facial_bones"],
+        'material': ["mtk.convert_to_packed_shader", "oni.mdf_tex_processor_dialog",
+                     "oni.mdf_generator_dialog", "oni.mdf_convert_material_dialog"],
+        'physics': [],
+        'port': [],
+    },
+}
+
+
+def _ops_in_order(entries):
+    return [e['op'] for entry in entries or []
+            for e in (entry if isinstance(entry, list) else [entry])]
+
+
 def _ops_before():
     """{game: {operator id}} the old hand-written if-blocks drew."""
     with open(BEFORE_FILE, encoding="utf-8") as f:
@@ -184,6 +256,29 @@ def run():
         assert not added, f"{game} gained unexpectedly: {sorted(added)}"
     total = sum(len(v) for v in new.values())
     print(f"  inventory vs {BEFORE_REF}    OK -> {total} buttons, none lost")
+
+    # ── RE Engine games: COMMON first, in its order, then the game's own ──────
+    assert set(gs.RE_ENGINE_GAMES) == {k.upper() for k in EXPECTED_REE}
+    for game, groups in EXPECTED_REE.items():
+        for group in gs.GROUP_ORDER:
+            got = _ops_in_order(gs.SECTIONS[game].get(group))
+            assert got == groups[group], f"{game}/{group}: {got} != {groups[group]}"
+    from mtk.core import game_profile
+    for code in gs.RE_ENGINE_GAMES:
+        tools = game_profile.get(code).ui_tools
+        own = gs.OWN_ENTRIES.get(code, {})
+        for group in gs.GROUP_ORDER:
+            n_common = len(_ops_in_order(gs._common_entries(code, group, tools)))
+            got = _ops_in_order(gs.SECTIONS[code.lower()][group])
+            assert got[n_common:] == _ops_in_order(own.get(group)), (code, group, got)
+    # A tool the profile lists always draws (none silently built to nothing).
+    for code in gs.RE_ENGINE_GAMES:
+        tools = game_profile.get(code).ui_tools
+        for group, rows in gs.COMMON.items():
+            for tool, _build in rows:
+                if tool in tools:
+                    assert gs._common_entries(code, group, tools), (code, tool)
+    print("  RE Engine sections          OK -> COMMON first, then each game's own")
 
     # ── io group order: reference model, then import, then export ────────────
     # The reference body is where a rig job starts, so it leads; import before

@@ -204,7 +204,9 @@ def run():
                 {"chain2_header": {}},
                 {"chain2_header": {"calculateMode": "3"}},
                 {"srgb_slots": {"BaseDielectricMap"}},     # a set, not a frozenset
-                {"octahedral_slots": frozenset({"BaseDielectricMap"})}):   # also sRGB
+                {"octahedral_slots": frozenset({"BaseDielectricMap"})},    # also sRGB
+                {"ui_tools": frozenset({"no_such_tool"})},
+                {"ui_tools": {"auto_chain"}}):             # a set, not a frozenset
         try:
             gp.GameProfile(**{**fields, "code": "TESTB", **bad})
             raise AssertionError(f"accepted {bad}")
@@ -337,10 +339,10 @@ def run():
 
     # ── bone axes ───────────────────────────────────────────────────────────
     # mesh_port_ops.in_family_a reads bone_axes.  The old set also held SF6, which
-    # has no profile and is no port's source or target (no section offers one).
+    # has no profile and is no port's source or target (no profile offers one).
     family_a = {c for c, pr in profiles.items() if pr.bone_axes == "A"}
     assert family_a == OLD["FAMILY_A"] - {"SF6"}, family_a
-    port_games = set(re.findall(r"'port': _port\('(\w+)'\)", _src("ui/game_sections.py")))
+    port_games = {c for c, pr in profiles.items() if "port_source" in pr.ui_tools}
     assert port_games and "SF6" not in port_games and port_games <= set(profiles), port_games
     assert "FAMILY_A" not in _src("core/mesh_port_ops.py")
     assert profiles["RE9"].bone_axes == "RE9" and profiles["MHWI"].bone_axes == "MHWI"

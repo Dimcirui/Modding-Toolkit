@@ -27,4 +27,7 @@ PROFILE = register(GameProfile(
     # RE Mesh Editor's tex_bindings_null.json has a "DMC5" column.
     null_table_key="DMC5",
     autofix_items="portable",
+    # No generator, packed shader or chain button yet: no bundled presets, and
+    # no chain values checked against the game.
+    ui_tools=frozenset({"pre_export_check", "port_source"}),
 ))
