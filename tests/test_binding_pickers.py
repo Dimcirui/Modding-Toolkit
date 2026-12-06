@@ -1,6 +1,6 @@
 """Scheme batch-export collection pickers: the parameterised operator's contract.
 
-`re4.pick_binding` and the shared `<game>.pick_binding` (RE9 / ONI, from
+The shared `<game>.pick_binding` (RE4 / RE9 / ONI / DMC5, from
 core/scheme_batch_export.py) replaced nine and fifteen near-identical per-slot
 operator classes. What used to be encoded in the class you picked -- which
 binding setter to call, and which collection suffix to offer -- now arrives as
@@ -24,7 +24,6 @@ import _harness
 
 #: (label, source file, how a call site names the operator)
 SOURCES = (
-    ("re4", os.path.join("games", "re4", "batch_export_ui.py"), r'"re4\.pick_binding"'),
     ("scheme", os.path.join("core", "scheme_batch_export.py"), r'OPS\.pick_binding'),
 )
 
@@ -135,8 +134,7 @@ def run():
 
     # pick_armature is deliberately NOT folded in: its items come from
     # _get_armatures(), and it writes a fixed "_fbxskel" entry id.
-    assert 'bl_idname = "re4.pick_armature"' in _source(SOURCES[0][1])
-    assert "bl_idname = OPS.pick_armature" in _source(SOURCES[1][1])
+    assert "bl_idname = OPS.pick_armature" in _source(SOURCES[0][1])
     print("  pick_armature still separate OK -> different items source")
 
 

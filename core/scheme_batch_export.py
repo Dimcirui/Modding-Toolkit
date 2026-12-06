@@ -239,6 +239,19 @@ class SchemeExportSpec:
     *op_ids*           ``{name: bl_idname}`` for the operators whose id is not
                        ``<op_prefix>.<name>`` (names as in ``_Ops``): a game that had
                        its own exporter keeps the ids it shipped with.
+
+    Added for RE4:
+
+    *simplified_default*  what simplified mode reads as before the user has toggled
+                       it.  RE4's exporter started in simplified mode, so a .blend
+                       saved without the key must keep doing so.
+    *scheme_fbxskel_last*  write the scheme's fbxskel after the parts rather than
+                       before (RE4's order: a mesh export has already refused a
+                       collection with more than one armature by then).
+
+    What RE4 does with its fbxskel and SKS files is not a field: it subclasses
+    SchemeExporter, as Onimusha does, and overrides export_scheme_fbxskel,
+    draw_scheme_fbxskel and _export_shapekey_session.
     """
 
     def __init__(self, code, op_prefix, key_prefix, title, scheme_dir, blank_dir,
@@ -249,6 +262,7 @@ class SchemeExportSpec:
                  slots=SLOTS, blank_layout="type", platform_segment=None,
                  no_blank_types=None, entry_toggles=False, wrap_notes=False,
                  has_simplified=True, fbxskel_rest_pose=False,
+                 simplified_default=False, scheme_fbxskel_last=False,
                  triangulate_setting=None, triangulate_game=None, op_ids=None):
         unknown = set(slots) - set(ALL_SLOTS)
         if unknown:
@@ -271,6 +285,8 @@ class SchemeExportSpec:
         self.entry_toggles = entry_toggles
         self.wrap_notes = wrap_notes
         self.has_simplified = has_simplified
+        self.simplified_default = simplified_default
+        self.scheme_fbxskel_last = scheme_fbxskel_last
         self.fbxskel_rest_pose = fbxskel_rest_pose
         self.triangulate_setting = triangulate_setting
         self.triangulate_game = triangulate_game
@@ -293,6 +309,15 @@ class SchemeExportSpec:
         self.unlock_exts = dict(unlock_exts or {})
 
 
+class _Run:
+    """One export run's writers, handed to SchemeExporter.export_scheme_fbxskel.
+    ``try_export(func, path, target, label)`` / ``try_blank(type, path, label)``
+    count what they do; ``count("export" | "fail" | "skip")`` is for anything else."""
+
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+
 class SchemeExporter:
     """Scheme loading, binding storage and the export run for one game."""
 
@@ -308,6 +333,7 @@ class SchemeExporter:
         def schemes_callback(_self, context):
             return self._schemes_items()
         self.schemes_callback = schemes_callback
+        self.ops = _Ops(spec.op_prefix, spec.op_ids)
 
     # ── paths ───────────────────────────────────────────────────────────────
 
@@ -451,7 +477,7 @@ class SchemeExporter:
         return f"{self.spec.key_prefix}_use_simplified"
 
     def use_simplified(self, scene):
-        return self.spec.has_simplified and scene.get(self.simplified_key, False)
+        return self.spec.has_simplified and scene.get(self.simplified_key, self.spec.simplified_default)
 
     def unlocked(self, scene):
         settings = getattr(scene, "mhw_suite_settings", None)
@@ -656,6 +682,114 @@ class SchemeExporter:
                 best, best_n = slot, len(names)
         return best
 
+    def export_scheme_fbxskel(self, op, context, scene, settings, natives_root, scheme, run):
+        """The scheme-level fbxskel: the bound armature, or -- with a native
+        skeleton for it -- the vanilla skeleton aligned to that armature."""
+        spec = self.spec
+        tag = f"[{spec.code}]"
+        character_id = scheme["character_id"]
+        # --- FBXSKEL ---
+        fbxskel_path = scheme.get("fbxskel", "")
+        if fbxskel_path:
+            fbx_enabled = self.get_enabled(scene, character_id, "_fbxskel", "fbxskel")
+            fbx_arm = self.get_binding(scene, character_id, "_fbxskel", "fbxskel")
+            if fbx_enabled and not fbx_arm:
+                port_arm = self.port_armature(scene, scheme, character_id)
+                if port_arm is not None:
+                    fbx_arm = port_arm.name
+                    print(f"{tag} FBXSKEL: unbound, using the ported body's armature {fbx_arm}")
+            if fbx_enabled and fbx_arm:
+                full = os.path.join(natives_root, "natives", spec.fbxskel_base.replace("/", os.sep),
+                                    fbxskel_path.replace("/", os.sep))
+                native_path = self.native_skeleton_for(fbxskel_path)
+                if native_path and os.path.isfile(native_path):
+                    user_arm_obj = bpy.data.objects.get(fbx_arm)
+                    if user_arm_obj is None or user_arm_obj.type != 'ARMATURE':
+                        print(f"{tag} SKIP FBXSKEL: armature '{fbx_arm}' not found")
+                        run.count("skip")
+                    else:
+                        prev_active = context.view_layer.objects.active
+                        prev_sel = [o for o in context.selected_objects]
+                        for o in prev_sel:
+                            o.select_set(False)
+                        native_copy = source_copy = None
+                        try:
+                            bpy.ops.re_fbxskel.importfile(filepath=native_path)
+                            native_copy = context.view_layer.objects.active
+                            if native_copy is None or native_copy.type != 'ARMATURE':
+                                raise RuntimeError(f"导入原生骨架失败: {native_path}")
+                            native_copy.select_set(False)
+                            # RE Mesh Editor 的 Dimcirui 分支导入 RE9 骨架时默认换轴（每根骨存
+                            # 自己的 C，导出时乘回）。原生骨架和用户骨架各自换没换轴不一定一致，
+                            # 而且 C 由各自的静止姿态算出：直接照抄朝向会把用户的朝向配上原生
+                            # 骨架的 C。所以两边都先回到文件轴向再对齐，结果与换轴之前一致（实测 0°）。
+                            from .mesh_port_ops import file_axes_copy, revert_reme_axes
+                            if native_copy.data.get("REMeshBoneAxes") == "RE9":
+                                revert_reme_axes(native_copy)
+                            source_copy = file_axes_copy(user_arm_obj)
+                            # 仅对齐位置/朝向，不生成假骨骼——把原生骨架（含仅存在于原生骨架
+                            # 中的骨骼）整体对齐到用户绑定的骨架比例上，再导出对齐后的副本
+                            src = source_copy or user_arm_obj
+                            before = {b.name: b.matrix_local.copy() for b in native_copy.data.bones}
+                            align_armatures_by_name(src, native_copy, mode='FULL')
+                            # 原生骨架独有的骨（RE9 的 L_Wep/R_Wep、ToesEnd）保持它对父骨的原生
+                            # 相对变换：对齐只带着它平移，父骨一转（A-Pose 原生骨架对到 T-Pose
+                            # 身体上）它就对父骨歪了，武器挂点实测偏 66°。
+                            keep_unmatched_relative(
+                                native_copy, {b.name for b in src.data.bones}, before)
+                            print(f"{tag} FBXSKEL (对齐原生骨架): {fbx_arm} -> {os.path.basename(full)}")
+                            do_export_fbxskel(full, native_copy.name)
+                            run.count("export")
+                        except Exception as err:
+                            print(f"{tag} FAILED FBXSKEL (对齐原生骨架): {err}")
+                            run.count("fail")
+                        finally:
+                            if native_copy is not None and native_copy.name in bpy.data.objects:
+                                bpy.data.objects.remove(native_copy, do_unlink=True)
+                            if source_copy is not None:
+                                data = source_copy.data
+                                bpy.data.objects.remove(source_copy, do_unlink=True)
+                                bpy.data.armatures.remove(data)
+                            context.view_layer.objects.active = prev_active
+                            for o in prev_sel:
+                                if o.name in bpy.data.objects:
+                                    o.select_set(True)
+                else:
+                    run.try_export(run.fbxskel_func, full, fbx_arm, "FBXSKEL")
+
+    # ── dialog ──────────────────────────────────────────────────────────────
+
+    def draw_scheme_fbxskel(self, layout, scene, settings, scheme, character_id):
+        """The dialog's box for the scheme-level fbxskel."""
+        OPS = self.ops
+        fbxskel_path = scheme.get("fbxskel", "")
+        if fbxskel_path:
+            layout.separator()
+            box = layout.box()
+            row = box.row(align=True)
+            fbx_en = self.get_enabled(scene, character_id, "_fbxskel", "fbxskel")
+            op = row.operator(OPS.toggle_entry, text="",
+                              icon='CHECKBOX_HLT' if fbx_en else 'CHECKBOX_DEHLT', emboss=False)
+            op.character_id = character_id; op.entry_id = "_fbxskel"; op.suffix = "fbxskel"
+            row.label(text="FBXSKEL", icon='ARMATURE_DATA')
+            cur_arm = self.get_binding(scene, character_id, "_fbxskel", "fbxskel")
+            op_p = row.operator(OPS.pick_armature, text=cur_arm if cur_arm else "Select armature...",
+                                icon='DOWNARROW_HLT')
+            op_p.character_id = character_id
+            if not cur_arm:
+                port_arm = self.port_armature(scene, scheme, character_id)
+                if port_arm is not None:
+                    box.label(text=T("core.scheme_batch_export.port_armature_default").format(
+                        name=port_arm.name), icon='INFO')
+
+            native_path = self.native_skeleton_for(fbxskel_path)
+            row2 = box.row(align=True)
+            if native_path and os.path.isfile(native_path):
+                row2.label(text=T("core.scheme_batch_export.will_align_native_skeleton").format(
+                    name=os.path.basename(native_path)), icon='ARMATURE_DATA')
+            else:
+                row2.label(text=T("core.scheme_batch_export.native_skeleton_not_found"), icon='ERROR')
+
     def _export(self, op, context, scene, settings, natives_root, scheme):
         spec = self.spec
         tag = f"[{spec.code}]"
@@ -738,74 +872,21 @@ class SchemeExporter:
 
         fbxskel_func = do_export_fbxskel_rest if spec.fbxskel_rest_pose else do_export_fbxskel
 
-        # --- FBXSKEL ---
-        fbxskel_path = scheme.get("fbxskel", "")
-        if fbxskel_path:
-            fbx_enabled = self.get_enabled(scene, character_id, "_fbxskel", "fbxskel")
-            fbx_arm = self.get_binding(scene, character_id, "_fbxskel", "fbxskel")
-            if fbx_enabled and not fbx_arm:
-                port_arm = self.port_armature(scene, scheme, character_id)
-                if port_arm is not None:
-                    fbx_arm = port_arm.name
-                    print(f"{tag} FBXSKEL: unbound, using the ported body's armature {fbx_arm}")
-            if fbx_enabled and fbx_arm:
-                full = os.path.join(natives_root, "natives", spec.fbxskel_base.replace("/", os.sep),
-                                    fbxskel_path.replace("/", os.sep))
-                native_path = self.native_skeleton_for(fbxskel_path)
-                if native_path and os.path.isfile(native_path):
-                    user_arm_obj = bpy.data.objects.get(fbx_arm)
-                    if user_arm_obj is None or user_arm_obj.type != 'ARMATURE':
-                        print(f"{tag} SKIP FBXSKEL: armature '{fbx_arm}' not found")
-                        skip_count += 1
-                    else:
-                        prev_active = context.view_layer.objects.active
-                        prev_sel = [o for o in context.selected_objects]
-                        for o in prev_sel:
-                            o.select_set(False)
-                        native_copy = source_copy = None
-                        try:
-                            bpy.ops.re_fbxskel.importfile(filepath=native_path)
-                            native_copy = context.view_layer.objects.active
-                            if native_copy is None or native_copy.type != 'ARMATURE':
-                                raise RuntimeError(f"导入原生骨架失败: {native_path}")
-                            native_copy.select_set(False)
-                            # RE Mesh Editor 的 Dimcirui 分支导入 RE9 骨架时默认换轴（每根骨存
-                            # 自己的 C，导出时乘回）。原生骨架和用户骨架各自换没换轴不一定一致，
-                            # 而且 C 由各自的静止姿态算出：直接照抄朝向会把用户的朝向配上原生
-                            # 骨架的 C。所以两边都先回到文件轴向再对齐，结果与换轴之前一致（实测 0°）。
-                            from .mesh_port_ops import file_axes_copy, revert_reme_axes
-                            if native_copy.data.get("REMeshBoneAxes") == "RE9":
-                                revert_reme_axes(native_copy)
-                            source_copy = file_axes_copy(user_arm_obj)
-                            # 仅对齐位置/朝向，不生成假骨骼——把原生骨架（含仅存在于原生骨架
-                            # 中的骨骼）整体对齐到用户绑定的骨架比例上，再导出对齐后的副本
-                            src = source_copy or user_arm_obj
-                            before = {b.name: b.matrix_local.copy() for b in native_copy.data.bones}
-                            align_armatures_by_name(src, native_copy, mode='FULL')
-                            # 原生骨架独有的骨（RE9 的 L_Wep/R_Wep、ToesEnd）保持它对父骨的原生
-                            # 相对变换：对齐只带着它平移，父骨一转（A-Pose 原生骨架对到 T-Pose
-                            # 身体上）它就对父骨歪了，武器挂点实测偏 66°。
-                            keep_unmatched_relative(
-                                native_copy, {b.name for b in src.data.bones}, before)
-                            print(f"{tag} FBXSKEL (对齐原生骨架): {fbx_arm} -> {os.path.basename(full)}")
-                            do_export_fbxskel(full, native_copy.name)
-                            export_count += 1
-                        except Exception as err:
-                            print(f"{tag} FAILED FBXSKEL (对齐原生骨架): {err}")
-                            fail_count += 1
-                        finally:
-                            if native_copy is not None and native_copy.name in bpy.data.objects:
-                                bpy.data.objects.remove(native_copy, do_unlink=True)
-                            if source_copy is not None:
-                                data = source_copy.data
-                                bpy.data.objects.remove(source_copy, do_unlink=True)
-                                bpy.data.armatures.remove(data)
-                            context.view_layer.objects.active = prev_active
-                            for o in prev_sel:
-                                if o.name in bpy.data.objects:
-                                    o.select_set(True)
-                else:
-                    try_export(fbxskel_func, full, fbx_arm, "FBXSKEL")
+        def count(kind):
+            nonlocal export_count, fail_count, skip_count
+            if kind == "export":
+                export_count += 1
+            elif kind == "fail":
+                fail_count += 1
+            else:
+                skip_count += 1
+
+        #: What export_scheme_fbxskel gets to write with.
+        run = _Run(try_export=try_export, try_blank=try_blank, make_full=make_full, count=count,
+                   fbxskel_func=fbxskel_func)
+
+        if not spec.scheme_fbxskel_last:
+            self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
 
         # --- Per entry ---
         for group in scheme["groups"]:
@@ -885,6 +966,9 @@ class SchemeExporter:
                         if chain2_col:
                             for c in _as_list(entry["chain2"]):
                                 try_export(do_export_chain2, make_full(c, grp_bp), chain2_col, f"CHAIN2 {entry_id}")
+                        elif entry_blank and "chain2" not in spec.no_blank_types:
+                            for c in _as_list(entry["chain2"]):
+                                try_blank("chain2", make_full(c, grp_bp), f"CHAIN2 {entry_id}")
                     elif rule_chain2 == "empty" and entry.get("chain2"):
                         if entry_blank:
                             for c in _as_list(entry["chain2"]):
@@ -902,6 +986,9 @@ class SchemeExporter:
                         if clsp_col:
                             for c in _as_list(entry["clsp"]):
                                 try_export(do_export_clsp, make_full(c, grp_bp), clsp_col, f"CLSP {entry_id}")
+                        elif entry_blank and "clsp" not in spec.no_blank_types:
+                            for c in _as_list(entry["clsp"]):
+                                try_blank("clsp", make_full(c, grp_bp), f"CLSP {entry_id}")
                     elif rule_clsp == "empty" and entry.get("clsp"):
                         if entry_blank:
                             for c in _as_list(entry["clsp"]):
@@ -919,6 +1006,9 @@ class SchemeExporter:
                         if chain_col:
                             for c in _as_list(entry["chain"]):
                                 try_export(do_export_chain, make_full(c, grp_bp), chain_col, f"CHAIN {entry_id}")
+                        elif entry_blank and "chain" not in spec.no_blank_types:
+                            for c in _as_list(entry["chain"]):
+                                try_blank("chain", make_full(c, grp_bp), f"CHAIN {entry_id}")
                     elif rule_chain == "empty" and entry.get("chain"):
                         if entry_blank:
                             for c in _as_list(entry["chain"]):
@@ -1048,6 +1138,9 @@ class SchemeExporter:
                                 try_export(func, make_full(rel, grp_bp), col,
                                            f"{optional_editors.slot_label(slot)} {entry_id}")
 
+        if spec.scheme_fbxskel_last:
+            self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
+
         if fail_count > 0:
             op.report({'WARNING'}, T("core.export.done_with_fail").format(
                 exported=export_count, failed=fail_count, skipped=skip_count))
@@ -1176,7 +1269,7 @@ def build_classes(exp):
     """The operator, property-group and UI-list classes for *exp*'s game."""
     spec = exp.spec
     P = spec.op_prefix.upper()
-    OPS = _Ops(spec.op_prefix, spec.op_ids)
+    OPS = exp.ops
 
     class BatchExport(bpy.types.Operator):
         bl_idname = OPS.batch_export
@@ -1505,34 +1598,7 @@ def build_classes(exp):
                 row.operator(OPS.toggle_simplified, text="", icon=simp_icon, emboss=False)
                 row.label(text="Use Simplified Export", icon='SORTBYEXT')
 
-            # --- FBXSKEL (always shown) ---
-            fbxskel_path = scheme.get("fbxskel", "")
-            if fbxskel_path:
-                layout.separator()
-                box = layout.box()
-                row = box.row(align=True)
-                fbx_en = exp.get_enabled(scene, character_id, "_fbxskel", "fbxskel")
-                op = row.operator(OPS.toggle_entry, text="",
-                                  icon='CHECKBOX_HLT' if fbx_en else 'CHECKBOX_DEHLT', emboss=False)
-                op.character_id = character_id; op.entry_id = "_fbxskel"; op.suffix = "fbxskel"
-                row.label(text="FBXSKEL", icon='ARMATURE_DATA')
-                cur_arm = exp.get_binding(scene, character_id, "_fbxskel", "fbxskel")
-                op_p = row.operator(OPS.pick_armature, text=cur_arm if cur_arm else "Select armature...",
-                                    icon='DOWNARROW_HLT')
-                op_p.character_id = character_id
-                if not cur_arm:
-                    port_arm = exp.port_armature(scene, scheme, character_id)
-                    if port_arm is not None:
-                        box.label(text=T("core.scheme_batch_export.port_armature_default").format(
-                            name=port_arm.name), icon='INFO')
-
-                native_path = exp.native_skeleton_for(fbxskel_path)
-                row2 = box.row(align=True)
-                if native_path and os.path.isfile(native_path):
-                    row2.label(text=T("core.scheme_batch_export.will_align_native_skeleton").format(
-                        name=os.path.basename(native_path)), icon='ARMATURE_DATA')
-                else:
-                    row2.label(text=T("core.scheme_batch_export.native_skeleton_not_found"), icon='ERROR')
+            exp.draw_scheme_fbxskel(layout, scene, settings, scheme, character_id)
 
             layout.separator()
             row = layout.row()
