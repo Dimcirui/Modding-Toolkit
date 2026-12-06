@@ -197,13 +197,8 @@ def _weight_data(arm_obj):
 
 
 def _target_profile(game_code):
-    """The target's ``GameProfile`` (games/<g>/profile.py), imported on first use."""
+    """The target's ``GameProfile`` (games/<g>/profile.py)."""
     from . import game_profile
-    try:
-        return game_profile.get(game_code)
-    except KeyError:
-        pass
-    importlib.import_module(f"..games.{game_code.lower()}.profile", __package__)
     return game_profile.get(game_code)
 
 

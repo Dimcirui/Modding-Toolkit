@@ -1,7 +1,7 @@
 """games/<g>/profile.py against the tables the code still reads.
 
-Nothing reads the profiles yet (core/game_profile.py), so a value changed in one
-place only would go unnoticed until the switch-over.  Each field here is checked
+Few callers read the profiles yet (core/game_profile.py), so a value changed in
+one place only would go unnoticed until the switch-over.  Each field here is checked
 against where the code keeps it today; a failure names the table.  Tables are
 read with ast where loading their module would pull in Blender-only imports.
 """
@@ -101,6 +101,29 @@ def run():
         raise AssertionError("an unknown game got a profile")
     except KeyError:
         pass
+
+    # ── get() imports a game's profile.py itself when it is not registered yet ──
+    real_import = gp.importlib.import_module
+    calls = []
+    oni = profiles["ONI"]
+    try:
+        gp.unregister("ONI")
+        gp.importlib.import_module = lambda name, pkg=None: (calls.append((name, pkg)),
+                                                             gp.register(oni))
+        assert gp.get("ONI") is oni
+        assert calls == [("..games.oni.profile", "mtk.core")], calls
+        assert gp.get("ONI") is oni and len(calls) == 1          # once, not per lookup
+        gp.unregister("ONI")
+        gp.importlib.import_module = lambda name, pkg=None: None   # registers nothing
+        try:
+            gp.get("ONI")
+            raise AssertionError("a profile.py that registers nothing went unnoticed")
+        except ValueError:
+            pass
+    finally:
+        gp.importlib.import_module = real_import
+        gp.register(oni)
+    print("  get() loads missing profiles OK -> games/oni/profile.py imported once")
     p = profiles["MHWS"]
     fields = dict(code=p.code, engine=p.engine, file_versions=dict(p.file_versions),
                   chain_format=p.chain_format, chain_header=p.chain_header,

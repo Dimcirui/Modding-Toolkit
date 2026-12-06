@@ -2,10 +2,12 @@
 dozen per-module tables.
 
 ``games/<g>/profile.py`` builds its game's :class:`GameProfile` and registers it.
-Nothing reads the registry yet -- the tables it duplicates are still the
-authority, and ``tests/test_game_profiles.py`` checks every field against them so
-the two cannot drift apart before the code is switched over.  Where each value is
-read today is listed on the field below.
+:func:`get` / :func:`codes` import every ``games/*/profile.py`` the first time they
+are asked about a game not registered yet, so a caller never imports a profile
+module itself.  Most of the tables it duplicates are still the authority, and
+``tests/test_game_profiles.py`` checks every field against them so the two cannot
+drift apart before the code is switched over.  Where each value is read today is
+listed on the field below.
 
 Every field is required: a profile missing one fails at construction, and a code
 that has no profile fails at lookup.  There is no default game and no fallback
@@ -16,6 +18,8 @@ another game's numbers without anyone deciding it.
 This module imports nothing from Blender, so profiles load anywhere.
 """
 
+import importlib
+import os
 from dataclasses import dataclass
 from types import MappingProxyType
 
@@ -199,9 +203,34 @@ def unregister(code):
     _REGISTRY.pop(code, None)
 
 
+def _games_dir():
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "games")
+
+
+def _load_all():
+    """Import ``games/<g>/profile.py`` for every game not registered yet.
+
+    A profile's code is its folder name upper-cased (``games/dmc5`` -> ``DMC5``);
+    one that registers under any other code is an error, not a silent miss.
+    Profiles already registered are not imported again -- which is also what lets
+    the tests load them by file path, outside the addon package.
+    """
+    root = _games_dir()
+    for name in sorted(os.listdir(root)):
+        if not os.path.isfile(os.path.join(root, name, "profile.py")):
+            continue
+        if name.upper() in _REGISTRY:
+            continue
+        importlib.import_module(f"..games.{name}.profile", __package__)
+        if name.upper() not in _REGISTRY:
+            raise ValueError(f"games/{name}/profile.py did not register {name.upper()!r}")
+
+
 def get(code):
     """The profile for *code*.  KeyError for a game without one -- never another
     game's profile in its place."""
+    if code not in _REGISTRY:
+        _load_all()
     try:
         return _REGISTRY[code]
     except KeyError:
@@ -209,4 +238,6 @@ def get(code):
 
 
 def codes():
+    """Every game with a profile."""
+    _load_all()
     return tuple(sorted(_REGISTRY))
