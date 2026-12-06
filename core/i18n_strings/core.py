@@ -1256,6 +1256,38 @@ STRINGS = {
               "确认是通用材质（布料/身体/毛发用的都是同一个 "
               "Env_Default_Emissive.mmtr）。脱敏自 RE Mesh Editor 真实的 "
               "EMI_Body.json 预设"},
+    "core.shader_ops.prefab_oni_standard": {"EN": "Standard (cloth)", "ZH": "标准（布料）"},
+    "core.shader_ops.prefab_oni_standard_desc": {
+        "EN": "BaseDielectricMap / NormalRoughnessOcclusionMap / "
+              "SSSTranslucentCavityDetailMaskMap / AlphaMap. From a vanilla "
+              "V_Chara_PL_Cloth_ALP material",
+        "ZH": "BaseDielectricMap / NormalRoughnessOcclusionMap / "
+              "SSSTranslucentCavityDetailMaskMap / AlphaMap。取自原版 "
+              "V_Chara_PL_Cloth_ALP 材质"},
+    "core.shader_ops.prefab_oni_hair": {"EN": "Hair", "ZH": "毛发"},
+    "core.shader_ops.prefab_oni_hair_desc": {
+        "EN": "BaseDielectricMap / NormalRoughnessOcclusionMap / AlphaMap, plus "
+              "the hair flow and shift slots. From a vanilla V_Chara_PL_Hair material",
+        "ZH": "BaseDielectricMap / NormalRoughnessOcclusionMap / AlphaMap，以及头发"
+              "流向和偏移槽位。取自原版 V_Chara_PL_Hair 材质"},
+    "core.shader_ops.prefab_oni_skin": {"EN": "Skin", "ZH": "皮肤"},
+    "core.shader_ops.prefab_oni_skin_desc": {
+        "EN": "BaseDielectricMap / NormalRoughnessOcclusionMap / "
+              "SSSTranslucentCavityDetailMaskMap, no alpha. From a vanilla "
+              "V_Chara_PL_Skin material",
+        "ZH": "BaseDielectricMap / NormalRoughnessOcclusionMap / "
+              "SSSTranslucentCavityDetailMaskMap，无透明。取自原版 V_Chara_PL_Skin 材质"},
+    "core.shader_ops.prefab_oni_emissive": {"EN": "Emissive", "ZH": "自发光"},
+    "core.shader_ops.prefab_oni_emissive_desc": {
+        "EN": "Standard's slots without AlphaMap, plus EmissiveMap. From a "
+              "vanilla V_Chara_EM_Bone material",
+        "ZH": "标准的槽位去掉 AlphaMap，加上 EmissiveMap。取自原版 V_Chara_EM_Bone 材质"},
+    "core.shader_ops.prefab_oni_weapon": {"EN": "Weapon", "ZH": "武器"},
+    "core.shader_ops.prefab_oni_weapon_desc": {
+        "EN": "BaseDielectricMap / NormalRoughnessOcclusionMap / AlphaMap / "
+              "EmissiveMap. From a vanilla V_Chara_WEP_EM_Alpha_3 material",
+        "ZH": "BaseDielectricMap / NormalRoughnessOcclusionMap / AlphaMap / "
+              "EmissiveMap。取自原版 V_Chara_WEP_EM_Alpha_3 材质"},
     "core.shader_ops.no_preset_selected": {
         "EN": "Pick a prefab or an external preset before converting",
         "ZH": "转换前请先选择一个预制材质或外部预设"},

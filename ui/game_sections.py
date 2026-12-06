@@ -379,6 +379,10 @@ SECTIONS = {
                _batch_export('oni', "ui.game_sections.btn_batch_export_oni")],
         'rig': [_configure_shape_keys('ONI')],
         'material': [
+            op("mtk.convert_to_packed_shader",
+               "ui.main_panel.btn_convert_packed_shader", 'NODETREE',
+               props={'scope': 'SELECTED', 'family': 'ONI'},
+               only_if=lambda: MTK_SHADER_AVAILABLE),
             _mdf_pair('oni'),
             op("oni.mdf_convert_material_dialog",
                "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH'),

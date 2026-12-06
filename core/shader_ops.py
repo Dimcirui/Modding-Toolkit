@@ -70,6 +70,12 @@ GAME_ITEMS = [
     ('RE9_SKIN',      "RE9 - Skin",      "Resident Evil 9: skin material"),
     ('RE9_HAIR',      "RE9 - Hair",      "Resident Evil 9: hair material"),
     ('RE9_EMISSIVE',  "RE9 - Emissive",  "Resident Evil 9: general-purpose emissive material"),
+    # ONI: one per bundled vanilla prefab -- see games/oni/shader_defs.py.
+    ('ONI_STANDARD',  "ONI - Standard",  "Onimusha: Way of the Sword: cloth and most character parts"),
+    ('ONI_HAIR',      "ONI - Hair",      "Onimusha: Way of the Sword: hair material"),
+    ('ONI_SKIN',      "ONI - Skin",      "Onimusha: Way of the Sword: skin material"),
+    ('ONI_EMISSIVE',  "ONI - Emissive",  "Onimusha: Way of the Sword: emissive material"),
+    ('ONI_WEAPON',    "ONI - Weapon",    "Onimusha: Way of the Sword: weapon material"),
 ]
 
 #: Every MHWS variant ident -- kept in one place so spec_for()/_resolve_spec()
@@ -86,6 +92,9 @@ _RE4_GAMES = ('RE4_STANDARD', 'RE4_HAIR', 'RE4_EMISSIVE')
 
 #: Every RE9 variant ident, same reasoning as _MHWS_GAMES.
 _RE9_GAMES = ('RE9_STANDARD', 'RE9_SKIN', 'RE9_HAIR', 'RE9_EMISSIVE')
+
+#: Every ONI variant ident, same reasoning as _MHWS_GAMES; Standard first.
+_ONI_GAMES = ('ONI_STANDARD', 'ONI_HAIR', 'ONI_SKIN', 'ONI_EMISSIVE', 'ONI_WEAPON')
 
 
 def spec_for(game):
@@ -104,6 +113,9 @@ def spec_for(game):
     if game in _RE9_GAMES:
         from ..games.re9.shader_defs import VARIANTS
         return VARIANTS[game]
+    if game in _ONI_GAMES:
+        from ..games.oni.shader_defs import VARIANTS
+        return VARIANTS[game]
     raise ValueError(f"no packed shader spec for game {game!r}")
 
 
@@ -119,6 +131,8 @@ def _family_for(game):
         return 'RE4'
     if game in _RE9_GAMES:
         return 'RE9'
+    if game in _ONI_GAMES:
+        return 'ONI'
     if game == 'MHRS':
         return 'MHRS'
     return None
@@ -162,6 +176,11 @@ def _re4_gen_game():
 def _re9_gen_game():
     from ..games.re9.mdf_generator import RE9_GEN_GAME
     return RE9_GEN_GAME
+
+
+def _oni_gen_game():
+    from ..games.oni.mdf_generator import ONI_GEN_GAME
+    return ONI_GEN_GAME
 
 
 def _mhrs_gen_game():
@@ -243,6 +262,23 @@ def _classify_re9_preset_spec(preset_path):
     return 'RE9_STANDARD'
 
 
+def _classify_oni_preset_spec(preset_path):
+    """Which ONI spec a picked preset corresponds to, from the core slots each
+    vanilla archetype binds (games/oni/shader_defs.py's table): an EmissiveMap
+    with AlphaMap is the weapon, without it the emissive one; hair is the one
+    whose hair slots are present; skin has STCM and no AlphaMap."""
+    names = _preset_texture_types(preset_path)
+    if names is None:
+        return 'ONI_STANDARD'
+    if 'EmissiveMap' in names:
+        return 'ONI_WEAPON' if 'AlphaMap' in names else 'ONI_EMISSIVE'
+    if 'HairFlowMap' in names or 'Hair_Height_SpecMask_Shift_Map' in names:
+        return 'ONI_HAIR'
+    if 'SSSTranslucentCavityDetailMaskMap' in names and 'AlphaMap' not in names:
+        return 'ONI_SKIN'
+    return 'ONI_STANDARD'
+
+
 def _classify_mhrs_preset_spec(preset_path):
     """MHRS has only one archetype -- nothing to classify."""
     return 'MHRS'
@@ -262,6 +298,8 @@ _FAMILY_CONFIG = {
              'classify': _classify_re9_preset_spec},
     'MHRS': {'idents': ('MHRS',),   'folder': 'mhrs', 'gen_game': _mhrs_gen_game,
              'classify': _classify_mhrs_preset_spec},
+    'ONI':  {'idents': _ONI_GAMES,  'folder': 'oni',  'gen_game': _oni_gen_game,
+             'classify': _classify_oni_preset_spec},
 }
 
 #: Per-ident (short label key, tooltip key) for the prefab dropdown --
@@ -283,6 +321,11 @@ _PREFAB_LABELS = {
     'RE9_SKIN':       ("core.shader_ops.prefab_re9_skin",      "core.shader_ops.prefab_re9_skin_desc"),
     'RE9_HAIR':       ("core.shader_ops.prefab_re9_hair",      "core.shader_ops.prefab_re9_hair_desc"),
     'RE9_EMISSIVE':   ("core.shader_ops.prefab_re9_emissive",  "core.shader_ops.prefab_re9_emissive_desc"),
+    'ONI_STANDARD':   ("core.shader_ops.prefab_oni_standard",  "core.shader_ops.prefab_oni_standard_desc"),
+    'ONI_HAIR':       ("core.shader_ops.prefab_oni_hair",      "core.shader_ops.prefab_oni_hair_desc"),
+    'ONI_SKIN':       ("core.shader_ops.prefab_oni_skin",      "core.shader_ops.prefab_oni_skin_desc"),
+    'ONI_EMISSIVE':   ("core.shader_ops.prefab_oni_emissive",  "core.shader_ops.prefab_oni_emissive_desc"),
+    'ONI_WEAPON':     ("core.shader_ops.prefab_oni_weapon",    "core.shader_ops.prefab_oni_weapon_desc"),
 }
 
 _prefab_items_cache = []
@@ -678,7 +721,7 @@ class MTK_OT_ConvertToPackedShader(bpy.types.Operator):
     #: nothing to choose either way).
     family: EnumProperty(
         name="Family",
-        items=[('MHWS', "MHWS", ""), ('RE4', "RE4", ""), ('RE9', "RE9", "")],
+        items=[('MHWS', "MHWS", ""), ('RE4', "RE4", ""), ('RE9', "RE9", ""), ('ONI', "ONI", "")],
         default='MHWS',
     )
 

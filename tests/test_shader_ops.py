@@ -5,6 +5,7 @@ does that). What is checkable here: every T() key resolves, the 3.x gate makes
 register() a no-op, and convert_material rewires without destroying anything.
 """
 
+import os
 import re
 import sys
 import types
@@ -94,7 +95,7 @@ def run():
         f"duplicate ident in GAME_ITEMS: {sorted(g for g in games if games.count(g) > 1)}"
     # spec_for() imports games.<g>.shader_defs lazily, so each game's module has
     # to be in the synthetic tree before the loop below can resolve it.
-    for game in ("mhwi", "mhws", "mhrs", "re4", "re9"):
+    for game in ("mhwi", "mhws", "mhrs", "re4", "re9", "oni"):
         _harness.load_shader_defs(game)
     for ident, label, desc in ops.GAME_ITEMS:
         assert label and desc, f"{ident} has an empty label/description"
@@ -121,6 +122,22 @@ def run():
     else:
         raise AssertionError("spec_for must reject an unknown game")
     print("  spec registry               OK ->", len(games), "specs, all resolve")
+
+    # ── ONI: each spec is its bundled vanilla prefab, slot for slot ───────────
+    # A socket the compiled shader has no binding for, or a binding with no
+    # socket, is exactly what games/oni/shader_defs.py promises not to do.
+    import json
+    for ident in ops._ONI_GAMES:
+        spec = ops.spec_for(ident)
+        path = ops._prefab_preset_path(spec, 'ONI')
+        with open(path, encoding="utf-8") as f:
+            bound = [b["Texture Type"] for b in json.load(f)["Texture Bindings"]]
+        slots = [s.name for s in spec.slots]
+        assert sorted(slots) == sorted(bound), \
+            f"{ident}: sockets {sorted(set(slots) ^ set(bound))} differ from {os.path.basename(path)}"
+        assert ops._classify_oni_preset_spec(path) == ident, \
+            f"{os.path.basename(path)} classifies as {ops._classify_oni_preset_spec(path)}, not {ident}"
+    print("  ONI specs = prefabs         OK ->", len(ops._ONI_GAMES), "specs, classifier round-trips")
 
     # ── _wrap: long reader warnings must not vanish or duplicate ──────────────
     long = "roughness: driven by a node chain that cannot be reduced to one image"
