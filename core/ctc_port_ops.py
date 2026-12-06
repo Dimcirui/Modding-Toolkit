@@ -541,8 +541,8 @@ def build(context, arm_obj, chains, colliders, stem, flag_mode="ALL",
         collection_name=stem,
         # MHRS has no entry of its own; it keeps the MHWS values it always got.
         tuning={**ctc_port.HEADER_DEFAULTS,
-                **(chain_convert.CHAIN2_HEADER_BY_GAME.get(game)
-                   or chain_convert.CHAIN2_HEADER_BY_GAME["MHWS"])},
+                **(chain_convert.chain2_header(game)
+                   or chain_convert.chain2_header("MHWS"))},
     )
     col, _header, error = re_chain_utils._auto_create_chain_collection(config)
     if error or col is None:

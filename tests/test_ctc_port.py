@@ -255,7 +255,7 @@ def run():
     assert "colliderFilterInfoPath" not in cp.SETTINGS_DEFAULTS
     assert "id" not in cp.SETTINGS_DEFAULTS      # assigned at export
     assert cp.SETTINGS_DEFAULTS["gravity"] == (0.0, -9.8, 0.0)
-    # per-game tuning lives in chain_convert.CHAIN2_HEADER_BY_GAME, not here
+    # per-game tuning lives in the game profiles (chain_convert.chain2_header), not here
     assert "calculateMode" not in cp.HEADER_DEFAULTS and "wilds_unkn1" not in cp.HEADER_DEFAULTS
     bits, mask, over = cp.collider_bits(3)
     assert bits == [1, 2, 4] and mask == 7 and over == 0

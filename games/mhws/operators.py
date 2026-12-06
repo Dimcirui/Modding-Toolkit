@@ -20,7 +20,7 @@ from ...core.re_chain_utils import (
     auto_create_re_chains,
 )
 from ...core.standard_ops import _run_bone_color_refresh
-from ...core.chain_convert import CHAIN2_HEADER_BY_GAME
+from ...core.chain_convert import chain2_header
 
 # ============================================================
 # Endfield 面部顶点组改名 (Endfield → MHWilds)
@@ -349,9 +349,9 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
             chain_file_type="chain2",
             auto_create_collection=self.auto_create_collection,
             collection_name=self.collection_name,
-            # chain_convert.CHAIN2_HEADER_BY_GAME is the one header table; written to an
+            # The MHWS profile's chain2_header is the one header table; written to an
             # existing collection too, and only to a chain2 one (see _apply_header_tuning).
-            tuning=CHAIN2_HEADER_BY_GAME["MHWS"] if self.apply_mhwilds_tuning else None,
+            tuning=chain2_header("MHWS") if self.apply_mhwilds_tuning else None,
             game="MHWS",
             settings_mode=self.settings_mode,
             selected_collection=self.chain_collection,

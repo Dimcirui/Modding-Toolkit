@@ -9,7 +9,19 @@ PROFILE = register(GameProfile(
     file_versions={"mesh": 260209350, "mdf2": 51, "tex": 251111100,
                    "chain2": 17, "clsp": 3},
     chain_format="chain2+clsp",
-    chain_header="ONI",
+    # Read off both vanilla files (ch001_00_00 / ch001_00_20 .chain2.17), identical
+    # in them; the user arrived at the same table by hand and confirmed it in game
+    # (2026-10-14).  rotationOrder is left out: the two files disagree (0 / 1), so
+    # it belongs to the asset, not the game.
+    chain2_header={
+        "calculateMode": 3,
+        "chainAttrFlags": 2,
+        "highFPSCalculateMode": 2,
+        "modelCollisionSearch": 1,
+        "calculateStepTime": 1.0,
+        "wilds_unkn1": 1,
+        "wilds_unkn2": 1,
+    },
     # Every settings entry of both vanilla ch001_00 chain2 files is empty.
     collider_filter="",
     # REasy: packed 10-bit, 6 or 12 per vertex.  Of the mesh exporters only the

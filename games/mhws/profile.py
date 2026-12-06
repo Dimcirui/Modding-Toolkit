@@ -9,7 +9,16 @@ PROFILE = register(GameProfile(
     file_versions={"mesh": 241111606, "mdf2": 45, "tex": 241106027,
                    "chain2": 14, "clsp": 3},
     chain_format="chain2+clsp",
-    chain_header="MHWS",
+    # chain-skill 06's recommended set, what tools/chain2_check.py checks for.
+    chain2_header={
+        "calculateMode": 3,
+        "chainAttrFlags": 4,
+        "highFPSCalculateMode": 2,
+        "modelCollisionSearch": 1,
+        "calculateStepTime": 2.0,
+        "wilds_unkn1": 1,
+        "wilds_unkn2": 1,
+    },
     # chain v52+ / chain2 colliderFilterInfoPath; the only game that uses one.
     collider_filter="System/Collision/Filter/Character/Character_Chain.cfil",
     # 6 plus RE Mesh Editor's extended weight buffer.

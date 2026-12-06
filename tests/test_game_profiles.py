@@ -31,6 +31,12 @@ OLD = {
     "CHAIN_VERSION_BY_GAME": {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21},
     "COLLIDER_FILTER_BY_GAME": {"MHWS": "System/Collision/Filter/Character/Character_Chain.cfil",
                                 "RE4": "", "RE9": "", "MHRS": "", "ONI": "", "DMC5": ""},
+    "CHAIN2_HEADER_BY_GAME": {
+        "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
+                 "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
+        "ONI": {"calculateMode": 3, "chainAttrFlags": 2, "highFPSCalculateMode": 2,
+                "modelCollisionSearch": 1, "calculateStepTime": 1.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
+    },
 }
 
 
@@ -168,7 +174,9 @@ def run():
                 {"bone_axes": "B"},
                 {"collider_filter": None},
                 {"engine": gp.MT_FRAMEWORK, "chain_format": "ctc+ccl", "file_versions": {},
-                 "chain_header": None},                    # a ctc game with a collider filter
+                 "chain2_header": None},                   # a ctc game with a collider filter
+                {"chain2_header": {}},
+                {"chain2_header": {"calculateMode": "3"}},
                 {"srgb_slots": {"BaseDielectricMap"}},     # a set, not a frozenset
                 {"octahedral_slots": frozenset({"BaseDielectricMap"})}):   # also sRGB
         try:
@@ -203,13 +211,13 @@ def run():
     assert {c: cc.chain_version(c) for c in ree} == OLD["CHAIN_VERSION_BY_GAME"]
     assert {c: cc.collider_filter(c) for c in ree} == OLD["COLLIDER_FILTER_BY_GAME"]
     assert profiles["MHWI"].collider_filter == ""
-    headers = _assigned("core/chain_convert.py", "CHAIN2_HEADER_BY_GAME")
-    for code, prof in profiles.items():
-        if prof.engine == gp.MT_FRAMEWORK:
-            continue
-        # the header the code looks up for the game, or none
-        assert prof.chain_header == (code if code in headers else None), (code, "CHAIN2_HEADER_BY_GAME")
-    assert set(headers) <= {c for c, pr in profiles.items() if pr.chain_header}
+    assert {c: cc.chain2_header(c) for c in ree if cc.chain2_header(c)} == OLD["CHAIN2_HEADER_BY_GAME"]
+    assert cc.chain2_header("MHWI") == {}
+    try:
+        profiles["MHWS"].chain2_header["calculateMode"] = 1
+        raise AssertionError("chain2_header is writable")
+    except TypeError:
+        pass
 
     # ── tex versions: tex_convert_base derives them; each game's own constant ─
     targets = _assigned("core/tex_convert_base.py", "TEX_TARGET_GAMES")

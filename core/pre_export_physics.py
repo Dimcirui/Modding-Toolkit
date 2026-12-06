@@ -595,7 +595,7 @@ def value_problems(col, header_values=None):
     either switch part of the file off in game (codes listed in
     :data:`VALUE_ERRORS`) or differ from chain-skill's conventions (the rest).
     *header_values* is the game's recommended header (``chain_convert.
-    CHAIN2_HEADER_BY_GAME``); without one the header is not compared.  *fields*
+    chain2_header``); without one the header is not compared.  *fields*
     is the ``str.format`` mapping for the code's text."""
     objs = _objs(col)
     out = []
@@ -720,8 +720,8 @@ def check(physics, armatures=(), extra_bones=(), game=None):
     base body), so a collider on one of them is not reported just because the
     part it belongs to does not carry that bone.  *game* picks the recommended
     chain2 header the header is compared with (none known: not compared)."""
-    from .chain_convert import CHAIN2_HEADER_BY_GAME, chain_file_type_for
-    header_values = CHAIN2_HEADER_BY_GAME.get(game) if game else None
+    from .chain_convert import chain2_header, chain_file_type_for
+    header_values = (chain2_header(game) or None) if game else None
     out = []
     parts = [p for p in (physics or []) if p.chain is not None or p.clsp is not None]
     everywhere = _union_skeleton(parts, armatures, extra_bones)

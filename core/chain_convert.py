@@ -122,39 +122,19 @@ def collider_filter(game_code):
     from . import game_profile
     return game_profile.get(game_code).collider_filter
 
-#: chain2 header fields a game needs set to its own values, by field name on
-#: RE-Chain-Editor's ``re_chain_header`` property group.  Read off both vanilla
-#: Onimusha files (ch001_00_00 / ch001_00_20 .chain2.17) and identical in them; the
-#: user arrived at the same table by hand and confirmed it in game (2026-10-14).
-#: ``rotationOrder`` is left alone -- the two vanilla files disagree on it (0 / 1),
-#: so it belongs to the asset, not the game.
-#:
-#: MHWS is the set chain-skill 06 recommends and ``tools/chain2_check.py`` checks
-#: for (Calculate Mode 3, Step 2.0, Chain Attribute Flags 4, ...).  This is the one
-#: table: the one-click builder, the MHWI ctc port and the cross-game port all read
-#: it, through :func:`apply_header_values`.
-CHAIN2_HEADER_BY_GAME = {
-    "MHWS": {
-        "calculateMode": 3,
-        "chainAttrFlags": 4,
-        "highFPSCalculateMode": 2,
-        "modelCollisionSearch": 1,
-        "calculateStepTime": 2.0,
-        "wilds_unkn1": 1,
-        "wilds_unkn2": 1,
-    },
-    "ONI": {
-        "calculateMode": 3,
-        "chainAttrFlags": 2,
-        "highFPSCalculateMode": 2,
-        "modelCollisionSearch": 1,
-        "calculateStepTime": 1.0,
-        "wilds_unkn1": 1,
-        "wilds_unkn2": 1,
-    },
-}
+def chain2_header(game_code):
+    """The chain2 header fields *game_code* needs set to its own values, by field
+    name on RE-Chain-Editor's ``re_chain_header`` property group: its profile's
+    ``chain2_header``, as a new dict.  ``{}`` for a game with no recommended
+    header (every .chain game, and RE9 until one is confirmed in game).
 
-#: The table above uses upstream RE-Chain-Editor's field names.  The DimFork
+    This is the one table: the one-click builder, the MHWI ctc port, the
+    cross-game port and the pre-export check all read it, the writers through
+    :func:`apply_header_values`."""
+    from . import game_profile
+    return dict(game_profile.get(game_code).chain2_header or {})
+
+#: The profiles' header tables use upstream RE-Chain-Editor's field names.  The DimFork
 #: renamed two of them after what they hold (its ``RENAMED_FIELDS``): the +0x72
 #: ushort upstream calls ``highFPSCalculateMode`` is ``restartDampingHoldIterations``
 #: there, and the +0x74 byte upstream calls ``wilds_unkn1`` is the enum
@@ -686,7 +666,7 @@ def apply_target_game_settings(collection, target_game, source_game=None):
 
     chain2 header fields
         Same container, different header values: Onimusha reads ``.chain2`` like
-        MHWilds but wants its own calculate modes.  See CHAIN2_HEADER_BY_GAME.
+        MHWilds but wants its own calculate modes.  See chain2_header().
 
     Returns ``{'filter_set': n, 'subdata_added': n, 'filter_path': str,
     'attr_translated': n, 'attr_dropped': [name, ...], 'header_set': n}``.
@@ -761,7 +741,7 @@ def apply_target_game_settings(collection, target_game, source_game=None):
 
     header_set = 0
     header_failed = []
-    header_values = CHAIN2_HEADER_BY_GAME.get(target_game) or {}
+    header_values = chain2_header(target_game)
     if header_values:
         for obj in collection.all_objects:
             if obj.get("TYPE") != _HEADER_TYPE:

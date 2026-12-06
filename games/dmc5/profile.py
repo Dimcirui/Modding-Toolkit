@@ -10,7 +10,7 @@ PROFILE = register(GameProfile(
     # The export schemes' paths (assets/export_schemes/dmc5/), DMC5_TEX_VERSION.
     file_versions={"mesh": 1808282334, "mdf2": 10, "tex": 11, "chain": 21},
     chain_format="chain",
-    chain_header=None,
+    chain2_header=None,
     # Older than MHRS's 48, so no collider filter either.
     collider_filter="",
     max_weights_per_vertex=8,

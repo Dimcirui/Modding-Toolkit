@@ -85,8 +85,9 @@ class GameProfile:
                       paths, ``*_TEX_VERSION``; chain_convert.chain_version reads it).
                       Empty for MHWI, whose files carry no version suffix.
     *chain_format*    ``CHAIN_FORMATS``; chain_convert.chain_ext derives the extension.
-    *chain_header*    the key of chain_convert.CHAIN2_HEADER_BY_GAME holding this
-                      game's recommended chain2 header, None where there is none.
+    *chain2_header*   ``{field: value}`` the game's recommended chain2 header, by
+                      field name on RE-Chain-Editor's ``re_chain_header``
+                      (chain_convert.chain2_header); None where there is none.
     *collider_filter* the chain ``colliderFilterInfoPath`` a port writes: a path
                       into the game's own files, so only ever right for the game
                       it names.  "" for none -- every game but MHWS.  A path that
@@ -116,7 +117,7 @@ class GameProfile:
     engine: str
     file_versions: object
     chain_format: str
-    chain_header: object
+    chain2_header: object
     collider_filter: str
     max_weights_per_vertex: int
     weight_widths: tuple
@@ -139,8 +140,14 @@ class GameProfile:
             raise ValueError(f"{where}: bone_axes {self.bone_axes!r} not in {BONE_AXES}")
         if (self.engine == MT_FRAMEWORK) != (self.chain_format == "ctc+ccl"):
             raise ValueError(f"{where}: ctc+ccl is MT Framework's and only its")
-        if self.chain_header is not None and self.chain_format != "chain2+clsp":
-            raise ValueError(f"{where}: a chain2 header table for a {self.chain_format} game")
+        header = self.chain2_header
+        if header is not None:
+            if self.chain_format != "chain2+clsp":
+                raise ValueError(f"{where}: a chain2 header table for a {self.chain_format} game")
+            if (not header or not all(isinstance(k, str) for k in header)
+                    or not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                               for v in header.values())):
+                raise ValueError(f"{where}: chain2_header {header!r}: field name -> number")
         if not isinstance(self.collider_filter, str) or self.collider_filter.startswith("/"):
             raise ValueError(f"{where}: collider_filter {self.collider_filter!r}: a game path or ''")
         if self.collider_filter and self.chain_format == "ctc+ccl":
@@ -188,6 +195,8 @@ class GameProfile:
             raise ValueError(f"{where}: MT Framework files carry no version suffix")
         # Read-only, like the rest of the record.
         object.__setattr__(self, "file_versions", MappingProxyType(versions))
+        if header is not None:
+            object.__setattr__(self, "chain2_header", MappingProxyType(dict(header)))
 
     def ext(self, file_type):
         """``"<type>.<version>"``, the way exporters spell an extension

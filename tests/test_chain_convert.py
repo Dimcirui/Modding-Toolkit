@@ -489,7 +489,7 @@ def run():
             object.__setattr__(self, k, v)
 
     dpg = DimForkHeaderPG()
-    changed, failed = cc.apply_header_values(dpg, cc.CHAIN2_HEADER_BY_GAME["MHWS"])
+    changed, failed = cc.apply_header_values(dpg, cc.chain2_header("MHWS"))
     assert failed == [], failed
     assert (dpg.restartDampingHoldIterations, dpg.highFpsCalculateMode) == (2, "1"), vars(dpg)
     assert (dpg.calculateMode, dpg.chainAttrFlags, dpg.wilds_unkn2) == ("3", "4", 1), vars(dpg)

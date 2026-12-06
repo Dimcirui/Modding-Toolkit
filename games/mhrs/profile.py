@@ -8,7 +8,7 @@ PROFILE = register(GameProfile(
     engine=RE_ENGINE,
     file_versions={"mesh": 2109148288, "mdf2": 23, "tex": 28, "chain": 48},
     chain_format="chain",
-    chain_header=None,
+    chain2_header=None,
     # chain v1 gained clspFlags at version 52; MHRS writes 48, so no filter.
     collider_filter="",
     max_weights_per_vertex=8,

@@ -380,7 +380,7 @@ TERMINAL_FRAME_IS_DUMMY = True
 
 #: What a new chain header starts as (user's reference panel, 2026-08-16), minus the
 #: per-game tuning (calculate modes, step time, ...), which lives in
-#: ``chain_convert.CHAIN2_HEADER_BY_GAME`` -- the one table the one-click builder and
+#: ``chain_convert.chain2_header`` -- the one table the one-click builder and
 #: the cross-game port read too.  ``ctc_port_ops`` layers it on top.  Enum fields
 #: are the identifier strings Blender stores, not the display names.
 HEADER_DEFAULTS = {

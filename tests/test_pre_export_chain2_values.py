@@ -63,7 +63,7 @@ def run():
     pp = _harness.load("mtk.core.pre_export_physics", "core/pre_export_physics.py", "mtk.core")
     cc = _harness.load("mtk.core.chain_convert", "core/chain_convert.py", "mtk.core")
 
-    rec = cc.CHAIN2_HEADER_BY_GAME["MHWS"]
+    rec = cc.chain2_header("MHWS")
     header = Obj("HDR", "RE_CHAIN_HEADER", re_chain_header={**rec, "rotationOrder": 2})
 
     clean = group("G_clean", chain("c", [("0", 0.001), ("2", 0.02), ("1", 0.02)]), a=6)

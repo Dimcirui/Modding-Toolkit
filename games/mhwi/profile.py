@@ -9,7 +9,7 @@ PROFILE = register(GameProfile(
     # mod3 / mrl3 / tex / ctc / ccl carry no version in their extension.
     file_versions={},
     chain_format="ctc+ccl",
-    chain_header=None,
+    chain2_header=None,
     collider_filter="",
     # Nothing MHWI-specific decides this today: max_influences' default.
     max_weights_per_vertex=8,
