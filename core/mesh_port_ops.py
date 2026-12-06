@@ -231,6 +231,9 @@ def _preset_all_names(mgr):
 def duplicate_mesh_collection(col, arm_obj, suffix):
     """Copy a whole .mesh collection, and return the copy's armature.
 
+    The rig and the meshes in the collection bound to it; not a mesh bound to the rig
+    from outside the collection.
+
     A ported model is a *second model*, so it belongs in its own collection sitting
     next to the original -- that is how the importers deliver them and how the
     exporters expect to find them.  Dropping the copies into the original's
@@ -252,8 +255,11 @@ def duplicate_mesh_collection(col, arm_obj, suffix):
     for parent in parents:
         parent.children.link(new_col)
 
+    # Only the meshes the collection holds: a mesh bound to the rig but kept out of
+    # its .mesh collection is kept out of the export on purpose (Karin's fur shell,
+    # whose material the .mdf2 does not have), and the port's copy is exported.
     new_arm = bone_utils.duplicate_armature_with_meshes(
-        arm_obj, f"{arm_obj.name}_{suffix}")
+        arm_obj, f"{arm_obj.name}_{suffix}", only=set(col.all_objects))
     # attached_meshes, not find_armature(): a mesh parented to the rig whose Armature
     # modifier has an empty target is deformed by nothing, so find_armature() does not
     # see it -- and it would be copied by the line above but never linked into the new

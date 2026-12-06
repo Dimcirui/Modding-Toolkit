@@ -142,8 +142,10 @@ def align_armatures_by_name(source_arm, target_arm, mode='POS_ONLY', skip_fn=Non
 _armature_enum_cache = []
 
 
-def duplicate_armature_with_meshes(arm_obj, name=None):
+def duplicate_armature_with_meshes(arm_obj, name=None, only=None):
     """Deep-copy an armature and every mesh bound to it. Returns the new armature.
+
+    *only*, when given, limits the meshes copied to those in it.
 
     The meshes have to come along: a cross-game port merges supernumerary bones, and
     merging moves vertex groups, which live on the mesh. Copying the armature alone
@@ -168,6 +170,8 @@ def duplicate_armature_with_meshes(arm_obj, name=None):
     from . import pose_bake
 
     for mesh_obj in pose_bake.attached_meshes(arm_obj):
+        if only is not None and mesh_obj not in only:
+            continue
         new_mesh = mesh_obj.copy()
         new_mesh.data = mesh_obj.data.copy()
         # An empty target is left empty on purpose.  Duplicating preserves state; it
