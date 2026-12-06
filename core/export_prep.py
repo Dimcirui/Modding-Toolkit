@@ -40,6 +40,7 @@ _GAME_BONE_PRESET = {
     're4':  're4.json',
     're9':  're9.json',
     'oni':  'oni.json',
+    'dmc5': 'dmc5.json',
 }
 
 _MODIFIER_NAME = "MTK_ExportTriangulate"

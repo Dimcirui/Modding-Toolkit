@@ -43,6 +43,11 @@ def run():
         assert not any(fallback & names for names in rigs.values()), "a fallback name is real"
         assert not os.path.exists(os.path.join(ROOT, "assets", "presets", kind, "dmc5_alt.json"))
         print(f"  {kind}/dmc5.json            OK -> 51 entries, main[0] real on {len(rigs)} rigs")
+
+    # the DMC5 face-triangulation toggle finds the head through this preset
+    prep = _harness.load_standalone("export_prep", "core/export_prep.py")
+    assert prep.head_bone_names("dmc5") == {"Head", "Head_00"}, prep.head_bone_names("dmc5")
+    print("  export_prep head bones      OK -> dmc5: Head, Head_00")
     print("PASS")
 
 
