@@ -41,7 +41,8 @@ DMC5_TEXTURE_TYPE_ABBREV = {
 # TimeLock_EmissiveColor is the time-stop emissive colour map: same category
 # (emissive colour and nothing else), but it has no file in the vanilla tree to
 # check against, so it is included on that reasoning alone.
-DMC5_SRGB_SLOT_TYPES = SRGB_SLOT_TYPES | {'BaseMetalMap', 'TimeLock_EmissiveColor'}
+#: The profile's srgb_slots: SRGB_SLOT_TYPES plus those two.
+DMC5_SRGB_SLOT_TYPES = PROFILE.srgb_slots
 
 # DMC5 channel maps: base colour RGB + metallic A (direct, NOT inverted);
 # ATOS-E packs alpha R / translucency G / AO B / emissive A; TimeLock is a

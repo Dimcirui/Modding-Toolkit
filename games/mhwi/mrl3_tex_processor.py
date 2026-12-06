@@ -46,7 +46,7 @@ MHWI_ALL_SLOT_TYPES = {s for s, _, _  in MHWI_MRL3_SLOT_DEFS}
 # MRL3 shader never reads B from an NM, so BC7_UNORM is the safer four-channel
 # choice at the same cost — and it matches REE-Content-Editor, which never picks
 # BC5 for any slot.
-MHWI_SRGB_SLOT_TYPES = {'AlbedoMap', 'EmissiveMap'}
+MHWI_SRGB_SLOT_TYPES = PROFILE.srgb_slots      # AlbedoMap, EmissiveMap
 
 MHWI_ABBREV_MAP = {
     'AlbedoMap':      'BML',

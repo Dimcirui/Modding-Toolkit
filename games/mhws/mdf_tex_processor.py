@@ -15,7 +15,7 @@ from ...core.mdf_tex_processor_base import (
     MdfTexClearPBRBase, MdfTexClearDirectBase,
     MdfTexCopyMaterialBase, MdfTexPasteMaterialBase,
     MdfTexProcessBase,
-    octahedral_normals_prop, NRRT_SLOT_TYPO,
+    octahedral_normals_prop,
 )
 from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 
@@ -24,11 +24,11 @@ from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 MHWS_TEX_VERSION    = 241106027
 
 #: The slot types MHWS decodes as hemi-octahedral normals, for the processor and the
-#: generator (mdf_tex_processor_base.octahedral_slots): NormalRoughnessOcclusionMap and
-#: the engine's misspelt translucent slot (NRRT_SLOT_TYPO, measured in vanilla); both
-#: spellings, like every slot table.
-MHWS_OCTAHEDRAL_SLOT_TYPES = frozenset({'NormalRoughnessOcclusionMap',
-                                        'NormalRoughnessTranslucentMap', NRRT_SLOT_TYPO})
+#: generator (mdf_tex_processor_base.octahedral_slots): the profile's.
+#: NormalRoughnessOcclusionMap and the engine's misspelt translucent slot
+#: (mdf_tex_processor_base.NRRT_SLOT_TYPO, measured in vanilla); both spellings,
+#: like every slot table.
+MHWS_OCTAHEDRAL_SLOT_TYPES = PROFILE.octahedral_slots
 
 COMMON_SLOT_TYPES   = BASE_COMMON_SLOT_TYPES
 # MHWS-only paths: MasterMaterial/ here is MHWS's own (RE4 keeps its copy under
@@ -205,6 +205,7 @@ class MHWS_OT_MdfTexProcess(MdfTexProcessBase):
     _feature_channels = MHWS_FEATURE_CHANNELS
     _placeholder_slots = PLACEHOLDER_SLOT_TYPES
     _channel_maps     = BASE_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = MHWS_OCTAHEDRAL_SLOT_TYPES
     _tex_version      = MHWS_TEX_VERSION
     _abbrev_map       = TEXTURE_TYPE_ABBREV

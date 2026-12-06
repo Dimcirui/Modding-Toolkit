@@ -41,6 +41,19 @@ OLD = {
     "GAME_ITEMS": {"MHWS": "all", "MHRS": "portable", "RE4": "portable", "RE9": "portable"},
     "natives root keys": {g.upper(): f"{g}_natives_root" for g in
                           ("mhws", "mhrs", "re4", "re9", "oni", "dmc5", "mhwi")},
+    "octahedral slots": {
+        "MHWS": frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessTranslucentMap",
+                           "NormalRoughnessTranlucentMap"}),
+        "MHRS": frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessCavityMap",
+                           "NormalRoughnessTranslucentMap", "NormalRoughnessTranlucentMap"}),
+        "RE4": frozenset({"NormalRoughnessCavityMap"}),
+        "RE9": frozenset({"NormalRoughnessCavityMap"}),
+    },
+    "sRGB slots": {
+        "DMC5": frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap", "Emissive_ColorMap",
+                           "BaseShiftMap", "SkinMap", "BaseMetalMap", "TimeLock_EmissiveColor"}),
+        "MHWI": frozenset({"AlbedoMap", "EmissiveMap"}),
+    },
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -332,8 +345,15 @@ def run():
     assert profiles["ONI"].octahedral_slots == frozenset(base.NORMAL_OCTAHEDRAL_SLOT_TYPES)
     assert "SRGB_SLOT_TYPES" in _src("core/mdf_port_tex.py")
     # MHWI: its own sRGB set; composes with octahedral=False.
-    assert profiles["MHWI"].srgb_slots == frozenset(
-        _assigned("games/mhwi/mrl3_tex_processor.py", "MHWI_SRGB_SLOT_TYPES"))
+    assert "MHWI_SRGB_SLOT_TYPES = PROFILE.srgb_slots" in _src("games/mhwi/mrl3_tex_processor.py")
+    # the per-game constants are now the profile's; their old literal values
+    for code, old in OLD["octahedral slots"].items():
+        assert profiles[code].octahedral_slots == old, code
+        g = code.lower()
+        src = _src(f"games/{g}/mdf_tex_processor.py")
+        assert f"{code}_OCTAHEDRAL_SLOT_TYPES = PROFILE.octahedral_slots" in src, code
+    for code, old in OLD["sRGB slots"].items():
+        assert profiles[code].srgb_slots == old, code
     assert "octahedral=False" in _src("games/mhwi/mrl3_tex_processor.py")
     for code, prof in profiles.items():
         assert prof.octahedral_slots <= frozenset(base.NORMAL_OCTAHEDRAL_SLOT_TYPES), code

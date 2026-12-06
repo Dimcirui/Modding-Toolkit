@@ -115,7 +115,7 @@ class GameProfile:
                       user presets.  None where no one preset is the game's.
     *srgb_slots*      texture slot types written as sRGB (the processor's
                       ``_srgb_slot_types``; mdf_tex_processor_base.SRGB_SLOT_TYPES
-                      for the REE games, MHWI_SRGB_SLOT_TYPES for MHWI).
+                      for the REE games; the games' own processors read this field).
     *octahedral_slots*  slot types whose normal is hemi-octahedral encoded (the
                       processor's ``_octahedral_slot_types``; for ONI, which has no
                       processor, what the MDF port encodes: the whole NRR? family).

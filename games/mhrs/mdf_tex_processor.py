@@ -14,7 +14,7 @@ from ...core.mdf_tex_processor_base import (
     MdfTexClearPBRBase, MdfTexClearDirectBase,
     MdfTexCopyMaterialBase, MdfTexPasteMaterialBase,
     MdfTexProcessBase,
-    octahedral_normals_prop, NRRT_SLOT_TYPO,
+    octahedral_normals_prop,
 )
 from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 
@@ -26,11 +26,11 @@ MHRS_TEXTURE_TYPE_ABBREV = BASE_TEXTURE_TYPE_ABBREV
 MHRS_SLOT_CHANNEL_MAPS   = BASE_SLOT_CHANNEL_MAPS
 
 #: The slot types MHRS decodes as hemi-octahedral normals, for the processor and the
-#: generator (mdf_tex_processor_base.octahedral_slots): the NRR? slots of the shared
-#: channel maps it uses.  Its main normal slot NRMR_NRRTMap is plain; vanilla binds
-#: NormalRoughnessTranslucentMap only to the null and NormalRoughnessOcclusionMap once.
-MHRS_OCTAHEDRAL_SLOT_TYPES = frozenset({'NormalRoughnessOcclusionMap', 'NormalRoughnessCavityMap',
-                                    'NormalRoughnessTranslucentMap', NRRT_SLOT_TYPO})
+#: generator (mdf_tex_processor_base.octahedral_slots): the profile's, the NRR? slots
+#: of the shared channel maps it uses.  Its main normal slot NRMR_NRRTMap is plain;
+#: vanilla binds NormalRoughnessTranslucentMap only to the null and
+#: NormalRoughnessOcclusionMap once.
+MHRS_OCTAHEDRAL_SLOT_TYPES = PROFILE.octahedral_slots
 
 
 # RE Mesh Editor's tex_bindings_null.json has MHRSB-specific overrides for these two
@@ -141,6 +141,7 @@ class MHRS_OT_MdfTexProcess(MdfTexProcessBase):
     _slot_nulls       = SLOT_NULLS
     _feature_channels = MHRS_FEATURE_CHANNELS
     _channel_maps     = MHRS_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = MHRS_OCTAHEDRAL_SLOT_TYPES
     _tex_version      = MHRS_TEX_VERSION
     _abbrev_map       = MHRS_TEXTURE_TYPE_ABBREV

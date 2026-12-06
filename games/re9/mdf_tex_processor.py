@@ -32,9 +32,9 @@ RE9_TEXTURE_TYPE_ABBREV = {
 # override wrongly forced it to a constant). Only RE9's own OcclusionMap
 # slot (AO packed into RGB) needs adding.
 #: The slot types RE9 decodes as hemi-octahedral normals, for the processor and the
-#: generator (mdf_tex_processor_base.octahedral_slots): NormalRoughnessCavityMap (its
-#: NormalRoughnessMap is a plain normal).
-RE9_OCTAHEDRAL_SLOT_TYPES = frozenset({'NormalRoughnessCavityMap'})
+#: generator (mdf_tex_processor_base.octahedral_slots): the profile's,
+#: NormalRoughnessCavityMap (its NormalRoughnessMap is a plain normal).
+RE9_OCTAHEDRAL_SLOT_TYPES = PROFILE.octahedral_slots
 
 RE9_SLOT_CHANNEL_MAPS = {
     **BASE_SLOT_CHANNEL_MAPS,
@@ -145,6 +145,7 @@ class RE9_OT_MdfTexProcess(MdfTexProcessBase):
     _null_tex_by_type = RE9_NULL_TEX_BY_TYPE
     _slot_nulls       = SLOT_NULLS
     _channel_maps     = RE9_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = RE9_OCTAHEDRAL_SLOT_TYPES
     _tex_version      = RE9_TEX_VERSION
     _abbrev_map       = RE9_TEXTURE_TYPE_ABBREV
