@@ -201,9 +201,9 @@ def _rename_for_container(col, target_game):
     (ported_chain_collection_name); this does the same for the original, keeping
     its stem, and renames the header to match as the copy path does.
     """
-    from .chain_convert import CHAIN_EXT_BY_GAME, chain_file_type_for, chain_stem
-    ext = CHAIN_EXT_BY_GAME.get(target_game)
-    if not ext or chain_file_type_for(col.name) == ext.lstrip("."):
+    from .chain_convert import chain_ext, chain_file_type_for, chain_stem
+    ext = chain_ext(target_game)
+    if chain_file_type_for(col.name) == ext.lstrip("."):
         return
     col.name = chain_stem(col.name) + ext
     for obj in col.all_objects:

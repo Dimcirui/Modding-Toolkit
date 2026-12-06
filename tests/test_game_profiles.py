@@ -25,6 +25,8 @@ ROOT = _harness.ROOT
 #: edits the entry here and says so.
 OLD = {
     "_GAME_TEX_VERSION": {"MHWS": 241106027, "MHRS": 28, "RE4": 143221013, "RE9": 250813143},
+    "CHAIN_EXT_BY_GAME": {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
+                          "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"},
 }
 
 
@@ -186,17 +188,24 @@ def run():
     assert p.ext("mesh") == "mesh.241111606"
 
     # ── engine / chain format / chain version ───────────────────────────────
-    chain_ext = _assigned("core/chain_convert.py", "CHAIN_EXT_BY_GAME")
+    _harness.load("mtk.core.bone_correction", "core/bone_correction.py", "mtk.core")
+    cc = _harness.load("mtk.core.chain_convert", "core/chain_convert.py", "mtk.core")
+    sys.modules["mtk.core"].chain_convert = cc
+    ree = [c for c, pr in profiles.items() if pr.engine == gp.RE_ENGINE]
+    assert {c: cc.chain_ext(c) for c in ree} == OLD["CHAIN_EXT_BY_GAME"]
+    try:
+        cc.chain_ext("MHWI")
+        raise AssertionError("MHWI got an RE chain extension")
+    except ValueError:
+        pass
+    assert profiles["MHWI"].chain_format == "ctc+ccl"
     chain_ver = _assigned("core/chain_convert.py", "CHAIN_VERSION_BY_GAME")
     headers = _assigned("core/chain_convert.py", "CHAIN2_HEADER_BY_GAME")
     for code, prof in profiles.items():
         if prof.engine == gp.MT_FRAMEWORK:
-            assert code not in chain_ext and code not in chain_ver, code
-            assert prof.chain_format == "ctc+ccl"
+            assert code not in chain_ver, code
             continue
-        ext = chain_ext[code]
-        assert prof.chain_format == {".chain2": "chain2+clsp", ".chain": "chain"}[ext], code
-        kind = ext.lstrip(".")
+        kind = cc.chain_ext(code).lstrip(".")
         assert prof.file_versions[kind] == chain_ver[code], (code, "CHAIN_VERSION_BY_GAME")
         # the header the code looks up for the game, or none
         assert prof.chain_header == (code if code in headers else None), (code, "CHAIN2_HEADER_BY_GAME")

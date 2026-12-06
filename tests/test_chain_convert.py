@@ -393,7 +393,7 @@ def run():
     print("  target game settings         OK -> filter per game, subdata backfilled once")
 
     # --- ONI: same container as MHWilds, different header, no subdata ---------
-    assert cc.CHAIN_EXT_BY_GAME["ONI"] == ".chain2"
+    assert cc.chain_ext("ONI") == ".chain2"
     assert cc.export_operator_for("ONI") == ("re_chain2.exportfile", 17)
 
     class _Prop:
@@ -497,7 +497,7 @@ def run():
     # --- MHRS: the first .chain game the port covers -------------------------
     # Every MHRS pair crosses the container boundary, so the attribute-flag
     # translation below is not an edge case for it, it is every port.
-    assert cc.CHAIN_EXT_BY_GAME["MHRS"] == ".chain"
+    assert cc.chain_ext("MHRS") == ".chain"
     assert cc.CHAIN_VERSION_BY_GAME["MHRS"] == 48, "MH Rise/Sunbreak is chain v48"
     # chain v1 only gained clspFlags at v52, so v48 has no collider filter to name.
     assert cc.COLLIDER_FILTER_BY_GAME["MHRS"] == ""

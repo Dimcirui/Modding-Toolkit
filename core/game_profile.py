@@ -84,7 +84,7 @@ class GameProfile:
                       (games/<g>/batch_export.py ``*_EXTS``, the scheme files'
                       paths, ``*_TEX_VERSION``, chain_convert.CHAIN_VERSION_BY_GAME).
                       Empty for MHWI, whose files carry no version suffix.
-    *chain_format*    ``CHAIN_FORMATS`` (chain_convert.CHAIN_EXT_BY_GAME).
+    *chain_format*    ``CHAIN_FORMATS``; chain_convert.chain_ext derives the extension.
     *chain_header*    the key of chain_convert.CHAIN2_HEADER_BY_GAME holding this
                       game's recommended chain2 header, None where there is none.
     *max_weights_per_vertex*  export_autofix.max_influences: the limit the Toolkit

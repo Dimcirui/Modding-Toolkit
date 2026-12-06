@@ -80,12 +80,23 @@ COLLISION_OBJECT_TYPES = COLLIDER_TYPES | frozenset({
 #: The bone constraint RE-Chain-Editor binds every collider through.
 BONE_CONSTRAINT = "BoneName"
 
-#: Which physics file format each game reads.  ``.chain`` and ``.chain2`` are two
-#: different container formats, not two spellings of one -- a ``.chain2`` handed to
-#: RE4R is simply the wrong file.  Confirmed against docs/chain_chain2_plan.md and
-#: against all three reference characters in the project's own scene.
-CHAIN_EXT_BY_GAME = {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
-                     "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"}
+#: Profile ``chain_format`` -> the extension of the file this module writes.
+#: ``.chain`` and ``.chain2`` are two different container formats, not two
+#: spellings of one -- a ``.chain2`` handed to RE4R is simply the wrong file.
+_EXT_BY_CHAIN_FORMAT = {"chain": ".chain", "chain2+clsp": ".chain2"}
+
+
+def chain_ext(game_code):
+    """``.chain`` or ``.chain2``: the physics container *game_code* loads, from
+    its profile (``chain_format``).  KeyError for a game without a profile,
+    ValueError for MHWI, whose .ctc nothing here writes."""
+    from . import game_profile
+    fmt = game_profile.get(game_code).chain_format
+    try:
+        return _EXT_BY_CHAIN_FORMAT[fmt]
+    except KeyError:
+        raise ValueError(f"{game_code}'s physics is {fmt}, not an RE chain container") from None
+
 
 #: File version each game's exporter writes, from RE-Chain-Editor's own export
 #: dropdowns (``__init__.py`` ``ExportREChain.filename_ext`` /
@@ -535,7 +546,7 @@ def prune_groups_by_weights(collection, keep_bones):
 
 def is_chain2(game_code):
     """True when *game_code*'s physics file is a ``.chain2`` container."""
-    return CHAIN_EXT_BY_GAME.get(game_code, ".chain2") == ".chain2"
+    return chain_ext(game_code) == ".chain2"
 
 
 def export_operator_for(game_code):
@@ -639,7 +650,7 @@ def ported_chain_collection_name(source_name, target_game):
     RE4R comes out as ``.chain``.  Stem-then-suffix matches what
     mesh_port_ops.duplicate_mesh_collection does for ``.mesh``.
     """
-    ext = CHAIN_EXT_BY_GAME.get(target_game, ".chain2")
+    ext = chain_ext(target_game)
     return f"{chain_stem(source_name)}_{target_game}{ext}"
 
 

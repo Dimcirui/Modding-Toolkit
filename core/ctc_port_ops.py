@@ -535,7 +535,7 @@ def build(context, arm_obj, chains, colliders, stem, flag_mode="ALL",
         return None, report
 
     config = re_chain_utils.REChainConfig(
-        chain_format=chain_convert.CHAIN_EXT_BY_GAME[game],
+        chain_format=chain_convert.chain_ext(game),
         chain_file_type="chain2" if chain_convert.is_chain2(game) else "chain",
         auto_create_collection=True,
         collection_name=stem,
