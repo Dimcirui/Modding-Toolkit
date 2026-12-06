@@ -127,15 +127,34 @@ def run():
     print("  group schema                OK ->", " / ".join(gs.GROUP_ORDER))
 
     # ── the picker offers exactly the games the table has ────────────────────
-    picked = [g.lower() for row in gs.GAME_ROWS for g in row]
-    assert sorted(picked) == sorted(gs.SECTIONS), (picked, sorted(gs.SECTIONS))
-    assert len(set(picked)) == len(picked), picked
+    assert len(set(gs.GAMES)) == len(gs.GAMES), gs.GAMES
+    real = [g.lower() for g in gs.GAMES if g not in gs.PLACEHOLDER_GAMES]
+    assert sorted(real) == sorted(gs.SECTIONS), (real, sorted(gs.SECTIONS))
+    assert not {g.lower() for g in gs.PLACEHOLDER_GAMES} & set(gs.SECTIONS)
     assert gs.DEFAULT_GAME.lower() in gs.SECTIONS
     items = gs.game_items(None, None)
-    assert [i[0] for i in items] == [g for row in gs.GAME_ROWS for g in row]
-    assert [i[3] for i in items] == list(range(len(items)))
-    assert items[gs.default_game_index()][0] == gs.DEFAULT_GAME
-    print("  game picker                 OK ->", " | ".join(" ".join(r) for r in gs.GAME_ROWS))
+    assert [i[0] for i in items] == list(gs.GAMES)
+    # The stored numbers predate the engine rows; a user's saved choice must
+    # still name the same game.
+    assert {i[0]: i[3] for i in items} == gs.GAME_IDS
+    assert {g: gs.GAME_IDS[g] for g in ("MHWI", "MHWS", "MHRS", "RE4", "RE9",
+                                         "DMC5", "ONI")} == \
+        {"MHWI": 0, "MHWS": 1, "MHRS": 2, "RE4": 3, "RE9": 4, "DMC5": 5, "ONI": 6}
+    assert len(set(gs.GAME_IDS.values())) == len(gs.GAME_IDS)
+    assert gs.default_game_index() == gs.GAME_IDS[gs.DEFAULT_GAME]
+    # Engine row: the getter follows the game, the setter lands on a real game.
+    class _P:
+        active_game = "DMC5"
+    p = _P()
+    ree, mtf = gs.engine_of("DMC5"), gs.engine_of("MHWI")
+    assert gs.get_engine(p) == ree
+    gs.set_engine(p, mtf)
+    assert p.active_game == "MHWI"
+    gs.set_engine(p, ree)
+    assert p.active_game == "DMC5", "switching back forgot the last game"
+    assert [i[0] for i in gs.engine_items(None, None)] == [e[0] for e in gs.ENGINES]
+    print("  game picker                 OK ->",
+          " | ".join(f"{e[1]}: {' '.join(e[3])}" for e in gs.ENGINES))
 
     # ── one sub-panel per group, under the given parent ──────────────────────
     panels = gs.make_group_panels("MTK_PT_root")
@@ -206,6 +225,7 @@ def run():
     for name, (_probe, key) in gs.GUARDS.items():
         keys.add(key)
     keys.update(gs._GAME_NAME_KEYS.values())
+    keys.update(e[2] for e in gs.ENGINES)
     missing = sorted(k for k in keys if k not in strings)
     assert not missing, f"i18n keys missing: {missing}"
     print("  i18n keys present           OK ->", len(keys), "keys")

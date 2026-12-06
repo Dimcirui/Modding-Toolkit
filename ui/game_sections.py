@@ -384,11 +384,25 @@ SECTIONS = {
 
 # ── Active game ───────────────────────────────────────────────────────────────
 
-#: The picker's two rows: the Monster Hunter games (armour-set export), then the
-#: character games (scheme-driven batch export).  The picker draws them in this
-#: order, so it is also the order the games are offered in.
-GAME_ROWS = (("MHWI", "MHWS", "MHRS"),
-             ("RE4", "RE9", "DMC5", "ONI"))
+#: The picker: one row of engines, under it one row with the chosen engine's
+#: games, in this order.  (code, label, tooltip key, games)
+ENGINES = (
+    ("MTF", "MT Framework", "ui.game_sections.engine_mtf", ("MHWI", "RE6")),
+    ("REE", "RE Engine",    "ui.game_sections.engine_ree",
+     ("MHWS", "MHRS", "RE4", "RE9", "ONI", "DMC5")),
+)
+
+#: Drawn greyed out: announced, not implemented, so no SECTIONS entry.
+PLACEHOLDER_GAMES = frozenset({"RE6"})
+
+#: The value ``active_game`` stores in the user's preferences.  Never renumber
+#: or reuse one: a changed number silently switches a saved choice to another
+#: game.  A new game takes the next free number, wherever it is drawn.
+GAME_IDS = {"MHWI": 0, "MHWS": 1, "MHRS": 2, "RE4": 3, "RE9": 4, "DMC5": 5,
+            "ONI": 6, "RE6": 7}
+
+#: Every game in picker order, placeholders included.
+GAMES = tuple(g for _c, _l, _k, games in ENGINES for g in games)
 
 #: Shown before the user has ever picked one.
 DEFAULT_GAME = "MHWS"
@@ -402,26 +416,66 @@ _GAME_NAME_KEYS = {
     "RE9":  "ui.game_sections.game_re9",
     "ONI":  "ui.game_sections.game_oni",
     "DMC5": "ui.game_sections.game_dmc5",
+    "RE6":  "ui.game_sections.game_re6",
 }
 
-#: Persistent backing for the items callback below: Blender's C side keeps the
+#: Persistent backing for the items callbacks below: Blender's C side keeps the
 #: pointers, so a list built fresh inside the callback is freed too early.
 _game_item_cache = []
+_engine_item_cache = []
 
 
 def game_items(self, context):
     """Items for ``MT_Preferences.active_game``: the short code as the button
     text, the full name (translated) as its tooltip."""
     _game_item_cache.clear()
-    _game_item_cache.extend(
-        (g, g, T(_GAME_NAME_KEYS[g]), i)
-        for i, g in enumerate(g for row in GAME_ROWS for g in row))
+    _game_item_cache.extend((g, g, T(_GAME_NAME_KEYS[g]), GAME_IDS[g]) for g in GAMES)
     return _game_item_cache
 
 
 def default_game_index():
-    flat = [g for row in GAME_ROWS for g in row]
-    return flat.index(DEFAULT_GAME)
+    return GAME_IDS[DEFAULT_GAME]
+
+
+def engine_items(self, context):
+    """Items for ``MT_Preferences.active_engine``."""
+    _engine_item_cache.clear()
+    _engine_item_cache.extend((code, label, T(key), i)
+                              for i, (code, label, key, _g) in enumerate(ENGINES))
+    return _engine_item_cache
+
+
+def engine_of(game_code):
+    """Index into ENGINES of the engine that runs *game_code*."""
+    for i, (_c, _l, _k, games) in enumerate(ENGINES):
+        if game_code in games:
+            return i
+    return engine_of(DEFAULT_GAME)
+
+
+#: Per engine, the game last shown, so switching engines and back returns to it.
+#: Session-only on purpose: it is a convenience, not a setting.
+_last_game = {}
+
+
+def get_engine(prefs):
+    """``active_engine`` getter: always the active game's engine, so the two
+    rows can never disagree."""
+    return engine_of(prefs.active_game)
+
+
+def set_engine(prefs, value):
+    """``active_engine`` setter: switch to that engine's last-shown game, else
+    its first real one."""
+    current = prefs.active_game
+    if engine_of(current) == value:
+        return
+    _last_game[engine_of(current)] = current
+    games = ENGINES[value][3]
+    target = _last_game.get(value)
+    if target not in games:
+        target = next(g for g in games if g not in PLACEHOLDER_GAMES)
+    prefs.active_game = target
 
 
 def preferences(context):
@@ -447,10 +501,17 @@ def draw_game_picker(layout, context):
     if prefs is None:
         return
     col = layout.column(align=True)
-    for codes in GAME_ROWS:
-        row = col.row(align=True)
-        for code in codes:
-            row.prop_enum(prefs, "active_game", code)
+    row = col.row(align=True)
+    for code, _l, _k, _g in ENGINES:
+        row.prop_enum(prefs, "active_engine", code)
+    games = ENGINES[engine_of(prefs.active_game)][3]
+    if len(games) < 2:
+        return
+    row = col.row(align=True)
+    for code in games:
+        cell = row.row(align=True)
+        cell.enabled = code not in PLACEHOLDER_GAMES
+        cell.prop_enum(prefs, "active_game", code)
 
 
 # ── Drawing ───────────────────────────────────────────────────────────────────

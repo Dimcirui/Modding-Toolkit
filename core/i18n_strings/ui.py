@@ -332,6 +332,10 @@ STRINGS = {
     "ui.game_sections.game_re9":  {"EN": "Resident Evil Requiem",       "ZH": "生化危机：安魂曲"},
     "ui.game_sections.game_oni":  {"EN": "Onimusha: Way of the Sword",  "ZH": "鬼武者：剑之道"},
     "ui.game_sections.game_dmc5": {"EN": "Devil May Cry 5",             "ZH": "鬼泣 5"},
+    "ui.game_sections.game_re6":  {"EN": "Resident Evil 6 (not supported yet)", "ZH": "生化危机 6（尚未支持）"},
+    # The engine row above the games (MT_Preferences.active_engine)
+    "ui.game_sections.engine_mtf": {"EN": "MT Framework games", "ZH": "MT Framework 引擎的游戏"},
+    "ui.game_sections.engine_ree": {"EN": "RE Engine games",    "ZH": "RE Engine 引擎的游戏"},
     "ui.game_sections.btn_configure_shape_keys":  {"EN": "Configure Selected Meshes' Shape Keys", "ZH": "配置选中网格形态键"},
     "ui.main_panel.btn_mdf_tex_processor":        {"EN": "MDF2 Processor", "ZH": "MDF2 处理器"},
     "ui.main_panel.btn_mdf_generator":            {"EN": "MDF2 Generator", "ZH": "MDF2 生成器"},

@@ -52,6 +52,14 @@ class MT_Preferences(AddonPreferences):
         items=game_sections.game_items,
         default=game_sections.default_game_index(),
     )
+    # 选择器上面那一行。不单独存值：由 active_game 推出，设置时切到该引擎的游戏。
+    active_engine: EnumProperty(
+        name="Engine",
+        description="The engine whose games the row below lists",
+        items=game_sections.engine_items,
+        get=game_sections.get_engine,
+        set=game_sections.set_engine,
+    )
 
     auto_check_update: BoolProperty(
         name="Auto-check for Update",
