@@ -27,6 +27,7 @@ OLD = {
     "_GAME_TEX_VERSION": {"MHWS": 241106027, "MHRS": 28, "RE4": 143221013, "RE9": 250813143},
     "CHAIN_EXT_BY_GAME": {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
                           "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"},
+    "CHAIN_VERSION_BY_GAME": {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21},
 }
 
 
@@ -199,14 +200,11 @@ def run():
     except ValueError:
         pass
     assert profiles["MHWI"].chain_format == "ctc+ccl"
-    chain_ver = _assigned("core/chain_convert.py", "CHAIN_VERSION_BY_GAME")
+    assert {c: cc.chain_version(c) for c in ree} == OLD["CHAIN_VERSION_BY_GAME"]
     headers = _assigned("core/chain_convert.py", "CHAIN2_HEADER_BY_GAME")
     for code, prof in profiles.items():
         if prof.engine == gp.MT_FRAMEWORK:
-            assert code not in chain_ver, code
             continue
-        kind = cc.chain_ext(code).lstrip(".")
-        assert prof.file_versions[kind] == chain_ver[code], (code, "CHAIN_VERSION_BY_GAME")
         # the header the code looks up for the game, or none
         assert prof.chain_header == (code if code in headers else None), (code, "CHAIN2_HEADER_BY_GAME")
     assert set(headers) <= {c for c, pr in profiles.items() if pr.chain_header}

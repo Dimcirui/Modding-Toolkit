@@ -498,7 +498,7 @@ def run():
     # Every MHRS pair crosses the container boundary, so the attribute-flag
     # translation below is not an edge case for it, it is every port.
     assert cc.chain_ext("MHRS") == ".chain"
-    assert cc.CHAIN_VERSION_BY_GAME["MHRS"] == 48, "MH Rise/Sunbreak is chain v48"
+    assert cc.chain_version("MHRS") == 48, "MH Rise/Sunbreak is chain v48"
     # chain v1 only gained clspFlags at v52, so v48 has no collider filter to name.
     assert cc.COLLIDER_FILTER_BY_GAME["MHRS"] == ""
     assert not cc.is_chain2("MHRS")

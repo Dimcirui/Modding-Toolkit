@@ -98,17 +98,18 @@ def chain_ext(game_code):
         raise ValueError(f"{game_code}'s physics is {fmt}, not an RE chain container") from None
 
 
-#: File version each game's exporter writes, from RE-Chain-Editor's own export
-#: dropdowns (``__init__.py`` ``ExportREChain.filename_ext`` /
-#: ``ExportREChain2.filename_ext``).  These are the numbers the *game* validates
-#: against ``supportedVersionSet``, so they are not cosmetic.
-#:
-#: ONI's 17 is only in the RidogFork of RE-Chain-Editor (its header is 112 bytes:
-#: the collisionAttr/extraData offsets are gone).  Upstream and the MHWilds fork
-#: cannot write it.
-#:
-#: DMC5's 21 is what its export schemes name (assets/export_schemes/dmc5/).
-CHAIN_VERSION_BY_GAME = {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21}
+def chain_version(game_code):
+    """The .chain / .chain2 file version *game_code*'s exporter writes, from its
+    profile (``file_versions``).  These are the numbers the *game* validates
+    against ``supportedVersionSet``, so they are not cosmetic; RE-Chain-Editor's
+    export dropdowns (``ExportREChain(2).filename_ext``) offer them.
+
+    ONI's 17 is only in the RidogFork of RE-Chain-Editor (its header is 112 bytes:
+    the collisionAttr/extraData offsets are gone).  Upstream and the MHWilds fork
+    cannot write it.  DMC5's 21 is what its export schemes name
+    (assets/export_schemes/dmc5/)."""
+    from . import game_profile
+    return game_profile.get(game_code).file_versions[chain_ext(game_code).lstrip(".")]
 
 #: ``colliderFilterInfoPath`` is a **path into the game's own files**, so it can
 #: only ever be correct for the game it names.  MHWilds is the only supported
@@ -559,7 +560,7 @@ def export_operator_for(game_code):
     """
     chain2 = is_chain2(game_code)
     return ("re_chain2.exportfile" if chain2 else "re_chain.exportfile",
-            CHAIN_VERSION_BY_GAME.get(game_code, 14 if chain2 else 53))
+            chain_version(game_code))
 
 #: Extensions a chain-side collection name can carry, longest first so ``.chain2``
 #: is never mistaken for ``.chain`` + a stray ``2``.

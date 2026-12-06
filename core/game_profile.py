@@ -82,7 +82,7 @@ class GameProfile:
     *engine*          ``ENGINES``.
     *file_versions*   ``{file type: version}`` the exporters write
                       (games/<g>/batch_export.py ``*_EXTS``, the scheme files'
-                      paths, ``*_TEX_VERSION``, chain_convert.CHAIN_VERSION_BY_GAME).
+                      paths, ``*_TEX_VERSION``; chain_convert.chain_version reads it).
                       Empty for MHWI, whose files carry no version suffix.
     *chain_format*    ``CHAIN_FORMATS``; chain_convert.chain_ext derives the extension.
     *chain_header*    the key of chain_convert.CHAIN2_HEADER_BY_GAME holding this
