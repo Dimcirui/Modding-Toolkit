@@ -7,6 +7,7 @@ read with ast where loading their module would pull in Blender-only imports.
 """
 
 import ast
+import dataclasses
 import glob
 import json
 import os
@@ -28,6 +29,8 @@ OLD = {
     "CHAIN_EXT_BY_GAME": {"MHWS": ".chain2", "RE4": ".chain", "RE9": ".chain2",
                           "MHRS": ".chain", "ONI": ".chain2", "DMC5": ".chain"},
     "CHAIN_VERSION_BY_GAME": {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21},
+    "COLLIDER_FILTER_BY_GAME": {"MHWS": "System/Collision/Filter/Character/Character_Chain.cfil",
+                                "RE4": "", "RE9": "", "MHRS": "", "ONI": "", "DMC5": ""},
 }
 
 
@@ -150,14 +153,8 @@ def run():
         _harness._pkg("mtk.games.dmc5", os.path.join(ROOT, "games", "dmc5"))
     print("  get() loads missing profiles OK -> games/<g>/profile.py alone, once")
     p = profiles["MHWS"]
-    fields = dict(code=p.code, engine=p.engine, file_versions=dict(p.file_versions),
-                  chain_format=p.chain_format, chain_header=p.chain_header,
-                  max_weights_per_vertex=p.max_weights_per_vertex, bone_axes=p.bone_axes,
-                  srgb_slots=p.srgb_slots, octahedral_slots=p.octahedral_slots, natives=p.natives)
-    # port constraints (feat/port-model); absent on branches without them
-    for name in ("weight_widths", "max_deform_bones", "role_family"):
-        if hasattr(p, name):
-            fields[name] = getattr(p, name)
+    fields = {f.name: getattr(p, f.name) for f in dataclasses.fields(p)}
+    fields["file_versions"] = dict(p.file_versions)
     gp.GameProfile(**{**fields, "code": "TESTA"})          # complete: fine
     for missing in fields:
         try:
@@ -169,6 +166,9 @@ def run():
                 {"file_versions": {"mesh": 1, "mdf2": 1, "tex": 1, "chain2": 1}},   # no clsp
                 {"engine": gp.MT_FRAMEWORK},
                 {"bone_axes": "B"},
+                {"collider_filter": None},
+                {"engine": gp.MT_FRAMEWORK, "chain_format": "ctc+ccl", "file_versions": {},
+                 "chain_header": None},                    # a ctc game with a collider filter
                 {"srgb_slots": {"BaseDielectricMap"}},     # a set, not a frozenset
                 {"octahedral_slots": frozenset({"BaseDielectricMap"})}):   # also sRGB
         try:
@@ -201,6 +201,8 @@ def run():
         pass
     assert profiles["MHWI"].chain_format == "ctc+ccl"
     assert {c: cc.chain_version(c) for c in ree} == OLD["CHAIN_VERSION_BY_GAME"]
+    assert {c: cc.collider_filter(c) for c in ree} == OLD["COLLIDER_FILTER_BY_GAME"]
+    assert profiles["MHWI"].collider_filter == ""
     headers = _assigned("core/chain_convert.py", "CHAIN2_HEADER_BY_GAME")
     for code, prof in profiles.items():
         if prof.engine == gp.MT_FRAMEWORK:

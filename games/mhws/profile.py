@@ -10,6 +10,8 @@ PROFILE = register(GameProfile(
                    "chain2": 14, "clsp": 3},
     chain_format="chain2+clsp",
     chain_header="MHWS",
+    # chain v52+ / chain2 colliderFilterInfoPath; the only game that uses one.
+    collider_filter="System/Collision/Filter/Character/Character_Chain.cfil",
     # 6 plus RE Mesh Editor's extended weight buffer.
     max_weights_per_vertex=12,
     weight_widths=(6, 12),

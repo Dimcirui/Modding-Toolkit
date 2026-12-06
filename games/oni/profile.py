@@ -10,6 +10,8 @@ PROFILE = register(GameProfile(
                    "chain2": 17, "clsp": 3},
     chain_format="chain2+clsp",
     chain_header="ONI",
+    # Every settings entry of both vanilla ch001_00 chain2 files is empty.
+    collider_filter="",
     # REasy: packed 10-bit, 6 or 12 per vertex.  Of the mesh exporters only the
     # RE-Mesh-Editor-BlendShape fork writes ONI at all, and it writes 6 plus the
     # extended buffer, so 12.

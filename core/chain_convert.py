@@ -111,25 +111,16 @@ def chain_version(game_code):
     from . import game_profile
     return game_profile.get(game_code).file_versions[chain_ext(game_code).lstrip(".")]
 
-#: ``colliderFilterInfoPath`` is a **path into the game's own files**, so it can
-#: only ever be correct for the game it names.  MHWilds is the only supported
-#: game that uses one; RE4R and RE9 must have it empty, and a path that does not
-#: resolve in the target game stops the model loading correctly.
-#:
-#: Absent means empty, deliberately: a game added later is far safer defaulting
-#: to "no filter" than inheriting MHWilds' path because nobody updated a table.
-COLLIDER_FILTER_BY_GAME = {
-    "MHWS": "System/Collision/Filter/Character/Character_Chain.cfil",
-    "RE4": "",
-    "RE9": "",
-    # MHRS predates the feature: chain v1 only gained clspFlags at version 52 and
-    # MHRS writes 48, so it has no collider filter to name.
-    "MHRS": "",
-    # Every settings entry of both vanilla ch001_00 chain2 files is empty.
-    "ONI": "",
-    # Older than MHRS's 48, so no collider filter either.
-    "DMC5": "",
-}
+def collider_filter(game_code):
+    """The ``colliderFilterInfoPath`` a port to *game_code* writes, from its
+    profile.  It is a **path into the game's own files**, so it can only ever be
+    correct for the game it names: MHWilds is the only supported game that uses
+    one, every other game must have it empty, and a path that does not resolve in
+    the target game stops the model loading correctly.  The profile field is
+    required, so a game added later says "" itself rather than inheriting
+    MHWilds' path because nobody updated a table."""
+    from . import game_profile
+    return game_profile.get(game_code).collider_filter
 
 #: chain2 header fields a game needs set to its own values, by field name on
 #: RE-Chain-Editor's ``re_chain_header`` property group.  Read off both vanilla
@@ -671,7 +662,7 @@ def apply_target_game_settings(collection, target_game, source_game=None):
 
     ``colliderFilterInfoPath``
         A path into the source game's files.  Carried across verbatim it names an
-        asset the target game does not have.  See COLLIDER_FILTER_BY_GAME.
+        asset the target game does not have.  See collider_filter().
 
         The two directions are **not** symmetric.  Porting to a game that uses no
         filter clears every entry, unconditionally -- any value at all is wrong
@@ -706,7 +697,7 @@ def apply_target_game_settings(collection, target_game, source_game=None):
     which *subset of fields* the exporter reads.  So the container is chosen by
     which export operator runs, not by anything stored here.
     """
-    path = COLLIDER_FILTER_BY_GAME.get(target_game, "")
+    path = collider_filter(target_game)
     want_subdata = is_chain2(target_game) and target_game not in CHAIN2_NO_SUBDATA_GAMES
 
     # None means "source unknown" -- distinct from "same container", so the two

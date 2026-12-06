@@ -11,6 +11,8 @@ PROFILE = register(GameProfile(
     file_versions={"mesh": 1808282334, "mdf2": 10, "tex": 11, "chain": 21},
     chain_format="chain",
     chain_header=None,
+    # Older than MHRS's 48, so no collider filter either.
+    collider_filter="",
     max_weights_per_vertex=8,
     weight_widths=(8,),
     max_deform_bones=255,

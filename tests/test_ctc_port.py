@@ -250,7 +250,7 @@ def run():
     print("  collision shapes            OK -> sphere degenerate, capsule preserved")
 
     # ── 13. Defaults carry no second copy of the collider filter path ───────
-    # chain_convert.COLLIDER_FILTER_BY_GAME is the single source; a duplicate here
+    # the game profile (chain_convert.collider_filter) is the single source; a duplicate here
     # is a second thing to keep right when MHWilds' path changes.
     assert "colliderFilterInfoPath" not in cp.SETTINGS_DEFAULTS
     assert "id" not in cp.SETTINGS_DEFAULTS      # assigned at export

@@ -11,6 +11,7 @@ PROFILE = register(GameProfile(
     chain_format="chain2+clsp",
     # No recommended header measured for RE9: chain_convert writes none.
     chain_header=None,
+    collider_filter="",
     max_weights_per_vertex=8,
     weight_widths=(8,),
     max_deform_bones=256,

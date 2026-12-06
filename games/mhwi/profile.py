@@ -10,6 +10,7 @@ PROFILE = register(GameProfile(
     file_versions={},
     chain_format="ctc+ccl",
     chain_header=None,
+    collider_filter="",
     # Nothing MHWI-specific decides this today: max_influences' default.
     max_weights_per_vertex=8,
     weight_widths=(8,),

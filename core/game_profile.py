@@ -87,6 +87,10 @@ class GameProfile:
     *chain_format*    ``CHAIN_FORMATS``; chain_convert.chain_ext derives the extension.
     *chain_header*    the key of chain_convert.CHAIN2_HEADER_BY_GAME holding this
                       game's recommended chain2 header, None where there is none.
+    *collider_filter* the chain ``colliderFilterInfoPath`` a port writes: a path
+                      into the game's own files, so only ever right for the game
+                      it names.  "" for none -- every game but MHWS.  A path that
+                      does not resolve in the game stops the model loading.
     *max_weights_per_vertex*  export_autofix.max_influences: the limit the Toolkit
                       cuts to before export, and the cross-game port's target limit.
     *weight_widths*   the per-vertex influence counts the mesh format can store,
@@ -113,6 +117,7 @@ class GameProfile:
     file_versions: object
     chain_format: str
     chain_header: object
+    collider_filter: str
     max_weights_per_vertex: int
     weight_widths: tuple
     max_deform_bones: object
@@ -136,6 +141,10 @@ class GameProfile:
             raise ValueError(f"{where}: ctc+ccl is MT Framework's and only its")
         if self.chain_header is not None and self.chain_format != "chain2+clsp":
             raise ValueError(f"{where}: a chain2 header table for a {self.chain_format} game")
+        if not isinstance(self.collider_filter, str) or self.collider_filter.startswith("/"):
+            raise ValueError(f"{where}: collider_filter {self.collider_filter!r}: a game path or ''")
+        if self.collider_filter and self.chain_format == "ctc+ccl":
+            raise ValueError(f"{where}: a collider filter for a ctc game")
         if not isinstance(self.max_weights_per_vertex, int) or self.max_weights_per_vertex < 1:
             raise ValueError(f"{where}: max_weights_per_vertex {self.max_weights_per_vertex!r}")
         widths = self.weight_widths

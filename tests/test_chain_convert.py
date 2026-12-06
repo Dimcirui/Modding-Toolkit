@@ -318,12 +318,15 @@ def run():
     # ── collider filter: only MHWilds has one ────────────────────────────────
     # The failure this pins is not cosmetic: colliderFilterInfoPath names a file
     # inside the game, so MHWilds' path in an RE4/RE9 build stops the model
-    # loading. An unknown future game must default to empty, never inherit.
-    assert cc.COLLIDER_FILTER_BY_GAME["RE4"] == ""
-    assert cc.COLLIDER_FILTER_BY_GAME["RE9"] == ""
-    assert cc.COLLIDER_FILTER_BY_GAME["MHWS"].endswith(".cfil")
-    assert cc.COLLIDER_FILTER_BY_GAME.get("SF6", "") == "", \
-        "an unregistered game must default to no filter, not MHWilds' path"
+    # loading. An unknown game gets no value at all, never MHWilds' path.
+    assert cc.collider_filter("RE4") == ""
+    assert cc.collider_filter("RE9") == ""
+    assert cc.collider_filter("MHWS").endswith(".cfil")
+    try:
+        cc.collider_filter("SF6")
+        raise AssertionError("a game without a profile got a collider filter")
+    except KeyError:
+        pass
 
     class SettingsPG:
         def __init__(self, path="", subdata=()):
@@ -500,7 +503,7 @@ def run():
     assert cc.chain_ext("MHRS") == ".chain"
     assert cc.chain_version("MHRS") == 48, "MH Rise/Sunbreak is chain v48"
     # chain v1 only gained clspFlags at v52, so v48 has no collider filter to name.
-    assert cc.COLLIDER_FILTER_BY_GAME["MHRS"] == ""
+    assert cc.collider_filter("MHRS") == ""
     assert not cc.is_chain2("MHRS")
     assert cc.export_operator_for("MHRS") == ("re_chain.exportfile", 48)
     for other in ("MHWS", "RE9"):

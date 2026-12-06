@@ -557,8 +557,7 @@ def build(context, arm_obj, chains, colliders, stem, flag_mode="ALL",
             chain["values"], chain["collision_flags"], chain["chain_flags"],
             flag_mode)
         # The one field the port must not carry a second copy of.
-        fields["colliderFilterInfoPath"] = \
-            chain_convert.COLLIDER_FILTER_BY_GAME.get(game, "")
+        fields["colliderFilterInfoPath"] = chain_convert.collider_filter(game)
         fields, attr_dropped = _retarget_group_attrs(fields, game)
         report["dropped_flags"].update(attr_dropped)
         report["dropped_flags"].update(chain_report["dropped_flags"])

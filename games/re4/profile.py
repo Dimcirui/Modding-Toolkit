@@ -9,6 +9,7 @@ PROFILE = register(GameProfile(
     file_versions={"mesh": 221108797, "mdf2": 32, "tex": 143221013, "chain": 53},
     chain_format="chain",
     chain_header=None,
+    collider_filter="",
     max_weights_per_vertex=8,
     weight_widths=(8,),
     max_deform_bones=256,
