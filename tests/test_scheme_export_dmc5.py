@@ -174,7 +174,10 @@ def _run(bpy, sbe, wrap, calls, tmp):
         slots=("mesh", "mdf2", "chain"), blank_layout="mirror", platform_segment="x64",
         no_blank_types=(), entry_toggles=True, wrap_notes=True, has_simplified=False,
         fbxskel_rest_pose=True,
-        triangulate_setting="dmc5_triangulate_face", triangulate_game="dmc5")
+        # DMC5's real spec triangulates through auto-fix; the toggle is the
+        # framework's, exercised here under DMC5's old setting name.
+        triangulate_setting="dmc5_triangulate_face", triangulate_game="dmc5",
+        op_ids={"clear_normal_binding": "dmc5.clear_entry_binding"})
     exp = sbe.SchemeExporter(spec)
     cid = "dmc5_dante"
     scheme = {
@@ -279,6 +282,10 @@ def _run(bpy, sbe, wrap, calls, tmp):
     toggle = next(c for c in classes if getattr(c, "bl_idname", None) == "dmc5.toggle_entry")
     pick_arm = next(c for c in classes if getattr(c, "bl_idname", None) == "dmc5.pick_armature")
     assert toggle.__name__ == "DMC5_OT_ToggleEntry"
+    # the fork's id for the clear button survives; every other id is <prefix>.<name>
+    ids = {getattr(c, "bl_idname", None) for c in classes}
+    assert "dmc5.clear_entry_binding" in ids and "dmc5.clear_normal_binding" not in ids, ids
+    assert {"dmc5.batch_export", "dmc5.batch_export_dialog", "dmc5.pick_binding"} <= ids, ids
     me = types.SimpleNamespace(character_id=cid, entry_id="wp01_000", suffix="mdf2", default_enabled=False)
     toggle.execute(me, context)
     assert exp.get_enabled(scene, cid, "wp01_000", "mdf2", False) is True
@@ -305,7 +312,8 @@ def _run(bpy, sbe, wrap, calls, tmp):
                 natives_root_key="x_natives_root", scheme_setting="s", blank_setting="b",
                 fbxskel_base="")
     for bad in ({"slots": ("mesh", "jcns")}, {"blank_layout": "folder"},
-                {"blank_layout": "mirror"}, {"triangulate_setting": "t"}):
+                {"blank_layout": "mirror"}, {"triangulate_setting": "t"},
+                {"op_ids": {"clear_entry": "x.y"}}):
         try:
             sbe.SchemeExportSpec(**base, **bad)
             raise AssertionError(f"accepted {bad}")
@@ -370,11 +378,4 @@ def _run(bpy, sbe, wrap, calls, tmp):
 
 
 if __name__ == "__main__":
-    # tests/ is shared by every branch; the DMC5 spec fields live on feat/dmc5-prep
-    # until it is merged.  A branch without them has nothing here to test.
-    with open(os.path.join(_harness.ROOT, "core", "scheme_batch_export.py"),
-              encoding="utf-8") as _f:
-        if "platform_segment" not in _f.read():
-            print("SKIP: scheme_batch_export has no DMC5 spec fields on this branch")
-            sys.exit(0)
     run()

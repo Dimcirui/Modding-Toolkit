@@ -1,5 +1,5 @@
 """Scheme-driven batch export, shared by the games whose mods are a fixed set of part
-files: RE9 and Onimusha (ONI), and built to take DMC5 (NLboom0258's fork) as a spec.
+files: RE9, Onimusha (ONI) and DMC5.
 
 A *scheme* (``assets/export_schemes/<game>/<character>.json``) lists a character's
 parts -- grouped by what they are (arm, hair, cloak...) -- and for each part the
@@ -236,6 +236,9 @@ class SchemeExportSpec:
                        core/export_prep game key: when the toggle is on, the head
                        meshes among the bound mesh collections are triangulated for
                        the export.
+    *op_ids*           ``{name: bl_idname}`` for the operators whose id is not
+                       ``<op_prefix>.<name>`` (names as in ``_Ops``): a game that had
+                       its own exporter keeps the ids it shipped with.
     """
 
     def __init__(self, code, op_prefix, key_prefix, title, scheme_dir, blank_dir,
@@ -246,7 +249,7 @@ class SchemeExportSpec:
                  slots=SLOTS, blank_layout="type", platform_segment=None,
                  no_blank_types=None, entry_toggles=False, wrap_notes=False,
                  has_simplified=True, fbxskel_rest_pose=False,
-                 triangulate_setting=None, triangulate_game=None):
+                 triangulate_setting=None, triangulate_game=None, op_ids=None):
         unknown = set(slots) - set(ALL_SLOTS)
         if unknown:
             raise ValueError(f"{code}: unknown slot types {sorted(unknown)}")
@@ -256,6 +259,10 @@ class SchemeExportSpec:
             raise ValueError(f"{code}: a mirrored blank layout needs platform_segment")
         if bool(triangulate_setting) != bool(triangulate_game):
             raise ValueError(f"{code}: triangulate_setting and triangulate_game go together")
+        unknown = set(op_ids or ()) - set(_Ops.NAMES)
+        if unknown:
+            raise ValueError(f"{code}: unknown operators in op_ids {sorted(unknown)}")
+        self.op_ids = dict(op_ids or {})
         self.slots = tuple(slots)
         self.blank_layout = blank_layout
         self.platform_segment = platform_segment
@@ -1154,19 +1161,22 @@ _group_clipboard = {}
 class _Ops:
     """bl_idnames for one game, so draw code reads ``OPS.pick_binding``."""
 
-    def __init__(self, prefix):
-        for name in ("batch_export", "batch_export_dialog", "toggle_entry", "toggle_simplified",
-                     "pick_binding", "pick_armature", "clear_sg", "clear_se",
-                     "copy_group_bindings", "paste_group_bindings", "clear_normal_binding",
-                     "clear_all_bindings", "set_natives_root"):
-            setattr(self, name, f"{prefix}.{name}")
+    NAMES = ("batch_export", "batch_export_dialog", "toggle_entry", "toggle_simplified",
+             "pick_binding", "pick_armature", "clear_sg", "clear_se",
+             "copy_group_bindings", "paste_group_bindings", "clear_normal_binding",
+             "clear_all_bindings", "set_natives_root")
+
+    def __init__(self, prefix, overrides=None):
+        overrides = overrides or {}
+        for name in self.NAMES:
+            setattr(self, name, overrides.get(name, f"{prefix}.{name}"))
 
 
 def build_classes(exp):
     """The operator, property-group and UI-list classes for *exp*'s game."""
     spec = exp.spec
     P = spec.op_prefix.upper()
-    OPS = _Ops(spec.op_prefix)
+    OPS = _Ops(spec.op_prefix, spec.op_ids)
 
     class BatchExport(bpy.types.Operator):
         bl_idname = OPS.batch_export
@@ -1721,7 +1731,8 @@ def build_classes(exp):
                         op_c.character_id = character_id; op_c.entry_id = entry_id; op_c.suffix = "fbxskel"
 
         def execute(self, context):
-            getattr(getattr(bpy.ops, spec.op_prefix), "batch_export")()
+            category, name = OPS.batch_export.split(".")
+            getattr(getattr(bpy.ops, category), name)()
             return {'FINISHED'}
 
     classes = [GroupListItem, UL_Groups, PickBinding, ToggleEntry, ToggleSimplified,

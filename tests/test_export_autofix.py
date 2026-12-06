@@ -127,11 +127,11 @@ def game_items():
     af = _harness.load("mtk.core.export_autofix", "core/export_autofix.py", "mtk.core")
 
     ids = [i for i, *_rest in af.ITEMS]
-    assert af.autofix_games() == ('MHRS', 'MHWS', 'RE4', 'RE9'), af.autofix_games()
+    assert af.autofix_games() == ('DMC5', 'MHRS', 'MHWS', 'RE4', 'RE9'), af.autofix_games()
     assert set(af.offered_items('MHWS')) == set(ids), "MHWS 提供全部项"
-    for g in ('MHRS', 'RE4', 'RE9'):
+    for g in ('DMC5', 'MHRS', 'RE4', 'RE9'):
         assert set(af.offered_items(g)) == set(ids) - {'VCOLOR', 'PHYS_TARGET', 'PHYS_EXE'}, g
-    for g in ('ONI', 'DMC5', 'MHWI', ''):
+    for g in ('ONI', 'MHWI', ''):
         assert af.offered_items(g) is None, g
     bits = {i: bit for i, _k, _t, bit, _on in af.ITEMS}
     assert len(set(bits.values())) == len(bits), "位不重复"

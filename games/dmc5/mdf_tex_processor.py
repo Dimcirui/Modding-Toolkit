@@ -220,7 +220,7 @@ class DMC5_OT_MdfTexProcess(MdfTexProcessBase):
 # ── Registration ───────────────────────────────────────────────────────────────
 
 class DMC5_OT_SetNativesRoot(bpy.types.Operator):
-    """选择 DMC5 Mod 根目录（natives/x64 的上级）。若选中的文件夹本身名为 natives，取其上级。"""
+    """选择 DMC5 Mod 根目录（natives 的上级）；选深或选浅了按 core/mod_root 的规则纠正。"""
     bl_idname = "dmc5.set_natives_root"
     bl_label = "Set Natives Root"
     bl_options = {'REGISTER'}
@@ -231,11 +231,18 @@ class DMC5_OT_SetNativesRoot(bpy.types.Operator):
         return {'RUNNING_MODAL'}
 
     def execute(self, context):
-        path = self.directory.rstrip("/\\")
-        if os.path.basename(path).lower() == "natives":
-            path = os.path.dirname(path)
+        # A root picked one level too deep (…/natives, …/natives/x64) or one
+        # too shallow (the folder holding the mod) is corrected here; see
+        # core/mod_root.py for the rules.
+        from ...core import mod_root
+        from ...core.i18n import T
+        mod_root.clear_cache()
+        path, status = mod_root.normalize(self.directory.rstrip("/\\"))
         context.scene[PROFILE.natives.root_key] = path
-        self.report({'INFO'}, f"DMC5 Mod root: {path}")
+        if status == mod_root.AMBIGUOUS:
+            self.report({'WARNING'}, T("core.mod_root.ambiguous"))
+        else:
+            self.report({'INFO'}, f"DMC5 Mod root: {path}")
         return {'FINISHED'}
 
 

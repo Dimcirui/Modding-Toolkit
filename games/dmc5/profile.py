@@ -24,7 +24,7 @@ PROFILE = register(GameProfile(
     octahedral_slots=frozenset(),
     natives=NativesLayout(root_key="dmc5_natives_root", natives_dir="natives",
                           platform="x64", tex_prefix=""),
-    # Upstream has a "DMC5" key; unused while DMC5 has no auto-fix.
-    null_table_key=None,
-    autofix_items=None,
+    # RE Mesh Editor's tex_bindings_null.json has a "DMC5" column.
+    null_table_key="DMC5",
+    autofix_items="portable",
 ))

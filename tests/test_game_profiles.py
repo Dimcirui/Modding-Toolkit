@@ -318,10 +318,12 @@ def run():
     # ── auto-fix: upstream null-table key, offered items ────────────────────
     # (export_autofix.null_path / offered_items read these; test_export_autofix
     # checks the item lists themselves)
+    # Deliberate change: DMC5 got auto-fix (portable items) when it moved onto the
+    # scheme exporter.
     keys = {c: pr.null_table_key for c, pr in profiles.items() if pr.null_table_key}
-    assert keys == OLD["_NULL_TABLE_GAME"], keys
+    assert keys == {**OLD["_NULL_TABLE_GAME"], "DMC5": "DMC5"}, keys
     tiers = {c: pr.autofix_items for c, pr in profiles.items() if pr.autofix_items}
-    assert tiers == OLD["GAME_ITEMS"], tiers
+    assert tiers == {**OLD["GAME_ITEMS"], "DMC5": "portable"}, tiers
     for name in ("_NULL_TABLE_GAME", "GAME_ITEMS"):
         assert name not in _src("core/export_autofix.py"), name
 
