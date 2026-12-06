@@ -1501,14 +1501,20 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                 tposed = [cross_convention]
 
                 def reframe(rig):
-                    # The reference is T-posed already when the convention changed
-                    # (the C derivation needs it); otherwise only now, after the
-                    # insert rules have read it as imported.
-                    if not tposed[0]:
-                        _tpose(context, ref_arm)
-                        tposed[0] = True
-                    return port_frames.match_reference_frames(context, rig, ref_arm, _tpose,
-                                                              ref_rest=ref_rest)
+                    # The target frames come from the skeleton spec.  A reference
+                    # it has no entry for (one the user added) is measured here
+                    # instead: T-posed now, after the insert rules have read it as
+                    # imported -- or already, when the convention changed (the C
+                    # derivation needs it).
+                    frames = port_frames.spec_reference_frames(self.target_game,
+                                                               self.reference_skeleton)
+                    if frames is None:
+                        if not tposed[0]:
+                            _tpose(context, ref_arm)
+                            tposed[0] = True
+                        frames = port_frames.ReferenceFrames(
+                            port_frames.measure_reference(ref_arm, ref_rest))
+                    return port_frames.match_reference_frames(context, rig, frames, _tpose)
             counts = execute_port(arm, plan, ref_arm, correction_set, base_names,
                                   ref_model.load_base_bones(self.target_game),
                                   reframe=reframe)

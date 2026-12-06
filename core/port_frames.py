@@ -18,9 +18,15 @@ docs/research/generic-skeleton/rest_mats/rest_dump.json, values per game and in 
 character) plus the bones the *source* holds at a tilt where the target does not --
 MHWilds' thumbs ported to MH Rise, whose thumbs are upright, have to come upright too.
 
-How: both rigs are T-posed (the reference as REE to T-Pose leaves it, the ported rig on
-a throwaway copy), and each such bone gets the bone-local rotation ``D`` that turns the
-copy's frame into the reference's.  ``D`` is right-multiplied onto the rig's rest frame,
+Where the target frames come from: the game's skeleton spec
+(``assets/skeleton_specs/<game>.json``, one entry per bundled reference skeleton, read
+through ``core.skeleton_spec.reference_frames``), which ``scripts/gen_reference_frames.py``
+measured with :func:`measure_reference` -- each frame stored relative to
+``_REE_ZERO_BASIS @ C``.  A reference the spec has no entry for (one a user added) is
+measured at port time instead, the way every port did before.
+
+How: the ported rig is T-posed on a throwaway copy, and each such bone gets the
+bone-local rotation ``D`` that turns the copy's frame into the reference's T-posed one.  ``D`` is right-multiplied onto the rig's rest frame,
 which is pose-independent for the same reason the cross-convention C is: posing only
 left-multiplies the frame.  Heads, lengths and the mesh stay where they are.
 
@@ -121,18 +127,86 @@ def body_roles(arm_obj):
             for n in names}
 
 
+def _basis(c):
+    from .pose_ops import _REE_ZERO_BASIS
+    return _REE_ZERO_BASIS @ Matrix(c) if c is not None else _REE_ZERO_BASIS
+
+
+def _rows(m):
+    return [[float(v) for v in row] for row in m]
+
+
+def measure_reference(ref_arm, ref_rest):
+    """What a port needs from a reference skeleton, as plain data (the skeleton spec's
+    per-reference entry).
+
+    *ref_arm* must be **T-posed**; *ref_rest* is its :func:`rest_frames` as imported,
+    before the T-pose.  Returns::
+
+        {"game": code,
+         "targets": {bone: {"role": key, "C": 3x3 or None,
+                            "frame": 3x3, "off_deg": degrees}},
+         "zeroed": [bone, ...],
+         "rest_local": {bone: [parent, 3x3]}}
+
+    *frame* is the bone's T-posed world rotation relative to its basis
+    ``_REE_ZERO_BASIS @ C`` (``basis^T @ R``; the basis is a signed permutation, so
+    the round trip is exact).  *zeroed*: the bones whose frame against their parent
+    the T-pose changed.  *rest_local*: each target bone's rest rotation against its
+    parent, before the T-pose (:func:`zeroed_deltas`).
+    """
+    from .pose_ops import _detect_ree_game
+    code = _detect_ree_game(ref_arm)
+    corr = _corrections(ref_arm, code)
+    roles = body_roles(ref_arm)
+    targets = {}
+    for name, role in roles.items():
+        r = world_rot(ref_arm, name)
+        c = corr.get(name)
+        basis = _basis(c)
+        targets[name] = {"role": role,
+                         "C": [list(row) for row in c] if c is not None else None,
+                         "frame": _rows(basis.transposed() @ r),
+                         "off_deg": angle_deg(r, basis)}
+    rest_local = {}
+    for name in roles:
+        parent = ref_rest.get(name, (None,))[0]
+        if parent is None or parent not in ref_rest:
+            continue
+        rest_local[name] = [parent, _rows(ref_rest[parent][1].transposed() @ ref_rest[name][1])]
+    return {"game": code, "targets": targets,
+            "zeroed": sorted(_zeroed_by_tpose(ref_rest, ref_arm)),
+            "rest_local": rest_local}
+
+
+class ReferenceFrames:
+    """:func:`measure_reference`'s data, as the matrices the port works with.
+
+    *targets*     ``{bone: (world rotation, degrees off basis)}``
+    *zeroed*      the bones the reference's T-pose set outright
+    *rest_local*  ``{bone: (parent, rest rotation against the parent)}``
+    """
+
+    def __init__(self, data):
+        self.game = data.get("game")
+        self.targets = {name: (_basis(t["C"]) @ Matrix(t["frame"]), t["off_deg"])
+                        for name, t in data["targets"].items()}
+        self.zeroed = frozenset(data["zeroed"])
+        self.rest_local = {n: (p, Matrix(m)) for n, (p, m) in data["rest_local"].items()}
+
+
+def spec_reference_frames(game_code, ref_file):
+    """The skeleton spec's :class:`ReferenceFrames` for *ref_file*, or None when the
+    spec has no entry for it."""
+    from . import skeleton_spec
+    data = skeleton_spec.reference_frames(game_code, ref_file)
+    return ReferenceFrames(data) if data is not None else None
+
+
 def reference_frames(ref_arm):
     """``{bone: (world rotation, degrees off basis)}`` for the body-chain bones of a
     **T-posed** reference skeleton."""
-    from .pose_ops import _REE_ZERO_BASIS, _detect_ree_game
-    corr = _corrections(ref_arm, _detect_ree_game(ref_arm))
-    out = {}
-    for name in body_roles(ref_arm):
-        r = world_rot(ref_arm, name)
-        c = corr.get(name)
-        basis = _REE_ZERO_BASIS @ Matrix(c) if c is not None else _REE_ZERO_BASIS
-        out[name] = (r, angle_deg(r, basis))
-    return out
+    return ReferenceFrames(measure_reference(ref_arm, rest_frames(ref_arm))).targets
 
 
 def tilted(targets, tol_deg=TOLERANCE_DEG):
@@ -339,7 +413,7 @@ def snap_axis_relabel(m):
     return out if out.determinant() > 0 else None
 
 
-def zeroed_deltas(probe_rest, ref_rest, names, parent_deltas,
+def zeroed_deltas(probe_rest, ref_local, names, parent_deltas,
                   max_residual_deg=ZEROED_MAX_RESIDUAL_DEG):
     """``({bone: D}, {bone: (degrees, residual)})`` for the bones the T-pose sets outright.
 
@@ -351,7 +425,9 @@ def zeroed_deltas(probe_rest, ref_rest, names, parent_deltas,
     (an ankle, a wrist, a finger's curl).  So only a difference that is an axis relabel
     is taken, snapped to it: RE4 -> MHWilds brings Leon's ``L_ToeEnd`` frame onto
     ``L_Toe``, 90 degrees off (``R_Toe`` 180).  *names*: the bones whose frame the
-    reference's T-pose changed; *parent_deltas*: the ``D`` already found for the rest.
+    reference's T-pose changed; *parent_deltas*: the ``D`` already found for the rest;
+    *ref_local*: the reference's ``{bone: (parent, rest rotation against it)}``
+    (:class:`ReferenceFrames` ``rest_local``).
     """
     out, seen = {}, {}
     ident = Matrix.Identity(3)
@@ -363,13 +439,13 @@ def zeroed_deltas(probe_rest, ref_rest, names, parent_deltas,
         return k
 
     for name in sorted(names, key=depth):
-        if name not in probe_rest or name not in ref_rest:
+        if name not in probe_rest or name not in ref_local:
             continue
         parent = probe_rest[name][0]
-        if parent is None or parent != ref_rest[name][0] or parent not in ref_rest:
+        if parent is None or parent != ref_local[name][0]:
             continue
         rel_probe = probe_rest[parent][1].transposed() @ probe_rest[name][1]
-        rel_ref = ref_rest[parent][1].transposed() @ ref_rest[name][1]
+        rel_ref = ref_local[name][1]
         d_parent = out.get(parent) or parent_deltas.get(parent) or ident
         raw = rel_probe.transposed() @ d_parent @ rel_ref
         deg = angle_deg(ident, raw)
@@ -399,17 +475,16 @@ def _zeroed_by_tpose(ref_rest, ref_arm, eps_deg=EPS_DEG):
     return out
 
 
-def match_reference_frames(context, arm_obj, ref_arm, tpose, ref_rest=None):
+def match_reference_frames(context, arm_obj, frames, tpose):
     """Run the whole step on a ported rig; returns ``(deltas, colliders, report)``.
 
-    *ref_arm* must already be T-posed; *tpose(context, arm)* is the T-pose runner
-    (``mesh_port_ops._tpose``).  *ref_rest* is :func:`rest_frames` of the reference
-    as imported, before its T-pose; without it the bones the T-pose sets outright are
-    not compared (:func:`zeroed_deltas`).  The rig is measured on an armature-only
-    copy, which is removed again.  *report* maps each re-framed bone to its angle in
-    degrees.
+    *frames* is the target reference's :class:`ReferenceFrames` (the skeleton spec's,
+    or :func:`measure_reference` of a T-posed reference); *tpose(context, arm)* is the
+    T-pose runner (``mesh_port_ops._tpose``).  The rig is measured on an
+    armature-only copy, which is removed again.  *report* maps each re-framed bone to
+    its angle in degrees.
     """
-    targets = reference_frames(ref_arm)
+    targets = frames.targets
     if not targets:
         return {}, [], {}
     probe_rest = rest_frames(arm_obj)
@@ -426,9 +501,9 @@ def match_reference_frames(context, arm_obj, ref_arm, tpose, ref_rest=None):
             tpose(context, probe)
             found = frame_deltas(probe, targets)
             zeroed = set()
-            if ref_rest is not None and not pre:
-                zeroed = ((_zeroed_by_tpose(ref_rest, ref_arm)
-                           | _zeroed_by_tpose(probe_rest, probe)) & set(targets))
+            if not pre:
+                zeroed = ((frames.zeroed | _zeroed_by_tpose(probe_rest, probe))
+                          & set(targets))
             return found, zeroed
         finally:
             data = probe.data
@@ -440,7 +515,7 @@ def match_reference_frames(context, arm_obj, ref_arm, tpose, ref_rest=None):
     for name in zeroed:
         deltas.pop(name, None)
     if zeroed:
-        zd, seen = zeroed_deltas(probe_rest, ref_rest, zeroed, deltas)
+        zd, seen = zeroed_deltas(probe_rest, frames.rest_local, zeroed, deltas)
         LAST_ZEROED.update(seen)
         if zd:
             # A re-framed zeroed bone changes how the T-pose carries the bones below

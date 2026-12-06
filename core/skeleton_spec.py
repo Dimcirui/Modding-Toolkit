@@ -5,7 +5,11 @@ Phase 5 replaces the per-game bone presets with these specs, generated on demand
 from a generic skeleton (docs/phase5-design.md).  For now a spec is *derived*:
 its part -> bone table is the ``main[0]`` of every entry in the game's bone
 preset (``assets/presets/bone/<GameProfile.bone_preset>``), the same answer the
-preset gives as a target today.  Nothing reads a spec yet.
+preset gives as a target today.  Nothing reads that table yet.
+
+The spec also holds what is measured rather than derived: each bundled reference
+skeleton's body-bone frames (:func:`reference_frames`), which the cross-game port
+gives a ported rig (core/port_frames.py).
 
 The part names are the standard keys the presets already use (decision 1), so a
 user's own preset needs no change:
@@ -151,5 +155,42 @@ def get(code):
 
 
 def clear_cache():
-    """Forget derived specs, e.g. after a bone preset was edited."""
+    """Forget derived specs and loaded frame tables, e.g. after a preset was edited."""
     _CACHE.clear()
+    _FRAMES_CACHE.clear()
+
+
+# ── reference frames (phase 5 step 2) ──────────────────────────────────────────
+#
+# The frames a port gives the bones a game holds at a tilt (thumbs, clavicles,
+# spine, neck, head, and every other body bone off its basis), per bundled
+# reference skeleton -- per character, never averaged: RE4's Leon, Ada and Ashley
+# differ by up to 16 degrees on the same bone.  Measured by
+# scripts/gen_reference_frames.py through core.port_frames.measure_reference; each
+# frame is stored relative to ``_REE_ZERO_BASIS @ C``.  One file per game:
+# assets/skeleton_specs/<code lower>.json, ``{"references": {file: entry}}``.
+
+_FRAMES_CACHE = {}
+
+
+def _frames_path(code):
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "assets", "skeleton_specs", code.lower() + ".json")
+
+
+def reference_frames_table(code):
+    """``{reference file: entry}`` for *code*, ``{}`` when the game has no table."""
+    if code not in _FRAMES_CACHE:
+        path = _frames_path(code)
+        table = {}
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                table = json.load(f).get("references", {})
+        _FRAMES_CACHE[code] = table
+    return _FRAMES_CACHE[code]
+
+
+def reference_frames(code, ref_file):
+    """The stored frames of *code*'s reference skeleton *ref_file* (core.port_frames
+    ``measure_reference``'s data), or None when there are none."""
+    return reference_frames_table(code).get(ref_file)
