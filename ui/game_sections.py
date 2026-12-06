@@ -377,7 +377,11 @@ SECTIONS = {
     'oni': {
         'io': [_ref_model('ONI'),
                _batch_export('oni', "ui.game_sections.btn_batch_export_oni")],
-        'rig': [_configure_shape_keys('ONI')],
+        'rig': [
+            op("oni.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
+               'SHAPEKEY_DATA'),
+            _configure_shape_keys('ONI'),
+        ],
         'material': [
             op("mtk.convert_to_packed_shader",
                "ui.main_panel.btn_convert_packed_shader", 'NODETREE',

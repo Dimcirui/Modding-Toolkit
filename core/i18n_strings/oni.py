@@ -7,6 +7,23 @@ Key naming convention: "oni.<file_without_.py>.<short_purpose>".
 """
 
 STRINGS = {
+    "oni.operators.add_facial_bones_desc": {
+        "EN": "Graft the facial bones from the vanilla head skeleton onto the current skeleton",
+        "ZH": "将原版头部骨架的表情骨移植到当前骨架"},
+    "oni.operators.facial_bones_warning": {
+        "EN": "Using this feature will clear any existing facial bones!", "ZH": "使用该功能将清除原本存在的表情骨！"},
+    "oni.operators.facial_target_armature": {"EN": "Skeleton", "ZH": "骨架"},
+    "oni.operators.facial_no_reference": {
+        "EN": "Select a reference character (add the file to assets/reference_skeletons/oni_face/)",
+        "ZH": "请选择参考角色（添加文件到 assets/reference_skeletons/oni_face/）"},
+    "oni.operators.facial_no_head_bone": {
+        "EN": "Head bone {bone} not found on the target skeleton; facial bones attach to it",
+        "ZH": "目标骨架中未找到头骨 {bone}，表情骨需要挂在它下面"},
+    "oni.operators.facial_ref_import_failed": {
+        "EN": "Failed to import reference skeleton: {name}", "ZH": "参考骨架导入失败: {name}"},
+    "oni.operators.facial_ref_empty": {
+        "EN": "No facial bones found under {bone} on the reference skeleton",
+        "ZH": "参考骨架中 {bone} 之下没有表情骨"},
     "oni.operators.set_natives_root_desc": {
         "EN": "Select the Onimusha mod root folder (the parent of natives). If the selected "
               "folder is itself named natives, its parent is used automatically",
