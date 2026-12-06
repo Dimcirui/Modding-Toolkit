@@ -378,6 +378,11 @@ SECTIONS = {
         'io': [_ref_model('ONI'),
                _batch_export('oni', "ui.game_sections.btn_batch_export_oni")],
         'rig': [_configure_shape_keys('ONI')],
+        'material': [
+            _mdf_pair('oni'),
+            op("oni.mdf_convert_material_dialog",
+               "ui.game_sections.btn_mdf_convert_material", 'FILE_REFRESH'),
+        ],
     },
 }
 

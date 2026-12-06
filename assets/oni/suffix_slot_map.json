@@ -1,0 +1,319 @@
+{
+ "meta": {
+  "materials": 39370,
+  "mmtrs": 548,
+  "source": "vanilla .mdf2 survey"
+ },
+ "suffixes": {
+  "aaf_msk2": {
+   "n": 22,
+   "purity": 1.0,
+   "slot": "AllAwakeFlowMap"
+  },
+  "alb": {
+   "n": 4116,
+   "purity": 0.862,
+   "slot": "VFX_HitScar_ALBD"
+  },
+  "alba": {
+   "n": 82,
+   "purity": 1.0,
+   "slot": "BoostBlood_ALBA"
+  },
+  "albd": {
+   "n": 8368,
+   "purity": 0.971,
+   "slot": "BaseDielectricMap"
+  },
+  "alp": {
+   "n": 3382,
+   "purity": 0.95,
+   "slot": "AlphaMap"
+  },
+  "arb_msk3": {
+   "n": 146,
+   "purity": 1.0,
+   "slot": "ArmorBreakMaskMap"
+  },
+  "bbd_msk3": {
+   "n": 82,
+   "purity": 1.0,
+   "slot": "BoostBlood_NoiseRoughnessMetalMap"
+  },
+  "blood_msk3": {
+   "n": 30,
+   "purity": 1.0,
+   "slot": "BloodMaskMap"
+  },
+  "body_msk1": {
+   "n": 623,
+   "purity": 1.0,
+   "slot": "SweatMaskMap"
+  },
+  "cbm_msk1": {
+   "n": 198,
+   "purity": 1.0,
+   "slot": "ColorBlendMaskMap"
+  },
+  "cbo_msk2": {
+   "n": 34,
+   "purity": 1.0,
+   "slot": "ColorBlendOptionMap"
+  },
+  "clear": {
+   "n": 854,
+   "purity": 1.0,
+   "slot": "GhostDistortionMap"
+  },
+  "default_msk3": {
+   "n": 846,
+   "purity": 1.0,
+   "slot": "Ghost_NoiseMap"
+  },
+  "det_msk1": {
+   "n": 46,
+   "purity": 1.0,
+   "slot": "DetailMaskMap"
+  },
+  "emi": {
+   "n": 1210,
+   "purity": 0.972,
+   "slot": "EmissiveMap"
+  },
+  "event_msk3": {
+   "n": 868,
+   "purity": 0.956,
+   "slot": "BloodMaskMap"
+  },
+  "eye_msk4": {
+   "n": 520,
+   "purity": 1.0,
+   "slot": "Eye_FlatHeightMap"
+  },
+  "ffw": {
+   "n": 58,
+   "purity": 1.0,
+   "slot": "FurFlowMap"
+  },
+  "flm": {
+   "n": 318,
+   "purity": 1.0,
+   "slot": "FilmMap"
+  },
+  "fvm_msk3": {
+   "n": 284,
+   "purity": 1.0,
+   "slot": "HairFlowMap"
+  },
+  "gdg_msk1": {
+   "n": 92,
+   "purity": 1.0,
+   "slot": "GoldDustDissolveDistGradMap"
+  },
+  "ghost_msk1": {
+   "n": 688,
+   "purity": 0.971,
+   "slot": "Gradation_BakeMap"
+  },
+  "glitter_msk1": {
+   "n": 40,
+   "purity": 1.0,
+   "slot": "GlitterMaskMap"
+  },
+  "gradation": {
+   "n": 5191,
+   "purity": 1.0,
+   "slot": "Blood_Gradient"
+  },
+  "gradient": {
+   "n": 22,
+   "purity": 1.0,
+   "slot": "RimDistorion_GradationMap"
+  },
+  "grd": {
+   "n": 3190,
+   "purity": 0.987,
+   "slot": "OilGradientMap"
+  },
+  "head_msk1": {
+   "n": 306,
+   "purity": 1.0,
+   "slot": "SweatMaskMap"
+  },
+  "head_msk3": {
+   "n": 250,
+   "purity": 1.0,
+   "slot": "BloodMaskMap"
+  },
+  "hss_msk3": {
+   "n": 286,
+   "purity": 1.0,
+   "slot": "Hair_Height_SpecMask_Shift_Map"
+  },
+  "l_msk3": {
+   "n": 400,
+   "purity": 1.0,
+   "slot": "BloodMaskMap"
+  },
+  "layer_msk3": {
+   "n": 22,
+   "purity": 1.0,
+   "slot": "DepthLayerMap"
+  },
+  "mip_msk3": {
+   "n": 725,
+   "purity": 1.0,
+   "slot": "Glitter_NoiseMap"
+  },
+  "morphmap_msk3": {
+   "n": 514,
+   "purity": 1.0,
+   "slot": "VFX_OniMorph_MorphMap"
+  },
+  "mov_msk1": {
+   "n": 54,
+   "purity": 1.0,
+   "slot": "Push_MoveMaskMap"
+  },
+  "mud": {
+   "n": 1522,
+   "purity": 1.0,
+   "slot": "MudMaskMap"
+  },
+  "nrrc": {
+   "n": 3836,
+   "purity": 0.985,
+   "slot": "Detail_NRRC"
+  },
+  "nrrh": {
+   "n": 3546,
+   "purity": 1.0,
+   "slot": "VFX_HitScar_NRRH"
+  },
+  "nrrm": {
+   "n": 6184,
+   "purity": 0.994,
+   "slot": "MudNRRMMap"
+  },
+  "nrro": {
+   "n": 9180,
+   "purity": 0.972,
+   "slot": "NormalRoughnessOcclusionMap"
+  },
+  "o_msk4": {
+   "n": 38,
+   "purity": 1.0,
+   "slot": "OverMap"
+  },
+  "off_msk1": {
+   "n": 640,
+   "purity": 1.0,
+   "slot": "Blood_OFFMask"
+  },
+  "pnd_msk4": {
+   "n": 32,
+   "purity": 1.0,
+   "slot": "AwakePNDMap"
+  },
+  "ptn_msk1": {
+   "n": 94,
+   "purity": 1.0,
+   "slot": "PatternMaskMap"
+  },
+  "ptn_msk3": {
+   "n": 236,
+   "purity": 1.0,
+   "slot": "PatternMap"
+  },
+  "pus_msk1": {
+   "n": 70,
+   "purity": 1.0,
+   "slot": "Push_MaskMap"
+  },
+  "rcto": {
+   "n": 332,
+   "purity": 0.988,
+   "slot": "RoughnessCavityTranslucentOcclusionMap"
+  },
+  "rer_msk1": {
+   "n": 124,
+   "purity": 1.0,
+   "slot": "BaseRefractionMaskMap"
+  },
+  "rim_msk1": {
+   "n": 74,
+   "purity": 1.0,
+   "slot": "Outline_RimMaskMap"
+  },
+  "sample_msk1": {
+   "n": 397,
+   "purity": 1.0,
+   "slot": "SweatMaskMap"
+  },
+  "sample_msk3": {
+   "n": 1311,
+   "purity": 0.95,
+   "slot": "BloodMaskMap"
+  },
+  "sample_msk4": {
+   "n": 492,
+   "purity": 1.0,
+   "slot": "FakeHighLightMap"
+  },
+  "sss": {
+   "n": 22,
+   "purity": 1.0,
+   "slot": "SSSMap"
+  },
+  "stcf": {
+   "n": 197,
+   "purity": 1.0,
+   "slot": "SSSTranslucentCavityFuzzMap"
+  },
+  "stcm": {
+   "n": 2241,
+   "purity": 0.996,
+   "slot": "SSSTranslucentCavityDetailMaskMap"
+  },
+  "stl_msk1": {
+   "n": 306,
+   "purity": 1.0,
+   "slot": "StealthMap"
+  },
+  "sweat_msk1": {
+   "n": 36,
+   "purity": 1.0,
+   "slot": "SweatMaskMap"
+  },
+  "tiling_msk3": {
+   "n": 2382,
+   "purity": 1.0,
+   "slot": "BloodMaskMap"
+  },
+  "trs": {
+   "n": 38,
+   "purity": 1.0,
+   "slot": "TranslucentMap"
+  },
+  "uber3d_msk4": {
+   "n": 28,
+   "purity": 1.0,
+   "slot": "VFX_Texture3D"
+  },
+  "vel_msk1": {
+   "n": 408,
+   "purity": 1.0,
+   "slot": "Velvet_MaskMap"
+  },
+  "vfx_msk1": {
+   "n": 164,
+   "purity": 1.0,
+   "slot": "VFX_EnemyMaskTexture"
+  },
+  "wb_msk4": {
+   "n": 34,
+   "purity": 1.0,
+   "slot": "WrinkleBlend_MaskMap"
+  }
+ }
+}

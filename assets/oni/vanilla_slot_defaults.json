@@ -1,0 +1,1996 @@
+{
+ "meta": {
+  "materials": 39370,
+  "mmtrs": 548,
+  "source": "vanilla .mdf2 survey"
+ },
+ "slots": {
+  "AllAwakeCoreGradMap": {
+   "uses": 6
+  },
+  "AllAwakeCoreNoiseMap": {
+   "uses": 6
+  },
+  "AllAwakeFlowMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 28
+  },
+  "AllAwakeFlow_DetailMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 28
+  },
+  "AlphaMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 32197
+  },
+  "AlphaMap_Array": {
+   "uses": 18
+  },
+  "AlphaNoiseMap": {
+   "uses": 4
+  },
+  "AmbientLightLUT": {
+   "uses": 2
+  },
+  "AnimTex": {
+   "uses": 2
+  },
+  "AppearMap": {
+   "uses": 6
+  },
+  "ArmorBreakMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 230
+  },
+  "ArmorBreakNormalMap": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 230
+  },
+  "AwakePNDMap": {
+   "uses": 32
+  },
+  "AwakePND_GradMap": {
+   "uses": 32
+  },
+  "AwakeWTRMap": {
+   "uses": 12
+  },
+  "Awake_MaskMap": {
+   "uses": 496
+  },
+  "BaseAlphaMap": {
+   "uses": 8
+  },
+  "BaseDielectricMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/em/v_chara_em_ch010_core.mmtr": "systems/rendering/NullBlack.tex",
+    "materialshader/master/character/variation/em/v_chara_em_ch012_gemparallax.mmtr": "systems/rendering/NullBlack.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_ghost_stealth_gemparallax.mmtr": "systems/rendering/NullBlack.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_ghost_stealth_gemparallax_std.mmtr": "systems/rendering/NullBlack.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_stealth_gemparallax.mmtr": "systems/rendering/NullBlack.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_stealth_gemparallax_std.mmtr": "systems/rendering/NullBlack.tex"
+   },
+   "default": "systems/rendering/NullGray.tex",
+   "default_share": 0.91,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullGray.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 36731
+  },
+  "BaseDielectricMap_Array": {
+   "uses": 18
+  },
+  "BaseMap": {
+   "by_mmtr": {
+    "materialshader/variation/vfx_customdecal_simple.mmtr": "systems/rendering/NullWhite.tex",
+    "systems/rendering/defaultshader.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.565,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 118
+  },
+  "BaseMap_Fog": {
+   "uses": 4
+  },
+  "BaseMap_Leaf": {
+   "uses": 4
+  },
+  "BaseMap_Texture": {
+   "by_mmtr": {
+    "materialshader/master/environment/variation/only/v_env_watersurface_large_watermesh.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/environment/variation/only/v_env_watersurface_watermesh.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.589,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullGray.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 320
+  },
+  "BaseRefractionMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 278
+  },
+  "BetweenCloud_Anime_MSK": {
+   "uses": 4
+  },
+  "BetweenCloud_MSK": {
+   "uses": 4
+  },
+  "BloodMaskMap": {
+   "uses": 5873
+  },
+  "Blood_Gradient": {
+   "uses": 6085
+  },
+  "Blood_OFFMask": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/pl/v_chara_pl_mouth.mmtr": "systems/rendering/NullBlack.tex"
+   },
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 0.994,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 5913
+  },
+  "BlueNoise": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 280
+  },
+  "BlueNoise_001": {
+   "uses": 4
+  },
+  "BoostBlood_ALBA": {
+   "uses": 94
+  },
+  "BoostBlood_NoiseRoughnessMetalMap": {
+   "uses": 94
+  },
+  "BorderMask": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 4
+  },
+  "BumpMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "BurnMap": {
+   "uses": 8
+  },
+  "Caustics_1": {
+   "uses": 2
+  },
+  "Caustics_2": {
+   "uses": 2
+  },
+  "CavityMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/pl/v_chara_pl_kote_metal_alpha.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.84,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 56
+  },
+  "CenterFlowMap": {
+   "uses": 2
+  },
+  "CenterMaskMap": {
+   "uses": 2
+  },
+  "CirrusCloudsTexture": {
+   "uses": 2
+  },
+  "CirrusLayerWeatherTexture": {
+   "uses": 2
+  },
+  "ColorBlendMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 260
+  },
+  "ColorBlendOptionGradMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 6
+  },
+  "ColorBlendOptionMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 58
+  },
+  "CrestAnimationNoiseMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 18
+  },
+  "CrestFlowMap": {
+   "uses": 18
+  },
+  "CrestMaskMap": {
+   "uses": 18
+  },
+  "CrestNormalMap": {
+   "uses": 18
+  },
+  "DHFT_Map_0": {
+   "uses": 112
+  },
+  "DHFT_Map_1": {
+   "uses": 112
+  },
+  "DefaultTex": {
+   "uses": 4
+  },
+  "DepthAnimMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 88
+  },
+  "DepthLayerMap": {
+   "uses": 30
+  },
+  "DetailMaskMap": {
+   "default": "MaterialShader/Texture/NullTexture/NullBlack_Alpha_MSK4.tex",
+   "default_share": 0.921,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullBlack_Alpha_MSK4.tex",
+    "MaterialShader/Texture/NullTexture/Null_STCM.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 1092
+  },
+  "DetailShiftMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 1152
+  },
+  "DetailShiftMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 1152
+  },
+  "Detail_2nd_NRRC": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 34
+  },
+  "Detail_ALBD_A": {
+   "default": "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex"
+   ],
+   "uses": 72
+  },
+  "Detail_ALBD_B": {
+   "default": "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex"
+   ],
+   "uses": 138
+  },
+  "Detail_ALBD_G": {
+   "default": "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex"
+   ],
+   "uses": 716
+  },
+  "Detail_ALBD_R": {
+   "default": "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex",
+   "default_share": 0.939,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex",
+    "systems/rendering/NullGray.tex"
+   ],
+   "uses": 716
+  },
+  "Detail_ALBD_TriPlanar_Top": {
+   "uses": 594
+  },
+  "Detail_ALBD_Triplanar": {
+   "uses": 6
+  },
+  "Detail_NRRC": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 0.995,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/null_NRRO.tex",
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 6258
+  },
+  "Detail_NRRC_Array": {
+   "uses": 18
+  },
+  "Detail_NRRH": {
+   "uses": 34
+  },
+  "Detail_NRRH_A": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 72
+  },
+  "Detail_NRRH_B": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 138
+  },
+  "Detail_NRRH_G": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 716
+  },
+  "Detail_NRRH_R": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 716
+  },
+  "Detail_NRRH_TriPlanar_Top": {
+   "uses": 594
+  },
+  "Detail_NRRH_Triplanar": {
+   "uses": 6
+  },
+  "Dirt_ALBDMap": {
+   "uses": 4
+  },
+  "Dirt_MaskMap": {
+   "uses": 4
+  },
+  "Dirt_NRMRMap": {
+   "uses": 4
+  },
+  "DisplacementMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 370
+  },
+  "DisplacementMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 0.951,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 82
+  },
+  "DissolveAlphaMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 62
+  },
+  "DissolveMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 10
+  },
+  "DistortionMap": {
+   "uses": 356
+  },
+  "DripMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 154
+  },
+  "DynamicCubeMap": {
+   "default": "systems/rendering/NullWhiteCubemap.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhiteCubemap.tex"
+   ],
+   "uses": 4
+  },
+  "DynamicTransparentHDR": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 26
+  },
+  "E2DRenderTargetTexture": {
+   "uses": 322
+  },
+  "EBMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "EffectTexture": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 6
+  },
+  "EmissiveLayer_B_EmiMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 14
+  },
+  "EmissiveLayer_G_EmiMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 14
+  },
+  "EmissiveLayer_MaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 14
+  },
+  "EmissiveLayer_R_EmiMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 14
+  },
+  "EmissiveMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/envunit/v_chara_envunit_ch790_shellfur.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_ghost_moderndetail_full.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/environment/variation/specs/v_env_awake_blockade_alp.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/environment/variation/v_env_base_alp_emi.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.948,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullGray.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 6216
+  },
+  "EmissiveMap_Leaf": {
+   "uses": 4
+  },
+  "Erosion_MaskMap": {
+   "uses": 2388
+  },
+  "EventBloodFaceMaskMap": {
+   "uses": 40
+  },
+  "EventBloodMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 1700
+  },
+  "EventBloodNormalMap": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 1700
+  },
+  "EventDissolve_AlphaMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 866
+  },
+  "ExColorCube": {
+   "uses": 2
+  },
+  "ExtraNormalMap": {
+   "uses": 268
+  },
+  "EyeAwake_Eyes_ALBD": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 146
+  },
+  "EyeAwake_Eyes_NRRO": {
+   "default": "MaterialShader/Texture/NullTexture/null_NRRO.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/null_NRRO.tex"
+   ],
+   "uses": 146
+  },
+  "EyeAwake_Face_ColorGradient": {
+   "uses": 16
+  },
+  "EyeAwake_Face_EMI": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 16
+  },
+  "EyeAwake_Face_NRRM": {
+   "default": "MaterialShader/Texture/NullTexture/null_NRRT.tex",
+   "default_share": 0.833,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/null_NRRT.tex"
+   ],
+   "uses": 16
+  },
+  "Eye_FlatHeightMap": {
+   "uses": 554
+  },
+  "FadeAlphaMap": {
+   "uses": 174
+  },
+  "FadeDissolveMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 29
+  },
+  "FakeHigLightInGameMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 512
+  },
+  "FakeHighLightMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 918
+  },
+  "FakeHighLightMap_PUB": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 26
+  },
+  "FakeHighLight_EyeSurfaceNRRO": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 390
+  },
+  "FakeLight_Mask": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 118
+  },
+  "FakeReflectionMap": {
+   "uses": 126
+  },
+  "FakeSphereMap": {
+   "uses": 12
+  },
+  "FakeSphere_NRMR": {
+   "default": "RE_ENGINE_LIBRARY/VFX_Library/Mesh/MESH_Sample/MESH_Shader/title02/13_shallowWater/shader_title02_13_shallowWater_00_28_NRMR.tex",
+   "default_share": 1.0,
+   "seen": [
+    "RE_ENGINE_LIBRARY/VFX_Library/Mesh/MESH_Sample/MESH_Shader/title02/13_shallowWater/shader_title02_13_shallowWater_00_28_NRMR.tex"
+   ],
+   "uses": 12
+  },
+  "FiberMap": {
+   "uses": 6
+  },
+  "FilmMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/em/v_chara_em_ch033_50_30_body.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/character/variation/wep/v_chara_wep_em_blade_it033.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/character/variation/wep/v_chara_wep_pl_blade_film_glitter.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.962,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 2335
+  },
+  "FlipAnimation_ColorVariation": {
+   "uses": 18
+  },
+  "FlipAnimation_VariationMask": {
+   "uses": 18
+  },
+  "FlowBlend_ALB": {
+   "uses": 2
+  },
+  "FlowBlend_FlowMap": {
+   "uses": 2
+  },
+  "FlowDepthMap": {
+   "uses": 30
+  },
+  "FlowDepthMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 26
+  },
+  "FlowDepth_EmissiveMap": {
+   "uses": 26
+  },
+  "FlowEmissiveMap": {
+   "uses": 2
+  },
+  "FlowEmissive_DetailMap": {
+   "uses": 2
+  },
+  "FlowMap": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 102
+  },
+  "FlowMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 16
+  },
+  "Flowmap": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 14
+  },
+  "Fragment3DTex": {
+   "uses": 8
+  },
+  "FurFlowMap": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 74
+  },
+  "FurNoiseMap": {
+   "uses": 74
+  },
+  "Fur_NormalRimMask": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 28
+  },
+  "FuzzMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/pl/v_chara_pl_charm_alpha.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.758,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 362
+  },
+  "GemParallaxHeightMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 94
+  },
+  "GemParallaxMaskMap": {
+   "uses": 2
+  },
+  "GemSparkleGradientMap": {
+   "uses": 10
+  },
+  "GemSparkleNoiseMap": {
+   "uses": 10
+  },
+  "GhostDistortionMap": {
+   "uses": 866
+  },
+  "Ghost_NoiseMap": {
+   "uses": 866
+  },
+  "GlitterMaskMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/pl/v_chara_pl_cloth_golddust_alp.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.955,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 1239
+  },
+  "Glitter_NoiseMap": {
+   "uses": 1239
+  },
+  "GoldDustDissolveDistGradMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 216
+  },
+  "GoldDustDissolveDistNoiseMap": {
+   "uses": 216
+  },
+  "Gradation_BakeMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/specs/v_chara_specs_ghost_moderndetail_alpha.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_hair_ghost.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.717,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 874
+  },
+  "GradientAlphaMap": {
+   "uses": 6
+  },
+  "GradientTexture": {
+   "uses": 2
+  },
+  "GrayToNormalGradMap": {
+   "uses": 10
+  },
+  "HairFlowMap": {
+   "default": "MaterialShader/Texture/NullTexture/null_fur_up_MSK3.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/null_fur_up_MSK3.tex"
+   ],
+   "uses": 490
+  },
+  "Hair_Height_SpecMask_Shift_Map": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 490
+  },
+  "HeightMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 18
+  },
+  "InputTextureResource": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 1
+  },
+  "InteractiveMSK": {
+   "uses": 60
+  },
+  "Kintsugi_PanoramaMap": {
+   "uses": 22
+  },
+  "KoteEye_ColorNoiseGradient": {
+   "uses": 22
+  },
+  "KoteEye_ColorNoiseMap": {
+   "uses": 22
+  },
+  "KoteEye_GradientColor": {
+   "uses": 22
+  },
+  "KoteEye_ParallaxHeightMap": {
+   "uses": 22
+  },
+  "LightMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 8
+  },
+  "LiqAltSurfaceBubblesMap": {
+   "uses": 4
+  },
+  "LiqAlt_NRRMMap": {
+   "uses": 4
+  },
+  "Liquid_Foam3DMap": {
+   "uses": 4
+  },
+  "Liquid_SurfaceMap": {
+   "uses": 4
+  },
+  "MSDFMap": {
+   "uses": 452
+  },
+  "MainLayerWeatherTexture": {
+   "uses": 2
+  },
+  "Mask": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "MaskMap": {
+   "uses": 46
+  },
+  "MaskMap_Leaf": {
+   "uses": 4
+  },
+  "MaskTex": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "MatCapMap": {
+   "uses": 8
+  },
+  "MatCap_DetailNormalMap": {
+   "uses": 8
+  },
+  "MeganeRimMap": {
+   "uses": 2
+  },
+  "Megane_EnvMap": {
+   "uses": 2
+  },
+  "MetalMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 26
+  },
+  "MicroSkin_MaskTex": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/event/v_chara_event_hnpc_face.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/character/variation/npc/v_chara_hnpc_face.mmtr": "systems/rendering/NullWhite.tex",
+    "materialshader/master/character/variation/specs/v_chara_specs_phantom_face_12.mmtr": "systems/rendering/NullWhite.tex"
+   },
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.686,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 116
+  },
+  "MicroSkin_NRRC": {
+   "default": "MaterialShader/Texture/NullTexture/Null_NRRC.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_NRRC.tex"
+   ],
+   "uses": 116
+  },
+  "MirrorRenderTargetTexture": {
+   "uses": 4
+  },
+  "Mirror_PanoramaMap": {
+   "uses": 4
+  },
+  "MoonWarpMaskMap": {
+   "uses": 2
+  },
+  "MoonWarpNoiseMap": {
+   "uses": 2
+  },
+  "MudMaskMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/em/v_chara_em_boostblood_alpha.mmtr": "systems/rendering/NullBlack.tex"
+   },
+   "default": "MaterialShader/Texture/NullTexture/Null_CVT.tex",
+   "default_share": 0.994,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_CVT.tex",
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 6941
+  },
+  "MudNRRMMap": {
+   "uses": 6935
+  },
+  "MultiBlend_ALBD": {
+   "default": "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullGray_ALBD.tex"
+   ],
+   "uses": 8
+  },
+  "MultiBlend_ATOS": {
+   "default": "systems/rendering/NullATOS.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullATOS.tex"
+   ],
+   "uses": 8
+  },
+  "MultiBlend_NRMR": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 8
+  },
+  "NRMMap": {
+   "uses": 322
+  },
+  "Noise3D": {
+   "uses": 12
+  },
+  "Noise3DMap": {
+   "uses": 4
+  },
+  "Noise3DTexture": {
+   "uses": 2
+  },
+  "NoiseAlphaMap": {
+   "uses": 4
+  },
+  "NoiseMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 4
+  },
+  "NoiseTextureHigh": {
+   "uses": 2
+  },
+  "NoiseTextureLow": {
+   "uses": 2
+  },
+  "NormalMap": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 138
+  },
+  "NormalMap_Leaf": {
+   "uses": 4
+  },
+  "NormalRoughnessCavityMap": {
+   "uses": 14
+  },
+  "NormalRoughnessCavityMap_Array": {
+   "uses": 18
+  },
+  "NormalRoughnessHeightMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 214
+  },
+  "NormalRoughnessMap": {
+   "default": "systems/rendering/NullNormalRoughness.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughness.tex"
+   ],
+   "uses": 24947
+  },
+  "NormalRoughnessOcclusionMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 0.963,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/null_NRRO.tex",
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 10906
+  },
+  "NormalRoughnessSSSMap": {
+   "uses": 290
+  },
+  "NormalRoughnessTranslucentMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 1492
+  },
+  "OcclusionMap": {
+   "uses": 14
+  },
+  "OilGradientMap": {
+   "uses": 3268
+  },
+  "OilMaskMap": {
+   "uses": 3268
+  },
+  "Oil_MaskMap": {
+   "uses": 2
+  },
+  "Outline_RimMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 866
+  },
+  "OverMap": {
+   "default": "systems/rendering/NullGray.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullGray.tex"
+   ],
+   "uses": 480
+  },
+  "POM_DetailNormalMap": {
+   "uses": 22
+  },
+  "POM_HeightMap": {
+   "uses": 18
+  },
+  "ParallaxALBDMap": {
+   "uses": 180
+  },
+  "ParallaxOcclusion_DistortionMask": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 138
+  },
+  "ParallaxOcclusion_HeightMap": {
+   "uses": 180
+  },
+  "PartAlphaMap": {
+   "uses": 344
+  },
+  "PatternMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.994,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 2389
+  },
+  "PatternMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 2389
+  },
+  "Perlin3DGradient": {
+   "uses": 24949
+  },
+  "PerlinGradientTexture": {
+   "uses": 6
+  },
+  "PrevCollisionMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "Pulse01Map": {
+   "default": "MaterialShader/Texture/NullTexture/NullBlack_Alpha_MSK4.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullBlack_Alpha_MSK4.tex"
+   ],
+   "uses": 60
+  },
+  "Pulse02Map": {
+   "default": "MaterialShader/Texture/NullTexture/NullBlack_Alpha_MSK4.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullBlack_Alpha_MSK4.tex"
+   ],
+   "uses": 60
+  },
+  "Pulse_NRRMMap": {
+   "default": "MaterialShader/Texture/NullTexture/null_NRRO.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/null_NRRO.tex"
+   ],
+   "uses": 60
+  },
+  "Push_MaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 134
+  },
+  "Push_MoveMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 134
+  },
+  "Push_TilingMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.966,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 134
+  },
+  "RenderTargetTexture": {
+   "default": "MaterialShader/Texture/NullTexture/Null_Allblack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_Allblack.tex"
+   ],
+   "uses": 3582
+  },
+  "RimDistorion_GradationMap": {
+   "uses": 34
+  },
+  "RimDistorion_NoiseMap": {
+   "uses": 34
+  },
+  "RimDistortionMaskMap": {
+   "uses": 12
+  },
+  "RoughnessCavityTranslucentOcclusionMap": {
+   "default": "MaterialShader/Texture/NullTexture/NullRCTO.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullRCTO.tex"
+   ],
+   "uses": 344
+  },
+  "RoughnessMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 26
+  },
+  "SSSMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 96
+  },
+  "SSSTranslucentCavityDetailMaskMap": {
+   "by_mmtr": {
+    "materialshader/master/character/variation/em/v_chara_em_ch010_core.mmtr": "systems/rendering/NullBlack.tex"
+   },
+   "default": "MaterialShader/Texture/NullTexture/Null_STCM.tex",
+   "default_share": 0.998,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_STCM.tex",
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 4933
+  },
+  "SSSTranslucentCavityFuzzMap": {
+   "default": "MaterialShader/Texture/NullTexture/Null_STCF.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_STCF.tex"
+   ],
+   "uses": 1595
+  },
+  "Scratch_ALBMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 8
+  },
+  "Scratch_MaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 8
+  },
+  "Scratch_NRROMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 8
+  },
+  "ScrollAlphaGradMap": {
+   "uses": 64
+  },
+  "ScrollAlphaMap": {
+   "uses": 64
+  },
+  "SecondAlphaMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 1156
+  },
+  "ShadowA_MSK1": {
+   "uses": 2
+  },
+  "ShadowB_MSK1": {
+   "uses": 2
+  },
+  "ShadowC_MSK1": {
+   "uses": 2
+  },
+  "SmokeTex": {
+   "uses": 6
+  },
+  "Sonar_Mask": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 3168
+  },
+  "SoreDetailMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 10
+  },
+  "SoreMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 10
+  },
+  "SoreNoiseMap": {
+   "uses": 10
+  },
+  "StampRenderTarget": {
+   "uses": 2
+  },
+  "StealthMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 868
+  },
+  "StomachMask": {
+   "uses": 4
+  },
+  "Stomach_EmissiveMap": {
+   "uses": 4
+  },
+  "SubMaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 6
+  },
+  "SubsceneRenderTargetTexture": {
+   "uses": 322
+  },
+  "SweatMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 1591
+  },
+  "Tex2D_0": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 17
+  },
+  "Tex2D_1": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 12
+  },
+  "Tex2D_2": {
+   "uses": 8
+  },
+  "Tex2D_Soul": {
+   "uses": 6
+  },
+  "TexChange_ALBD": {
+   "default": "systems/rendering/NullGray.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullGray.tex"
+   ],
+   "uses": 38
+  },
+  "TexChange_EMI": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 26
+  },
+  "TexChange_MaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 44
+  },
+  "TexChange_NRRO": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 38
+  },
+  "TexChange_RoughnessCavityTranslucentOcclusionMap": {
+   "default": "MaterialShader/Texture/NullTexture/NullRCTO.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/NullRCTO.tex"
+   ],
+   "uses": 8
+  },
+  "TexChange_STCM": {
+   "default": "MaterialShader/Texture/NullTexture/Null_STCM.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_STCM.tex"
+   ],
+   "uses": 22
+  },
+  "TexChange_TilingMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 44
+  },
+  "TexChange_Wrinkle_ALBMap01": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 8
+  },
+  "TexChange_Wrinkle_ALBMap02": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 8
+  },
+  "TexChange_Wrinkle_NRMMap01": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 8
+  },
+  "TexChange_Wrinkle_NRMMap02": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 8
+  },
+  "Tex_Crack": {
+   "uses": 2
+  },
+  "Tex_Gradation": {
+   "uses": 2
+  },
+  "TextAnime_AlphaNoise": {
+   "uses": 2
+  },
+  "TextAnime_Mask": {
+   "uses": 2
+  },
+  "Texture": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 4
+  },
+  "Top_MaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 594
+  },
+  "TranslucencyMap": {
+   "uses": 8
+  },
+  "TranslucentMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 40
+  },
+  "Transparent_AlphaMap": {
+   "uses": 4
+  },
+  "VAT_Normal": {
+   "uses": 14
+  },
+  "VAT_Position": {
+   "uses": 14
+  },
+  "VAT_UV": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 12
+  },
+  "VFX_BloodStamp_RTT": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 24463
+  },
+  "VFX_EMRikido_CrackTexture": {
+   "uses": 4184
+  },
+  "VFX_EMSoulRelease_GradientMap": {
+   "uses": 3438
+  },
+  "VFX_EnemyMaskTexture": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 0.993,
+   "seen": [
+    "systems/rendering/NullBlack.tex",
+    "systems/rendering/NullGray.tex",
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 4504
+  },
+  "VFX_HitScar_ALBD": {
+   "uses": 3582
+  },
+  "VFX_HitScar_NRRH": {
+   "uses": 3582
+  },
+  "VFX_NPCCrack_BackCrackTexture": {
+   "default": "MaterialShader/Texture/NullTexture/Null_Allblack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_Allblack.tex"
+   ],
+   "uses": 88
+  },
+  "VFX_NPCCrack_FrontCrackTexture": {
+   "default": "MaterialShader/Texture/NullTexture/Null_Allblack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_Allblack.tex"
+   ],
+   "uses": 88
+  },
+  "VFX_NPCCrack_TilingCrackTexture": {
+   "uses": 88
+  },
+  "VFX_OniMorph_MorphMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 1908
+  },
+  "VFX_OniMorph_NoiseMap": {
+   "uses": 1908
+  },
+  "VFX_OniMorph_NormalMap": {
+   "uses": 1908
+  },
+  "VFX_PLBurn_DetailNoiseTexture": {
+   "uses": 3602
+  },
+  "VFX_PLBurn_FlameColorTexture": {
+   "uses": 3602
+  },
+  "VFX_PLRikido_CrackTexture": {
+   "default": "MaterialShader/Texture/NullTexture/Null_Allblack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_Allblack.tex"
+   ],
+   "uses": 586
+  },
+  "VFX_PLRikido_CrackTextureWrinkled": {
+   "default": "MaterialShader/Texture/NullTexture/Null_Allblack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "MaterialShader/Texture/NullTexture/Null_Allblack.tex"
+   ],
+   "uses": 76
+  },
+  "VFX_PLRikido_TilingCrackTexture": {
+   "uses": 586
+  },
+  "VFX_PuddleNormal_NormalMap": {
+   "uses": 10
+  },
+  "VFX_RainRipple_RTT": {
+   "uses": 10
+  },
+  "VFX_Texture2D": {
+   "uses": 35887
+  },
+  "VFX_Texture3D": {
+   "uses": 35887
+  },
+  "VectorFlow_ALBDMap": {
+   "uses": 8
+  },
+  "VectorFlow_MaskMap": {
+   "uses": 8
+  },
+  "VectorFlow_NRMRMap": {
+   "uses": 8
+  },
+  "VelvetFur_FlowMap": {
+   "default": "systems/rendering/NullGray.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullGray.tex"
+   ],
+   "uses": 32
+  },
+  "VelvetFur_NoiseMap": {
+   "uses": 228
+  },
+  "Velvet_MaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 2005
+  },
+  "VertexFlow3DMap": {
+   "default": "RE_ENGINE_LIBRARY/VFX_Library/Texture/TEX_Vectorfield/tex_capcom_vectorfield_0003_MSK4.tex",
+   "default_share": 1.0,
+   "seen": [
+    "RE_ENGINE_LIBRARY/VFX_Library/Texture/TEX_Vectorfield/tex_capcom_vectorfield_0003_MSK4.tex"
+   ],
+   "uses": 8
+  },
+  "VertexNoiseMap": {
+   "uses": 8
+  },
+  "VertexNoise_MaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 4
+  },
+  "VertexWaveMaskMap": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 350
+  },
+  "VolumeMap": {
+   "default": "RE_ENGINE_LIBRARY/VFX_Library/Texture/TEX_Vectorfield/tex_capcom_vectorfield_0003_MSK4.tex",
+   "default_share": 1.0,
+   "seen": [
+    "RE_ENGINE_LIBRARY/VFX_Library/Texture/TEX_Vectorfield/tex_capcom_vectorfield_0003_MSK4.tex"
+   ],
+   "uses": 2276
+  },
+  "VolumeNoiseMap": {
+   "uses": 600
+  },
+  "VolumeNoiseTexture": {
+   "uses": 2
+  },
+  "VoronoiTexture": {
+   "uses": 58
+  },
+  "WEPBlood_MaskMap": {
+   "uses": 172
+  },
+  "WarpGate_Gold_ALBD": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 4
+  },
+  "WarpGate_Gold_NRMR": {
+   "default": "systems/rendering/NullNormalRoughness.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 4
+  },
+  "WarpGate_Mask": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 4
+  },
+  "WarpGate_Scroll_ALBD": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 4
+  },
+  "WarpGate_Scroll_NRMR": {
+   "default": "systems/rendering/NullNormalRoughness.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 4
+  },
+  "WaterFlow_FlowNoiseMap": {
+   "uses": 126
+  },
+  "WaterFlow_NRRMMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 126
+  },
+  "WaveEmitMask": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 640
+  },
+  "WaveNormalMap": {
+   "uses": 216
+  },
+  "Wave_Mask": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 0.857,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 216
+  },
+  "WhiteWaterMaskMap_RG": {
+   "uses": 288
+  },
+  "WrinkleBlend_ALBDMap": {
+   "default": "systems/rendering/NullGray.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullGray.tex"
+   ],
+   "uses": 429
+  },
+  "WrinkleBlend_ALBSMap": {
+   "default": "systems/rendering/NullGray.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullGray.tex"
+   ],
+   "uses": 14
+  },
+  "WrinkleBlend_AlphaMap": {
+   "uses": 52
+  },
+  "WrinkleBlend_E_MaskMap01": {
+   "uses": 4
+  },
+  "WrinkleBlend_E_MaskMap02": {
+   "uses": 4
+  },
+  "WrinkleBlend_E_NRMMap01": {
+   "uses": 4
+  },
+  "WrinkleBlend_E_NRMMap02": {
+   "uses": 4
+  },
+  "WrinkleBlend_MaskMap": {
+   "default": "systems/rendering/NullWhite.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullWhite.tex"
+   ],
+   "uses": 101
+  },
+  "WrinkleBlend_NRROMap": {
+   "default": "systems/rendering/NullNormalRoughnessOcclusion.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormalRoughnessOcclusion.tex"
+   ],
+   "uses": 517
+  },
+  "Wrinkle_ALBMap01": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 344
+  },
+  "Wrinkle_ALBMap02": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 312
+  },
+  "Wrinkle_MaskMap01": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 312
+  },
+  "Wrinkle_MaskMap02": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullBlack.tex"
+   ],
+   "uses": 312
+  },
+  "Wrinkle_NRMMap01": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 344
+  },
+  "Wrinkle_NRMMap02": {
+   "default": "systems/rendering/NullNormal.tex",
+   "default_share": 1.0,
+   "seen": [
+    "systems/rendering/NullNormal.tex"
+   ],
+   "uses": 312
+  },
+  "_Texture2D_7_8": {
+   "uses": 2
+  },
+  "_Texture2D_7_8_9": {
+   "uses": 2
+  },
+  "noisemap": {
+   "uses": 36567
+  },
+  "tex_Current": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "tex_In": {
+   "uses": 2
+  },
+  "tex_Latest": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "tex_Out": {
+   "uses": 4
+  },
+  "tex_Previous": {
+   "default": "systems/rendering/NullBlack.tex",
+   "default_share": 1.0,
+   "seen": [],
+   "uses": 2
+  },
+  "tex_Split": {
+   "uses": 22
+  },
+  "tex_TextTexture": {
+   "uses": 2
+  },
+  "tex_alpha": {
+   "uses": 10
+  },
+  "tex_animation": {
+   "uses": 4
+  },
+  "tex_appearance": {
+   "uses": 2
+  },
+  "tex_bg": {
+   "uses": 2
+  },
+  "tex_crack_00": {
+   "uses": 2
+  },
+  "tex_crack_01": {
+   "uses": 2
+  },
+  "tex_design": {
+   "uses": 2
+  },
+  "tex_distortion": {
+   "uses": 4
+  },
+  "tex_line": {
+   "uses": 2
+  },
+  "tex_main": {
+   "uses": 2
+  },
+  "tex_mask": {
+   "uses": 2
+  }
+ }
+}

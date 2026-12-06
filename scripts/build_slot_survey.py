@@ -37,6 +37,7 @@ SUFFIX_SCOPE = {        # mdf path prefixes (no natives/STM/) that a mod looks l
     "mhrs": ("player/", "otomo/"),
     "re9":  ("character/",),
     "re4":  ("_chainsaw/character/",),
+    "oni":  ("art/model/character",),
 }
 
 sys.path.insert(0, ROOT)
@@ -60,7 +61,9 @@ def is_default(q):
     # anything could write into a binding (MHRS's vfx/hamon.rtex).
     return q.endswith(".tex") and (q.startswith("systems/rendering/null") or q.startswith("mastermaterial/textures/")
             or q.startswith("re_engine_library/") or q.startswith("_chainsaw/mastermaterial/textures/")
-            or q.startswith("materialshader/textures/"))
+            or q.startswith("materialshader/textures/")
+            # ONI keeps its own nulls here (Null_STCM, Null_CVT, NullBlack_Alpha_MSK4 ...)
+            or q.startswith("materialshader/texture/nulltexture/"))
 
 
 def is_engine(q):

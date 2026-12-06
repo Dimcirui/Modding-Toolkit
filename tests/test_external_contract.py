@@ -45,7 +45,7 @@ import _harness
 # ── Which namespaces belong to whom ───────────────────────────────────────────
 
 #: Operator namespaces this addon registers itself.
-OURS = {"mhwi", "mhws", "mhrs", "re4", "re9", "dmc5", "modder", "mhw", "mt", "mtk"}
+OURS = {"mhwi", "mhws", "mhrs", "re4", "re9", "dmc5", "oni", "modder", "mhw", "mt", "mtk"}
 
 #: Blender's own, as actually used in this repo.
 BLENDER = {"object", "pose", "wm", "mesh", "preferences", "transform",

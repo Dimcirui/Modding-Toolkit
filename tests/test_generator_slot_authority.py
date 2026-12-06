@@ -104,13 +104,13 @@ def run():
 
 
 def _toggle_exposed():
-    """The PBR-vs-slots choice is per material, and all five games must offer it."""
+    """The PBR-vs-slots choice is per material, and every generator must offer it."""
     import glob
     prop_files = sorted(glob.glob(os.path.join(_harness.ROOT, "games", "*",
                                                "mdf_generator.py"))
                         + [os.path.join(_harness.ROOT, "games", "mhwi",
                                         "mrl3_generator.py")])
-    assert len(prop_files) == 5, [os.path.basename(f) for f in prop_files]
+    assert len(prop_files) == 6, [os.path.basename(f) for f in prop_files]
     for f in prop_files:
         src = open(f, encoding="utf-8").read()
         assert "shader_source: bpy.props.EnumProperty" in src,             f"{os.path.relpath(f, _harness.ROOT)} has no per-material choice"

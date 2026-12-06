@@ -1077,16 +1077,30 @@ def mesh_collection_poll(self, col):
     return col.get("~TYPE") == "RE_MESH_COLLECTION" or col.name.endswith(".mesh")
 
 
+#: Games no RE Mesh Editor ships presets for: the generator reads the bundled
+#: prefabs instead (same RE_MDF_MATERIAL json format), unless the user has made
+#: a Presets/<code>/ folder of their own, which then wins as for every game.
+_BUNDLED_PRESET_FALLBACK = {
+    'ONIWOTS': 'oni',
+}
+
+
 def get_preset_dir_for_game(game_name):
-    """Return path to RE Mesh Editor's Presets/{game_name}/ directory, or None."""
+    """Return path to RE Mesh Editor's Presets/{game_name}/ directory, or None.
+
+    For a game in _BUNDLED_PRESET_FALLBACK, assets/mdf_presets/<folder>/ when
+    RE Mesh Editor has no such directory."""
     if game_name in _preset_dir_cache:
         return _preset_dir_cache[game_name]
+    result = None
     addon_dir = _get_re_mesh_editor_addon_dir()
-    if not addon_dir:
-        _preset_dir_cache[game_name] = None
-        return None
-    d = os.path.join(addon_dir, 'Presets', game_name)
-    result = d if os.path.isdir(d) else None
+    if addon_dir:
+        d = os.path.join(addon_dir, 'Presets', game_name)
+        result = d if os.path.isdir(d) else None
+    if result is None and game_name in _BUNDLED_PRESET_FALLBACK:
+        d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         'assets', 'mdf_presets', _BUNDLED_PRESET_FALLBACK[game_name])
+        result = d if os.path.isdir(d) else None
     _preset_dir_cache[game_name] = result
     return result
 
@@ -1243,6 +1257,13 @@ def guess_best_preset(material_name, preset_items):
         if score > best_score or (score == best_score and len(preset_name) < best_len):
             best_score, best_len, best_path = score, len(preset_name), preset_path
 
+    # Nothing matched: the shortest name would win, which among the bundled
+    # prefabs (standard / hair / skin / ...) is hair.  A plain "standard" is the
+    # right guess for an unrecognised name.  No RE Mesh Editor folder has one.
+    if best_score == 0:
+        for preset_path, preset_name, _ in preset_items:
+            if preset_name.lower() == 'standard':
+                return preset_path
     return best_path
 
 
