@@ -1,10 +1,11 @@
 .claude/
-scripts/
+# tests/ and scripts/ are tracked but left out of release zips and the
+# updater's zipball (.gitattributes export-ignore); one-off scripts stay local.
+scripts/oneoff/
 __pycache__/
 **/__pycache__/
 MHW-Modding-Toolkit.code-workspace
 docs/superpowers/
-tests/
 
 docs/
 # Local working data, not addon content: the chain/chain2 settings presets are

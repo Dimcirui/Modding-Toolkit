@@ -1,0 +1,5 @@
+# Dev-only: tracked, but not part of the addon. git archive (build_release.py)
+# and the GitHub zipball the built-in updater downloads both honour this.
+.gitattributes export-ignore
+tests/ export-ignore
+scripts/ export-ignore
