@@ -1747,6 +1747,11 @@ class MODDER_OT_PreExportAutofixNow(bpy.types.Operator):
 
     def execute(self, context):
         game = _LAST_RUN.get('game', "")
+        if not game:
+            # No check has run since the file was opened (the report itself is
+            # saved with the scene): there is nothing to fix against.
+            self.report({'INFO'}, T(_K + "autofix_done").format(n=0))
+            return {'FINISHED'}
         ids = _listed_autofix(context.scene.mtk_pec_report) - export_autofix.TEMPORARY
         enabled = export_autofix.enabled_items(context, game) or set()
         if 'LEGACY' in enabled:
