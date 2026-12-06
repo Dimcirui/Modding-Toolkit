@@ -1,10 +1,9 @@
-"""assets/presets/{bone,import}/dmc5.json -- one DMC5 preset, real names first.
+"""assets/presets/{bone,import}/dmc5.json -- one DMC5 preset, the game's own names.
 
-The two DMC5 presets (dmc5.json with numbered L_Arm_00 / L_Finger_03 / Head_00 names,
-dmc5_alt.json with the names the game's rigs carry) were merged into one.  Order
-matters: a port renames to ``main[0]``, so the first name of every entry has to be one
-the shipped DMC5 reference rigs actually have; the numbered names follow as fallbacks
-for source detection.
+The two DMC5 presets were merged into one carrying only the names DMC5's rigs use
+(Hip / L_UpperArm / Head ...).  The numbered set the old dmc5.json held (Waist_00 /
+L_Arm_01 / Head_00, MH Rise's naming) matched no DMC5 rig and is gone.  A port
+renames to ``main[0]``, so every name has to be one the shipped reference rigs have.
 """
 
 import glob
@@ -36,18 +35,18 @@ def run():
         for rig, names in rigs.items():
             missing = [k for k, e in maps.items() if e["main"][0] not in names]
             assert not missing, f"{kind}/{rig}: main[0] not in the rig for {missing}"
-        # every entry keeps the old numbered name as a later fallback
-        assert all(len(e["main"]) == 2 for e in maps.values())
-        assert maps["head"]["main"] == ["Head", "Head_00"], maps["head"]
-        fallback = {e["main"][1] for e in maps.values()}
-        assert not any(fallback & names for names in rigs.values()), "a fallback name is real"
+        # one name per entry, and every name (main and aux) real on some rig
+        assert all(len(e["main"]) == 1 for e in maps.values())
+        assert maps["head"]["main"] == ["Head"], maps["head"]
+        every = {n for e in maps.values() for k in ("main", "aux") for n in e.get(k) or []}
+        assert every <= set().union(*rigs.values()), sorted(every - set().union(*rigs.values()))
         assert not os.path.exists(os.path.join(ROOT, "assets", "presets", kind, "dmc5_alt.json"))
-        print(f"  {kind}/dmc5.json            OK -> 51 entries, main[0] real on {len(rigs)} rigs")
+        print(f"  {kind}/dmc5.json            OK -> 51 entries, every name real on {len(rigs)} rigs")
 
     # the DMC5 face-triangulation toggle finds the head through this preset
     prep = _harness.load_standalone("export_prep", "core/export_prep.py")
-    assert prep.head_bone_names("dmc5") == {"Head", "Head_00"}, prep.head_bone_names("dmc5")
-    print("  export_prep head bones      OK -> dmc5: Head, Head_00")
+    assert prep.head_bone_names("dmc5") == {"Head"}, prep.head_bone_names("dmc5")
+    print("  export_prep head bones      OK -> dmc5: Head")
     print("PASS")
 
 

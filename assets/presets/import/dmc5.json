@@ -3,8 +3,8 @@
   "name": "鬼泣5",
   "game_code": "DMC5",
   "type": "X_PRESET",
-  "version": "2.0",
-  "description": "DMC5's skeleton as the game names it: RE4-style limbs (L_UpperArm/L_Forearm/L_Hand/L_IndexF1.../L_Thigh/L_Shin/L_Foot/L_Toe), a Hip-Waist-Stomach-Chest spine and Neck/Neck_Middle; Dante, Nero, V and Vergil all match 51/51. Each entry's later names (L_Arm_00, L_Finger_03, Head_00 ...) are the numbered set this preset used to carry, kept as fallbacks; no shipped DMC5 rig uses them.",
+  "version": "2.1",
+  "description": "DMC5's skeleton as the game names it: RE4-style limbs (L_UpperArm/L_Forearm/L_Hand/L_IndexF1.../L_Thigh/L_Shin/L_Foot/L_Toe), a Hip-Waist-Stomach-Chest spine and Neck/Neck_Middle; Dante, Nero, V and Vergil all match 51/51.",
   "category": "Capcom RE引擎"
  },
  "exclude": [
@@ -16,8 +16,7 @@
  "mappings": {
   "pelvis": {
    "main": [
-    "Hip",
-    "Waist_00"
+    "Hip"
    ],
    "aux": [
     "Waist"
@@ -25,388 +24,307 @@
   },
   "spine_01": {
    "main": [
-    "Stomach",
-    "Spine_00"
+    "Stomach"
    ],
    "aux": []
   },
   "spine_02": {
    "main": [
-    "Chest",
-    "Spine_01"
+    "Chest"
    ],
    "aux": []
   },
   "neck": {
    "main": [
-    "Neck",
-    "Neck_00"
+    "Neck"
    ],
    "aux": [
-    "Neck_Middle",
-    "Neck_00_S"
+    "Neck_Middle"
    ]
   },
   "head": {
    "main": [
-    "Head",
-    "Head_00"
+    "Head"
    ],
    "aux": []
   },
   "clavicle_L": {
    "main": [
-    "L_Shoulder",
-    "L_Arm_00"
+    "L_Shoulder"
    ],
-   "aux": [
-    "L_Arm_00_W"
-   ]
+   "aux": []
   },
   "upperarm_L": {
    "main": [
-    "L_UpperArm",
-    "L_Arm_01"
+    "L_UpperArm"
    ],
-   "aux": [
-    "L_Arm_01_T",
-    "L_Arm_01_W"
-   ]
+   "aux": []
   },
   "forearm_L": {
    "main": [
-    "L_Forearm",
-    "L_Arm_02"
+    "L_Forearm"
    ],
-   "aux": [
-    "L_Arm_02_T"
-   ]
+   "aux": []
   },
   "hand_L": {
    "main": [
-    "L_Hand",
-    "L_Arm_03"
+    "L_Hand"
    ],
-   "aux": [
-    "L_Weapon_00",
-    "L_Finger_09"
-   ]
+   "aux": []
   },
   "clavicle_R": {
    "main": [
-    "R_Shoulder",
-    "R_Arm_00"
+    "R_Shoulder"
    ],
-   "aux": [
-    "R_Arm_00_W"
-   ]
+   "aux": []
   },
   "upperarm_R": {
    "main": [
-    "R_UpperArm",
-    "R_Arm_01"
+    "R_UpperArm"
    ],
-   "aux": [
-    "R_Arm_01_T",
-    "R_Arm_01_W"
-   ]
+   "aux": []
   },
   "forearm_R": {
    "main": [
-    "R_Forearm",
-    "R_Arm_02"
+    "R_Forearm"
    ],
-   "aux": [
-    "R_Arm_02_T"
-   ]
+   "aux": []
   },
   "hand_R": {
    "main": [
-    "R_Hand",
-    "R_Arm_03"
+    "R_Hand"
    ],
-   "aux": [
-    "R_Weapon_00",
-    "R_Grip_00"
-   ]
+   "aux": []
   },
   "thigh_L": {
    "main": [
-    "L_Thigh",
-    "L_Leg_00"
+    "L_Thigh"
    ],
-   "aux": [
-    "L_Leg_00_W"
-   ]
+   "aux": []
   },
   "shin_L": {
    "main": [
-    "L_Shin",
-    "L_Leg_01"
+    "L_Shin"
    ],
-   "aux": [
-    "L_Leg_01_W"
-   ]
+   "aux": []
   },
   "foot_L": {
    "main": [
-    "L_Foot",
-    "L_Leg_02"
+    "L_Foot"
    ],
    "aux": [
-    "L_Foot_twist",
-    "L_Leg_02_T"
+    "L_Foot_twist"
    ]
   },
   "toe_L": {
    "main": [
-    "L_Toe",
-    "L_Leg_03"
+    "L_Toe"
    ],
    "aux": []
   },
   "thigh_R": {
    "main": [
-    "R_Thigh",
-    "R_Leg_00"
+    "R_Thigh"
    ],
-   "aux": [
-    "R_Leg_00_W"
-   ]
+   "aux": []
   },
   "shin_R": {
    "main": [
-    "R_Shin",
-    "R_Leg_01"
+    "R_Shin"
    ],
-   "aux": [
-    "R_Leg_01_W"
-   ]
+   "aux": []
   },
   "foot_R": {
    "main": [
-    "R_Foot",
-    "R_Leg_02"
+    "R_Foot"
    ],
    "aux": [
-    "R_Foot_twist",
-    "R_Leg_02_T"
+    "R_Foot_twist"
    ]
   },
   "toe_R": {
    "main": [
-    "R_Toe",
-    "R_Leg_03"
+    "R_Toe"
    ],
    "aux": []
   },
   "thumb_01_L": {
    "main": [
-    "L_Thumb1",
-    "L_Finger_00"
+    "L_Thumb1"
    ],
    "aux": []
   },
   "thumb_02_L": {
    "main": [
-    "L_Thumb2",
-    "L_Finger_01"
+    "L_Thumb2"
    ],
    "aux": []
   },
   "thumb_03_L": {
    "main": [
-    "L_Thumb3",
-    "L_Finger_02"
+    "L_Thumb3"
    ],
    "aux": []
   },
   "index_01_L": {
    "main": [
-    "L_IndexF1",
-    "L_Finger_03"
+    "L_IndexF1"
    ],
    "aux": []
   },
   "index_02_L": {
    "main": [
-    "L_IndexF2",
-    "L_Finger_04"
+    "L_IndexF2"
    ],
    "aux": []
   },
   "index_03_L": {
    "main": [
-    "L_IndexF3",
-    "L_Finger_05"
+    "L_IndexF3"
    ],
    "aux": []
   },
   "middle_01_L": {
    "main": [
-    "L_MiddleF1",
-    "L_Finger_06"
+    "L_MiddleF1"
    ],
    "aux": []
   },
   "middle_02_L": {
    "main": [
-    "L_MiddleF2",
-    "L_Finger_07"
+    "L_MiddleF2"
    ],
    "aux": []
   },
   "middle_03_L": {
    "main": [
-    "L_MiddleF3",
-    "L_Finger_08"
+    "L_MiddleF3"
    ],
    "aux": []
   },
   "ring_01_L": {
    "main": [
-    "L_RingF1",
-    "L_Finger_10"
+    "L_RingF1"
    ],
    "aux": []
   },
   "ring_02_L": {
    "main": [
-    "L_RingF2",
-    "L_Finger_11"
+    "L_RingF2"
    ],
    "aux": []
   },
   "ring_03_L": {
    "main": [
-    "L_RingF3",
-    "L_Finger_12"
+    "L_RingF3"
    ],
    "aux": []
   },
   "pinky_01_L": {
    "main": [
-    "L_PinkyF1",
-    "L_Finger_13"
+    "L_PinkyF1"
    ],
    "aux": []
   },
   "pinky_02_L": {
    "main": [
-    "L_PinkyF2",
-    "L_Finger_14"
+    "L_PinkyF2"
    ],
    "aux": []
   },
   "pinky_03_L": {
    "main": [
-    "L_PinkyF3",
-    "L_Finger_15"
+    "L_PinkyF3"
    ],
    "aux": []
   },
   "thumb_01_R": {
    "main": [
-    "R_Thumb1",
-    "R_Finger_00"
+    "R_Thumb1"
    ],
    "aux": []
   },
   "thumb_02_R": {
    "main": [
-    "R_Thumb2",
-    "R_Finger_01"
+    "R_Thumb2"
    ],
    "aux": []
   },
   "thumb_03_R": {
    "main": [
-    "R_Thumb3",
-    "R_Finger_02"
+    "R_Thumb3"
    ],
    "aux": []
   },
   "index_01_R": {
    "main": [
-    "R_IndexF1",
-    "R_Finger_03"
+    "R_IndexF1"
    ],
    "aux": []
   },
   "index_02_R": {
    "main": [
-    "R_IndexF2",
-    "R_Finger_04"
+    "R_IndexF2"
    ],
    "aux": []
   },
   "index_03_R": {
    "main": [
-    "R_IndexF3",
-    "R_Finger_05"
+    "R_IndexF3"
    ],
    "aux": []
   },
   "middle_01_R": {
    "main": [
-    "R_MiddleF1",
-    "R_Finger_06"
+    "R_MiddleF1"
    ],
    "aux": []
   },
   "middle_02_R": {
    "main": [
-    "R_MiddleF2",
-    "R_Finger_07"
+    "R_MiddleF2"
    ],
    "aux": []
   },
   "middle_03_R": {
    "main": [
-    "R_MiddleF3",
-    "R_Finger_08"
+    "R_MiddleF3"
    ],
    "aux": []
   },
   "ring_01_R": {
    "main": [
-    "R_RingF1",
-    "R_Finger_10"
+    "R_RingF1"
    ],
    "aux": []
   },
   "ring_02_R": {
    "main": [
-    "R_RingF2",
-    "R_Finger_11"
+    "R_RingF2"
    ],
    "aux": []
   },
   "ring_03_R": {
    "main": [
-    "R_RingF3",
-    "R_Finger_12"
+    "R_RingF3"
    ],
    "aux": []
   },
   "pinky_01_R": {
    "main": [
-    "R_PinkyF1",
-    "R_Finger_13"
+    "R_PinkyF1"
    ],
    "aux": []
   },
   "pinky_02_R": {
    "main": [
-    "R_PinkyF2",
-    "R_Finger_14"
+    "R_PinkyF2"
    ],
    "aux": []
   },
   "pinky_03_R": {
    "main": [
-    "R_PinkyF3",
-    "R_Finger_15"
+    "R_PinkyF3"
    ],
    "aux": []
   }
