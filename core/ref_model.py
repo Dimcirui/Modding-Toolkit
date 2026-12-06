@@ -259,7 +259,7 @@ def facial_doomed(game_code, parents, mhws_list=()):
     return descendants(parents, root)
 
 
-#: 辅助骨槽位键的形状。权威定义在 ``core.bone_mapper.AUX_BONE_NAMES``；这里重写一遍
+#: 辅助骨槽位键的形状。权威定义在 ``core.skeleton_spec.AUX_PARTS``（bone_mapper 转引）；这里重写一遍
 #: 是因为 bone_mapper 顶层 import bpy，而本模块要能脱离 Blender 加载。
 #: ``tests/test_ref_model.py`` 有一条断言盯着两者一致，改了哪边都会被拦下。
 #: 槽位键的 main 也算辅助骨——迁移之前 L_Palm、扭转骨这些就写在父段的 aux 里，

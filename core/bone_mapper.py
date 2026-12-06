@@ -11,75 +11,30 @@ def _normalize_bone_name(name):
     return re.sub(r'[_.\s]', '', name).lower()
 
 # --- 1. 标准骨骼定义 (The Standard) ---
-STANDARD_BONE_NAMES = [
-    # 躯干 (Center)
-    "pelvis", "spine_01", "spine_02", "spine_03", "neck", "head",
-    
-    # 手臂 (Arm) - 左/右
-    "clavicle_L", "upperarm_L", "forearm_L", "hand_L",
-    "clavicle_R", "upperarm_R", "forearm_R", "hand_R",
-    
-    # 腿部 (Leg) - 左/右
-    "thigh_L", "shin_L", "foot_L", "toe_L",
-    "thigh_R", "shin_R", "foot_R", "toe_R",
-    
-    # 手指 (Fingers) - 左 (Thumb, Index, Middle, Ring, Pinky)
-    "thumb_01_L", "thumb_02_L", "thumb_03_L",
-    "index_01_L", "index_02_L", "index_03_L",
-    "middle_01_L", "middle_02_L", "middle_03_L",
-    "ring_01_L",   "ring_02_L",  "ring_03_L",
-    "pinky_01_L",  "pinky_02_L", "pinky_03_L",
-
-    # 手指 (Fingers) - 右
-    "thumb_01_R", "thumb_02_R", "thumb_03_R",
-    "index_01_R", "index_02_R", "index_03_R",
-    "middle_01_R", "middle_02_R", "middle_03_R",
-    "ring_01_R",   "ring_02_R",  "ring_03_R",
-    "pinky_01_R",  "pinky_02_R", "pinky_03_R"
-]
-
-# --- 1b. 辅助骨槽位 (Auxiliary slots) ---
+# 部位词表的权威定义在 core/skeleton_spec.py（第五阶段的骨架规格与这里共用同一套键）。
 #
-# 这 42 个键**不在** STANDARD_BONE_NAMES 里，是有意为之：
+# 辅助骨槽位（AUX_BONE_NAMES）**不在** STANDARD_BONE_NAMES 里，是有意为之：
 #   * 自动识别的打分只看 STANDARD_BONE_NAMES，辅助骨全是可选的，进了分母会把
 #     "预设写得细"错算成"骨架匹配得好"；
 #   * "忽略辅助骨"关掉时（默认），遍历的就是原来那 52 个键，行为与加槽位之前一致。
 #
-# 序号沿骨段由**近端到远端**，与 upperarm->forearm 的方向一致。五位是实测下来的
+# 扭转槽序号沿骨段由**近端到远端**，与 upperarm->forearm 的方向一致。五位是实测下来的
 # 上限：街霸 6 的 L_ForeArm_1..5 就是五节，RE9 四节 (L_Arm_Lower_Twist_0..3)，
 # 荒野三节 (_HJ_00..02)，明日方舟两节，VRChat/uma/世界 一节。装不下的仍旧走父段的
 # aux 合并——那本来就是它们今天的去处，不算退化。
 # RE9 的 _Ext_/_Offset 那层卫星骨不单独占位，而是挂在它所属节点的槽位 aux 里。
-AUX_BONE_NAMES = []
-for _side in ("L", "R"):
-    for _seg in ("upperarm", "forearm", "thigh", "shin"):
-        for _i in range(1, 6):
-            AUX_BONE_NAMES.append("%s_twist_%02d_%s" % (_seg, _i, _side))
-for _side in ("L", "R"):
-    # 关节辅助骨：掌骨 / 肘 / 膝 / 脚背 / 脚尖末节。实测依据分别是
-    # L_Palm(荒野) L_Hand_Palm(RE9) / L_Elbow(RE4) L_Elbow_HJ_00(荒野) /
-    # L_Knee(荒野) L_Help_Knee_s(RE4) L_Knee_SR(RE9) / L_Instep(荒野) / L_ToeEnd(RE4)
-    for _j in ("palm", "elbow", "knee", "instep", "toe_end"):
-        AUX_BONE_NAMES.append("%s_%s" % (_j, _side))
-del _side, _seg, _i, _j
+# 关节辅助骨（掌骨 / 肘 / 膝 / 脚背 / 脚尖末节）的实测依据分别是
+# L_Palm(荒野) L_Hand_Palm(RE9) / L_Elbow(RE4) L_Elbow_HJ_00(荒野) /
+# L_Knee(荒野) L_Help_Knee_s(RE4) L_Knee_SR(RE9) / L_Instep(荒野) / L_ToeEnd(RE4)
+#
+# AUX_PARENT：辅助骨槽位 -> 它所属的主骨段标准键。关掉辅助骨槽位时，靠这张表把子槽的
+# 候选名**折回**父段的 aux 列表，于是每个骨名在预设 JSON 里只写一次，两条路径都能查到
+# 它，不会漂移。
+from . import skeleton_spec as _skeleton_spec
 
-#: 辅助骨槽位 -> 它所属的主骨段标准键。
-#: 关掉辅助骨槽位时，靠这张表把子槽的候选名**折回**父段的 aux 列表，于是每个骨名在
-#: 预设 JSON 里只写一次，两条路径都能查到它，不会漂移。
-AUX_PARENT = {}
-for _k in AUX_BONE_NAMES:
-    _m = re.match(r'^(upperarm|forearm|thigh|shin)_twist_\d+_([LR])$', _k)
-    if _m:
-        AUX_PARENT[_k] = "%s_%s" % (_m.group(1), _m.group(2))
-        continue
-    _j, _s = _k.rsplit("_", 1)
-    AUX_PARENT[_k] = {
-        # 掌骨挂在手上，肘挂在前臂（它是前臂的近端卫星），膝挂在小腿，
-        # 脚背与脚尖末节挂在脚上。这与它们在真实骨架里的父子关系一致。
-        "palm": "hand", "elbow": "forearm", "knee": "shin",
-        "instep": "foot", "toe_end": "toe",
-    }[_j] + "_" + _s
-del _k, _m, _j, _s
+STANDARD_BONE_NAMES = list(_skeleton_spec.CORE_PARTS)
+AUX_BONE_NAMES = list(_skeleton_spec.AUX_PARTS)
+AUX_PARENT = dict(_skeleton_spec.AUX_PARENT)
 
 #: 父段标准键 -> 挂在它下面的辅助骨槽位列表（AUX_PARENT 的反向表）
 AUX_CHILDREN = {}

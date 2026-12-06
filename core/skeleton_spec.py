@@ -1,0 +1,155 @@
+"""Each RE Engine game's skeleton as a spec: part -> bone name, over one shared
+part vocabulary.
+
+Phase 5 replaces the per-game bone presets with these specs, generated on demand
+from a generic skeleton (docs/phase5-design.md).  For now a spec is *derived*:
+its part -> bone table is the ``main[0]`` of every entry in the game's bone
+preset (``assets/presets/bone/<GameProfile.bone_preset>``), the same answer the
+preset gives as a target today.  Nothing reads a spec yet.
+
+The part names are the standard keys the presets already use (decision 1), so a
+user's own preset needs no change:
+
+    CORE_PARTS       the 52 keys bone recognition scores on (bone_mapper's
+                     ``STANDARD_BONE_NAMES``)
+    AUX_PARTS        the 50 auxiliary slots -- twist bones and joint helpers --
+                     kept out of the score (bone_mapper's ``AUX_BONE_NAMES``)
+    GENERATED_PARTS  parts the generic skeleton adds that no preset names yet:
+                     the root, a second neck joint, and a head-top reference
+
+This module imports nothing from Blender.
+"""
+
+import json
+import os
+import re
+from dataclasses import dataclass
+from types import MappingProxyType
+
+from . import game_profile
+
+#: The 52 parts recognition scores on.  Order is the traversal order (torso,
+#: arms, legs, fingers), which callers rely on.
+CORE_PARTS = (
+    "pelvis", "spine_01", "spine_02", "spine_03", "neck", "head",
+    "clavicle_L", "upperarm_L", "forearm_L", "hand_L",
+    "clavicle_R", "upperarm_R", "forearm_R", "hand_R",
+    "thigh_L", "shin_L", "foot_L", "toe_L",
+    "thigh_R", "shin_R", "foot_R", "toe_R",
+    "thumb_01_L", "thumb_02_L", "thumb_03_L",
+    "index_01_L", "index_02_L", "index_03_L",
+    "middle_01_L", "middle_02_L", "middle_03_L",
+    "ring_01_L", "ring_02_L", "ring_03_L",
+    "pinky_01_L", "pinky_02_L", "pinky_03_L",
+    "thumb_01_R", "thumb_02_R", "thumb_03_R",
+    "index_01_R", "index_02_R", "index_03_R",
+    "middle_01_R", "middle_02_R", "middle_03_R",
+    "ring_01_R", "ring_02_R", "ring_03_R",
+    "pinky_01_R", "pinky_02_R", "pinky_03_R",
+)
+
+
+def _aux_parts():
+    # Twist slots numbered proximal to distal, up to five per segment (SF6's
+    # L_ForeArm_1..5 is the most measured); then the joint helpers.
+    out = []
+    for side in ("L", "R"):
+        for seg in ("upperarm", "forearm", "thigh", "shin"):
+            for i in range(1, 6):
+                out.append("%s_twist_%02d_%s" % (seg, i, side))
+    for side in ("L", "R"):
+        for joint in ("palm", "elbow", "knee", "instep", "toe_end"):
+            out.append("%s_%s" % (joint, side))
+    return tuple(out)
+
+
+#: The 50 auxiliary slots, outside the recognition score.
+AUX_PARTS = _aux_parts()
+
+#: The core part each auxiliary slot belongs to: a twist bone to its segment, the
+#: palm to the hand, the elbow to the forearm, the knee to the shin, the instep and
+#: toe end to the foot and toe -- their parents in a real skeleton.
+AUX_PARENT = {}
+for _k in AUX_PARTS:
+    _m = re.match(r'^(upperarm|forearm|thigh|shin)_twist_\d+_([LR])$', _k)
+    if _m:
+        AUX_PARENT[_k] = "%s_%s" % (_m.group(1), _m.group(2))
+        continue
+    _j, _s = _k.rsplit("_", 1)
+    AUX_PARENT[_k] = {"palm": "hand", "elbow": "forearm", "knee": "shin",
+                      "instep": "foot", "toe_end": "toe"}[_j] + "_" + _s
+del _k, _m, _j, _s
+
+#: Parts the generic skeleton adds (phase 5 step 3).  No preset carries them, so
+#: no derived spec does either.
+GENERATED_PARTS = ("root", "neck_02", "head_top")
+
+PARTS = CORE_PARTS + AUX_PARTS + GENERATED_PARTS
+
+
+@dataclass(frozen=True, eq=False)
+class SkeletonSpec:
+    """One game's skeleton.
+
+    *code*       the game code.
+    *bones*      part -> bone name, read-only; only the parts the game has.
+    *bone_axes*  the profile's ``bone_axes`` (``game_profile.BONE_AXES``).
+    *source*     where *bones* came from: the bone preset's file name.
+    """
+    code: str
+    bones: object
+    bone_axes: str
+    source: str
+
+    def __post_init__(self):
+        bones = dict(self.bones)
+        unknown = sorted(set(bones) - set(PARTS))
+        if unknown:
+            raise ValueError(f"spec {self.code!r}: parts outside the vocabulary: {unknown}")
+        if not all(isinstance(v, str) and v for v in bones.values()):
+            raise ValueError(f"spec {self.code!r}: every part needs a bone name")
+        object.__setattr__(self, "bones", MappingProxyType(bones))
+
+    def part_of(self, bone_name):
+        """The part *bone_name* fills, or None."""
+        for part, name in self.bones.items():
+            if name == bone_name:
+                return part
+        return None
+
+
+def _preset_dir():
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "assets", "presets", "bone")
+
+
+def bones_from_preset(path):
+    """part -> ``main[0]`` of every entry in the bone preset at *path*."""
+    with open(path, encoding="utf-8") as f:
+        mappings = json.load(f).get("mappings", {})
+    return {part: entry["main"][0] for part, entry in mappings.items()
+            if isinstance(entry, dict) and entry.get("main")}
+
+
+_CACHE = {}
+
+
+def get(code):
+    """*code*'s :class:`SkeletonSpec`, or None for a game without one: MT Framework
+    games, and a game whose profile names no bone preset.  KeyError for a code
+    with no profile."""
+    if code in _CACHE:
+        return _CACHE[code]
+    profile = game_profile.get(code)
+    spec = None
+    if profile.engine == game_profile.RE_ENGINE and profile.bone_preset:
+        spec = SkeletonSpec(code=profile.code,
+                            bones=bones_from_preset(os.path.join(_preset_dir(), profile.bone_preset)),
+                            bone_axes=profile.bone_axes, source=profile.bone_preset)
+    _CACHE[code] = spec
+    return spec
+
+
+def clear_cache():
+    """Forget derived specs, e.g. after a bone preset was edited."""
+    _CACHE.clear()
