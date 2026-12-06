@@ -139,6 +139,41 @@ def align_armatures_by_name(source_arm, target_arm, mode='POS_ONLY', skip_fn=Non
     bpy.ops.object.mode_set(mode='OBJECT')
     return count
 
+def keep_unmatched_relative(arm_obj, matched, before):
+    """Put every bone of *arm_obj* not in *matched* back at its rest transform
+    relative to its parent, as recorded in *before* (``{name: matrix_local}``
+    taken before an alignment).  Returns the number of bones moved.
+
+    ``align_armatures_by_name`` carries a bone it has no source for along with its
+    parent's translation only, so when the parent also turned (A-pose native
+    skeleton aligned onto a T-posed body), the bone keeps its old world frame and
+    ends up rotated against its parent -- RE9's ``L_Wep``/``R_Wep`` by 66 deg.
+    Parents first, so a chain of unmatched bones follows its first matched
+    ancestor.  Enters and leaves Edit Mode on *arm_obj*.
+    """
+    bpy.context.view_layer.objects.active = arm_obj
+    bpy.ops.object.mode_set(mode='EDIT')
+    moved = 0
+
+    def walk(eb):
+        nonlocal moved
+        p = eb.parent
+        if (eb.name not in matched and p is not None
+                and eb.name in before and p.name in before):
+            length = eb.length
+            eb.use_connect = False
+            eb.matrix = p.matrix @ before[p.name].inverted() @ before[eb.name]
+            eb.length = length
+            moved += 1
+        for child in eb.children:
+            walk(child)
+
+    for root in [eb for eb in arm_obj.data.edit_bones if eb.parent is None]:
+        walk(root)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    return moved
+
+
 _armature_enum_cache = []
 
 

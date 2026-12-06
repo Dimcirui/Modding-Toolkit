@@ -60,6 +60,12 @@ from .port_consent import gate
 #:
 #: ONI is measured: 172 bones shared with MHWilds by name, all 172 at 0 degrees rest
 #: orientation difference (vanilla ch001_00_00 vs an MHWilds body, 2026-10-14).
+#: Set on a port's output armature data to the target game code.  The scheme
+#: exporters read it: a ported body has the source model's proportions, so the
+#: target's vanilla skeleton file (RE9 refskel, ONI fbxskel) would put the game's
+#: joints under the model's bind poses -- it has to be written along with the mesh.
+PORT_TARGET_PROP = "mt_port_target"
+
 FAMILY_A = frozenset({"MHWS", "RE4", "SF6", "DMC5", "MHRS", "ONI"})
 
 #: Ported rigs are offered for the games with a reference skeleton to derive against.
@@ -1515,6 +1521,7 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
             counts = execute_port(arm, plan, ref_arm, correction_set, base_names,
                                   ref_model.load_base_bones(self.target_game),
                                   reframe=reframe)
+            arm.data[PORT_TARGET_PROP] = self.target_game
             # Merges and splits add influences per vertex; the target's export limit
             # (RE4 8, MHWS 12) is applied here, the same way the export autofix does,
             # so what the user sees after the port is what will be written.

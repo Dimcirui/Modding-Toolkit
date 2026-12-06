@@ -1492,6 +1492,9 @@ STRINGS = {
 
     "core.scheme_batch_export.will_align_native_skeleton": {
         "EN": "Will align to native skeleton: {name}", "ZH": "将对齐原生骨架: {name}"},
+    "core.scheme_batch_export.port_armature_default": {
+        "EN": "None picked: the ported body's armature {name} is used",
+        "ZH": "未选择：使用移植产出的骨架 {name}"},
     "core.scheme_batch_export.native_skeleton_not_found": {
         "EN": "Native skeleton file not found; the selected armature will be exported directly",
         "ZH": "未找到原生骨架文件，将直接导出选中骨架"},
