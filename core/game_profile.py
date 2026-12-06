@@ -18,8 +18,9 @@ another game's numbers without anyone deciding it.
 This module imports nothing from Blender, so profiles load anywhere.
 """
 
-import importlib
+import importlib.util
 import os
+import sys
 from dataclasses import dataclass
 from types import MappingProxyType
 
@@ -207,12 +208,37 @@ def _games_dir():
     return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "games")
 
 
+def _import_profile(name):
+    """Execute ``games/<name>/profile.py`` as ``<addon>.games.<name>.profile``
+    without importing ``games/<name>/__init__.py``.
+
+    The game package pulls in its operators and panels, and through them half of
+    core/; a module that reads a profile while it is itself being imported would
+    otherwise re-enter that import.  profile.py imports only this module, so it
+    can run on its own; a later ``from .profile import PROFILE`` inside the game
+    package finds it in sys.modules and does not run it twice.
+    """
+    full = f"{__package__.rpartition('.')[0]}.games.{name}.profile"
+    if full in sys.modules:
+        return sys.modules[full]
+    path = os.path.join(_games_dir(), name, "profile.py")
+    spec = importlib.util.spec_from_file_location(full, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[full] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        del sys.modules[full]
+        raise
+    return module
+
+
 def _load_all():
-    """Import ``games/<g>/profile.py`` for every game not registered yet.
+    """Load ``games/<g>/profile.py`` for every game not registered yet.
 
     A profile's code is its folder name upper-cased (``games/dmc5`` -> ``DMC5``);
     one that registers under any other code is an error, not a silent miss.
-    Profiles already registered are not imported again -- which is also what lets
+    Profiles already registered are not loaded again -- which is also what lets
     the tests load them by file path, outside the addon package.
     """
     root = _games_dir()
@@ -221,7 +247,7 @@ def _load_all():
             continue
         if name.upper() in _REGISTRY:
             continue
-        importlib.import_module(f"..games.{name}.profile", __package__)
+        _import_profile(name)
         if name.upper() not in _REGISTRY:
             raise ValueError(f"games/{name}/profile.py did not register {name.upper()!r}")
 

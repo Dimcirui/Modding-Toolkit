@@ -102,28 +102,42 @@ def run():
     except KeyError:
         pass
 
-    # ── get() imports a game's profile.py itself when it is not registered yet ──
-    real_import = gp.importlib.import_module
+    # ── get() loads a game's profile.py itself when it is not registered yet ──
+    real_import = gp._import_profile
     calls = []
     oni = profiles["ONI"]
     try:
         gp.unregister("ONI")
-        gp.importlib.import_module = lambda name, pkg=None: (calls.append((name, pkg)),
-                                                             gp.register(oni))
+        gp._import_profile = lambda name: (calls.append(name), gp.register(oni))
         assert gp.get("ONI") is oni
-        assert calls == [("..games.oni.profile", "mtk.core")], calls
+        assert calls == ["oni"], calls
         assert gp.get("ONI") is oni and len(calls) == 1          # once, not per lookup
         gp.unregister("ONI")
-        gp.importlib.import_module = lambda name, pkg=None: None   # registers nothing
+        gp._import_profile = lambda name: None                     # registers nothing
         try:
             gp.get("ONI")
             raise AssertionError("a profile.py that registers nothing went unnoticed")
         except ValueError:
             pass
     finally:
-        gp.importlib.import_module = real_import
+        gp._import_profile = real_import
         gp.register(oni)
-    print("  get() loads missing profiles OK -> games/oni/profile.py imported once")
+    # the real loader runs profile.py alone: the game package (operators, panels)
+    # is never imported, so a module may read a profile while it is being imported
+    for name in [n for n in sys.modules if n.startswith("mtk.games.dmc5")]:
+        del sys.modules[name]
+    dmc5 = profiles["DMC5"]
+    gp.unregister("DMC5")
+    try:
+        fresh = gp.get("DMC5")
+        assert fresh is not dmc5 and fresh.code == "DMC5"
+        assert "mtk.games.dmc5.profile" in sys.modules
+        assert "mtk.games.dmc5" not in sys.modules, "the game package was imported"
+    finally:
+        gp.unregister("DMC5")
+        gp.register(dmc5)
+        _harness._pkg("mtk.games.dmc5", os.path.join(ROOT, "games", "dmc5"))
+    print("  get() loads missing profiles OK -> games/<g>/profile.py alone, once")
     p = profiles["MHWS"]
     fields = dict(code=p.code, engine=p.engine, file_versions=dict(p.file_versions),
                   chain_format=p.chain_format, chain_header=p.chain_header,
