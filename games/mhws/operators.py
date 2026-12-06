@@ -8,7 +8,7 @@ from ...core import mesh_utils
 from ...core import poll_msg
 from ...core import weight_utils, facial_maps
 from ...core import bone_utils
-from ...core import ref_skeleton
+from ...core import ref_skeleton, ref_model_ops
 from ...core import facial_bones
 from ...core.bone_mapper import BoneMapManager, STANDARD_BONE_NAMES
 from ...core.re_chain_utils import (
@@ -665,7 +665,16 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
         context.view_layer.objects.active = ref_arm_obj
         bpy.ops.mhws.optimize_skeleton()
 
+        # The bundled FBX lands the reference loose in the scene root; the MBT .mesh
+        # import this step used to run left it in a .mesh collection, which is what the
+        # exporter and the MDF panel look for.  Same collection Import Reference Model
+        # makes for the same file.
+        col = ref_model_ops.move_into_mesh_collection(
+            [ref_arm_obj], os.path.splitext(_MHWS_REF_SKELETON_FILE)[0])
+
         self.report({'INFO'}, T("mhws.operators.preprocess_done"))
+        if col is None:
+            self.report({'WARNING'}, T("core.ref_model_ops.mesh_collection_skipped"))
         return {'FINISHED'}
 
 
