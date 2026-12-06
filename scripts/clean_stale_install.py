@@ -8,10 +8,10 @@
 新增，从不删除」，而且 ``clean_install`` 这个属性带 ``options={'HIDDEN'}``、默认 False，
 UI 里根本没得选。所以每一次版本里删掉的文件都会**永远留在用户的安装目录里**。
 
-判据是机械的：**仓库 ``git ls-files`` 之外的一切都是残留**。发布 zip 本来就是
+判据是机械的：**``git archive HEAD`` 之外的一切都是残留**。发布 zip 本来就是
 ``git archive HEAD`` 打的（见 ``scripts/build_release.py``），所以「干净安装应该有哪些
-文件」与「仓库跟踪了哪些文件」是同一个集合，不需要另外维护一张过时文件清单 —— 那种清单
-只会漂移。
+文件」就是这份归档的文件列表（跟踪的文件减去 ``.gitattributes`` 里 export-ignore 的
+tests/、scripts/），不需要另外维护一张过时文件清单 —— 那种清单只会漂移。
 
 ⚠ **``assets/presets/`` 整个目录不碰。** 骨骼预设有编辑器，用户会往里存自己的东西；
 自建的预设按上面的判据恰好也算「残留」。这些只列出来，让人自己看。同理不碰
@@ -19,10 +19,12 @@ UI 里根本没得选。所以每一次版本里删掉的文件都会**永远留
 """
 
 import argparse
+import io
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -43,12 +45,14 @@ def _is_updater(rel):
 
 
 def tracked_files():
-    """仓库跟踪的文件集合。``-z`` 是必须的：否则 git 会给非 ASCII 路径加引号转义，
-    带中文名的 pose 预设会全部被误判成「安装目录里没有」。"""
-    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True)
+    """``git archive HEAD`` 里的文件集合，即发布 zip 的内容（不含 MANIFEST.txt）。
+    读归档而不是 ``git ls-files``：后者也列出 export-ignore 的 tests/、scripts/。"""
+    out = subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT,
+                         capture_output=True)
     if out.returncode != 0:
-        sys.exit("git ls-files 失败，确认这是仓库检出目录")
-    return set(out.stdout.decode("utf-8").split("\0")) - {""}
+        sys.exit("git archive 失败，确认这是仓库检出目录")
+    with tarfile.open(fileobj=io.BytesIO(out.stdout), encoding="utf-8") as tar:
+        return {m.name for m in tar.getmembers() if m.isfile()}
 
 
 def scan(install_dir):

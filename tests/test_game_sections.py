@@ -2,18 +2,25 @@
 
 The five per-game sections were rewritten from hand-written layout code into a
 table. The one thing that must not happen is a tool quietly disappearing, so the
-inventory is compared against the pre-restructure file taken straight out of git
-rather than against a list typed out here.
+current table is compared against the buttons the pre-restructure file drew.
+
+That inventory is a file in the repo (data/game_sections_before_d8275a0.json), read
+out of d8275a0's ui/main_panel.py by the if-block parser that used to run here
+against ``git show``. Reading it from history made the test depend on a full clone
+with that commit in it; it already went unrunnable once when the commit left the
+history.
 """
 
-import re
-import subprocess
+import json
+import os
 import sys
 
 import _harness
 
-#: The commit that still had the hand-written sections.
-BEFORE_REF = "d8275a0:ui/main_panel.py"
+#: The commit whose hand-written sections the inventory was read from.
+BEFORE_REF = "d8275a0"
+BEFORE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
+                           "game_sections_before_d8275a0.json")
 
 #: Buttons deliberately added after the restructure. The "none invented" check
 #: below exists to catch typos and copy-paste slips, not to freeze the panel —
@@ -75,32 +82,12 @@ MOVED_OUT = {"mt.tex_convert_dialog"}
 MERGED_AWAY = {"mhwi.batch_rename_physics_bones"}
 
 
-def _old_source():
-    r = subprocess.run(["git", "show", BEFORE_REF], cwd=_harness.ROOT,
-                       capture_output=True)
-    assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
-    return r.stdout.decode("utf-8")
-
-
-def _ops_in_game_blocks(src):
-    """{game: {operator id}} from the old hand-written if-blocks."""
-    games = {"mhwi", "mhws", "re4", "mhrs", "re9"}
-    lines = src.split("\n")
-    starts = {}
-    for i, l in enumerate(lines):
-        m = re.match(r"\s*if settings\.show_(\w+):\s*$", l)
-        # the same panel has other show_* flags gating unrelated sections
-        if m and m.group(1) in games:
-            starts[m.group(1)] = i
-    assert set(starts) == games, sorted(starts)
-
-    order = sorted(starts.items(), key=lambda kv: kv[1])
-    out = {}
-    for idx, (game, begin) in enumerate(order):
-        end = order[idx + 1][1] if idx + 1 < len(order) else len(lines)
-        block = "\n".join(lines[begin:end])
-        out[game] = set(re.findall(r'\.operator\(\s*"([\w.]+)"', block))
-    return out
+def _ops_before():
+    """{game: {operator id}} the old hand-written if-blocks drew."""
+    with open(BEFORE_FILE, encoding="utf-8") as f:
+        buttons = json.load(f)["buttons"]
+    assert set(buttons) == {"mhwi", "mhws", "re4", "mhrs", "re9"}, sorted(buttons)
+    return {game: set(ops) for game, ops in buttons.items()}
 
 
 def _ops_in_spec(sections):
@@ -165,7 +152,7 @@ def run():
     print("  group sub-panels            OK ->", len(panels), "classes, only io open")
 
     # ── no button lost, none invented ─────────────────────────────────────────
-    old = _ops_in_game_blocks(_old_source())
+    old = _ops_before()
     new = _ops_in_spec(gs.SECTIONS)
     for game in sorted(old):
         missing = old[game] - new[game] - MOVED_OUT - MERGED_AWAY
@@ -177,7 +164,7 @@ def run():
         assert not missing, f"{game} lost: {sorted(missing)}"
         assert not added, f"{game} gained unexpectedly: {sorted(added)}"
     total = sum(len(v) for v in new.values())
-    print(f"  inventory vs {BEFORE_REF.split(':')[0]}    OK -> {total} buttons, none lost")
+    print(f"  inventory vs {BEFORE_REF}    OK -> {total} buttons, none lost")
 
     # ── io group order: reference model, then import, then export ────────────
     # The reference body is where a rig job starts, so it leads; import before
@@ -193,9 +180,6 @@ def run():
     print("  io group order              OK -> reference model / import / export")
 
     # ── guards preserved ──────────────────────────────────────────────────────
-    old_src = _old_source()
-    for probe in ("mhw_mod3", "mhw_ctc", "re_chain", "re_fbxskel"):
-        assert probe in old_src
     gs_src = open(_harness.os.path.join(_harness.ROOT, "ui/game_sections.py"),
                   encoding="utf-8").read()
     for probe in ("mhw_mod3", "mhw_ctc", "re_chain", "re_fbxskel",
