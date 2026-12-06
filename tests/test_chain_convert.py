@@ -611,6 +611,14 @@ def run():
     assert out['attr_translated'] == 2, out
     assert out['attr_dropped'] == [], out
 
+    # Who owns colliders follows the container, not a list of games: every
+    # .chain game has no .clsp to read.  MHRS was missing from the old list.
+    for g in ("RE4", "MHRS", "DMC5"):
+        assert cc.owns_colliders(g), g
+    for g in ("MHWS", "RE9", "ONI"):
+        assert not cc.owns_colliders(g), g
+    assert cc._source_owns_colliders("MHWI") is False
+
     # --- RE4 own-collider filters (hub re4-skill 01 section 4) ---------------
     assert cc.own_collider_group_attr(99331 - 65536 + 131072, 2 | 4) == 33795 | 32
     assert cc.own_collider_group_attr(131072 | 32 | 2, -1) == 2      # no mask: no collision

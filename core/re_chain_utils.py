@@ -658,14 +658,13 @@ _PARAM_ENUM_KEYS = {"windDelayType", "springCalcType", "motionForceCalcType"}
 
 def _settings_attr_for(value, chain2, game):
     """预设里的 groupDefaultAttr 是 chain2 的位义；写进 .chain 时换成 .chain 的位，
-    自带碰撞体的游戏（RE4）再把 CollisionCharacter 换成 CollisionModel。"""
+    再把 CollisionCharacter 换成 CollisionModel：.chain 没有 .clsp，碰撞体都在自己里面
+    （chain_convert.owns_colliders）。"""
     from . import chain_convert
     if chain2:
         return value
     value, _dropped = chain_convert.translate_group_attr(value, True, False)
-    if game in chain_convert.CHAIN_OWN_COLLIDER_GAMES:
-        value = chain_convert.own_collider_settings_attr(value)
-    return value
+    return chain_convert.own_collider_settings_attr(value)
 
 
 def _apply_params_to_cs(cs_obj, params, chain2=True, game=None):

@@ -301,23 +301,36 @@ def apply_header_values(header_pg, values):
     return changed, failed
 
 
-#: Games whose ``.chain`` carries the body colliders itself instead of reading a
-#: ``.clsp``.  DMC5 is one too (the author, 2026-12-06): its .chain predates
-#: .clsp, and the bit rule below is RE4's, measured there.  RE4 vanilla
-#: (hub re4-skill 01 section 4): every collider holds one
-#: bit in ``collisionFilterFlags``, nodes hold the mask of the colliders they hit,
-#: groups hold -1; a group that collides has CollisionModel (32) and no
-#: CollisionCharacter (131072).  A Wilds port carries the same information as the
-#: collider's clsp slot bit (``clspBitFlag0``) and the group's CLSP Flags A
-#: (``clspFlags0``), so it moves across rather than being guessed.
-CHAIN_OWN_COLLIDER_GAMES = frozenset({"RE4", "DMC5"})
+def owns_colliders(game_code):
+    """True when *game_code*'s chain carries the body colliders itself.
+
+    Decided by the container alone: every supported ``.chain`` game (RE4, MHRS,
+    DMC5) has no ``.clsp`` to read, and every ``.chain2`` game reads one.  The
+    bit rule below is RE4's, measured there
+    (hub re4-skill 01 section 4): every collider holds one
+    bit in ``collisionFilterFlags``, nodes hold the mask of the colliders they hit,
+    groups hold -1; a group that collides has CollisionModel (32) and no
+    CollisionCharacter (131072).  A Wilds port carries the same information as the
+    collider's clsp slot bit (``clspBitFlag0``) and the group's CLSP Flags A
+    (``clspFlags0``), so it moves across rather than being guessed.
+    """
+    return not is_chain2(game_code)
+
+
+def _source_owns_colliders(game_code):
+    """owns_colliders() for a port's source, False for a game with no RE chain."""
+    try:
+        return owns_colliders(game_code)
+    except (KeyError, ValueError):
+        return False
+
 
 _CHAIN_CHARACTER = GROUP_ATTR_FLAGS_CHAIN["CollisionCharacter"]     # 131072
 _CHAIN_MODEL = GROUP_ATTR_FLAGS_CHAIN["CollisionModel"]             # 32
 
 
 def own_collider_group_attr(attr, mask):
-    """A ``.chain`` group's attrFlags for a game in CHAIN_OWN_COLLIDER_GAMES.
+    """A ``.chain`` group's attrFlags for a game that owns_colliders().
 
     CollisionCharacter goes; CollisionModel is set when the group's mask names
     colliders and cleared when it is 0 or -1 (no per-part selection to carry).
@@ -763,9 +776,9 @@ def apply_target_game_settings(collection, target_game, source_game=None):
 
     own = None
     restored = None
-    if target_game in CHAIN_OWN_COLLIDER_GAMES:
+    if owns_colliders(target_game):
         own = apply_own_collider_filters(collection)
-    elif source_game in CHAIN_OWN_COLLIDER_GAMES and is_chain2(target_game):
+    elif source_game and _source_owns_colliders(source_game):
         restored = restore_clsp_collision(collection)
 
     return {'filter_set': filter_set, 'subdata_added': subdata_added,
