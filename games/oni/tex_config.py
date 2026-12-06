@@ -67,8 +67,9 @@ def register():
         path_fixed_prefix="",
         null_tex_by_type={},
         natives_root_key=PROFILE.natives.root_key,
-        # Target-only: the vanilla list is read for the *source* game.
-        vanilla_asset_rel="",
+        # The pre-export check's texture pass reads it (as a port source, which
+        # ONI is not yet, the MDF port would too).
+        vanilla_asset_rel="assets/oni/vanilla_tex_paths.txt",
         slot_extra_feeds=ONI_SLOT_EXTRA_FEEDS,
     )
 

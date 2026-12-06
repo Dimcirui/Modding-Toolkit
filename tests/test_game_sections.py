@@ -139,7 +139,9 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     'oni': {
-        'io': ["modder.import_reference_model", "oni.batch_export_dialog"],
+        # The pre-export check: added in its own commit after COMMON.
+        'io': ["modder.import_reference_model", "modder.pre_export_check",
+               "oni.batch_export_dialog"],
         'rig': ["mt.sks_configure_shape_keys", "oni.add_facial_bones"],
         'material': ["mtk.convert_to_packed_shader", "oni.mdf_tex_processor_dialog",
                      "oni.mdf_generator_dialog", "oni.mdf_convert_material_dialog"],
