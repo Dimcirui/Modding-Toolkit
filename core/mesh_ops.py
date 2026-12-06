@@ -173,20 +173,20 @@ class MHW_OT_ShapeKeyToWeights(bpy.types.Operator):
 
         self.report({'INFO'}, T("ui.main_panel.sk_info_generated").format(name=active_kb.name, n=result))
         return {'FINISHED'}
-# (slot, direction_xyz, part_id, mhwi_vg, mhws_vg, re4_vg, re9_vg)
+# (slot, direction_xyz, part_id, mhwi_vg, mhws_vg, re4_vg, re9_vg, oni_vg)
 # part_id is an internal English identifier (translated for display via
 # _MMD_FACE_PART_KEYS below); it used to be the raw Chinese label itself.
 # slot says which shape key drives the row; the key itself is looked up in the
 # scheme tables below, so one row can be fed by several alternative keys.
 _MMD_FACE_ENTRIES = [
-    ("eye_l", ( 0,  0, -1), "l_upper_eyelid", "MhBone_321", "L_UpEyeLid_LOD01",    "L_U_Eyelid3",   "L_UprLdEdge_02"),
-    ("eye_l", ( 0,  0,  1), "l_lower_eyelid", "MhBone_325", "L_LoEyeLid_LOD01",    "L_D_Eyelid3",   "L_LwrLdEdge_02"),
-    ("eye_r", ( 0,  0, -1), "r_upper_eyelid", "MhBone_334", "R_UpEyeLid_LOD01",    "R_U_Eyelid3",   "R_UprLdEdge_02"),
-    ("eye_r", ( 0,  0,  1), "r_lower_eyelid", "MhBone_338", "R_LoEyeLid_LOD01",    "R_D_Eyelid3",   "R_LwrLdEdge_02"),
-    ("mouth", ( 0,  0,  1), "upper_lip",      "MhBone_381", "C_upLip_T_LOD01",     "C_UpperLip",    "C_UprLp_02"),
-    ("mouth", ( 0,  0, -1), "lower_lip",      "MhBone_388", "C_loLip_T_LOD01",     "C_LowerLip",    "C_LwrLp_02"),
-    ("mouth", ( 1,  0,  0), "l_mouth_corner", "MhBone_384", "L_cornerLip_B_LOD01", "L_MouthCorner", "L_LipCorner_02"),
-    ("mouth", (-1,  0,  0), "r_mouth_corner", "MhBone_385", "R_cornerLip_B_LOD01", "R_MouthCorner", "R_LipCorner_02"),
+    ("eye_l", ( 0,  0, -1), "l_upper_eyelid", "MhBone_321", "L_UpEyeLid_LOD01",    "L_U_Eyelid3",   "L_UprLdEdge_02",   "face_joint343"),
+    ("eye_l", ( 0,  0,  1), "l_lower_eyelid", "MhBone_325", "L_LoEyeLid_LOD01",    "L_D_Eyelid3",   "L_LwrLdEdge_02",   "face_joint34"),
+    ("eye_r", ( 0,  0, -1), "r_upper_eyelid", "MhBone_334", "R_UpEyeLid_LOD01",    "R_U_Eyelid3",   "R_UprLdEdge_02",   "face_joint342"),
+    ("eye_r", ( 0,  0,  1), "r_lower_eyelid", "MhBone_338", "R_LoEyeLid_LOD01",    "R_D_Eyelid3",   "R_LwrLdEdge_02",   "face_joint179"),
+    ("mouth", ( 0,  0,  1), "upper_lip",      "MhBone_381", "C_upLip_T_LOD01",     "C_UpperLip",    "C_UprLp_02",       "face_joint83"),
+    ("mouth", ( 0,  0, -1), "lower_lip",      "MhBone_388", "C_loLip_T_LOD01",     "C_LowerLip",    "C_LwrLp_02",       "face_joint101"),
+    ("mouth", ( 1,  0,  0), "l_mouth_corner", "MhBone_384", "L_cornerLip_B_LOD01", "L_MouthCorner", "L_LipCorner_02",   "face_joint82"),
+    ("mouth", (-1,  0,  0), "r_mouth_corner", "MhBone_385", "R_cornerLip_B_LOD01", "R_MouthCorner", "R_LipCorner_02",   "face_joint232"),
 ]
 
 # Which MMD shape key feeds each slot, in order of preference. A scheme is used only
@@ -272,7 +272,15 @@ def _mmd_pick_scheme(obj, basis_kb, lookup, rows, schemes):
         if ok == len(rows):
             break
     return best[2], best[1]
-_MMD_FACE_GAME_COL = {'MHWI': 3, 'MHWS': 4, 'RE4': 5, 'RE9': 6}
+_MMD_FACE_GAME_COL = {'MHWI': 3, 'MHWS': 4, 'RE4': 5, 'RE9': 6, 'ONI': 7}
+# Onimusha's face bones carry numbers only, so its column was read off the vanilla
+# Musashi face (ch001_00_10.mesh) and one of his face motions (elc0312_50 pl000
+# face motlist).  Eyelids: each is the one bone that dominates its lid edge and
+# every lash of that lid, and the upper two move ~12 mm in the motion (the blink).
+# Lips: 83 and 101 are the centre bones on the lip line, above and below; 101
+# follows the jaw, up to 21 mm.  Corners: 82 / 232 sit on the lip line at +-23 mm
+# (96 / 221, at +-34 mm, are the cheek beside it).  The eyelids are certain; the
+# mouth is the best reading of the rig, not yet seen in game.
 # The RE4 skeleton carries two complete sets of eyelid bones -- L_U_Eyelid01-04
 # and L_U_Eyelid1-4 -- and every reference character has both. Which set the
 # shipped model is actually skinned to differs per character: Leon uses the
@@ -332,6 +340,7 @@ class MHW_OT_MMDFaceWeights(bpy.types.Operator):
             ('MHWS', "MHWS", ""),
             ('RE4',  "RE4",  ""),
             ('RE9',  "RE9",  ""),
+            ('ONI',  "ONI",  ""),
         ],
     )
     re4_character: bpy.props.EnumProperty(

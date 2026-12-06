@@ -142,7 +142,8 @@ EXPECTED_REE = {
         # The pre-export check: added in its own commit after COMMON.
         'io': ["modder.import_reference_model", "modder.pre_export_check",
                "oni.batch_export_dialog"],
-        'rig': ["mt.sks_configure_shape_keys", "oni.add_facial_bones"],
+        # MMD face weights: added with its ONI column, after COMMON.
+        'rig': ["mhw.mmd_face_weights", "oni.add_facial_bones", "mt.sks_configure_shape_keys"],
         'material': ["mtk.convert_to_packed_shader", "oni.mdf_tex_processor_dialog",
                      "oni.mdf_generator_dialog", "oni.mdf_convert_material_dialog"],
         'physics': [],

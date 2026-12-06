@@ -380,9 +380,6 @@ OWN_ENTRIES = {
         'material': [op("dmc5.mdf_bulk_generate",
                         "ui.game_sections.btn_mdf_bulk_generate", 'DUPLICATE')],
     },
-    'ONI': {
-        'rig': [_add_facial_bones('ONI')],
-    },
 }
 
 #: RE Engine games in table order.
