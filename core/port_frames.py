@@ -24,6 +24,12 @@ copy's frame into the reference's.  ``D`` is right-multiplied onto the rig's res
 which is pose-independent for the same reason the cross-convention C is: posing only
 left-multiplies the frame.  Heads, lengths and the mesh stay where they are.
 
+The T-pose writes a fixed frame onto the feet, toes, hands and fingers outright, so the
+comparison above cannot see those bones; they are compared on the rest frames before
+the T-pose, each against its parent, and only an axis relabel is taken
+(:func:`zeroed_deltas`) -- what a mapping that brings another bone's frame looks like
+(RE4 -> MHWilds: Leon's ``L_ToeEnd`` onto ``L_Toe``).
+
 Anything stored in such a bone's local space has to be re-expressed by the same ``D``:
 the chain / clsp colliders bound to it (``compensate_colliders``).  jcns constraints
 read and write bone-local rotations and are not converted; ``jcns_references`` lists
@@ -42,6 +48,13 @@ TOLERANCE_DEG = 1.0
 #: A change smaller than this is not written.
 EPS_DEG = 0.01
 
+#: A bone the T-pose sets outright is only re-framed when its difference is within
+#: this of an axis relabel (:func:`zeroed_deltas`).  Measured on Karin: a mapping that
+#: brings another bone's frame (RE4 -> MHWilds toes) is a relabel to 0.0 degrees; the
+#: pose differences mixed in elsewhere leave 1 to 40 (wrists, finger curl, and the
+#: forearm, whose A-pose bend reads as 60-70 degrees off).
+ZEROED_MAX_RESIDUAL_DEG = 5.0
+
 #: Plumbing, not anatomy: the file origin, never animated as a body bone.
 _SKIP_ROLES = frozenset({"root"})
 
@@ -59,6 +72,9 @@ _COLLISION_TYPES = frozenset({
 #: The tag a property set on an armature after a port: the bones re-framed, so a later
 #: chain port can tell (read by nothing at export time).
 FRAMED_PROP = "mt_reference_frames"
+
+#: The last run's :func:`zeroed_deltas` measurements, for inspection only.
+LAST_ZEROED = {}
 
 
 class _Bone:
@@ -304,28 +320,134 @@ def jcns_references(bone_names):
     return out
 
 
-def match_reference_frames(context, arm_obj, ref_arm, tpose):
+def rest_frames(arm_obj):
+    """``{bone: (parent name or None, world rest rotation)}``, for :func:`zeroed_deltas`."""
+    return {b.name: (b.parent.name if b.parent else None, world_rot(arm_obj, b.name))
+            for b in arm_obj.data.bones}
+
+
+def snap_axis_relabel(m):
+    """The proper signed permutation nearest to 3x3 *m*, or None if there is none."""
+    out = Matrix(((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (0.0, 0.0, 0.0)))
+    rows = set()
+    for col in range(3):
+        row = max(range(3), key=lambda r: abs(m[r][col]))
+        if row in rows:
+            return None
+        rows.add(row)
+        out[row][col] = 1.0 if m[row][col] > 0 else -1.0
+    return out if out.determinant() > 0 else None
+
+
+def zeroed_deltas(probe_rest, ref_rest, names, parent_deltas,
+                  max_residual_deg=ZEROED_MAX_RESIDUAL_DEG):
+    """``({bone: D}, {bone: (degrees, residual)})`` for the bones the T-pose sets outright.
+
+    REE to T-Pose writes a fixed world frame onto the feet, toes, hands and fingers it
+    lists, so on both T-posed rigs those bones agree whatever their rest frames were and
+    :func:`frame_deltas` sees nothing.  They are compared instead on the rest frames as
+    they were before the T-pose, each against its parent -- after the parent's own
+    ``D`` -- which mixes in the one joint's bend where the two rigs are posed apart
+    (an ankle, a wrist, a finger's curl).  So only a difference that is an axis relabel
+    is taken, snapped to it: RE4 -> MHWilds brings Leon's ``L_ToeEnd`` frame onto
+    ``L_Toe``, 90 degrees off (``R_Toe`` 180).  *names*: the bones whose frame the
+    reference's T-pose changed; *parent_deltas*: the ``D`` already found for the rest.
+    """
+    out, seen = {}, {}
+    ident = Matrix.Identity(3)
+
+    def depth(n):
+        k = 0
+        while probe_rest.get(n, (None,))[0] is not None:
+            n, k = probe_rest[n][0], k + 1
+        return k
+
+    for name in sorted(names, key=depth):
+        if name not in probe_rest or name not in ref_rest:
+            continue
+        parent = probe_rest[name][0]
+        if parent is None or parent != ref_rest[name][0] or parent not in ref_rest:
+            continue
+        rel_probe = probe_rest[parent][1].transposed() @ probe_rest[name][1]
+        rel_ref = ref_rest[parent][1].transposed() @ ref_rest[name][1]
+        d_parent = out.get(parent) or parent_deltas.get(parent) or ident
+        raw = rel_probe.transposed() @ d_parent @ rel_ref
+        deg = angle_deg(ident, raw)
+        if deg <= EPS_DEG:
+            continue
+        snap = snap_axis_relabel(raw)
+        residual = angle_deg(raw, snap) if snap is not None else 180.0
+        seen[name] = (round(deg, 2), round(residual, 2))
+        if snap is None or residual > max_residual_deg:
+            continue
+        if angle_deg(ident, snap) > EPS_DEG:
+            out[name] = snap
+    return out, seen
+
+
+def _zeroed_by_tpose(ref_rest, ref_arm, eps_deg=EPS_DEG):
+    """Bones whose frame relative to their parent a T-pose changed: *ref_rest* is the
+    rig's :func:`rest_frames` before it, *ref_arm* the rig after."""
+    out = set()
+    for name, (parent, r) in ref_rest.items():
+        if parent is None or name not in ref_arm.data.bones:
+            continue
+        before = ref_rest[parent][1].transposed() @ r
+        now = world_rot(ref_arm, parent).transposed() @ world_rot(ref_arm, name)
+        if angle_deg(before, now) > eps_deg:
+            out.add(name)
+    return out
+
+
+def match_reference_frames(context, arm_obj, ref_arm, tpose, ref_rest=None):
     """Run the whole step on a ported rig; returns ``(deltas, colliders, report)``.
 
     *ref_arm* must already be T-posed; *tpose(context, arm)* is the T-pose runner
-    (``mesh_port_ops._tpose``).  The rig is measured on an armature-only copy, which
-    is removed again.  *report* maps each re-framed bone to its angle in degrees.
+    (``mesh_port_ops._tpose``).  *ref_rest* is :func:`rest_frames` of the reference
+    as imported, before its T-pose; without it the bones the T-pose sets outright are
+    not compared (:func:`zeroed_deltas`).  The rig is measured on an armature-only
+    copy, which is removed again.  *report* maps each re-framed bone to its angle in
+    degrees.
     """
     targets = reference_frames(ref_arm)
     if not targets:
         return {}, [], {}
-    probe = arm_obj.copy()
-    probe.data = arm_obj.data.copy()
-    probe.name = arm_obj.name + "_frames_probe"
-    context.scene.collection.objects.link(probe)
-    try:
-        tpose(context, probe)
-        deltas = frame_deltas(probe, targets)
-    finally:
-        data = probe.data
-        bpy.data.objects.remove(probe, do_unlink=True)
-        if data is not None and not data.users:
-            bpy.data.armatures.remove(data)
+    probe_rest = rest_frames(arm_obj)
+    LAST_ZEROED.clear()
+
+    def measure(pre=None):
+        probe = arm_obj.copy()
+        probe.data = arm_obj.data.copy()
+        probe.name = arm_obj.name + "_frames_probe"
+        context.scene.collection.objects.link(probe)
+        try:
+            if pre:
+                apply_frame_deltas(probe, pre)
+            tpose(context, probe)
+            found = frame_deltas(probe, targets)
+            zeroed = set()
+            if ref_rest is not None and not pre:
+                zeroed = ((_zeroed_by_tpose(ref_rest, ref_arm)
+                           | _zeroed_by_tpose(probe_rest, probe)) & set(targets))
+            return found, zeroed
+        finally:
+            data = probe.data
+            bpy.data.objects.remove(probe, do_unlink=True)
+            if data is not None and not data.users:
+                bpy.data.armatures.remove(data)
+
+    deltas, zeroed = measure()
+    for name in zeroed:
+        deltas.pop(name, None)
+    if zeroed:
+        zd, seen = zeroed_deltas(probe_rest, ref_rest, zeroed, deltas)
+        LAST_ZEROED.update(seen)
+        if zd:
+            # A re-framed zeroed bone changes how the T-pose carries the bones below
+            # it that it leaves alone (a hand's thumb): measure those again with it.
+            again, _z = measure(zd)
+            deltas = {n: d for n, d in again.items() if n not in zeroed}
+            deltas.update(zd)
     apply_frame_deltas(arm_obj, deltas)
     colliders = compensate_colliders(arm_obj, deltas)
     report = {n: round(angle_deg(Matrix.Identity(3), d), 2) for n, d in deltas.items()}

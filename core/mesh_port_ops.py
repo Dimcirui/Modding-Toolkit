@@ -1415,6 +1415,9 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
         if self.reference_skeleton and self.reference_skeleton != "NONE":
             ref_arm = import_reference_armature(_REF_DIRS.get(self.target_game, ""),
                                                 self.reference_skeleton)
+        # Its rest frames as imported: the T-pose overwrites the feet and hands, and
+        # the re-framing step compares those on what they were before.
+        ref_rest = port_frames.rest_frames(ref_arm) if ref_arm is not None else None
         try:
             plan, cross, _mapping = self._plan_for(arm, ref_arm)
             if plan is None:
@@ -1501,7 +1504,8 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                     if not tposed[0]:
                         _tpose(context, ref_arm)
                         tposed[0] = True
-                    return port_frames.match_reference_frames(context, rig, ref_arm, _tpose)
+                    return port_frames.match_reference_frames(context, rig, ref_arm, _tpose,
+                                                              ref_rest=ref_rest)
             counts = execute_port(arm, plan, ref_arm, correction_set, base_names,
                                   ref_model.load_base_bones(self.target_game),
                                   reframe=reframe)
