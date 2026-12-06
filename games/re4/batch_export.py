@@ -505,7 +505,7 @@ class RE4_OT_BatchExport(bpy.types.Operator):
         if fbxskel_paths and fbx_enabled:
             if use_body_arm:
                 from .operators import do_fakebone, _get_native_skeletons_dir
-                from ...core.bone_utils import align_armatures_by_name
+                from ...core.bone_utils import align_armatures_by_name, keep_unmatched_relative
                 native_file = scheme.get("native_skeleton", "")
                 if not native_file:
                     self.report({'WARNING'}, T("re4.batch_export.body_arm_no_native_preset"))
@@ -529,7 +529,14 @@ class RE4_OT_BatchExport(bpy.types.Operator):
                                 if native_copy is None or native_copy.type != 'ARMATURE':
                                     raise RuntimeError(T("re4.batch_export.native_import_failed").format(path=native_path))
                                 native_copy.select_set(False)
+                                before = {b.name: b.matrix_local.copy() for b in native_copy.data.bones}
                                 align_armatures_by_name(body_arm_obj, native_copy, mode='FULL')
+                                # Bones only Leon's skeleton has keep their place on their
+                                # parent: the alignment carries them along by translation
+                                # only, which left L/R_Help_Elbow_s 44 deg and 19 cm off
+                                # the upper arm on a ported body.
+                                keep_unmatched_relative(
+                                    native_copy, {b.name for b in body_arm_obj.data.bones}, before)
                                 if settings.re4_use_fakebone:
                                     do_fakebone(context, native_copy, native_path)
                                 label_prefix = (T("re4.batch_export.label_body_arm_fakebone") if settings.re4_use_fakebone
