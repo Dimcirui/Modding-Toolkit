@@ -1,0 +1,257 @@
+"""games/<g>/profile.py against the tables the code still reads.
+
+Nothing reads the profiles yet (core/game_profile.py), so a value changed in one
+place only would go unnoticed until the switch-over.  Each field here is checked
+against where the code keeps it today; a failure names the table.  Tables are
+read with ast where loading their module would pull in Blender-only imports.
+"""
+
+import ast
+import glob
+import json
+import os
+import re
+import sys
+
+import _harness
+
+GAMES = {"mhws": "MHWS", "mhrs": "MHRS", "re4": "RE4", "re9": "RE9", "oni": "ONI", "mhwi": "MHWI",
+         "dmc5": "DMC5"}
+ROOT = _harness.ROOT
+
+
+def _src(rel):
+    return open(os.path.join(ROOT, rel), encoding="utf-8").read()
+
+
+def _literal(node, names):
+    """literal_eval, plus frozenset()/set() calls and module-level names."""
+    if isinstance(node, ast.Call) and getattr(node.func, "id", None) in ("frozenset", "set"):
+        return frozenset(_literal(node.args[0], names)) if node.args else frozenset()
+    if isinstance(node, ast.Name) and node.id in names:
+        return names[node.id]
+    if isinstance(node, ast.Set):
+        return {_literal(e, names) for e in node.elts}
+    if isinstance(node, ast.List):
+        return [_literal(e, names) for e in node.elts]
+    if isinstance(node, ast.Tuple):
+        return tuple(_literal(e, names) for e in node.elts)
+    if isinstance(node, ast.Dict):
+        return {_literal(k, names): _literal(v, names) for k, v in zip(node.keys, node.values)}
+    return ast.literal_eval(node)
+
+
+def _assigned(rel, name):
+    """The literal value of module-level ``name = ...`` in *rel*."""
+    tree = ast.parse(_src(rel))
+    names = {}
+    for node in tree.body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for t in targets:
+                if isinstance(t, ast.Name):
+                    try:
+                        names[t.id] = _literal(node.value, names)
+                    except (ValueError, TypeError, SyntaxError):
+                        pass
+    assert name in names, f"{rel}: no literal {name}"
+    return names[name]
+
+
+def _register_kwargs(rel, game):
+    """kwargs of ``register_game_tex_config("<game>", ...)`` in *rel*."""
+    for node in ast.walk(ast.parse(_src(rel))):
+        if (isinstance(node, ast.Call) and getattr(node.func, "id", None) == "register_game_tex_config"
+                and node.args and isinstance(node.args[0], ast.Constant) and node.args[0].value == game):
+            out = {}
+            for kw in node.keywords:
+                try:
+                    out[kw.arg] = ast.literal_eval(kw.value)
+                except ValueError:
+                    pass
+            return out
+    return None
+
+
+def _scheme_versions(scheme_dir):
+    """{type: {version}} over every path the game's export schemes list."""
+    found = {}
+    for f in glob.glob(os.path.join(ROOT, "assets", "export_schemes", scheme_dir, "*.json")):
+        for m in re.finditer(r"\.(mesh|mdf2|chain2|chain|clsp)\.(\d+)\"", open(f, encoding="utf-8").read()):
+            found.setdefault(m.group(1), set()).add(int(m.group(2)))
+    return found
+
+
+def run():
+    _harness.setup()
+    gp = _harness.load("mtk.core.game_profile", "core/game_profile.py", "mtk.core")
+    sys.modules["mtk.core"].game_profile = gp
+    profiles = {}
+    for g, code in GAMES.items():
+        _harness._pkg(f"mtk.games.{g}", os.path.join(ROOT, "games", g))
+        mod = _harness.load(f"mtk.games.{g}.profile", f"games/{g}/profile.py", f"mtk.games.{g}")
+        assert mod.PROFILE.code == code, (g, mod.PROFILE.code)
+        assert gp.get(code) is mod.PROFILE
+        profiles[code] = mod.PROFILE
+    assert set(gp.codes()) == set(GAMES.values())
+
+    # ── the registry and the record refuse what the old tables let through ──
+    try:
+        gp.get("SF6")
+        raise AssertionError("an unknown game got a profile")
+    except KeyError:
+        pass
+    p = profiles["MHWS"]
+    fields = dict(code=p.code, engine=p.engine, file_versions=dict(p.file_versions),
+                  chain_format=p.chain_format, chain_header=p.chain_header,
+                  max_weights_per_vertex=p.max_weights_per_vertex, bone_axes=p.bone_axes,
+                  srgb_slots=p.srgb_slots, octahedral_slots=p.octahedral_slots, natives=p.natives)
+    # port constraints (feat/port-model); absent on branches without them
+    for name in ("weight_widths", "max_deform_bones", "role_family"):
+        if hasattr(p, name):
+            fields[name] = getattr(p, name)
+    gp.GameProfile(**{**fields, "code": "TESTA"})          # complete: fine
+    for missing in fields:
+        try:
+            gp.GameProfile(**{k: v for k, v in fields.items() if k != missing})
+            raise AssertionError(f"profile without {missing} was accepted")
+        except TypeError:
+            pass
+    for bad in ({"chain_format": "chain"},                  # chain2 versions on a .chain game
+                {"file_versions": {"mesh": 1, "mdf2": 1, "tex": 1, "chain2": 1}},   # no clsp
+                {"engine": gp.MT_FRAMEWORK},
+                {"bone_axes": "B"},
+                {"srgb_slots": {"BaseDielectricMap"}},     # a set, not a frozenset
+                {"octahedral_slots": frozenset({"BaseDielectricMap"})}):   # also sRGB
+        try:
+            gp.GameProfile(**{**fields, "code": "TESTB", **bad})
+            raise AssertionError(f"accepted {bad}")
+        except ValueError:
+            pass
+    try:
+        gp.register(gp.GameProfile(**fields))
+        raise AssertionError("second MHWS profile accepted")
+    except ValueError:
+        pass
+    try:
+        p.file_versions["mesh"] = 1
+        raise AssertionError("file_versions is writable")
+    except TypeError:
+        pass
+    assert p.ext("mesh") == "mesh.241111606"
+
+    # ── engine / chain format / chain version ───────────────────────────────
+    chain_ext = _assigned("core/chain_convert.py", "CHAIN_EXT_BY_GAME")
+    chain_ver = _assigned("core/chain_convert.py", "CHAIN_VERSION_BY_GAME")
+    headers = _assigned("core/chain_convert.py", "CHAIN2_HEADER_BY_GAME")
+    for code, prof in profiles.items():
+        if prof.engine == gp.MT_FRAMEWORK:
+            assert code not in chain_ext and code not in chain_ver, code
+            assert prof.chain_format == "ctc+ccl"
+            continue
+        ext = chain_ext[code]
+        assert prof.chain_format == {".chain2": "chain2+clsp", ".chain": "chain"}[ext], code
+        kind = ext.lstrip(".")
+        assert prof.file_versions[kind] == chain_ver[code], (code, "CHAIN_VERSION_BY_GAME")
+        # the header the code looks up for the game, or none
+        assert prof.chain_header == (code if code in headers else None), (code, "CHAIN2_HEADER_BY_GAME")
+    assert set(headers) <= {c for c, pr in profiles.items() if pr.chain_header}
+
+    # ── tex versions: tex_convert_base and each game's own constant ─────────
+    game_tex = _assigned("core/tex_convert_base.py", "_GAME_TEX_VERSION")
+    own_tex = {"MHWS": ("games/mhws/mdf_tex_processor.py", "MHWS_TEX_VERSION"),
+               "MHRS": ("games/mhrs/mdf_tex_processor.py", "MHRS_TEX_VERSION"),
+               "RE4": ("games/re4/mdf_tex_processor.py", "RE4_TEX_VERSION"),
+               "RE9": ("games/re9/mdf_tex_processor.py", "RE9_TEX_VERSION"),
+               "ONI": ("games/oni/tex_config.py", "ONI_TEX_VERSION")}
+    for code, (rel, name) in own_tex.items():
+        assert profiles[code].file_versions["tex"] == _assigned(rel, name), (code, rel)
+        if code in game_tex:
+            assert profiles[code].file_versions["tex"] == game_tex[code], (code, "_GAME_TEX_VERSION")
+    assert set(game_tex) <= set(own_tex)
+    assert _assigned("games/mhws/mdf_generator.py", "MHWS_TEX_VERSION") == profiles["MHWS"].file_versions["tex"]
+
+    # ── mesh / mdf2 / physics versions: batch-export tables and scheme files ─
+    for code, rel, table in (("MHWS", "games/mhws/batch_export.py", "MHWS_EXTS"),
+                             ("MHRS", "games/mhrs/batch_export.py", "MHRS_EXTS")):
+        exts = _assigned(rel, table)
+        for ft, ver in profiles[code].file_versions.items():
+            if ft in exts:
+                assert exts[ft] == f"{ft}.{ver}", (code, table, ft)
+        assert {"mesh", "mdf2"} <= set(exts), (code, table)
+    for code, scheme_dir in (("RE4", "re4"), ("RE9", "re9"), ("ONI", "oni"), ("DMC5", "dmc5")):
+        seen = _scheme_versions(scheme_dir)
+        assert seen, scheme_dir
+        for ft, vers in seen.items():
+            assert vers == {profiles[code].file_versions[ft]}, (code, ft, vers)
+    re4_unlock = _assigned("games/re4/batch_export.py", "UNLOCK_EXTS")
+    assert re4_unlock["chain"] == profiles["RE4"].ext("chain")
+    for g in ("re9", "oni"):
+        m = re.search(r"unlock_exts=(\{[^}]*\})", _src(f"games/{g}/batch_export.py"))
+        unlock = ast.literal_eval(m.group(1))
+        for ft in ("chain2", "clsp"):
+            assert unlock[ft] == profiles[g.upper()].ext(ft), (g, ft)
+
+    # ── weights per vertex ──────────────────────────────────────────────────
+    max_inf = _assigned("core/export_autofix.py", "MAX_INFLUENCES")
+    default_inf = _assigned("core/export_autofix.py", "DEFAULT_INFLUENCES")
+    for code, prof in profiles.items():
+        assert prof.max_weights_per_vertex == max_inf.get(code, default_inf), (code, "max_influences")
+
+    # ── bone axes ───────────────────────────────────────────────────────────
+    family_a = _assigned("core/mesh_port_ops.py", "FAMILY_A")
+    for code, prof in profiles.items():
+        assert (prof.bone_axes == "A") == (code in family_a), (code, "FAMILY_A")
+    assert profiles["RE9"].bone_axes == "RE9" and profiles["MHWI"].bone_axes == "MHWI"
+
+    # ── sRGB / octahedral: the processors' own class attributes ─────────────
+    for name in ("slot_resolver", "slot_sources", "mdf_tex_processor_base", "mdf_generator_base"):
+        m = _harness.load(f"mtk.core.{name}", f"core/{name}.py", "mtk.core")
+        setattr(sys.modules["mtk.core"], name, m)
+    base = sys.modules["mtk.core.mdf_tex_processor_base"]
+    on = type("S", (), {"octahedral_normals": True})()
+    for g in ("mhws", "re4", "re9", "mhrs", "dmc5"):
+        code = GAMES[g]
+        proc = _harness.load(f"mtk.games.{g}.mdf_tex_processor", f"games/{g}/mdf_tex_processor.py",
+                             f"mtk.games.{g}")
+        classes = [c for c in vars(proc).values() if isinstance(c, type)
+                   and issubclass(c, base.MdfTexProcessBase) and c.__module__ == proc.__name__]
+        assert classes, g
+        for c in classes:
+            assert frozenset(c._srgb_slot_types) == profiles[code].srgb_slots, (code, c.__name__)
+            assert base.octahedral_slots(c, on) == profiles[code].octahedral_slots, (code, c.__name__)
+    # ONI: no processor; the MDF port writes with SRGB_SLOT_TYPES and the full
+    # NRR? vocabulary (unpack/pack with octahedral=True).
+    assert profiles["ONI"].srgb_slots == frozenset(base.SRGB_SLOT_TYPES)
+    assert profiles["ONI"].octahedral_slots == frozenset(base.NORMAL_OCTAHEDRAL_SLOT_TYPES)
+    assert "SRGB_SLOT_TYPES" in _src("core/mdf_port_tex.py")
+    # MHWI: its own sRGB set; composes with octahedral=False.
+    assert profiles["MHWI"].srgb_slots == frozenset(
+        _assigned("games/mhwi/mrl3_tex_processor.py", "MHWI_SRGB_SLOT_TYPES"))
+    assert "octahedral=False" in _src("games/mhwi/mrl3_tex_processor.py")
+    for code, prof in profiles.items():
+        assert prof.octahedral_slots <= frozenset(base.NORMAL_OCTAHEDRAL_SLOT_TYPES), code
+
+    # ── natives layout ──────────────────────────────────────────────────────
+    for code, rel in (("MHWS", "games/mhws/mdf_tex_processor.py"), ("MHRS", "games/mhrs/mdf_tex_processor.py"),
+                      ("RE4", "games/re4/mdf_tex_processor.py"), ("RE9", "games/re9/mdf_tex_processor.py"),
+                      ("ONI", "games/oni/tex_config.py"),
+                      ("DMC5", "games/dmc5/mdf_tex_processor.py")):
+        cfg = _register_kwargs(rel, code)
+        assert cfg is not None, (code, rel)
+        nat = profiles[code].natives
+        assert cfg["natives_root_key"] == nat.root_key, (code, "natives_root_key")
+        assert cfg["path_fixed_prefix"] == nat.tex_prefix, (code, "path_fixed_prefix")
+        assert cfg.get("platform_segment", "STM") == nat.platform, (code, "platform_segment")
+        assert nat.natives_dir == "natives"
+    for g in ("re9", "oni"):
+        m = re.search(r'natives_root_key="(\w+)"', _src(f"games/{g}/batch_export.py"))
+        assert m.group(1) == profiles[g.upper()].natives.root_key, g
+    mhwi = profiles["MHWI"].natives
+    assert f'"{mhwi.natives_dir}", "pl"' in _src("games/mhwi/batch_export.py")
+    assert f'_natives_root_key  = "{mhwi.root_key}"' in _src("games/mhwi/mrl3_tex_processor_ui.py")
+    print("test_game_profiles: PASS")
+
+
+if __name__ == "__main__":
+    run()

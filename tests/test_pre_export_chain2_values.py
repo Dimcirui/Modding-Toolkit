@@ -1,0 +1,154 @@
+"""core.pre_export_physics.value_problems -- the skill hub's chain2_check rules,
+read off RE Chain Editor's scene objects.
+
+Plain stubs: value_problems only reads obj["TYPE"], obj.children, the four
+property groups and their fields.
+"""
+
+import types
+
+import _harness
+
+
+class Obj:
+    def __init__(self, name, type_, children=(), **pgs):
+        self.name = name
+        self._type = type_
+        self.children = list(children)
+        self.constraints = types.SimpleNamespace(get=lambda n: None)
+        for k, v in pgs.items():
+            setattr(self, k, types.SimpleNamespace(**v))
+
+    def get(self, key, default=None):
+        return self._type if key == "TYPE" else default
+
+
+class Col:
+    def __init__(self, objs, name="x.chain2"):
+        self.all_objects = objs
+        self.name = name
+
+
+def node(name, shape, r, children=()):
+    return Obj(name, "RE_CHAIN_NODE", children,
+               re_chain_chainnode={"collisionShape": shape, "collisionRadius": r})
+
+
+def chain(prefix, specs):
+    """A node chain from [(shape, radius)], root first."""
+    child = None
+    for i in reversed(range(len(specs))):
+        shape, r = specs[i]
+        child = node(f"{prefix}_{i}", shape, r, [child] if child else [])
+    return child
+
+
+def group(name, nodes, a=0, b=0, exe=0):
+    return Obj(name, "RE_CHAIN_CHAINGROUP", [nodes],
+               re_chain_chaingroup={"clspFlags0": a, "clspFlags1": b, "rotationOrder": exe})
+
+
+def settings(name, **kw):
+    v = {"springLimitRate": 0.0, "springCalcType": "0", "springMaxVelocity": 0.0,
+         "velocityLimit": 0.0, "shockAbsorptionRate": 0.0}
+    v.update(kw)
+    return Obj(name, "RE_CHAIN_CHAINSETTINGS", re_chain_chainsettings=v)
+
+
+def run():
+    _harness.setup(version=(4, 3, 0))
+    for mod in ("pre_export_check", "pre_export_report", "re_hash", "weight_table",
+                "chain_convert", "bone_correction"):
+        _harness.load(f"mtk.core.{mod}", f"core/{mod}.py", "mtk.core")
+    pp = _harness.load("mtk.core.pre_export_physics", "core/pre_export_physics.py", "mtk.core")
+    cc = _harness.load("mtk.core.chain_convert", "core/chain_convert.py", "mtk.core")
+
+    rec = cc.CHAIN2_HEADER_BY_GAME["MHWS"]
+    header = Obj("HDR", "RE_CHAIN_HEADER", re_chain_header={**rec, "rotationOrder": 2})
+
+    clean = group("G_clean", chain("c", [("0", 0.001), ("2", 0.02), ("1", 0.02)]), a=6)
+    one_click = group("G_click", chain("k", [("1", 0.03)] * 3), a=-1)
+    odd = group("G_odd", chain("o", [("1", 0.02), ("0", 0.01), ("2", 0.02)]), b=4, exe=3)
+    objs = [header, settings("S_ok"),
+            settings("S_bad", springLimitRate=0.5, springCalcType="2"),
+            settings("S_guess", springMaxVelocity=20.0, velocityLimit=1.0,
+                     shockAbsorptionRate=0.61),
+            clean, one_click, odd]
+
+    got = {(o.name, code) for o, code, _f in pp.value_problems(Col(objs), rec)}
+    want = {
+        ("S_bad", "spring_limit"), ("S_bad", "spring_calc"),
+        ("S_guess", "guess_leftover"),
+        ("G_click", "clsp_a_all"), ("G_click", "one_click_nodes"),
+        ("G_odd", "clsp_b"), ("G_odd", "exe_order"),
+        ("G_odd", "root_node"), ("G_odd", "none_radius"), ("G_odd", "last_capsule"),
+    }
+    assert got == want, (sorted(got - want), sorted(want - got))
+    # one-click nodes report once, not again as root/None/capsule conventions
+    assert not any(n == "G_click" and c in ("root_node", "none_radius") for n, c in got)
+    assert {"spring_limit", "clsp_a_all", "one_click_nodes"} <= pp.VALUE_ERRORS
+    assert "guess_leftover" not in pp.VALUE_ERRORS
+
+    # header compared only when the game's values are given; enum strings match floats
+    assert not any(c == "header" for _o, c, _f in pp.value_problems(Col(objs), rec))
+    off = Obj("HDR", "RE_CHAIN_HEADER",
+              re_chain_header={**rec, "calculateMode": "1", "rotationOrder": 9})
+    hp = [f for o, c, f in pp.value_problems(Col([off]), rec) if c == "header"]
+    assert len(hp) == 1 and "calculateMode 1" in hp[0]["fields"], hp
+    assert not any(c == "header" for _o, c, _f in pp.value_problems(Col([off]), None))
+    # DimFork names: the same values under restartDampingHoldIterations /
+    # highFpsCalculateMode are not a header difference
+    dim = Obj("HDR", "RE_CHAIN_HEADER", re_chain_header={
+        k: v for k, v in rec.items() if k not in ("highFPSCalculateMode", "wilds_unkn1")})
+    dim.re_chain_header.restartDampingHoldIterations = 2
+    dim.re_chain_header.highFpsCalculateMode = "1"
+    dim.re_chain_header.bl_rna = types.SimpleNamespace(properties={
+        **{k: None for k in vars(dim.re_chain_header) if k != "bl_rna"}})
+    assert not any(c == "header" for _o, c, _f in pp.value_problems(Col([dim]), rec)), \
+        pp.value_problems(Col([dim]), rec)
+    dim.re_chain_header.restartDampingHoldIterations = 1
+    hp = [f for o, c, f in pp.value_problems(Col([dim]), rec) if c == "header"]
+    assert len(hp) == 1 and "restartDampingHoldIterations 1" in hp[0]["fields"], hp
+
+    # every code has a text key in the table, and the format fields fill it
+    strings = _harness.sys.modules["mtk.core.i18n"].STRINGS
+    for code, key in pp._VAL_KEYS.items():
+        assert key in strings, key
+    for o, code, fields in pp.value_problems(Col(objs + [off]), rec):
+        for lang in ("EN", "ZH"):
+            strings[pp._VAL_KEYS[code]][lang].format(obj=o.name, **fields)
+
+    # the presets no longer seed GUESS leftovers
+    import json, os
+    data = json.load(open(os.path.join(_harness.ROOT, "assets/presets/physics/physics_presets.json"),
+                          encoding="utf-8"))
+    for name, t in data["types"].items():
+        st = types.SimpleNamespace(**t["params"])
+        assert not pp._guess_leftovers(st), (name, pp._guess_leftovers(st))
+    assert data["types"]["body_jiggle"]["params"]["groupDefaultAttr"] == 0
+
+    # exe_order_fixes: Last Exe Order raised to the highest group Exe Order
+    def part(col):
+        return types.SimpleNamespace(chain=col)
+
+    def hdr(last):
+        return Obj("H", "RE_CHAIN_HEADER", re_chain_header={"rotationOrder": last})
+
+    h = hdr(0)
+    g0 = group("G0", chain("a", [("0", 0.001)] * 2), exe=0)
+    g2 = group("G2", chain("b", [("0", 0.001)] * 2), exe=2)
+    g1 = group("G1", chain("d", [("0", 0.001)] * 2), exe=1)
+    col = Col([h, g0, g2, g1])
+    fx = pp.exe_order_fixes([part(col), part(col)])     # same collection twice: once
+    assert len(fx) == 1, fx
+    hpg, last, names = fx[0]
+    assert hpg is h.re_chain_header and last == 2 and names == ["G1", "G2"], fx[0]
+    assert not pp.exe_order_fixes([part(Col([hdr(2), g0, g2]))]), "already high enough"
+    assert not pp.exe_order_fixes([part(Col([hdr(5), g0, g2]))]), "never lowered"
+    assert not pp.exe_order_fixes([part(Col([hdr(0), g2], name="x.chain"))]),         ".chain: the header field is a rotation order"
+    assert not pp.exe_order_fixes([part(None), part(Col([g2]))]), "no chain / no header"
+    print("test_pre_export_chain2_values: PASS")
+
+
+if __name__ == "__main__":
+    run()

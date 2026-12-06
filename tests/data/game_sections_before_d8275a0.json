@@ -1,0 +1,57 @@
+{
+ "source": "ui/main_panel.py at d8275a0, the last commit with hand-written per-game sections",
+ "buttons": {
+  "mhrs": [
+   "mhrs.auto_create_chains",
+   "mhrs.batch_export_dialog",
+   "mhrs.mdf_generator_dialog",
+   "mhrs.mdf_tex_processor_dialog",
+   "mt.tex_convert_dialog"
+  ],
+  "mhwi": [
+   "mhw.mmd_face_weights",
+   "mhwi.align_non_physics",
+   "mhwi.auto_create_chains",
+   "mhwi.batch_export_dialog",
+   "mhwi.batch_import_dialog",
+   "mhwi.batch_rename_physics_bones",
+   "mhwi.mrl3_generator_dialog",
+   "mhwi.mrl3_tex_processor_dialog",
+   "mhwi.split_physics_bones",
+   "mt.tex_convert_dialog",
+   "mtk.convert_to_packed_shader"
+  ],
+  "mhws": [
+   "mhw.mmd_face_weights",
+   "mhws.add_facial_bones",
+   "mhws.auto_create_chains",
+   "mhws.batch_export_dialog",
+   "mhws.mdf_generator_dialog",
+   "mhws.mdf_tex_processor_dialog",
+   "mhws.optimize_aux_bones",
+   "mhws.optimize_skeleton",
+   "mhws.preprocess_model",
+   "mt.tex_convert_dialog"
+  ],
+  "re4": [
+   "mhw.mmd_face_weights",
+   "mt.tex_convert_dialog",
+   "re4.add_facial_bones",
+   "re4.auto_create_chains",
+   "re4.batch_export_dialog",
+   "re4.fakebone_one_click",
+   "re4.mdf_generator_dialog",
+   "re4.mdf_tex_processor_dialog"
+  ],
+  "re9": [
+   "mhw.mmd_face_weights",
+   "mt.tex_convert_dialog",
+   "re9.add_facial_bones",
+   "re9.auto_create_chains",
+   "re9.batch_export_dialog",
+   "re9.mdf_generator_dialog",
+   "re9.mdf_tex_processor_dialog",
+   "re9.sync_child_orientation"
+  ]
+ }
+}

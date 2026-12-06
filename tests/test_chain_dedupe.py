@@ -1,0 +1,173 @@
+"""一键生成 RE Chain 的路径去重 —— core.re_chain_utils._collect_chain_entries。
+
+复现的是真 bug：分叉骨的物理子骨被 standard_ops._detect_chain_roles 标成
+branch_head，而 _decompose_chains 从主链首往下走时本来就会把每条分支拆出来。
+链首列表同时收 head 与 branch_head，于是每条分支被分解两次、嵌套分叉里的三次，
+chain_from_bone 就在同一串骨骼上叠出两三条物理链。
+
+夹具是一棵假骨架（只给 _decompose_chains 用到的那几个属性），跑的是真的
+_decompose_chains；链首角色按 _detect_chain_roles 的规则现算，不手填。
+"""
+
+import sys
+import types
+
+import _harness
+
+
+class _Bone:
+    def __init__(self, name):
+        self.name = name
+        self.children = []
+
+
+class _PoseBone(dict):
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
+
+    def __bool__(self):
+        # 真 PoseBone 恒为真；空 dict 为假会让 _decompose_chains 的 .get() 判断落空
+        return True
+
+
+class _Armature:
+    def __init__(self, tree):
+        bones = {}
+        for parent, kids in tree.items():
+            for n in [parent] + kids:
+                bones.setdefault(n, _Bone(n))
+        for parent, kids in tree.items():
+            bones[parent].children = [bones[k] for k in kids]
+        self.data = types.SimpleNamespace(bones=bones)
+        self.pose = types.SimpleNamespace(bones={n: _PoseBone(n) for n in bones})
+
+
+def _mark_roles(arm, physics):
+    """standard_ops._detect_chain_roles 的规则：父骨不是物理骨 → head；
+    父骨有 >=2 个物理子骨 → branch_head。"""
+    parent = {c.name: b.name for b in arm.data.bones.values() for c in b.children}
+    forks = {b.name for b in arm.data.bones.values()
+             if sum(c.name in physics for c in b.children) >= 2}
+    for name in physics:
+        p = parent.get(name)
+        if p not in physics:
+            arm.pose.bones[name]["chain_role"] = "head"
+        elif p in forks:
+            arm.pose.bones[name]["chain_role"] = "branch_head"
+
+
+def _heads(arm):
+    # 与 auto_create_re_chains 一致：按骨骼顺序，两种角色都收
+    return [pb for pb in arm.pose.bones.values()
+            if pb.get("chain_role") in ("head", "branch_head")]
+
+
+def run():
+    bpy, _ns = _harness.setup(version=(4, 3, 0))
+    # re_chain_utils 在模块层注册一个 load_post 处理器；这里只要装饰器能过
+    if not hasattr(bpy.app, "handlers"):
+        bpy.app.handlers = types.SimpleNamespace(persistent=lambda f: f, load_post=[])
+    for stub, attrs in (("mtk.core.bone_mapper", ("BoneMapManager", "resolve_preset")),
+                        ("mtk.core.standard_ops", ("_build_fuzzy_preset_bones",))):
+        m = types.ModuleType(stub)
+        for a in attrs:
+            setattr(m, a, None)
+        sys.modules[stub] = m
+    rcu = _harness.load("mtk.core.re_chain_utils", "core/re_chain_utils.py", "mtk.core")
+
+    # 发根 H0 -> H1 分叉成 A、B 两支，B1 再分叉成 C、D。叶子故意放在 dict 最前，
+    # 让骨骼顺序里 branch_head 排在 head 前面 —— 验证保留的是主链首那份
+    tree = {"C0": ["C1"], "D0": ["D1"], "A0": ["A1"], "A1": ["A2"],
+            "B0": ["B1"], "B1": ["C0", "D0"], "H1": ["A0", "B0"], "H0": ["H1"]}
+    arm = _Armature(tree)
+    physics = set(arm.data.bones)
+    _mark_roles(arm, physics)
+    heads = _heads(arm)
+    assert heads[0].get("chain_role") == "branch_head", "夹具应让 branch_head 先出现"
+
+    # 修复前的行为：逐链首分解、不去重
+    raw = [tuple(p) for h in heads for p in rcu._decompose_chains(h, arm, physics)
+           if len(p) >= 2]
+    counts = {p: raw.count(p) for p in set(raw)}
+    assert counts[("A0", "A1", "A2")] == 2 and counts[("C0", "C1")] == 3, counts
+    print("  复现：分支生成 2 遍、嵌套分叉 3 遍   OK -> %d 条里只有 %d 条不同"
+          % (len(raw), len(counts)))
+
+    entries, dup = rcu._collect_chain_entries(heads, arm, physics)
+    paths = [tuple(e[2]) for e in entries]
+    want = {("H0", "H1"), ("A0", "A1", "A2"), ("B0", "B1"), ("C0", "C1"), ("D0", "D1")}
+    assert sorted(paths) == sorted(want), paths
+    assert dup == len(raw) - len(want), dup
+    print("  去重后每条骨骼序列一份           OK -> %d 条，跳过 %d 条重复" % (len(paths), dup))
+
+    owner = {tuple(e[2]): e[0].name for e in entries}
+    assert all(v == "H0" for v in owner.values()), owner
+    print("  重复路径保留主链首那份           OK -> 全部归 H0，GUESS 分类因此确定")
+
+    # 已在集合里的链不再叠一份
+    entries2, dup2 = rcu._collect_chain_entries(
+        heads, arm, physics, existing={("A0", "A1", "A2"), ("H0", "H1")})
+    assert sorted(tuple(e[2]) for e in entries2) == sorted(
+        want - {("A0", "A1", "A2"), ("H0", "H1")})
+    print("  集合里已有的链跳过               OK -> 重复点生成只补缺的 %d 条" % len(entries2))
+
+    # 没有分叉时行为不变
+    lin = _Armature({"X0": ["X1"], "X1": ["X2"]})
+    lin_phys = set(lin.data.bones)
+    _mark_roles(lin, lin_phys)
+    e3, d3 = rcu._collect_chain_entries(_heads(lin), lin, lin_phys)
+    assert [tuple(e[2]) for e in e3] == [("X0", "X1", "X2")] and d3 == 0
+    print("  无分叉的链不受影响               OK")
+
+    # 支链层级 = Exe Order：主干 0，从主干分出 1，再分出 2
+    parent = {c.name: b.name for b in arm.data.bones.values() for c in b.children}
+    lv = rcu.branch_levels(paths, parent.get)
+    assert lv == {("H0", "H1"): 0, ("A0", "A1", "A2"): 1, ("B0", "B1"): 1,
+                  ("C0", "C1"): 2, ("D0", "D1"): 2}, lv
+    print("  支链层级（无延续标记）           OK -> 主干 0，A/B 1，C/D 2")
+
+    # H1 处标了延续 B0：主干穿过分叉，A 是 1；B1 处没标，C/D 从主干分出也是 1
+    arm2 = _Armature(tree)
+    _mark_roles(arm2, physics)
+    arm2.pose.bones["B0"]["chain_role"] = "main_continue"
+    e4, _d4 = rcu._collect_chain_entries(_heads(arm2), arm2, physics)
+    p4 = [tuple(e[2]) for e in e4]
+    lv4 = rcu.branch_levels(p4, parent.get)
+    assert lv4 == {("H0", "H1", "B0", "B1"): 0, ("A0", "A1", "A2"): 1,
+                   ("C0", "C1"): 1, ("D0", "D1"): 1}, lv4
+    print("  支链层级（有延续标记）           OK -> 主干穿过分叉，支链都是 1")
+
+    assert rcu.branch_levels([("X0", "X1", "X2")], {"X1": "X0", "X2": "X1"}.get) == \
+        {("X0", "X1", "X2"): 0}
+    assert rcu.branch_levels([], parent.get) == {}
+    print("  单链、空表                       OK -> 0 / 空")
+
+
+def existing_paths():
+    """_existing_chain_paths 按导出器的读法取骨骼序列：沿 RE_CHAIN_NODE 子对象走，
+    子组与 jiggle 不跟。"""
+    rcu = sys.modules["mtk.core.re_chain_utils"]
+
+    class _Obj(dict):
+        def __init__(self, typ, children=(), bone=None):
+            super().__init__(TYPE=typ)
+            self.children = list(children)
+            con = types.SimpleNamespace(subtarget=bone) if bone else None
+            self.constraints = {"BoneName": con} if con else {}
+
+    def node(bone, *kids):
+        return _Obj("RE_CHAIN_NODE", kids, bone)
+
+    n = node("A0", node("A1", node("A2"), _Obj("RE_CHAIN_NODE_FRAME")),
+             _Obj("RE_CHAIN_JIGGLE"))
+    sub = _Obj("RE_CHAIN_SUBGROUP", [node("A0", node("A1"))])
+    grp = _Obj("RE_CHAIN_CHAINGROUP", [sub, n])
+    col = types.SimpleNamespace(all_objects=[grp, sub, _Obj("RE_CHAIN_CHAINSETTINGS")])
+    assert rcu._existing_chain_paths(col) == {("A0", "A1", "A2")}
+    print("  已有链的读法                     OK -> 子组、frame、jiggle 都不混进序列")
+
+
+if __name__ == "__main__":
+    run()
+    existing_paths()
