@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 from ...core.mdf_tex_processor_base import _CH_ENUM_ITEMS, octahedral_normals_prop, mip_strategy_prop
@@ -183,7 +184,7 @@ class MHRS_OT_MdfGenProcess(MdfGenProcessBase):
     bl_idname          = "mhrs.mdf_gen_process"
     _settings_attr     = "mhrs_mdf_generator"
     _game_name         = MHRS_GEN_GAME
-    _natives_root_key  = "mhrs_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _tex_version       = MHRS_TEX_VERSION
     _use_art_prefix    = False
     _abbrev_map        = MHRS_TEXTURE_TYPE_ABBREV

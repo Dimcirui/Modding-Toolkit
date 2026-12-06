@@ -1,4 +1,5 @@
 import bpy
+from .profile import PROFILE
 from ...core.i18n import T
 from .batch_export import (
     MHWI_PARTS, HELM_PART,
@@ -338,7 +339,7 @@ class MHWI_OT_BatchExportDialog(bpy.types.Operator):
         layout.row().prop(settings, "mhwi_export_mode", text=T("ui.prop.export_mode"), expand=True)
 
         # ── Mod Root ──
-        natives_root = scene.get("mhwi_natives_root", "")
+        natives_root = scene.get(PROFILE.natives.root_key, "")
         row = layout.row(align=True)
         row.operator("mhwi.set_natives_root", text="Mod Root", icon='FILE_FOLDER')
         if natives_root:

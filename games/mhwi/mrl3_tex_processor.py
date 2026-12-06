@@ -4,6 +4,7 @@ import tempfile
 import shutil
 import time
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 from ...core.slot_resolver import resolve_dds_format, write_slot_tex
@@ -358,7 +359,7 @@ class MHWI_OT_Mrl3TexProcess(bpy.types.Operator):
         scene    = context.scene
         settings = scene.mhwi_mrl3_tex_processor
 
-        natives_root = scene.get("mhwi_natives_root", "")
+        natives_root = scene.get(PROFILE.natives.root_key, "")
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, T("mhwi.mrl3_generator.set_mod_root_first"))
             return {'CANCELLED'}

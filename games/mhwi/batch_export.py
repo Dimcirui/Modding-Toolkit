@@ -2,6 +2,7 @@ import bpy
 import os
 import shutil
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.compat import op_available
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
@@ -837,7 +838,7 @@ class MHWI_OT_BatchExport(bpy.types.Operator):
             self.report({'ERROR'}, T("mhwi.batch_import.model_editor_missing"))
             return {'CANCELLED'}
 
-        natives_root = scene.get("mhwi_natives_root", "")
+        natives_root = scene.get(PROFILE.natives.root_key, "")
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, T("mhwi.batch_import.set_mod_root_first"))
             return {'CANCELLED'}
@@ -941,8 +942,8 @@ class MHWI_OT_SetNativesRoot(bpy.types.Operator):
         return {'RUNNING_MODAL'}
 
     def execute(self, context):
-        context.scene["mhwi_natives_root"] = _mhwi_mod_root(self.directory)
-        path = context.scene["mhwi_natives_root"]
+        context.scene[PROFILE.natives.root_key] = _mhwi_mod_root(self.directory)
+        path = context.scene[PROFILE.natives.root_key]
         self.report({'INFO'}, f"MHWI Mod root: {path}")
         return {'FINISHED'}
 

@@ -30,7 +30,7 @@ import tempfile
 
 import bpy
 
-from . import mdf_port_tex, mrl3_port, mrl3_port_tex
+from . import game_profile, mdf_port_tex, mrl3_port, mrl3_port_tex
 from .i18n import T
 from .mdf_port_ops import import_read_preset_json
 from .port_consent import gate
@@ -39,7 +39,6 @@ from .port_consent import gate
 #: asks for MHRS, because MHWilds is the only game MHWI's material model has been
 #: mapped onto: mrl3_port's 23 parameter destinations are all Base_Equip names.
 DST_GAME = "MHWS"
-SRC_NATIVES_KEY = "mhwi_natives_root"
 
 #: Targets offered to the user.  MHRS is reached by handing the MHWilds result to
 #: the ordinary MHWS -> MHRS material port, not by a second mrl3 table.
@@ -665,7 +664,7 @@ def run_port(context, src_col, target_game, *, dest_base_path="",
         return {"error": "core.mrl3_port_ops.no_prefab"}
 
     if src_root is None:
-        src_root = context.scene.get(SRC_NATIVES_KEY, "")
+        src_root = context.scene.get(game_profile.root_key("MHWI"), "")
 
     owns_temp = temp_dir is None
     if owns_temp:
@@ -979,7 +978,7 @@ class MHWI_OT_PortMrl3ToMdf2(bpy.types.Operator):
             # which is what it looked like in use.
             box.label(text=T("core.mdf_port_ops.mod_root_hint"), icon='INFO')
             _draw_mod_root_row(box, context, "MHWI",
-                               {"natives_root_key": SRC_NATIVES_KEY})
+                               {"natives_root_key": game_profile.root_key("MHWI")})
             dst_cfg = mdf_port_tex.get_game_tex_config(self.target_game)
             if dst_cfg:
                 box.label(text=T("core.mrl3_port_ops.export_root_hint"), icon='EXPORT')

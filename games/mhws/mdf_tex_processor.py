@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.slot_defaults import SlotNulls
 from ...core.placeholder_tex import PLACEHOLDER_SLOT_TYPES
 from ...core.mdf_tex_processor_base import fx_feature_channels
@@ -198,7 +199,7 @@ class MHWS_OT_MdfTexPasteMaterial(MdfTexPasteMaterialBase):
 class MHWS_OT_MdfTexProcess(MdfTexProcessBase):
     bl_idname         = "mhws.mdf_tex_process"
     _settings_attr    = "mdf_tex_processor"
-    _natives_root_key = "mhws_natives_root"
+    _natives_root_key = PROFILE.natives.root_key
     _null_tex_by_type = NULL_TEX_BY_TYPE
     _slot_nulls       = SLOT_NULLS
     _feature_channels = MHWS_FEATURE_CHANNELS
@@ -240,7 +241,7 @@ def register():
         use_art_prefix=True,
         path_fixed_prefix="",
         null_tex_by_type=NULL_TEX_BY_TYPE,
-        natives_root_key="mhws_natives_root",
+        natives_root_key=PROFILE.natives.root_key,
         vanilla_asset_rel="assets/mhws/vanilla_tex_paths.txt",
     )
 

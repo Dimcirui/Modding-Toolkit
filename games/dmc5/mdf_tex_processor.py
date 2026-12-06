@@ -1,6 +1,7 @@
 import bpy
 import os
 
+from .profile import PROFILE
 from ...core.mdf_tex_processor_base import (
     BASE_SLOT_CHANNEL_MAPS, BASE_NULL_TEX_BY_TYPE, BASE_TEXTURE_TYPE_ABBREV,
     BASE_COMMON_SLOT_TYPES,
@@ -203,7 +204,7 @@ class DMC5_OT_MdfTexPasteMaterial(MdfTexPasteMaterialBase):
 class DMC5_OT_MdfTexProcess(MdfTexProcessBase):
     bl_idname         = "dmc5.mdf_tex_process"
     _settings_attr    = "dmc5_mdf_tex_processor"
-    _natives_root_key = "dmc5_natives_root"
+    _natives_root_key = PROFILE.natives.root_key
     _null_tex_by_type = DMC5_NULL_TEX_BY_TYPE
     _channel_maps     = DMC5_SLOT_CHANNEL_MAPS
     _tex_version      = DMC5_TEX_VERSION
@@ -232,7 +233,7 @@ class DMC5_OT_SetNativesRoot(bpy.types.Operator):
         path = self.directory.rstrip("/\\")
         if os.path.basename(path).lower() == "natives":
             path = os.path.dirname(path)
-        context.scene["dmc5_natives_root"] = path
+        context.scene[PROFILE.natives.root_key] = path
         self.report({'INFO'}, f"DMC5 Mod root: {path}")
         return {'FINISHED'}
 
@@ -266,7 +267,7 @@ def register():
         path_fixed_prefix="",   # 无共享前缀：DMC5 的贴图直接放在 natives/x64/<base_path> 下
         null_tex_by_type=DMC5_NULL_TEX_BY_TYPE,
         srgb_slot_types=DMC5_SRGB_SLOT_TYPES,
-        natives_root_key="dmc5_natives_root",
+        natives_root_key=PROFILE.natives.root_key,
         # Built from REE-Lib's cached DMC5 file list, which that tool reconstructs
         # from the game exe + pak contents and validates by hashing (DMC5's pak
         # carries no path table of its own). Spelling matches what mdf bindings

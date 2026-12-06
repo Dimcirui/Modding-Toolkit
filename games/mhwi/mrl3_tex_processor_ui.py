@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.mdf_tex_processor_ui_base import MdfTexDialogBase
 from ...core.slot_defaults import SlotNulls
@@ -28,7 +29,7 @@ class MHWI_OT_Mrl3TexProcessorDialog(MdfTexDialogBase):
 
     _game_prefix       = "mhwi"
     _settings_attr     = "mhwi_mrl3_tex_processor"
-    _natives_root_key  = "mhwi_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _root_label        = "Mod Root"
     _path_prefix_label = "nativePC/"
     _path_hint_key     = "mhwi.mrl3_tex_processor_ui.base_path_example"

@@ -306,6 +306,11 @@ def get(code):
         raise KeyError(f"no game profile for {code!r} (registered: {sorted(_REGISTRY)})") from None
 
 
+def root_key(code):
+    """The scene property holding *code*'s mod root (``<g>_natives_root``)."""
+    return get(code).natives.root_key
+
+
 def codes():
     """Every game with a profile."""
     _load_all()

@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from .mdf_generator import MHRS_GEN_GAME, MHRS_OT_MdfGenProcess
 from ...core.mdf_generator_base import get_preset_dir_for_game
 from ...core.mdf_generator_ui_base import MdfGenDialogBase
@@ -11,7 +12,7 @@ class MHRS_OT_MdfGeneratorDialog(MdfGenDialogBase):
 
     _game_prefix       = "mhrs"
     _settings_attr     = "mhrs_mdf_generator"
-    _natives_root_key  = "mhrs_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _path_prefix_label = "natives/STM/"
     _path_hint_key     = "mhrs.mdf_generator_ui.base_path_hint"
     _desc_key          = "mhrs.mdf_generator_ui.dialog_desc"

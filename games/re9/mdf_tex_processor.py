@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.slot_defaults import SlotNulls
 from ...core.mdf_tex_processor_base import (
     BASE_SLOT_CHANNEL_MAPS, BASE_NULL_TEX_BY_TYPE, BASE_TEXTURE_TYPE_ABBREV,
@@ -140,7 +141,7 @@ class RE9_OT_MdfTexPasteMaterial(MdfTexPasteMaterialBase):
 class RE9_OT_MdfTexProcess(MdfTexProcessBase):
     bl_idname         = "re9.mdf_tex_process"
     _settings_attr    = "re9_mdf_tex_processor"
-    _natives_root_key = "re9_natives_root"
+    _natives_root_key = PROFILE.natives.root_key
     _null_tex_by_type = RE9_NULL_TEX_BY_TYPE
     _slot_nulls       = SLOT_NULLS
     _channel_maps     = RE9_SLOT_CHANNEL_MAPS
@@ -180,7 +181,7 @@ def register():
         use_art_prefix=False,
         path_fixed_prefix="",
         null_tex_by_type=RE9_NULL_TEX_BY_TYPE,
-        natives_root_key="re9_natives_root",
+        natives_root_key=PROFILE.natives.root_key,
         vanilla_asset_rel="assets/re9/vanilla_tex_paths.txt",
     )
 

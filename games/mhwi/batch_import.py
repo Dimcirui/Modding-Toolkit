@@ -1,6 +1,7 @@
 import bpy
 import os
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.compat import op_available
 from .weapon_data import WEAPON_TYPES, _load_weapon_sets, set_selected_weapon
@@ -233,7 +234,7 @@ class MHWI_OT_ScanImportFolder(bpy.types.Operator):
         return T("mhwi.batch_import.scan_desc")
 
     def execute(self, context):
-        natives_root = context.scene.get("mhwi_natives_root", "")
+        natives_root = context.scene.get(PROFILE.natives.root_key, "")
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, T("mhwi.batch_import.set_mod_root_first"))
             return {'CANCELLED'}

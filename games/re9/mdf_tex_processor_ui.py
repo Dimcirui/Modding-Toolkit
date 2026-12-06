@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.mdf_tex_processor_ui_base import MdfTexDialogBase
 from .mdf_tex_processor import (SLOT_NULLS, RE9_COMMON_SLOT_TYPES, RE9_NULL_TEX_BY_TYPE,
@@ -16,7 +17,7 @@ class RE9_OT_MdfTexProcessorDialog(MdfTexDialogBase):
 
     _game_prefix       = "re9"
     _settings_attr     = "re9_mdf_tex_processor"
-    _natives_root_key  = "re9_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _root_label        = "Natives Root"
     _path_prefix_label = "natives/STM/"
     _path_hint         = "e.g. character/cha000_00/"

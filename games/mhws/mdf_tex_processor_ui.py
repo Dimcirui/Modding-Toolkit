@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.mdf_tex_processor_ui_base import MdfTexDialogBase
 from .mdf_tex_processor import PLACEHOLDER_SLOT_TYPES, MHWS_FEATURE_CHANNELS, SLOT_NULLS, COMMON_SLOT_TYPES, NULL_TEX_BY_TYPE, TEXTURE_TYPE_ABBREV
 from ...core.mdf_tex_processor_base import BASE_SLOT_CHANNEL_MAPS
@@ -16,7 +17,7 @@ class MHWS_OT_MdfTexProcessorDialog(MdfTexDialogBase):
 
     _game_prefix       = "mhws"
     _settings_attr     = "mdf_tex_processor"
-    _natives_root_key  = "mhws_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _root_label        = "Mod Root"
     _path_prefix_label = "natives/STM/Art/"
     _path_hint         = "e.g. Author/CharacterName/"

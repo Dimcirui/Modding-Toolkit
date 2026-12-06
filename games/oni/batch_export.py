@@ -11,13 +11,14 @@ Not registered with the pre-export check or the auto-fix: neither knows ONI yet,
 both are switched off here rather than run against another game's rules.
 """
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.scheme_batch_export import SchemeExportSpec, SchemeExporter, build_classes
 
 SPEC = SchemeExportSpec(
     code="ONI", op_prefix="oni", key_prefix="oni", title="Onimusha Batch Exporter",
     scheme_dir="oni", blank_dir="oni",
-    natives_root_key="oni_natives_root",
+    natives_root_key=PROFILE.natives.root_key,
     scheme_setting="oni_export_scheme", blank_setting="oni_use_blank_export",
     fbxskel_base="stm/art/model/character/ch0", native_skeleton_dir="oni",
     # mdf2 .51 is RE9's version too; RE Mesh Editor writes Onimusha's layout only

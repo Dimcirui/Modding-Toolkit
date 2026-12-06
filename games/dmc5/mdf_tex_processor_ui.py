@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.mdf_tex_processor_ui_base import MdfTexDialogBase
 from .mdf_tex_processor import (DMC5_COMMON_SLOT_TYPES, DMC5_NULL_TEX_BY_TYPE,
@@ -18,7 +19,7 @@ class DMC5_OT_MdfTexProcessorDialog(MdfTexDialogBase):
 
     _game_prefix       = "dmc5"
     _settings_attr     = "dmc5_mdf_tex_processor"
-    _natives_root_key  = "dmc5_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _root_label        = "Natives Root"
     _path_prefix_label = "natives/x64/"
     _path_hint         = "e.g. Character/pl0100/"

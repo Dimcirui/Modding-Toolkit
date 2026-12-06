@@ -8,6 +8,7 @@ bindings saved in existing .blend files still resolve.
 
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core import mod_root
 from ...core.scheme_batch_export import (
@@ -21,7 +22,7 @@ from ...core.scheme_batch_export import (
 SPEC = SchemeExportSpec(
     code="RE9", op_prefix="re9", key_prefix="re9", title="RE9 Batch Exporter",
     scheme_dir="re9", blank_dir="re9",
-    natives_root_key="re9_natives_root",
+    natives_root_key=PROFILE.natives.root_key,
     scheme_setting="re9_export_scheme", blank_setting="re9_use_blank_export",
     fbxskel_base="stm/character", native_skeleton_dir="re9",
     mdf_active_game="RE9", check_game="RE9", autofix_game="RE9",
@@ -55,7 +56,7 @@ class RE9_OT_SetNativesRoot(bpy.types.Operator):
         # core/mod_root.py for the rules.
         mod_root.clear_cache()
         path, status = mod_root.normalize(self.directory.rstrip("/\\"))
-        context.scene["re9_natives_root"] = path
+        context.scene[PROFILE.natives.root_key] = path
         if status == mod_root.AMBIGUOUS:
             self.report({'WARNING'}, T("core.mod_root.ambiguous"))
         else:

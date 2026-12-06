@@ -1,5 +1,6 @@
 import bpy
 from bpy.props import BoolProperty, CollectionProperty, IntProperty, StringProperty
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core import optional_editors
 from ...core import poll_msg
@@ -388,7 +389,7 @@ class RE4_OT_BatchExportDialog(bpy.types.Operator):
         layout.prop(settings, "re4_export_scheme", text="Character")
 
         # Natives root
-        natives_root = mod_root.read(scene, "re4_natives_root")
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
         row = layout.row(align=True)
         row.operator("re4.set_natives_root", text="Natives Root", icon='FILE_FOLDER')
         if natives_root:

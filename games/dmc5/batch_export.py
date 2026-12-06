@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core import console_export
@@ -159,7 +160,7 @@ class DMC5_OT_BatchExport(bpy.types.Operator):
             self.report({'ERROR'}, "RE Mesh Editor not installed")
             return {'CANCELLED'}
 
-        natives_root = scene.get("dmc5_natives_root", "")
+        natives_root = scene.get(PROFILE.natives.root_key, "")
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, "Set natives root directory first")
             return {'CANCELLED'}

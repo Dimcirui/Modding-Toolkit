@@ -3,6 +3,7 @@ import contextlib
 import os
 import shutil
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core.bone_utils import align_armatures_by_name
@@ -406,7 +407,7 @@ class MHRS_OT_BatchExport(bpy.types.Operator):
             self.report({'ERROR'}, "RE Mesh Editor not installed")
             return {'CANCELLED'}
 
-        natives_root = mod_root.read(scene, "mhrs_natives_root")
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, T("core.export_prep.set_mod_root_first"))
             return {'CANCELLED'}
@@ -571,7 +572,7 @@ class MHRS_OT_SetNativesRoot(bpy.types.Operator):
         # core/mod_root.py for the rules.
         mod_root.clear_cache()
         path, status = mod_root.normalize(self.directory.rstrip("/\\"))
-        context.scene["mhrs_natives_root"] = path
+        context.scene[PROFILE.natives.root_key] = path
         if status == mod_root.AMBIGUOUS:
             self.report({'WARNING'}, T("core.mod_root.ambiguous"))
         else:

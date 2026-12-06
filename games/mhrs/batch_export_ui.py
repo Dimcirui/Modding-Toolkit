@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core import pre_export_check_ops as pec
 from ...core import export_autofix
@@ -197,7 +198,7 @@ class MHRS_OT_BatchExportDialog(bpy.types.Operator):
                      icon='DOWNARROW_HLT')
 
         # ── Natives Root ──
-        natives_root = mod_root.read(scene, "mhrs_natives_root")
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
         row = layout.row(align=True)
         row.operator("mhrs.set_natives_root", text="Mod Root", icon='FILE_FOLDER')
         if natives_root:

@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 
+from .profile import PROFILE
 from ..re9.batch_export import _do_export_mesh, _do_export_mdf2, _do_export_chain2, _do_export_clsp
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core import console_export
@@ -356,7 +357,7 @@ def _do_bonesystem_export(context, settings, variant_armor_id):
     # Through mod_root like the mesh export: an old .blend holding ".../natives"
     # otherwise sent the fbxskel/JSON to natives/natives/stm while the meshes
     # went to the normalised root.
-    natives_root  = mod_root.read(context.scene, "mhws_natives_root")
+    natives_root  = mod_root.read(context.scene, PROFILE.natives.root_key)
     fbxskel_name  = settings.mhws_fbxskel_name.strip()
     user_arm      = settings.mhws_bs_armature
 
@@ -575,7 +576,7 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
             self.report({'ERROR'}, "RE Mesh Editor not installed")
             return {'CANCELLED'}
 
-        natives_root = mod_root.read(scene, "mhws_natives_root")
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, T("core.export_prep.set_mod_root_first"))
             return {'CANCELLED'}
@@ -773,7 +774,7 @@ class MHWS_OT_SetNativesRoot(bpy.types.Operator):
         # core/mod_root.py for the rules.
         mod_root.clear_cache()
         path, status = mod_root.normalize(self.directory.rstrip("/\\"))
-        context.scene["mhws_natives_root"] = path
+        context.scene[PROFILE.natives.root_key] = path
         if status == mod_root.AMBIGUOUS:
             self.report({'WARNING'}, T("core.mod_root.ambiguous"))
         else:

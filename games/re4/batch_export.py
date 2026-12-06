@@ -2,6 +2,7 @@ import bpy
 import os
 import shutil
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core import optional_editors
 from ...core.scheme_batch_export import unlocked_slots
@@ -274,7 +275,7 @@ class RE4_OT_BatchExport(bpy.types.Operator):
             self.report({'ERROR'}, "RE Mesh Editor not installed")
             return {'CANCELLED'}
 
-        natives_root = mod_root.read(scene, "re4_natives_root")
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, "Set natives root directory first")
             return {'CANCELLED'}
@@ -648,7 +649,7 @@ class RE4_OT_SetNativesRoot(bpy.types.Operator):
         # core/mod_root.py for the rules.
         mod_root.clear_cache()
         path, status = mod_root.normalize(self.directory.rstrip("/\\"))
-        context.scene["re4_natives_root"] = path
+        context.scene[PROFILE.natives.root_key] = path
         if status == mod_root.AMBIGUOUS:
             self.report({'WARNING'}, T("core.mod_root.ambiguous"))
         else:

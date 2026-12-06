@@ -1,6 +1,7 @@
 import bpy
 from collections import defaultdict
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core import mod_root
 from .batch_import import FT_ORDER
@@ -84,7 +85,7 @@ class MHRS_OT_BatchImportDialog(bpy.types.Operator):
         layout.prop(settings, "mhrs_armor_scheme", text=T("core.export_prep.armor_pack"))
 
         # ── Mod Root ──
-        natives_root = mod_root.read(scene, "mhrs_natives_root")
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
         row = layout.row(align=True)
         row.operator("mhrs.set_natives_root", text="Mod Root", icon='FILE_FOLDER')
         if natives_root:

@@ -14,6 +14,7 @@ Every value below was read off the vanilla game (pak extract, 2026-10-14):
   normal, B AO).  What ONI adds is a split: alpha has a slot of its own.
 """
 
+from .profile import PROFILE
 from ...core.mdf_tex_processor_base import BASE_SLOT_CHANNEL_MAPS, BASE_TEXTURE_TYPE_ABBREV
 
 ONI_TEX_VERSION = 251111100
@@ -65,7 +66,7 @@ def register():
         use_art_prefix=True,
         path_fixed_prefix="",
         null_tex_by_type={},
-        natives_root_key="oni_natives_root",
+        natives_root_key=PROFILE.natives.root_key,
         # Target-only: the vanilla list is read for the *source* game.
         vanilla_asset_rel="",
         slot_extra_feeds=ONI_SLOT_EXTRA_FEEDS,

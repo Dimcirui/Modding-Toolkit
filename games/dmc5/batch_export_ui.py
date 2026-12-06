@@ -1,6 +1,7 @@
 import bpy
 from bpy.props import CollectionProperty, IntProperty, StringProperty
 
+from .profile import PROFILE
 from .batch_export import (
     _load_scheme, _get_binding, _set_binding,
     _get_enabled, _set_enabled,
@@ -275,7 +276,7 @@ class DMC5_OT_BatchExportDialog(bpy.types.Operator):
         layout.prop(settings, "dmc5_export_scheme", text="Character")
 
         # Natives root
-        natives_root = scene.get("dmc5_natives_root", "")
+        natives_root = scene.get(PROFILE.natives.root_key, "")
         row = layout.row(align=True)
         row.operator("dmc5.set_natives_root", text="Natives Root", icon='FILE_FOLDER')
         if natives_root:

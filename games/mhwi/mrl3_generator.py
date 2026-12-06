@@ -5,6 +5,7 @@ import tempfile
 import shutil
 import time
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 from ...core.mdf_generator_base import (
@@ -295,7 +296,7 @@ class MHWI_OT_Mrl3GenProcess(bpy.types.Operator):
         self._unresolved_channels = []
         settings = context.scene.mhwi_mrl3_generator
 
-        natives_root = context.scene.get("mhwi_natives_root", "")
+        natives_root = context.scene.get(PROFILE.natives.root_key, "")
         if not natives_root or not os.path.isdir(natives_root):
             self.report({'ERROR'}, T("mhwi.mrl3_generator.set_mod_root_first"))
             return {'CANCELLED'}

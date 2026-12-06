@@ -1,5 +1,6 @@
 import bpy
 from collections import defaultdict
+from .profile import PROFILE
 from ...core.i18n import T
 from .batch_import import PART_CODES, PART_NAMES, GENDER_LABELS, FT_ORDER
 from .batch_export import _load_armor_sets, get_armor_entry
@@ -92,7 +93,7 @@ class MHWI_OT_BatchImportDialog(bpy.types.Operator):
         scene  = context.scene
 
         # ── Mod Root ──
-        natives_root = scene.get("mhwi_natives_root", "")
+        natives_root = scene.get(PROFILE.natives.root_key, "")
         row = layout.row(align=True)
         row.operator("mhwi.set_natives_root", text="Mod Root", icon='FILE_FOLDER')
         if natives_root:

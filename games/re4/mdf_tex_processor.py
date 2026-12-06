@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.slot_defaults import SlotNulls
 from ...core.mdf_tex_processor_base import (
     BASE_SLOT_CHANNEL_MAPS, BASE_NULL_TEX_BY_TYPE, BASE_TEXTURE_TYPE_ABBREV,
@@ -141,7 +142,7 @@ class RE4_OT_MdfTexPasteMaterial(MdfTexPasteMaterialBase):
 class RE4_OT_MdfTexProcess(MdfTexProcessBase):
     bl_idname         = "re4.mdf_tex_process"
     _settings_attr    = "re4_mdf_tex_processor"
-    _natives_root_key = "re4_natives_root"
+    _natives_root_key = PROFILE.natives.root_key
     _null_tex_by_type = RE4_NULL_TEX_BY_TYPE
     _slot_nulls       = SLOT_NULLS
     _channel_maps     = RE4_SLOT_CHANNEL_MAPS
@@ -182,7 +183,7 @@ def register():
         use_art_prefix=False,
         path_fixed_prefix="_Chainsaw/Character/ch",
         null_tex_by_type=RE4_NULL_TEX_BY_TYPE,
-        natives_root_key="re4_natives_root",
+        natives_root_key=PROFILE.natives.root_key,
         vanilla_asset_rel="assets/re4/vanilla_tex_paths.txt",
     )
 

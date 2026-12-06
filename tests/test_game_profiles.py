@@ -39,6 +39,8 @@ OLD = {
     "_NULL_TABLE_GAME": {"MHWS": "MHWILDS", "RE4": "RE4", "RE9": "RE9", "MHRS": "MHRSB"},
     # export_autofix.GAME_ITEMS: MHWS every item, three games the _PORTABLE ones
     "GAME_ITEMS": {"MHWS": "all", "MHRS": "portable", "RE4": "portable", "RE9": "portable"},
+    "natives root keys": {g.upper(): f"{g}_natives_root" for g in
+                          ("mhws", "mhrs", "re4", "re9", "oni", "dmc5", "mhwi")},
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -96,7 +98,7 @@ def _register_kwargs(rel, game):
                 try:
                     out[kw.arg] = ast.literal_eval(kw.value)
                 except ValueError:
-                    pass
+                    out[kw.arg] = ast.unparse(kw.value)      # a non-literal, as source
             return out
     return None
 
@@ -344,16 +346,30 @@ def run():
         cfg = _register_kwargs(rel, code)
         assert cfg is not None, (code, rel)
         nat = profiles[code].natives
-        assert cfg["natives_root_key"] == nat.root_key, (code, "natives_root_key")
+        # the key itself is the profile's (no literal anywhere, checked below)
+        assert cfg["natives_root_key"] == "PROFILE.natives.root_key", (code, cfg["natives_root_key"])
+        assert "from .profile import PROFILE" in _src(rel), rel
         assert cfg["path_fixed_prefix"] == nat.tex_prefix, (code, "path_fixed_prefix")
         assert cfg.get("platform_segment", "STM") == nat.platform, (code, "platform_segment")
         assert nat.natives_dir == "natives"
     for g in ("re9", "oni"):
-        m = re.search(r'natives_root_key="(\w+)"', _src(f"games/{g}/batch_export.py"))
-        assert m.group(1) == profiles[g.upper()].natives.root_key, g
+        assert "natives_root_key=PROFILE.natives.root_key" in _src(f"games/{g}/batch_export.py"), g
     mhwi = profiles["MHWI"].natives
     assert f'"{mhwi.natives_dir}", "pl"' in _src("games/mhwi/batch_export.py")
-    assert f'_natives_root_key  = "{mhwi.root_key}"' in _src("games/mhwi/mrl3_tex_processor_ui.py")
+    assert "_natives_root_key  = PROFILE.natives.root_key" in _src("games/mhwi/mrl3_tex_processor_ui.py")
+    # Every scene-key spelling lives in the profiles: games/<g>/ modules read
+    # PROFILE.natives.root_key, core/ goes through game_profile.root_key(code).
+    # The keys themselves are an external contract (saved .blend files).
+    assert {c: pr.natives.root_key for c, pr in profiles.items()} == OLD["natives root keys"]
+    literal = re.compile(r"[\"'](?:%s)_natives_root[\"']" % "|".join(g for g in GAMES))
+    for sub in ("core", "games", "ui"):
+        for dirpath, _dirs, files in os.walk(os.path.join(ROOT, sub)):
+            for name in files:
+                rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
+                if not name.endswith(".py") or rel.endswith("/profile.py"):
+                    continue
+                hit = literal.search(_src(rel))
+                assert not hit, f"{rel}: {hit.group(0)} -- read the profile's root_key"
     print("test_game_profiles: PASS")
 
 

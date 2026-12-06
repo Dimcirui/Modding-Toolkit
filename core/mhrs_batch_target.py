@@ -24,6 +24,8 @@ import shutil
 
 import bpy
 
+from . import game_profile
+
 
 def resolve_chain_sources(results):
     """``{part: the part whose ported chain it should export}``.
@@ -126,13 +128,14 @@ def export(context, results, *, armor_id, gender, natives_root):
                                     col or "")
             bound += int(bool(col))
 
-    saved_root = scene.get("mhrs_natives_root", "")
+    root_key = game_profile.root_key("MHRS")
+    saved_root = scene.get(root_key, "")
     saved = {k: getattr(settings, k) for k in _FORCED_EXPORT_SETTINGS}
     saved["mhrs_selected_armor"] = settings.mhrs_selected_armor
     saved["mhrs_gender"] = settings.mhrs_gender
     saved["mhrs_shadow_armature"] = settings.mhrs_shadow_armature
     try:
-        scene["mhrs_natives_root"] = natives_root
+        scene[root_key] = natives_root
         for k, v in _FORCED_EXPORT_SETTINGS.items():
             setattr(settings, k, v)
         settings.mhrs_selected_armor = armor_id
@@ -140,7 +143,7 @@ def export(context, results, *, armor_id, gender, natives_root):
         settings.mhrs_shadow_armature = _shadow_armature(results)
         bpy.ops.mhrs.batch_export('EXEC_DEFAULT')
     finally:
-        scene["mhrs_natives_root"] = saved_root
+        scene[root_key] = saved_root
         for k, v in saved.items():
             setattr(settings, k, v)
 

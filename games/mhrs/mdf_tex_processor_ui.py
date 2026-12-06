@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.mdf_tex_processor_ui_base import MdfTexDialogBase
 from .mdf_tex_processor import (MHRS_FEATURE_CHANNELS, SLOT_NULLS, MHRS_COMMON_SLOT_TYPES, MHRS_NULL_TEX_BY_TYPE,
@@ -20,7 +21,7 @@ class MHRS_OT_MdfTexProcessorDialog(MdfTexDialogBase):
 
     _game_prefix       = "mhrs"
     _settings_attr     = "mhrs_mdf_tex_processor"
-    _natives_root_key  = "mhrs_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _root_label        = "Natives Root"
     _path_prefix_label = "natives/STM/"
     _common_slot_types = MHRS_COMMON_SLOT_TYPES

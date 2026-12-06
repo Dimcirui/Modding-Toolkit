@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.mdf_tex_processor_ui_base import MdfTexDialogBase
 from .mdf_tex_processor import (SLOT_NULLS, RE4_COMMON_SLOT_TYPES, RE4_NULL_TEX_BY_TYPE,
@@ -17,7 +18,7 @@ class RE4_OT_MdfTexProcessorDialog(MdfTexDialogBase):
 
     _game_prefix       = "re4"
     _settings_attr     = "re4_mdf_tex_processor"
-    _natives_root_key  = "re4_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _root_label        = "Natives Root"
     _path_prefix_label = "natives/STM/_Chainsaw/Character/ch/"
     _path_hint         = "e.g. Author/Name/"

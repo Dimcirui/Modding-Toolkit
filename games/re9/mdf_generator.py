@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.color_grade import color_grade_items, DEFAULT_MODE_INDEX
 from ...core.mdf_tex_processor_base import _CH_ENUM_ITEMS, octahedral_normals_prop, mip_strategy_prop
@@ -183,7 +184,7 @@ class RE9_OT_MdfGenProcess(MdfGenProcessBase):
     bl_idname         = "re9.mdf_gen_process"
     _settings_attr    = "re9_mdf_generator"
     _game_name        = RE9_GEN_GAME
-    _natives_root_key = "re9_natives_root"
+    _natives_root_key = PROFILE.natives.root_key
     _tex_version      = RE9_TEX_VERSION
     _use_art_prefix   = False
     _abbrev_map       = RE9_TEXTURE_TYPE_ABBREV

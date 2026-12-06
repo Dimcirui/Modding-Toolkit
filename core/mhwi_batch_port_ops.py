@@ -19,6 +19,7 @@ import os
 
 import bpy
 
+from . import game_profile
 from . import mhwi_batch_port as batch
 from .i18n import T
 from .port_consent import gate
@@ -114,7 +115,7 @@ def _scan_is_stale(scene):
     data = _read_scan(scene)
     if not data["sets"]:
         return False
-    return not _same_root(data["root"], scene.get("mhwi_natives_root", ""))
+    return not _same_root(data["root"], scene.get(game_profile.root_key("MHWI"), ""))
 
 
 # ── 目标装备的搜索式选择 ──────────────────────────────────────────
@@ -213,7 +214,7 @@ class MHWI_OT_BatchPortScan(bpy.types.Operator):
         return T("core.mhwi_batch_port_ops.desc")
 
     def execute(self, context):
-        root = context.scene.get("mhwi_natives_root", "")
+        root = context.scene.get(game_profile.root_key("MHWI"), "")
         if not root or not os.path.isdir(root):
             self.report({'ERROR'}, T("core.mhwi_batch_port_ops.source_root_missing"))
             return {'CANCELLED'}
@@ -256,7 +257,7 @@ class MHWI_OT_BatchPortMHRS(bpy.types.Operator):
         # Scanned on open, so the common case -- root already set, one set in the
         # folder -- needs no button press at all.  The button stays for the case it
         # cannot cover: the user setting the root from inside this dialog.
-        if context.scene.get("mhwi_natives_root", ""):
+        if context.scene.get(game_profile.root_key("MHWI"), ""):
             bpy.ops.mhwi.batch_port_scan('EXEC_DEFAULT')
         _fill_armor_search(context, force=True)
         # 上次选的装备回填进搜索框，重开对话框不用重选一遍。
@@ -285,7 +286,7 @@ class MHWI_OT_BatchPortMHRS(bpy.types.Operator):
 
         # ── source ──
         row = layout.row(align=True)
-        _draw_mod_root_row(row, context, "MHWI", {"natives_root_key": "mhwi_natives_root"})
+        _draw_mod_root_row(row, context, "MHWI", {"natives_root_key": game_profile.root_key("MHWI")})
         row.operator("mhwi.batch_port_scan", text=T("core.mhwi_batch_port_ops.scan"),
                      icon='VIEWZOOM')
 
@@ -321,7 +322,7 @@ class MHWI_OT_BatchPortMHRS(bpy.types.Operator):
 
         # ── destination ──
         layout.separator()
-        _draw_mod_root_row(layout, context, "MHRS", {"natives_root_key": "mhrs_natives_root"})
+        _draw_mod_root_row(layout, context, "MHRS", {"natives_root_key": game_profile.root_key("MHRS")})
         layout.label(text=T("core.mhwi_batch_port_ops.target_hint"), icon='INFO')
         row = layout.row(align=True)
         row.prop(settings, "mhrs_gender", text="")
@@ -372,7 +373,7 @@ class MHWI_OT_BatchPortMHRS(bpy.types.Operator):
             self.report({'ERROR'}, T("core.export_prep.select_armor_first"))
             return {'CANCELLED'}
         settings.mhrs_selected_armor = armor_id
-        dst_root = context.scene.get("mhrs_natives_root", "")
+        dst_root = context.scene.get(game_profile.root_key("MHRS"), "")
         if not dst_root or not os.path.isdir(dst_root):
             self.report({'ERROR'}, T("core.export_prep.set_mod_root_first"))
             return {'CANCELLED'}
@@ -391,7 +392,7 @@ class MHWI_OT_BatchPortMHRS(bpy.types.Operator):
         results = batch.run(
             context, parts, target_game="MHRS",
             dest_base_path=self.dest_base_path.strip() or default_base_path(entry),
-            src_root=context.scene.get("mhwi_natives_root", ""),
+            src_root=context.scene.get(game_profile.root_key("MHWI"), ""),
             dst_root=dst_root, skip_textures=self.skip_textures)
 
         # Before the export, not after: the export needs only the ported

@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core import mod_root
 
@@ -26,7 +27,7 @@ class ONI_OT_SetNativesRoot(bpy.types.Operator):
         # core/mod_root.py for the rules.
         mod_root.clear_cache()
         path, status = mod_root.normalize(self.directory.rstrip("/\\"))
-        context.scene["oni_natives_root"] = path
+        context.scene[PROFILE.natives.root_key] = path
         if status == mod_root.AMBIGUOUS:
             self.report({'WARNING'}, T("core.mod_root.ambiguous"))
         else:

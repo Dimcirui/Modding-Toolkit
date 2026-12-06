@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.mdf_tex_processor_base import (
     BASE_SLOT_CHANNEL_MAPS, BASE_NULL_TEX_BY_TYPE, BASE_TEXTURE_TYPE_ABBREV,
     _CH_ENUM_ITEMS,
@@ -188,7 +189,7 @@ class MHWS_OT_MdfGenProcess(MdfGenProcessBase):
     bl_idname         = "mhws.mdf_gen_process"
     _settings_attr    = "mhws_mdf_generator"
     _game_name        = MHWS_GEN_GAME
-    _natives_root_key = "mhws_natives_root"
+    _natives_root_key = PROFILE.natives.root_key
     _tex_version      = MHWS_TEX_VERSION
     _use_art_prefix   = True
     _abbrev_map       = BASE_TEXTURE_TYPE_ABBREV

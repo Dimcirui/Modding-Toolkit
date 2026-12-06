@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from ...core.i18n import T
 from ...core.mdf_generator_base import get_mhwi_preset_dir, preset_has_albedo_blend_map
 from ...core.mdf_generator_ui_base import MdfGenDialogBase
@@ -12,7 +13,7 @@ class MHWI_OT_Mrl3GeneratorDialog(MdfGenDialogBase):
 
     _game_prefix       = "mhwi"
     _settings_attr     = "mhwi_mrl3_generator"
-    _natives_root_key  = "mhwi_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _op_stem           = "mrl3_gen"
     _collection_label  = "Mod3 Collection"
     _out_kind          = "MRL3"

@@ -1,5 +1,6 @@
 import bpy
 
+from .profile import PROFILE
 from .mdf_generator import RE9_GEN_GAME, RE9_OT_MdfGenProcess
 from ...core.mdf_generator_base import get_preset_dir_for_game
 from ...core.mdf_generator_ui_base import MdfGenDialogBase
@@ -11,7 +12,7 @@ class RE9_OT_MdfGeneratorDialog(MdfGenDialogBase):
 
     _game_prefix       = "re9"
     _settings_attr     = "re9_mdf_generator"
-    _natives_root_key  = "re9_natives_root"
+    _natives_root_key  = PROFILE.natives.root_key
     _path_prefix_label = "natives/STM/"
     _path_hint         = "e.g. character/cha102_00/"
     _desc_key          = "re9.mdf_generator_ui.dialog_desc"
