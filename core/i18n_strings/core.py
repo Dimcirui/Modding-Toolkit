@@ -1370,6 +1370,29 @@ STRINGS = {
     "core.mdf_generator_base.strat_metallic": {"EN": "Metallic", "ZH": "金属度"},
     "core.mdf_generator_base.strat_normal": {"EN": "Normal", "ZH": "法线"},
     "core.mdf_generator_base.strat_roughness": {"EN": "Roughness", "ZH": "粗糙度"},
+    "core.re_chain_auto.desc": {
+        "EN": "One-click create an RE Chain in this game's own format ({ext})",
+        "ZH": "一键创建 RE Chain（本游戏的 {ext} 格式）"},
+    "core.re_chain_auto.separate_desc": {
+        "EN": "Each chain gets its own independent Chain Settings",
+        "ZH": "每条链拥有独立的 Chain Settings"},
+    "core.re_chain_auto.guess": {"EN": "Guess Groups", "ZH": "猜测分组"},
+    "core.re_chain_auto.guess_desc": {
+        "EN": "Auto-classify by bone name; same-type chains share one Chain Settings group with "
+              "guessed physics parameters written in; unrecognized chains fall into the first group",
+        "ZH": "根据骨骼名自动分类，同类型共享一组 Chain Settings 并写入推测物理参数；无法识别的归入第一组"},
+    "core.re_chain_auto.auto_create_collection": {"EN": "Auto Create Collection", "ZH": "自动创建集合"},
+    "core.re_chain_auto.straighten": {"EN": "Straighten Bone Orientation", "ZH": "骨骼方向预处理"},
+    "core.re_chain_auto.auto_refresh": {"EN": "Auto Create (Refresh Bone Colors)",
+                                        "ZH": "直接创建（自动刷新骨骼颜色）"},
+    "core.re_chain_auto.apply_angle_ramp": {"EN": "Auto Apply Angle Ramp", "ZH": "自动应用角度坡度"},
+    "core.re_chain_auto.no_markers_warning": {
+        "EN": "The current armature has no markers!", "ZH": "当前骨架没有任何标记！"},
+    "core.re_chain_auto.no_markers_suggestion": {
+        "EN": "It's recommended to manually mark chains with the physics chain tool before using this feature.",
+        "ZH": "建议先使用物理链工具手动标记后再使用此功能。"},
+    "core.re_chain_auto.chain_collection": {"EN": "Chain Collection", "ZH": "物理链集合"},
+    "core.re_chain_auto.done": {"EN": "RE Chain created", "ZH": "RE Chain 创建完成"},
     "core.re_chain_utils.chain_format": {"EN": "Chain Format", "ZH": "Chain 格式"},
     "core.re_chain_utils.chain_format_chain2_desc": {"EN": "New format, used by MHWilds / RE9", "ZH": "新格式，用于 MHWilds / RE9"},
     "core.re_chain_utils.collection": {"EN": "Collection Name", "ZH": "集合名称"},

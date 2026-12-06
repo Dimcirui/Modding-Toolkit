@@ -3,6 +3,7 @@ import bpy
 from .profile import PROFILE
 from ...core.i18n import T
 from ...core import mod_root, poll_msg, ref_skeleton, facial_bones, bone_utils
+from ...core.re_chain_auto_ops import make_auto_create_chains
 
 
 class ONI_OT_SetNativesRoot(bpy.types.Operator):
@@ -137,7 +138,11 @@ class ONI_OT_AddFacialBones(bpy.types.Operator):
         return {'FINISHED'}
 
 
-classes = [ONI_OT_SetNativesRoot, ONI_OT_AddFacialBones]
+#: .chain2, header and collider filter from the profile (core/re_chain_auto_ops.py).
+ONI_OT_AutoCreateChains = make_auto_create_chains("ONI")
+
+
+classes = [ONI_OT_SetNativesRoot, ONI_OT_AddFacialBones, ONI_OT_AutoCreateChains]
 
 
 def register():

@@ -136,7 +136,8 @@ EXPECTED_REE = {
                "dmc5.batch_export_dialog"],
         'rig': [],
         'material': ["dmc5.mdf_tex_processor_dialog", "dmc5.mdf_bulk_generate"],
-        'physics': [],
+        # Auto-create chains: added after COMMON.
+        'physics': ["dmc5.auto_create_chains"],
         'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
                  "modder.port_mdf_material_cross_game"],
     },
@@ -148,7 +149,8 @@ EXPECTED_REE = {
         'rig': ["mhw.mmd_face_weights", "oni.add_facial_bones", "mt.sks_configure_shape_keys"],
         'material': ["mtk.convert_to_packed_shader", "oni.mdf_tex_processor_dialog",
                      "oni.mdf_generator_dialog", "oni.mdf_convert_material_dialog"],
-        'physics': [],
+        # Auto-create chains: added after COMMON.
+        'physics': ["oni.auto_create_chains"],
         'port': [],
     },
 }
