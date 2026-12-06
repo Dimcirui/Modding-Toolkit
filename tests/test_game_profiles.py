@@ -31,6 +31,8 @@ OLD = {
     "CHAIN_VERSION_BY_GAME": {"MHWS": 14, "RE4": 53, "RE9": 15, "MHRS": 48, "ONI": 17, "DMC5": 21},
     "COLLIDER_FILTER_BY_GAME": {"MHWS": "System/Collision/Filter/Character/Character_Chain.cfil",
                                 "RE4": "", "RE9": "", "MHRS": "", "ONI": "", "DMC5": ""},
+    "MAX_INFLUENCES": {"MHWS": 12, "ONI": 12},
+    "DEFAULT_INFLUENCES": 8,
     "CHAIN2_HEADER_BY_GAME": {
         "MHWS": {"calculateMode": 3, "chainAttrFlags": 4, "highFPSCalculateMode": 2,
                  "modelCollisionSearch": 1, "calculateStepTime": 2.0, "wilds_unkn1": 1, "wilds_unkn2": 1},
@@ -260,10 +262,11 @@ def run():
             assert unlock[ft] == profiles[g.upper()].ext(ft), (g, ft)
 
     # ── weights per vertex ──────────────────────────────────────────────────
-    max_inf = _assigned("core/export_autofix.py", "MAX_INFLUENCES")
-    default_inf = _assigned("core/export_autofix.py", "DEFAULT_INFLUENCES")
+    # export_autofix.max_influences returns the field (tests/test_export_autofix.py)
+    old = OLD["MAX_INFLUENCES"]
     for code, prof in profiles.items():
-        assert prof.max_weights_per_vertex == max_inf.get(code, default_inf), (code, "max_influences")
+        assert prof.max_weights_per_vertex == old.get(code, OLD["DEFAULT_INFLUENCES"]), code
+    assert "MAX_INFLUENCES" not in _src("core/export_autofix.py")
 
     # ── bone axes ───────────────────────────────────────────────────────────
     family_a = _assigned("core/mesh_port_ops.py", "FAMILY_A")

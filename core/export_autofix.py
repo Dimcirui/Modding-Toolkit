@@ -98,19 +98,19 @@ TEMPORARY = {'TRIANGULATE', 'VCOLOR'}
 #: their own group and fix button in the Materials category.
 SILENT_WHEN_OFF = {'TEX_PATHS', 'MAT_NAMES'}
 
-#: Upstream ``SIX_WEIGHT_GAMES``/``EXTENDED_WEIGHT_GAMES`` put MH Wilds at 12
-#: influences per vertex (6 plus an extended buffer).  Every other game gets 8
-#: and no extended buffer, and a 9th influence is not trimmed but refused
-#: (``MaxWeightsPerVertexExceeded``, ``blender_re_mesh.py:1013-1025/1622-1625``).
-#: Onimusha is in neither upstream set -- upstream does not export it at all --
-#: but the RE-Mesh-Editor-BlendShape fork, the only exporter that does, puts it in
-#: both (``ONIWOTS``), so 12 as well.
-MAX_INFLUENCES = {'MHWS': 12, 'ONI': 12}
-DEFAULT_INFLUENCES = 8
-
-
 def max_influences(game):
-    return MAX_INFLUENCES.get(game, DEFAULT_INFLUENCES)
+    """Influences per vertex *game*'s mesh exporter accepts: its profile's
+    ``max_weights_per_vertex``.
+
+    Upstream ``SIX_WEIGHT_GAMES``/``EXTENDED_WEIGHT_GAMES`` put MH Wilds at 12
+    (6 plus an extended buffer).  Every other game gets 8 and no extended buffer,
+    and a 9th influence is not trimmed but refused (``MaxWeightsPerVertexExceeded``,
+    ``blender_re_mesh.py:1013-1025/1622-1625``).  Onimusha is in neither upstream
+    set -- upstream does not export it at all -- but the RE-Mesh-Editor-BlendShape
+    fork, the only exporter that does, puts it in both (``ONIWOTS``), so 12 as well.
+    KeyError for a game without a profile, rather than a guess of 8."""
+    from . import game_profile
+    return game_profile.get(game).max_weights_per_vertex
 
 #: Residual (degrees) above which a mirror fix is taken back.  The carried
 #: normals come back with INT16 re-encode error only; anything past this means

@@ -157,10 +157,15 @@ def game_items():
     print("  默认值的注册方式               OK -> 4.x 用 default，5.0+ 用 get_transform")
 
     # 上游 blender_re_mesh.py:1013-1021：只有 SIX_WEIGHT_GAMES（含 MHWILDS）是 6+6，其余 8 且不许超
-    assert af.max_influences('MHWS') == 12
-    for g in ('MHRS', 'RE4', 'RE9'):
+    assert af.max_influences('MHWS') == 12 and af.max_influences('ONI') == 12
+    for g in ('MHRS', 'RE4', 'RE9', 'DMC5', 'MHWI'):
         assert af.max_influences(g) == 8, g
-    print("  每顶点影响数上限               OK -> MHWS 12，MHRS/RE4/RE9 8")
+    try:
+        af.max_influences('SF6')
+        raise AssertionError("没有 profile 的游戏拿到了上限")
+    except KeyError:
+        pass
+    print("  每顶点影响数上限               OK -> MHWS/ONI 12，其余 8，取自 profile")
 
 
 if __name__ == "__main__":

@@ -11,8 +11,8 @@ listed on the field below.
 
 Every field is required: a profile missing one fails at construction, and a code
 that has no profile fails at lookup.  There is no default game and no fallback
-value -- the tables this replaces fall back silently (``MAX_INFLUENCES.get(game,
-8)``, ``CHAIN_EXT_BY_GAME.get(game, ".chain2")``), which is how a new game picks up
+value -- the tables this replaced fell back silently (``MAX_INFLUENCES.get(game,
+8)``, ``CHAIN_EXT_BY_GAME.get(game, ".chain2")``), which is how a new game picked up
 another game's numbers without anyone deciding it.
 
 This module imports nothing from Blender, so profiles load anywhere.

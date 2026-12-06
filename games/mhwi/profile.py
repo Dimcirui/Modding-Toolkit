@@ -11,7 +11,7 @@ PROFILE = register(GameProfile(
     chain_format="ctc+ccl",
     chain2_header=None,
     collider_filter="",
-    # Nothing MHWI-specific decides this today: max_influences' default.
+    # What the old export_autofix default gave it; nothing MHWI-specific decided it.
     max_weights_per_vertex=8,
     weight_widths=(8,),
     max_deform_bones=None,
