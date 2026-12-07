@@ -22,6 +22,14 @@ Evidence per bone (a-f follow docs/phase5-design.md step 3-0):
                   skeleton -- RE9 and ONI list nearly every bone), recorded but not
                   deciding; isolated hits count as a lookup.
     pfb / gpuc    the name (UTF-16) or the hash (4-aligned) in a sampled pfb / gpuc
+                  (recorded; a gpuc is authored per mod)
+    pfb_attach    a sampled pfb's component field hangs something vanilla on it
+                  (PFB_ATTACH: parent joint, effect joint, attacher, wind follow)
+    pfb_constraint  a via.motion.ConstraintTargetJoint names it: a constraint,
+                  regenerable like a jcns output
+    pfb_other     any other pfb field naming it (cloth / strands / skirt, AO,
+                  raytrace optimiser, coincidental hashes): recorded, not deciding;
+                  ``pfb_fields`` lists every Type.field seen
     fbxskel       listed in a sampled fbxskel (recorded, not deciding)
     motion        a channel in a sampled motion; ``animated`` = a rotation, translation
                   or scale track with more than one key
@@ -62,25 +70,32 @@ LISTS = os.path.join(REASY, "resources", "data", "lists")
 GAMES = {
     "MHWS": {"ref": "mhws", "chars": {"MHWilds_Female.fbx": "ch03"},
              "dir": "MonsterHunterWilds", "exe": "MonsterHunterWilds.exe",
-             "list": "MHWS_STM.list", "enums": "MHWilds"},
+             "list": "MHWS_STM.list", "enums": "MHWilds", "rsz": "rszmhwilds.json"},
     "RE4": {"ref": "re4", "chars": {"leon.fbx": "cha000", "ashley.fbx": "cha100",
                                     "ada.fbx": "cha200"},
             "dir": "RESIDENT EVIL 4  BIOHAZARD RE4", "exe": "re4.exe",
-            "list": "RE4_STM.list", "enums": "RE4"},
+            "list": "RE4_STM.list", "enums": "RE4", "rsz": "rszre4.json"},
     "RE9": {"ref": "re9", "chars": {"leon.fbx": "ch0100", "grace.fbx": "ch0200"},
             "dir": "RESIDENT EVIL requiem BIOHAZARD requiem", "exe": "re9.exe",
-            "list": "RE9_STM.list", "enums": "RE9"},
+            "list": "RE9_STM.list", "enums": "RE9", "rsz": "rszre9.json"},
     "ONI": {"ref": "oni", "chars": {"musashi.fbx": "ch001_"},
             "dir": "OnimushaWotS", "exe": "OnimushaWotS.exe",
-            "list": "ONIWOTS_STM.list", "enums": "OnimushaWOTS"},
+            "list": "ONIWOTS_STM.list", "enums": "OnimushaWOTS", "rsz": "rszoniwots.json"},
     "DMC5": {"ref": "dmc5", "chars": {"nero.fbx": "pl0000", "dante.fbx": "pl0100",
                                       "v.fbx": "pl0200", "vergil.fbx": "pl0300"},
-             "dir": None, "exe": None, "list": "DMC5_STM.list", "enums": "DMC5"},
+             "dir": None, "exe": None, "list": "DMC5_STM.list", "enums": "DMC5", "rsz": "rszdmc5.json"},
     "MHRS": {"ref": "mhrs", "chars": {"f_shadow.fbx": "f", "m_shadow.fbx": "m"},
-             "dir": None, "exe": None, "list": "MHR_STM.list", "enums": "MHRise",
+             "dir": None, "exe": None, "list": "MHR_STM.list", "enums": "MHRise", "rsz": "rszmhrise.json",
              "loose": os.path.join(STEAM, "MonsterHunterRise", "MHRSB_EXTRACT",
                                     "natives", "stm", "player")},
 }
+
+#: pfb fields ("Type.field") that hang something vanilla on the bone; the
+#: author's call (2026-12-06): cloth / strands / skirt fields are authored per mod
+#: like a gpuc, so they are recorded only
+PFB_ATTACH = (r"^via\.Transform\.ParentJoint$", r"EPV.*\.JointName$",
+              r"Attacher\._ParentObjectName$", r"WindPushRegistrar\._FollowJointName$")
+PFB_CONSTRAINT = (r"^via\.motion\.ConstraintTargetJoint\.",)
 
 RES_EXT = r"\.(pfb|jcns|chain|chain2|clsp|gpuc|fbxskel)\.\d+$"
 MOT_EXT = r"\.motlist\.\d+$"
@@ -430,7 +445,10 @@ def scan(code):
     parsed = json.load(open(parsed_path))
     for n, e in parsed["bones"].items():
         for k, v in e.items():
-            add(n, k, v)
+            if isinstance(v, list):
+                ev[n][k] = sorted(set(ev[n].get(k, [])) | set(v))
+            else:
+                add(n, k, v)
     meta["motions"] = parsed["meta"]["motions"]
     for k, v in parsed["meta"]["errors"].items():
         errors[k] = errors.get(k, 0) + v
@@ -453,7 +471,8 @@ def scan(code):
 
 
 def scan_parsed(code):
-    """Motions and jcns through REasy (Python 3.15): evidence/<GAME>.parsed.json."""
+    """Motions, jcns and pfb fields through REasy (Python 3.15):
+    evidence/<GAME>.parsed.json."""
     g = GAMES[code]
     _refs, names, hashes, _parents = _names(code)
     sys.path.insert(0, REASY)
@@ -475,7 +494,48 @@ def scan_parsed(code):
         from file_handlers.jcns.decode import read_jcns
         from file_handlers.jcns.joints import JointView
         from file_handlers.jcns.rules import Enums
+        from utils.type_registry import TypeRegistry
+        from file_handlers.rsz.rsz_file import RszFile
+        from file_handlers.rsz.plain_values import plain_value
         enums = Enums.of_game(g["enums"])
+        reg = TypeRegistry(os.path.join(REASY, "resources", "data", "dumps", g["rsz"]))
+    name_set = set(names)
+    attach = [re.compile(x) for x in PFB_ATTACH]
+    constraint = [re.compile(x) for x in PFB_CONSTRAINT]
+
+    def walk(v):
+        if isinstance(v, (str, int)) and not isinstance(v, bool):
+            yield v
+        elif isinstance(v, (list, tuple)):
+            for x in v:
+                yield from walk(x)
+        elif isinstance(v, dict):
+            for x in v.values():
+                yield from walk(x)
+
+    def pfb_fields(path, data):
+        rsz = RszFile()
+        rsz.filepath, rsz.game_version, rsz.type_registry = path, g["enums"], reg
+        with contextlib.redirect_stdout(io.StringIO()):
+            rsz.read(data)
+        for idx, fields in rsz.parsed_elements.items():
+            if not isinstance(fields, dict):
+                continue
+            try:
+                tname = reg.get_type_info(rsz.instance_infos[idx].type_id).get("name", "?")
+            except Exception:                       # noqa: BLE001
+                tname = "?"
+            for fname, value in fields.items():
+                try:
+                    pv = plain_value(value, None)
+                except Exception:                   # noqa: BLE001
+                    continue
+                for x in walk(pv):
+                    n = (x if isinstance(x, str) and x in name_set else
+                         hashes.get(x & 0xFFFFFFFF) if isinstance(x, int) else None)
+                    if n:
+                        yield n, f"{tname}.{fname}"
+
     ev = {}
     meta = {"motions": 0, "errors": {}, "error_samples": []}
 
@@ -485,10 +545,25 @@ def scan_parsed(code):
 
     for path in _files(code):
         kind = _kind(path)
-        if kind not in ("motlist", "jcns"):
+        if kind not in ("motlist", "jcns", "pfb"):
             continue
         try:
             data = open(path, "rb").read()
+            if kind == "pfb":
+                seen = set()
+                for n, field in pfb_fields(path, data):
+                    if (n, field) in seen:
+                        continue
+                    seen.add((n, field))
+                    e = ev.setdefault(n, {})
+                    e.setdefault("pfb_fields", [])
+                    if field not in e["pfb_fields"]:
+                        e["pfb_fields"].append(field)
+                    k = ("pfb_attach" if any(r.search(field) for r in attach) else
+                         "pfb_constraint" if any(r.search(field) for r in constraint) else
+                         "pfb_other")
+                    add(n, k)
+                continue
             with contextlib.redirect_stdout(io.StringIO()):
                 if kind == "motlist":
                     ml = read_motlist(data)
@@ -563,10 +638,12 @@ def _chain_evidence(rece, kind, path, hashes, parents, add):
 def classify(e, n_chars):
     """(category, deciding evidence), first rule that holds:
 
-    required            an isolated exe hit, or a pfb reference (a gpuc is
-                        authored per mod, so it is recorded, not deciding)
+    required            an isolated exe hit, or a pfb attachment field (gpuc and
+                        cloth / strands / skirt fields are authored per mod, so
+                        they are recorded, not deciding)
     required            a body-chain part the motions animate
-    regenerable         a jcns writes it and every character has it
+    regenerable         a jcns or a pfb constraint writes it and every character
+                        has it
     physics             a chain node
     required            the motions animate it
     required            a body-chain part, in a game with no body motions sampled
@@ -580,7 +657,7 @@ def classify(e, n_chars):
     bone_labels.json) and makes every ancestor of a required bone required.
     """
     # a gpuc is authored per mod like a chain: recorded, not deciding
-    hard = [k for k in ("exe_name", "exe_hash", "pfb") if e.get(k)]
+    hard = [k for k in ("exe_name", "exe_hash", "pfb_attach") if e.get(k)]
     if hard:
         return "required", hard
     part = e.get("spec_part", "")
@@ -589,8 +666,9 @@ def classify(e, n_chars):
         # a body-chain bone the motions drive, even where a jcns also writes it
         # (RE9's Spine_1)
         return "required", ["animated", "spec_part"]
-    if e.get("jcns_out") and len(e["chars"]) == n_chars:
-        return "regenerable", ["jcns_out", "all_chars"]
+    written = [k for k in ("jcns_out", "pfb_constraint") if e.get(k)]
+    if written and len(e["chars"]) == n_chars:
+        return "regenerable", written + ["all_chars"]
     if e.get("chain"):
         return "physics", ["chain"]
     if e.get("animated"):
@@ -598,7 +676,8 @@ def classify(e, n_chars):
     if core and not e.get("_motion_data"):
         return "required", ["spec_part (no motion data)"]
     # fbxskel and the exe tables only list the skeleton: recorded, not references
-    refs = [k for k in ("jcns_out", "jcns_read", "jcns_ref", "collider", "motion") if e.get(k)]
+    refs = [k for k in ("jcns_out", "jcns_read", "jcns_ref", "pfb_constraint", "collider",
+                        "motion") if e.get(k)]
     if not refs and len(e["chars"]) == 1 and n_chars > 1:
         return "character_specific", ["no_refs", "one_char"]
     if e.get("jcns_out") and len(e["chars"]) == 1 and n_chars > 1:

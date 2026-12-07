@@ -21,23 +21,30 @@
   },
   "C_Chin_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Chin_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Chin_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -46,42 +53,60 @@
     "jcns_ref": 2,
     "motion": 6,
     "parent": "C_Jaw_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_EyeBrow_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_ForeHead_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Jaw_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -90,14 +115,20 @@
     "jcns_ref": 2,
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Mouth_Master": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -105,42 +136,60 @@
     "exe_name_table": 1,
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Nose_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Nose_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Nose_Master": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -148,21 +197,32 @@
     "exe_name_table": 1,
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_Nose_Master_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_TongueA_LOD01": {
@@ -215,51 +275,70 @@
   },
   "C_UnderJaw_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_loLip_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_loLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_loLip_T_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -267,42 +346,60 @@
     "exe_name_table": 1,
     "motion": 6,
     "parent": "C_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_upLip_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_upLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "C_upLip_T_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -310,7 +407,12 @@
     "exe_name_table": 1,
     "motion": 6,
     "parent": "C_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "Cage": {
@@ -360,7 +462,7 @@
   "Head": {
    "because": [
     "exe_name",
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -377,6 +479,12 @@
     "motion": 3313,
     "parent": "Neck_1",
     "pfb": 3,
+    "pfb_attach": 2,
+    "pfb_fields": [
+     "app.EPVExpertCommonData.Element.JointName",
+     "app.cNameHash._Hash"
+    ],
+    "pfb_other": 1,
     "spec_part": "head"
    }
   },
@@ -431,44 +539,62 @@
   },
   "HelmJoint_Ago": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "HelmJoint_L_Era": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "HelmJoint_L_Hoho": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "HelmJoint_Mayu": {
@@ -486,36 +612,47 @@
   },
   "HelmJoint_R_Era": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "HelmJoint_R_Hoho": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "Hip": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -531,12 +668,16 @@
     "motion": 3313,
     "parent": "COG",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.HipJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "pelvis"
    }
   },
   "Hip_HJ_00": {
    "because": [
-    "pfb"
+    "ancestor_of_required"
    ],
    "category": "required",
    "evidence": {
@@ -548,14 +689,19 @@
     "jcns_read": 10,
     "jcns_ref": 19,
     "parent": "Hip",
-    "pfb": 3
+    "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtHJData.JointName"
+    ],
+    "pfb_other": 3
    },
    "label_overruled": {
     "by": [
-     "pfb"
+     "ancestor_of_required"
     ],
     "role": "helper_joint"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Hip_WpConst": {
    "because": [
@@ -573,16 +719,22 @@
   },
   "L_BetweenEyeBrow_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
     "parent": "C_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Biceps_HJ_00": {
@@ -671,44 +823,62 @@
   },
   "L_CheekBone_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Cheek_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
     "parent": "L_Cheek_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Cheek_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Deltoid_HJ_00": {
@@ -915,58 +1085,82 @@
   },
   "L_EyeBrow_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_EyeBrow_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_EyeBrow_C_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_EyeBrow_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_EyeJ_LOD02": {
@@ -988,7 +1182,7 @@
   },
   "L_Eye_Master": {
    "because": [
-    "pfb"
+    "ancestor_of_required"
    ],
    "category": "required",
    "evidence": {
@@ -997,13 +1191,17 @@
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Foot": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -1020,6 +1218,10 @@
     "motion": 3313,
     "parent": "L_Shin",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.LeftAnkleJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "foot_L"
    }
   },
@@ -1043,16 +1245,22 @@
   },
   "L_ForeHead_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_ForeHead_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Forearm": {
@@ -1152,7 +1360,7 @@
   },
   "L_ForearmTwist_HJ_02": {
    "because": [
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -1166,11 +1374,15 @@
     "motion": 1,
     "parent": "L_Forearm",
     "pfb": 4,
+    "pfb_attach": 4,
+    "pfb_fields": [
+     "app.EPVExpertCommonData.Element.JointName"
+    ],
     "spec_part": "aux:forearm_twist_03_L"
    },
    "label_overruled": {
     "by": [
-     "pfb"
+     "pfb_attach"
     ],
     "role": "helper_joint"
    }
@@ -1472,9 +1684,10 @@
   },
   "L_JawLine_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -1483,14 +1696,20 @@
     "jcns_ref": 2,
     "motion": 6,
     "parent": "L_JawLine_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_JawLine_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -1499,12 +1718,17 @@
     "jcns_ref": 2,
     "motion": 6,
     "parent": "C_Jaw_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Knee": {
    "because": [
-    "pfb"
+    "animated"
    ],
    "category": "required",
    "evidence": {
@@ -1521,6 +1745,10 @@
     "motion": 3313,
     "parent": "L_Thigh",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.LeftKneeJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "aux:knee_L"
    }
   },
@@ -1692,16 +1920,22 @@
   },
   "L_Masseter_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_MiddleF1": {
@@ -1856,72 +2090,102 @@
   },
   "L_NasoB_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Naso_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_NoseNaso_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_NoseUnder_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_Nose_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_Nose_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_OuterEyeJ_LOD02": {
@@ -2400,8 +2664,7 @@
   },
   "L_Thigh": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -2419,6 +2682,10 @@
     "motion": 3313,
     "parent": "Hip",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.LeftThighJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "thigh_L"
    }
   },
@@ -2796,16 +3063,22 @@
   },
   "L_UnderJaw_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_UpEyeLidJ_LOD02": {
@@ -2969,338 +3242,482 @@
   },
   "L_cornerLipInner_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_cornerLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_cornerLip_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_cornerLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_cornerLip_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_cornerLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_cornerLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_AT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_A_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_BT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_B_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_loLip_T_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_malarFat_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_CheekBone_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_malarFat_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_CheekBone_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_AT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_A_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_BT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_B_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "L_upLip_T_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "L_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "LowerTeeth": {
@@ -3321,7 +3738,7 @@
   },
   "Neck_0": {
    "because": [
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -3338,6 +3755,10 @@
     "motion": 3313,
     "parent": "Spine_2",
     "pfb": 1,
+    "pfb_attach": 1,
+    "pfb_fields": [
+     "app.EPVExpertCommonData.Element.JointName"
+    ],
     "spec_part": "neck"
    }
   },
@@ -3392,16 +3813,22 @@
   },
   "R_BetweenEyeBrow_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
     "parent": "C_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Biceps_HJ_00": {
@@ -3490,44 +3917,62 @@
   },
   "R_CheekBone_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Cheek_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
     "parent": "R_Cheek_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Cheek_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Deltoid_HJ_00": {
@@ -3734,58 +4179,82 @@
   },
   "R_EyeBrow_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_EyeBrow_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_EyeBrow_C_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_EyeBrow_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_EyeBrow_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_EyeJ_LOD02": {
@@ -3807,22 +4276,27 @@
   },
   "R_Eye_Master": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Foot": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -3839,6 +4313,10 @@
     "motion": 3313,
     "parent": "R_Shin",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.RightAnkleJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "foot_R"
    }
   },
@@ -3862,16 +4340,22 @@
   },
   "R_ForeHead_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_ForeHead_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Forearm": {
@@ -4286,9 +4770,10 @@
   },
   "R_JawLine_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -4297,14 +4782,20 @@
     "jcns_ref": 2,
     "motion": 6,
     "parent": "R_JawLine_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_JawLine_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -4313,12 +4804,17 @@
     "jcns_ref": 2,
     "motion": 6,
     "parent": "C_Jaw_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Knee": {
    "because": [
-    "pfb"
+    "animated"
    ],
    "category": "required",
    "evidence": {
@@ -4335,6 +4831,10 @@
     "motion": 3313,
     "parent": "R_Thigh",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.RightKneeJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "aux:knee_R"
    }
   },
@@ -4517,16 +5017,22 @@
   },
   "R_Masseter_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_MiddleF1": {
@@ -4681,72 +5187,102 @@
   },
   "R_NasoB_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Naso_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_NoseNaso_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_NoseUnder_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_Nose_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_Nose_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Nose_Master_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_OuterEyeJ_LOD02": {
@@ -5225,8 +5761,7 @@
   },
   "R_Thigh": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -5244,6 +5779,10 @@
     "motion": 3313,
     "parent": "Hip",
     "pfb": 3,
+    "pfb_fields": [
+     "app.SkirtBatchProcessing.RightThighJointName"
+    ],
+    "pfb_other": 3,
     "spec_part": "thigh_R"
    }
   },
@@ -5621,16 +6160,22 @@
   },
   "R_UnderJaw_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "HeadAll_SCL",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_UpEyeLidJ_LOD02": {
@@ -5794,338 +6339,482 @@
   },
   "R_cornerLipInner_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_cornerLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_cornerLip_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_cornerLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_cornerLip_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_cornerLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_cornerLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_AT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_A_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_BT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_B_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_loLip_T_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_loLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_malarFat_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_CheekBone_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_malarFat_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_CheekBone_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_AT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_A_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_A_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_A_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_BT_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_B_LOD00": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_B_LOD01",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_B_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_LOD02": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "C_Mouth_Master",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "R_upLip_T_LOD01": {
    "because": [
-    "pfb"
+    "pfb_constraint",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
     "parent": "R_upLip_LOD02",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_constraint": 12,
+    "pfb_fields": [
+     "via.motion.ConstraintTargetJoint.JointName",
+     "via.motion.ConstraintTargetJoint.MyJointName"
+    ]
    }
   },
   "Spine_0": {
@@ -6168,7 +6857,7 @@
   },
   "Spine_1": {
    "because": [
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -6183,7 +6872,11 @@
     "jcns_ref": 19,
     "motion": 3313,
     "parent": "Spine_0",
-    "pfb": 1
+    "pfb": 1,
+    "pfb_attach": 1,
+    "pfb_fields": [
+     "via.effect.script.EPVStandardData.Element.JointName"
+    ]
    }
   },
   "Spine_1_HJ_00": {
@@ -6218,7 +6911,7 @@
   },
   "Spine_2": {
    "because": [
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -6235,6 +6928,10 @@
     "motion": 3313,
     "parent": "Spine_1",
     "pfb": 1,
+    "pfb_attach": 1,
+    "pfb_fields": [
+     "app.EPVExpertCommonData.Element.JointName"
+    ],
     "spec_part": "spine_02"
    }
   },
@@ -9136,8 +9833,8 @@
   }
  },
  "counts": {
-  "regenerable": 134,
-  "required": 381,
+  "regenerable": 241,
+  "required": 274,
   "unknown": 58
  },
  "format": 1,

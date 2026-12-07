@@ -387,7 +387,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -405,6 +405,16 @@
     "motion": 775,
     "parent": "Neck_1",
     "pfb": 23,
+    "pfb_attach": 8,
+    "pfb_fields": [
+     "chainsaw.ParentRTTAttacher._ParentObjectName",
+     "chainsaw.SkinningRaytraceOptimizer._JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2",
+     "via.render.CapsuleCollisionWrapper.v6_JointName",
+     "via.render.Strands.ConstraintJointName"
+    ],
+    "pfb_other": 35,
     "spec_part": "head"
    }
   },
@@ -1170,8 +1180,7 @@
   "L_Foot": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -1189,6 +1198,11 @@
     "motion": 447,
     "parent": "L_Shin",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "foot_L"
    }
   },
@@ -1211,8 +1225,7 @@
   "L_Forearm": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -1231,6 +1244,11 @@
     "motion": 447,
     "parent": "L_UpperArm",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "forearm_L"
    }
   },
@@ -1278,7 +1296,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -1297,6 +1315,13 @@
     "motion": 447,
     "parent": "L_Forearm",
     "pfb": 10,
+    "pfb_attach": 10,
+    "pfb_fields": [
+     "chainsaw.WindPushRegistrar._FollowJointName",
+     "via.Transform.ParentJoint",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 6,
     "spec_part": "hand_L"
    }
   },
@@ -2457,8 +2482,7 @@
   "L_Shin": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -2478,6 +2502,11 @@
     "motion": 447,
     "parent": "L_Thigh",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "shin_L"
    }
   },
@@ -2583,8 +2612,7 @@
   "L_Thigh": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -2605,6 +2633,10 @@
     "motion": 447,
     "parent": "Hip",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName"
+    ],
+    "pfb_other": 6,
     "spec_part": "thigh_L"
    }
   },
@@ -2705,8 +2737,7 @@
   "L_Toe": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -2724,6 +2755,10 @@
     "motion": 447,
     "parent": "L_Foot",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 6,
     "spec_part": "toe_L"
    }
   },
@@ -3097,8 +3132,7 @@
   "L_UpperArm": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -3117,6 +3151,10 @@
     "motion": 447,
     "parent": "L_Shoulder",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName"
+    ],
+    "pfb_other": 6,
     "spec_part": "upperarm_L"
    }
   },
@@ -3376,8 +3414,7 @@
   },
   "Neck_0": {
    "because": [
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -3395,13 +3432,17 @@
     "jcns_ref": 20,
     "motion": 742,
     "parent": "Spine_2",
-    "pfb": 7
+    "pfb": 7,
+    "pfb_fields": [
+     "chainsaw.SkinningRaytraceOptimizer._JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName"
+    ],
+    "pfb_other": 7
    }
   },
   "Neck_1": {
    "because": [
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -3418,6 +3459,11 @@
     "motion": 775,
     "parent": "Neck_0",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "neck"
    }
   },
@@ -4135,8 +4181,7 @@
   "R_Foot": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -4154,6 +4199,11 @@
     "motion": 447,
     "parent": "R_Shin",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "foot_R"
    }
   },
@@ -4176,8 +4226,7 @@
   "R_Forearm": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -4196,6 +4245,11 @@
     "motion": 447,
     "parent": "R_UpperArm",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "forearm_R"
    }
   },
@@ -4243,7 +4297,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -4261,6 +4315,13 @@
     "motion": 447,
     "parent": "R_Forearm",
     "pfb": 10,
+    "pfb_attach": 10,
+    "pfb_fields": [
+     "chainsaw.WindPushRegistrar._FollowJointName",
+     "via.Transform.ParentJoint",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 6,
     "spec_part": "hand_R"
    }
   },
@@ -5421,8 +5482,7 @@
   "R_Shin": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -5442,6 +5502,11 @@
     "motion": 447,
     "parent": "R_Thigh",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "shin_R"
    }
   },
@@ -5547,8 +5612,7 @@
   "R_Thigh": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -5569,6 +5633,10 @@
     "motion": 447,
     "parent": "Hip",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName"
+    ],
+    "pfb_other": 6,
     "spec_part": "thigh_R"
    }
   },
@@ -5685,8 +5753,7 @@
   "R_Toe": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -5704,6 +5771,10 @@
     "motion": 447,
     "parent": "R_Foot",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 6,
     "spec_part": "toe_R"
    }
   },
@@ -6077,8 +6148,7 @@
   "R_UpperArm": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -6097,6 +6167,10 @@
     "motion": 447,
     "parent": "R_Shoulder",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName"
+    ],
+    "pfb_other": 6,
     "spec_part": "upperarm_R"
    }
   },
@@ -6287,7 +6361,7 @@
   "R_Wep": {
    "because": [
     "exe_hash",
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -6302,7 +6376,11 @@
     "exe_name_table": 1,
     "motion": 447,
     "parent": "R_Hand",
-    "pfb": 2
+    "pfb": 2,
+    "pfb_attach": 2,
+    "pfb_fields": [
+     "via.Transform.ParentJoint"
+    ]
    }
   },
   "R_Wrist_Twist_s": {
@@ -6358,8 +6436,7 @@
   },
   "Spine_0": {
    "because": [
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -6377,13 +6454,16 @@
     "jcns_ref": 24,
     "motion": 447,
     "parent": "Hip",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName"
+    ],
+    "pfb_other": 6
    }
   },
   "Spine_1": {
    "because": [
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -6404,13 +6484,17 @@
     "motion": 447,
     "parent": "Spine_0",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName",
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 12,
     "spec_part": "spine_01"
    }
   },
   "Spine_2": {
    "because": [
-    "exe_hash",
-    "pfb"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -6431,6 +6515,10 @@
     "motion": 742,
     "parent": "Spine_1",
     "pfb": 6,
+    "pfb_fields": [
+     "via.render.AmbientOcclusionGeometryElement.JointName2"
+    ],
+    "pfb_other": 6,
     "spec_part": "spine_02"
    }
   },

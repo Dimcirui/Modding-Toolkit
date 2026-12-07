@@ -125,8 +125,7 @@
   },
   "Head": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -143,6 +142,10 @@
     "motion": 1798,
     "parent": "Neck_1",
     "pfb": 2,
+    "pfb_fields": [
+     "via.GameObject.v0"
+    ],
+    "pfb_other": 2,
     "spec_part": "head"
    }
   },

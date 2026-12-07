@@ -34,7 +34,7 @@
   },
   "C_Forehead": {
    "because": [
-    "pfb"
+    "pfb_attach"
    ],
    "category": "required",
    "evidence": {
@@ -46,7 +46,11 @@
     "exe_name_table": 1,
     "motion": 272,
     "parent": "FacialJnt_Face",
-    "pfb": 10
+    "pfb": 10,
+    "pfb_attach": 10,
+    "pfb_fields": [
+     "via.Transform.ParentJoint"
+    ]
    }
   },
   "C_HipWepChainA_0_0": {
@@ -688,7 +692,8 @@
   },
   "Head_0": {
    "because": [
-    "pfb"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -705,13 +710,17 @@
     "motion": 1317,
     "parent": "Neck_1",
     "pfb": 23,
+    "pfb_fields": [
+     "via.dynamics.GpuStrandsDynamics.ConstraintJointName",
+     "via.render.Strands.ConstraintJointName"
+    ],
+    "pfb_other": 46,
     "spec_part": "head"
    }
   },
   "Hip": {
    "because": [
-    "exe_name",
-    "pfb"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -728,6 +737,10 @@
     "motion": 1314,
     "parent": "root",
     "pfb": 23,
+    "pfb_fields": [
+     "via.dynamics.GpuStrandsDynamics.SimulationOriginJointName"
+    ],
+    "pfb_other": 23,
     "spec_part": "pelvis"
    }
   },
@@ -11774,7 +11787,11 @@
     "fbxskel": 1,
     "motion": 1310,
     "parent": "",
-    "pfb": 6
+    "pfb": 6,
+    "pfb_fields": [
+     "via.dynamics.GpuCloth.RootJointName"
+    ],
+    "pfb_other": 6
    },
    "note": "skeleton root / centre of gravity"
   }

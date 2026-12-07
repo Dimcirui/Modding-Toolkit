@@ -79,7 +79,7 @@
    "unless_evidence": [
     "exe_name",
     "exe_hash",
-    "pfb"
+    "pfb_attach"
    ],
    "source": "author 2026-12-06"
   },
@@ -94,7 +94,7 @@
    "unless_evidence": [
     "exe_name",
     "exe_hash",
-    "pfb"
+    "pfb_attach"
    ],
    "source": "author 2026-12-06"
   }
