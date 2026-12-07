@@ -1,5 +1,6 @@
-"""core/skeleton_spec.py: the part vocabulary and the specs derived from the
-bone presets (phase 5 step 1, structure only).
+"""core/skeleton_spec.py: the part vocabulary and each game's spec (phase 5
+step 1; since step 4 the spec reads its own mapping file, which equals the bone
+preset -- tests/test_target_mappings.py).
 
 What this pins:
 - the vocabulary is the one bone_mapper scored and folded on before it moved

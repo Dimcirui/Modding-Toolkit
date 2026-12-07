@@ -2,10 +2,12 @@
 part vocabulary.
 
 Phase 5 replaces the per-game bone presets with these specs, generated on demand
-from a generic skeleton (docs/phase5-design.md).  For now a spec is *derived*:
-its part -> bone table is the ``main[0]`` of every entry in the game's bone
-preset (``assets/presets/bone/<GameProfile.bone_preset>``), the same answer the
-preset gives as a target today.  Nothing reads that table yet.
+from a generic skeleton (docs/phase5-design.md).  A spec's part -> bone table is
+its own file, assets/skeleton_specs/<game>_mapping.json (step 4, seeded from the
+bone preset by scripts/gen_spec_mappings.py): every entry's ``main`` and ``aux``,
+and :attr:`SkeletonSpec.bones` is each entry's ``main[0]``.  It is what a port
+targets; the game's bone preset is read only when the user has edited it, as an
+override (:func:`target_mappings`).
 
 The spec also holds what is measured rather than derived: each bundled reference
 skeleton's body-bone frames (:func:`reference_frames`), which the cross-game port
@@ -105,7 +107,8 @@ class SkeletonSpec:
     *code*       the game code.
     *bones*      part -> bone name, read-only; only the parts the game has.
     *bone_axes*  the profile's ``bone_axes`` (``game_profile.BONE_AXES``).
-    *source*     where *bones* came from: the bone preset's file name.
+    *source*     the bone preset the table was seeded from, and which a user's
+                 edit of it overrides (:func:`target_mappings`).
     """
     code: str
     bones: object
@@ -129,9 +132,11 @@ class SkeletonSpec:
         return None
 
 
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
 def _preset_dir():
-    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "assets", "presets", "bone")
+    return os.path.join(_ROOT, "assets", "presets", "bone")
 
 
 def bones_from_preset(path):
@@ -142,28 +147,126 @@ def bones_from_preset(path):
             if isinstance(entry, dict) and entry.get("main")}
 
 
+# ── target mapping (phase 5 step 4) ────────────────────────────────────────────
+#
+# A REE game's target mapping is its spec file.  The bone preset it was seeded
+# from still ships, as the file users edit; an edited copy -- one whose hash is in
+# no version we shipped (core/preset_guard.py) -- overrides the spec part by part,
+# and an untouched one is not read (decision 2).  A part the user deleted from the
+# file stays as the spec has it.  Non-REE targets (MHWI, RE6, HD2, SF6, ...) are
+# not specs and are read from their preset as before.
+
+_MAPPING_CACHE = {}
+_HASHES = []
+
+
+def _mapping_path(code):
+    return os.path.join(_ROOT, "assets", "skeleton_specs", code.lower() + "_mapping.json")
+
+
+def mapping_file(code):
+    """*code*'s spec mapping file as a dict (``preset``, ``preset_info``,
+    ``mappings``), ``{}`` when the game has none."""
+    if code not in _MAPPING_CACHE:
+        data = {}
+        try:
+            with open(_mapping_path(code), encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            pass
+        _MAPPING_CACHE[code] = data
+    return _MAPPING_CACHE[code]
+
+
+def _shipped_hashes():
+    if not _HASHES:
+        from . import preset_guard
+        _HASHES.append(preset_guard.load_hashes(_ROOT))
+    return _HASHES[0]
+
+
+def preset_user_modified(filename):
+    """True when assets/presets/bone/*filename* exists and is not a version we
+    shipped.  No hash table means nothing counts as edited."""
+    from . import preset_guard
+    path = os.path.join(_preset_dir(), os.path.basename(filename))
+    if not os.path.isfile(path):
+        return False
+    return preset_guard.is_user_modified("assets/presets/bone/" + os.path.basename(filename),
+                                         path, _shipped_hashes())
+
+
+def spec_code_for_preset(filename):
+    """The REE game whose spec was seeded from bone preset *filename*, or None.
+
+    Answered from the mapping files' own ``preset`` field, not the game
+    profiles: loading a preset must not load every profile (a test holds two
+    profile registries, and the second would then find its modules taken)."""
+    name = os.path.basename(filename or "")
+    folder = os.path.join(_ROOT, "assets", "skeleton_specs")
+    try:
+        files = sorted(f for f in os.listdir(folder) if f.endswith("_mapping.json"))
+    except OSError:
+        return None
+    for f in files:
+        code = f[:-len("_mapping.json")].upper()
+        data = mapping_file(code)
+        if data.get("preset") == name and data.get("mappings"):
+            return code
+    return None
+
+
+def target_mappings(filename):
+    """``(preset_info, mappings)`` a target bone preset *filename* resolves to, or
+    None when it is not a REE game's spec (read the file as before).
+
+    The spec's tables, deep-copied, with an edited preset's ``preset_info`` and
+    ``mappings`` laid over them key by key.  An edited file that no longer parses
+    is ignored, as the loader would have failed on it."""
+    code = spec_code_for_preset(filename)
+    if code is None:
+        return None
+    data = mapping_file(code)
+    info = json.loads(json.dumps(data.get("preset_info", {})))
+    mappings = json.loads(json.dumps(data.get("mappings", {})))
+    if preset_user_modified(filename):
+        try:
+            with open(os.path.join(_preset_dir(), os.path.basename(filename)),
+                      encoding="utf-8") as f:
+                user = json.load(f)
+        except (OSError, ValueError):
+            user = {}
+        info.update(user.get("preset_info") or {})
+        mappings.update(user.get("mappings") or {})
+    return info, mappings
+
+
 _CACHE = {}
 
 
 def get(code):
     """*code*'s :class:`SkeletonSpec`, or None for a game without one: MT Framework
-    games, and a game whose profile names no bone preset.  KeyError for a code
+    games, and a game whose profile names no bone preset or has no mapping file.  KeyError for a code
     with no profile."""
     if code in _CACHE:
         return _CACHE[code]
     profile = game_profile.get(code)
     spec = None
-    if profile.engine == game_profile.RE_ENGINE and profile.bone_preset:
-        spec = SkeletonSpec(code=profile.code,
-                            bones=bones_from_preset(os.path.join(_preset_dir(), profile.bone_preset)),
+    mappings = mapping_file(profile.code).get("mappings")
+    if profile.engine == game_profile.RE_ENGINE and profile.bone_preset and mappings:
+        bones = {part: entry["main"][0] for part, entry in mappings.items()
+                 if isinstance(entry, dict) and entry.get("main")}
+        spec = SkeletonSpec(code=profile.code, bones=bones,
                             bone_axes=profile.bone_axes, source=profile.bone_preset)
     _CACHE[code] = spec
     return spec
 
 
 def clear_cache():
-    """Forget derived specs and loaded tables, e.g. after a preset was edited."""
+    """Forget specs and loaded tables, e.g. after a preset or spec file was edited."""
     _CACHE.clear()
+    _MAPPING_CACHE.clear()
+    _HASHES.clear()
     _FRAMES_CACHE.clear()
     _STRUCTURE_CACHE.clear()
     _GENERIC.clear()

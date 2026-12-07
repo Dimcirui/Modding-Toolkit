@@ -34,20 +34,26 @@ _MODIFIER_NAME = "MTK_ExportTriangulate"
 
 
 def head_bone_names(game):
-    """Head bone names for *game* (the section key, ``mhws``), read from the bone
-    preset its profile names rather than hard-coded, so editing the preset keeps
-    this in step.  Empty for a game whose profile names none (MHWI)."""
-    from . import game_profile
+    """Head bone names for *game* (the section key, ``mhws``), read from the target
+    mapping its profile names rather than hard-coded -- the skeleton spec, or the
+    user's edit of the bone preset (core/skeleton_spec.target_mappings) -- so
+    editing the preset keeps this in step.  Empty for a game whose profile names
+    none (MHWI)."""
+    from . import game_profile, skeleton_spec
     filename = game_profile.get(game.upper()).bone_preset
     if not filename:
         return set()
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    path = os.path.join(root, "assets", "presets", "bone", filename)
-    try:
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
-    except (OSError, ValueError):
-        return set()
+    resolved = skeleton_spec.target_mappings(filename)
+    if resolved is not None:
+        data = {"mappings": resolved[1]}
+    else:
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        path = os.path.join(root, "assets", "presets", "bone", filename)
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            return set()
     entry = (data.get("mappings") or {}).get("head") or {}
     return set(entry.get("main") or []) | set(entry.get("aux") or [])
 

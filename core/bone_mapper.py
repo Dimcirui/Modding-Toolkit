@@ -81,14 +81,21 @@ class BoneMapManager:
         
         real_filename = os.path.basename(unquote(filename))
         filepath = self.get_preset_path(real_filename, is_import_x)
-        
-        if not os.path.exists(filepath):
+
+        # A REE game's target preset is its skeleton spec; the file counts only
+        # when the user has edited it (core/skeleton_spec.target_mappings).
+        resolved = None if is_import_x else _skeleton_spec.target_mappings(real_filename)
+
+        if resolved is None and not os.path.exists(filepath):
             print(f"[Error] Preset file not found: {filepath}")
             return False
             
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
-                data = json.load(f)
+            if resolved is not None:
+                data = {"preset_info": resolved[0], "mappings": resolved[1]}
+            else:
+                with open(filepath, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
             
             self.preset_info = data.get("preset_info", {})
             self.mapping_data = data.get("mappings", {})

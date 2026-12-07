@@ -277,12 +277,17 @@ def preset_aux_bones(game_code):
     """
     if game_code != "MHWS":
         return set()
-    path = os.path.join(_assets_dir(), "presets", "bone", "mhws.json")
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f).get("mappings", {})
-    except Exception:
-        return set()
+    from . import skeleton_spec
+    resolved = skeleton_spec.target_mappings("mhws.json")
+    if resolved is not None:
+        data = resolved[1]
+    else:
+        path = os.path.join(_assets_dir(), "presets", "bone", "mhws.json")
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f).get("mappings", {})
+        except Exception:
+            return set()
     return {n for k, entry in data.items()
             for n in (list(entry.get("aux", ()))
                       + (list(entry.get("main", ())) if _AUX_SLOT_KEY.match(k) else []))}

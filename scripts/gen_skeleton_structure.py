@@ -28,8 +28,8 @@ The file holds:
     from_fbxskel  bones no reference has but the game's fbxskel does (FBXSKEL)
     unmeasured    parts whose bone neither has
 
-Needs no Blender.  Part -> bone comes from core/skeleton_spec.py, i.e. the bone
-preset's ``main[0]``.
+Needs no Blender.  Part -> bone comes from core/skeleton_spec.py, i.e. each
+entry's ``main[0]`` in assets/skeleton_specs/<game>_mapping.json.
 """
 
 import json
