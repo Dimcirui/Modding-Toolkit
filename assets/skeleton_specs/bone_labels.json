@@ -1,20 +1,102 @@
 {
  "format": 1,
- "note": "Author-labelled bones the census evidence does not reach; scripts/bone_census.py applies them over the evidence. pattern is a regex on the bone name; games limits it ([] = every game).",
+ "note": "Author-labelled bones the census evidence does not reach; scripts/bone_census.py applies them over the evidence. pattern is a regex on the bone name; games limits it ([] = every game); a label with unless_evidence does not apply to a bone that has any of those evidence keys (the bone keeps its evidence-based category and is reported).",
  "labels": [
-  {"pattern": "^fcParam_\\d+$", "games": ["MHWS"], "category": "required", "role": "shape_key_driver",
-   "note": "drives the face-capture shape keys; needed for shape-key expressions", "source": "author 2026-12-06"},
-  {"pattern": "^BS_.*Driver$", "games": ["ONI"], "category": "required", "role": "shape_key_driver",
-   "note": "shape-key driver bone", "source": "author 2026-12-06"},
-  {"pattern": "^FacialJnt_", "games": ["RE9"], "category": "required", "role": "shape_key_driver",
-   "note": "shape-key expression bone", "source": "author 2026-12-06"},
-  {"pattern": "_WpConst$", "games": ["MHWS"], "category": "required", "role": "weapon_constraint",
-   "note": "sets where the weapon is attached", "source": "author 2026-12-06"},
-  {"pattern": "^Ground_Angle$", "games": ["ONI"], "category": "required", "role": "control",
-   "note": "key control bone; never delete", "source": "author 2026-12-06"},
-  {"pattern": "^[LR]_Arm_HandDriver$", "games": ["RE9"], "category": "required", "role": "vehicle",
-   "note": "used when driving vehicles", "source": "author 2026-12-06"},
-  {"pattern": "^(Root|root|Cog|COG)$", "games": [], "category": "required", "role": "control",
-   "note": "skeleton root / centre of gravity", "source": "author 2026-12-06"}
+  {
+   "pattern": "^fcParam_\\d+$",
+   "games": [
+    "MHWS"
+   ],
+   "category": "required",
+   "role": "shape_key_driver",
+   "note": "drives the face-capture shape keys; needed for shape-key expressions",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "^BS_.*Driver$",
+   "games": [
+    "ONI"
+   ],
+   "category": "required",
+   "role": "shape_key_driver",
+   "note": "shape-key driver bone",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "^FacialJnt_",
+   "games": [
+    "RE9"
+   ],
+   "category": "required",
+   "role": "shape_key_driver",
+   "note": "shape-key expression bone",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "_WpConst$",
+   "games": [
+    "MHWS"
+   ],
+   "category": "required",
+   "role": "weapon_constraint",
+   "note": "sets where the weapon is attached",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "^Ground_Angle$",
+   "games": [
+    "ONI"
+   ],
+   "category": "required",
+   "role": "control",
+   "note": "key control bone; never delete",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "^[LR]_Arm_HandDriver$",
+   "games": [
+    "RE9"
+   ],
+   "category": "required",
+   "role": "vehicle",
+   "note": "used when driving vehicles",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "^(Root|root|Cog|COG)$",
+   "games": [],
+   "category": "required",
+   "role": "control",
+   "note": "skeleton root / centre of gravity",
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "_HJ(_|$)",
+   "games": [],
+   "category": "regenerable",
+   "role": "helper_joint",
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6",
+   "unless_evidence": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "source": "author 2026-12-06"
+  },
+  {
+   "pattern": "Offset$",
+   "games": [
+    "RE9"
+   ],
+   "category": "regenerable",
+   "role": "helper_rest_frame",
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable",
+   "unless_evidence": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "source": "author 2026-12-06"
+  }
  ]
 }

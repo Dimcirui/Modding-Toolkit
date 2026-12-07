@@ -51,16 +51,21 @@ def main():
             if lab["games"] and code not in lab["games"]:
                 continue
             for n in bones:
-                if re.search(lab["pattern"], n):
+                if re.search(lab["pattern"], n) and "label_overruled" not in bones[n]:
                     assert bones[n]["category"] == lab["category"], (code, n, lab["role"])
-        # nothing a required bone hangs from is left unknown or character-specific
+        # a label is overruled only by hard evidence or a required child, and says so
+        for n, b in bones.items():
+            if "label_overruled" in b:
+                assert b["category"] == "required" and b["label_overruled"]["by"], (code, n)
+        # nothing a required bone hangs from is left unknown, character-specific or
+        # regenerable
         parents = {n: b["evidence"].get("parent") for n, b in bones.items()}
         for n, b in bones.items():
             if b["category"] != "required":
                 continue
             p = parents.get(n)
             while p in bones:
-                assert bones[p]["category"] not in ("unknown", "character_specific"), (code, n, p)
+                assert bones[p]["category"] in ("required", "physics"), (code, n, p)
                 p = parents.get(p)
         spec = ss.get(code)
         for part in ss.CORE_PARTS:

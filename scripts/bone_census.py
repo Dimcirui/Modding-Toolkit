@@ -94,20 +94,21 @@ SAMPLES = {
              (r"art/vfx/effectprovider/player/.*\.pfb\.\d+$", 30),
              (r"/wp11/.*\.pfb\.\d+$", 20),
              (r"motion/player/(common|wp11|wp03)/.*" + MOT_EXT, 60),
-             (r"motion/facial/(player|common)/.*" + MOT_EXT, 30)],
+             (r"motion/facial/(player|common)/.*" + MOT_EXT, 30),
+             (r"\.jcns\.\d+$", 600)],
     "RE4": [(r"(cha000|cha100|cha200).*" + RES_EXT, 300),
             (r"epv_gmactorweapon/.*\.pfb\.\d+$", 20),
             (r"_chainsaw/.*weapon.*\.pfb\.\d+$", 30),
             (r"cha000.*" + MOT_EXT, 50), (r"cha100.*" + MOT_EXT, 30),
-            (r"cha200.*" + MOT_EXT, 20)],
+            (r"cha200.*" + MOT_EXT, 20), (r"\.jcns\.\d+$", 1000)],
     "RE9": [(r"(ch0100|ch0200).*" + RES_EXT, 300),
             (r"/wp\d+.*\.pfb\.\d+$", 30),
             (r"ch0100.*" + MOT_EXT, 50), (r"ch0200.*" + MOT_EXT, 50),
-            (r"(ch0100|ch0200)/facial/.*" + MOT_EXT, 16)],
+            (r"(ch0100|ch0200)/facial/.*" + MOT_EXT, 16), (r"\.jcns\.\d+$", 1000)],
     "ONI": [(r"ch001_.*" + RES_EXT, 300),
             (r"it000_0170.*\.pfb\.\d+$", 10),
             (r"gamedesign/action/player/.*\.pfb\.\d+$", 40),
-            (r"motion/player/.*" + MOT_EXT, 60)],
+            (r"motion/player/.*" + MOT_EXT, 60), (r"\.jcns\.\d+$", 1000)],
 }
 
 
@@ -562,7 +563,8 @@ def _chain_evidence(rece, kind, path, hashes, parents, add):
 def classify(e, n_chars):
     """(category, deciding evidence), first rule that holds:
 
-    required            an isolated exe hit, or a pfb / gpuc reference
+    required            an isolated exe hit, or a pfb reference (a gpuc is
+                        authored per mod, so it is recorded, not deciding)
     required            a body-chain part the motions animate
     regenerable         a jcns writes it and every character has it
     physics             a chain node
@@ -573,10 +575,12 @@ def classify(e, n_chars):
     unknown             the rest: no evidence found here, which does not
                         make a bone deletable
 
-    build() then applies the author's labels (assets/skeleton_specs/
+    build() then makes a bone with no evidence whose children are all regenerable
+    regenerable (a helper's rest frame), applies the author's labels (assets/skeleton_specs/
     bone_labels.json) and makes every ancestor of a required bone required.
     """
-    hard =[k for k in ("exe_name", "exe_hash", "pfb", "gpuc") if e.get(k)]
+    # a gpuc is authored per mod like a chain: recorded, not deciding
+    hard = [k for k in ("exe_name", "exe_hash", "pfb") if e.get(k)]
     if hard:
         return "required", hard
     part = e.get("spec_part", "")
@@ -623,7 +627,15 @@ def _labels(code, bones):
         if lab["games"] and code not in lab["games"]:
             continue
         rx = re.compile(lab["pattern"])
-        out += [(n, lab) for n in sorted(bones) if rx.search(n)]
+        blocked = lab.get("unless_evidence", ())
+        for n in sorted(bones):
+            if not rx.search(n):
+                continue
+            hit = [k for k in blocked if bones[n]["evidence"].get(k)]
+            if hit:
+                bones[n]["label_overruled"] = {"role": lab["role"], "by": hit}
+                continue
+            out.append((n, lab))
     return out
 
 
@@ -648,6 +660,23 @@ def build():
             cat, why = classify(e, n_chars)
             ev = {k: v for k, v in e.items() if k != "_motion_data"}
             bones[n] = {"category": cat, "because": why, "evidence": ev}
+        # A helper's rest frame: RE9's `X_Offset` has the jcns-driven `X` as its only
+        # child and is never in a jcns itself -- the constraint moves the child
+        # against it.  A bone with no evidence of its own whose children are all
+        # regenerable is part of that helper.
+        children = {}
+        for n, e in data["bones"].items():
+            children.setdefault(e.get("parent", ""), []).append(n)
+        changed = True
+        while changed:                              # deepest first, however nested
+            changed = False
+            for n in sorted(bones):
+                kids = children.get(n, [])
+                if (bones[n]["category"] in ("unknown", "character_specific") and kids
+                        and all(bones[k]["category"] == "regenerable" for k in kids)):
+                    bones[n]["category"] = "regenerable"
+                    bones[n]["because"] = ["rest_frame_of_regenerable"]
+                    changed = True
         for n, lab in _labels(code, bones):
             bones[n]["category"] = lab["category"]
             bones[n]["because"] = ["author: " + lab["role"]]
@@ -660,7 +689,11 @@ def build():
                 continue
             p = parents.get(n)
             while p in bones:
-                if bones[p]["category"] in ("unknown", "character_specific"):
+                if bones[p]["category"] in ("unknown", "character_specific", "regenerable"):
+                    b = bones[p]["because"]
+                    if b and b[0].startswith("author: "):
+                        bones[p]["label_overruled"] = {"role": bones[p]["because"][0][8:],
+                                                       "by": ["ancestor_of_required"]}
                     bones[p]["category"] = "required"
                     bones[p]["because"] = ["ancestor_of_required"]
                 p = parents.get(p)

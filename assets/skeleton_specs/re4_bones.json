@@ -26,8 +26,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "Hip"
    }
   },
@@ -322,13 +322,16 @@
   },
   "F_Cloth_s": {
    "because": [
-    "motion"
+    "jcns_out",
+    "one_char"
    ],
-   "category": "unknown",
+   "category": "character_specific",
    "evidence": {
     "chars": [
      "ashley.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 1,
     "parent": "Hip"
    }
@@ -343,8 +346,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "Hip"
    }
   },
@@ -397,6 +400,8 @@
     "exe_hash": 91,
     "exe_hash_table": 11,
     "exe_name": 3,
+    "jcns_read": 13,
+    "jcns_ref": 13,
     "motion": 775,
     "parent": "Neck_1",
     "pfb": 23,
@@ -406,8 +411,7 @@
   "Hip": {
    "because": [
     "exe_name",
-    "exe_hash",
-    "gpuc"
+    "exe_hash"
    ],
    "category": "required",
    "evidence": {
@@ -422,6 +426,8 @@
     "exe_hash_table": 3,
     "exe_name": 7,
     "gpuc": 1,
+    "jcns_read": 7,
+    "jcns_ref": 7,
     "motion": 448,
     "parent": "root",
     "spec_part": "pelvis"
@@ -451,8 +457,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "Hip"
    }
   },
@@ -466,8 +472,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_Thigh"
    }
   },
@@ -495,8 +501,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
     "motion": 97,
     "parent": "L_Holster_s"
    }
@@ -511,8 +517,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "parent": "Spine_2"
    }
   },
@@ -526,8 +532,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "L_Thigh_Twist_s1"
    }
   },
@@ -554,8 +560,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_B_Strap_Adjust"
    }
   },
@@ -597,8 +603,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 10,
     "parent": "L_Shin"
    }
@@ -693,8 +699,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 13,
+    "jcns_ref": 13,
     "motion": 117,
     "parent": "Spine_2"
    }
@@ -709,8 +715,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 11,
+    "jcns_ref": 11,
     "motion": 117,
     "parent": "Spine_2"
    }
@@ -1112,8 +1118,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "L_Thigh_Twist_s1"
    }
   },
@@ -1127,8 +1133,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 11,
+    "jcns_ref": 11,
     "motion": 117,
     "parent": "L_Shoulder"
    }
@@ -1156,8 +1162,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_F_Strap_Adjust"
    }
   },
@@ -1178,8 +1184,8 @@
     "exe_hash": 5,
     "exe_hash_table": 3,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 37,
+    "jcns_ref": 37,
     "motion": 447,
     "parent": "L_Shin",
     "pfb": 6,
@@ -1196,8 +1202,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "motion": 58,
     "parent": "L_Shin"
    }
@@ -1220,8 +1226,8 @@
     "exe_hash": 4,
     "exe_hash_table": 9,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 63,
+    "jcns_ref": 63,
     "motion": 447,
     "parent": "L_UpperArm",
     "pfb": 6,
@@ -1241,8 +1247,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 58,
+    "jcns_ref": 58,
     "motion": 177,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_01_L"
@@ -1261,8 +1267,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 56,
+    "jcns_ref": 56,
     "motion": 178,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_02_L"
@@ -1286,8 +1292,8 @@
     "exe_hash": 13,
     "exe_hash_table": 2,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 65,
+    "jcns_ref": 65,
     "motion": 447,
     "parent": "L_Forearm",
     "pfb": 10,
@@ -1304,8 +1310,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_UpperArm_Twist_s2"
    }
   },
@@ -1319,8 +1325,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Forearm_Twist_s1"
    }
   },
@@ -1337,8 +1343,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 58,
+    "jcns_ref": 58,
     "motion": 177,
     "parent": "L_UpperArm"
    }
@@ -1356,8 +1362,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 52,
+    "jcns_ref": 52,
     "motion": 177,
     "parent": "L_Thigh",
     "spec_part": "aux:knee_L"
@@ -1373,8 +1379,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 34,
+    "jcns_ref": 34,
     "motion": 2,
     "parent": "L_Shoulder"
    }
@@ -1389,8 +1395,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "motion": 58,
     "parent": "L_UpperArm"
    }
@@ -1405,8 +1411,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "motion": 58,
     "parent": "L_Help_UpperArm_s0"
    }
@@ -1421,8 +1427,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Thigh"
    }
   },
@@ -1478,8 +1484,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 10,
+    "jcns_ref": 10,
     "motion": 112,
     "parent": "L_Holster_Belt"
    }
@@ -1591,13 +1597,16 @@
   },
   "L_Knit_s": {
    "because": [
-    "motion"
+    "jcns_out",
+    "one_char"
    ],
-   "category": "unknown",
+   "category": "character_specific",
    "evidence": {
     "chars": [
      "ashley.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 1,
     "parent": "Hip"
    }
@@ -2183,8 +2192,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 13,
+    "jcns_ref": 13,
     "motion": 117,
     "parent": "L_Shoulder"
    }
@@ -2394,8 +2403,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_Thigh"
    }
   },
@@ -2409,8 +2418,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "L_Thigh_Twist_s1"
    }
   },
@@ -2424,8 +2433,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "L_Shoulder"
    }
   },
@@ -2439,8 +2448,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 15,
+    "jcns_ref": 15,
     "motion": 117,
     "parent": "Spine_2"
    }
@@ -2449,8 +2458,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -2464,8 +2472,9 @@
     "exe_hash_table": 7,
     "exe_name": 1,
     "gpuc": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 2,
+    "jcns_read": 61,
+    "jcns_ref": 61,
     "motion": 447,
     "parent": "L_Thigh",
     "pfb": 6,
@@ -2482,8 +2491,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 19,
+    "jcns_ref": 19,
     "motion": 117,
     "parent": "L_Shin"
    }
@@ -2504,8 +2513,8 @@
     "exe_hash": 3,
     "exe_hash_table": 5,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 66,
+    "jcns_ref": 66,
     "motion": 742,
     "parent": "Spine_2",
     "spec_part": "clavicle_L"
@@ -2521,8 +2530,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 15,
     "parent": "L_Shoulder"
    }
@@ -2550,8 +2559,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_T_Strap_Adjust"
    }
   },
@@ -2575,8 +2584,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -2591,8 +2599,9 @@
     "exe_hash_table": 6,
     "exe_name": 2,
     "gpuc": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 7,
+    "jcns_read": 67,
+    "jcns_ref": 67,
     "motion": 447,
     "parent": "Hip",
     "pfb": 6,
@@ -2609,8 +2618,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 19,
+    "jcns_ref": 19,
     "motion": 117,
     "parent": "L_Thigh"
    }
@@ -2626,8 +2635,8 @@
      "ada.fbx",
      "ashley.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 33,
+    "jcns_ref": 33,
     "motion": 60,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_01_L"
@@ -2648,6 +2657,8 @@
     ],
     "collider": 1,
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 447,
     "parent": "L_Hand",
     "spec_part": "thumb_01_L"
@@ -2708,6 +2719,8 @@
     "exe_hash": 2,
     "exe_name": 1,
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 447,
     "parent": "L_Foot",
     "pfb": 6,
@@ -2753,8 +2766,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Shin"
    }
   },
@@ -2771,8 +2784,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 53,
+    "jcns_ref": 53,
     "motion": 462,
     "parent": "Spine_2"
    }
@@ -3099,8 +3112,8 @@
     "exe_hash": 6,
     "exe_hash_table": 6,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 69,
+    "jcns_ref": 69,
     "motion": 447,
     "parent": "L_Shoulder",
     "pfb": 6,
@@ -3120,8 +3133,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 59,
+    "jcns_ref": 59,
     "motion": 177,
     "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_01_L"
@@ -3140,8 +3153,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 57,
+    "jcns_ref": 57,
     "motion": 177,
     "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_02_L"
@@ -3323,8 +3336,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 57,
+    "jcns_ref": 57,
     "motion": 177,
     "parent": "L_Forearm"
    }
@@ -3355,8 +3368,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 10,
+    "jcns_ref": 10,
     "motion": 103,
     "parent": "Spine_2"
    }
@@ -3364,8 +3377,7 @@
   "Neck_0": {
    "because": [
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -3379,6 +3391,8 @@
     "exe_hash_table": 3,
     "exe_name_table": 1,
     "gpuc": 1,
+    "jcns_read": 20,
+    "jcns_ref": 20,
     "motion": 742,
     "parent": "Spine_2",
     "pfb": 7
@@ -3399,8 +3413,8 @@
     ],
     "exe_hash": 1,
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 21,
+    "jcns_ref": 21,
     "motion": 775,
     "parent": "Neck_0",
     "pfb": 6,
@@ -3417,8 +3431,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "Neck_1"
    }
@@ -3468,8 +3482,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "parent": "Spine_2"
    }
   },
@@ -3483,8 +3497,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "R_Thigh_Twist_s1"
    }
   },
@@ -3511,8 +3525,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_B_Strap_Adjust"
    }
   },
@@ -3554,8 +3568,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 10,
     "parent": "R_Shin"
    }
@@ -3650,8 +3664,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 13,
+    "jcns_ref": 13,
     "motion": 117,
     "parent": "Spine_2"
    }
@@ -3666,8 +3680,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 11,
+    "jcns_ref": 11,
     "motion": 117,
     "parent": "Spine_2"
    }
@@ -4069,8 +4083,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "R_Thigh_Twist_s1"
    }
   },
@@ -4084,8 +4098,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 11,
+    "jcns_ref": 11,
     "motion": 117,
     "parent": "R_Shoulder"
    }
@@ -4113,8 +4127,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_F_Strap_Adjust"
    }
   },
@@ -4135,8 +4149,8 @@
     "exe_hash": 5,
     "exe_hash_table": 3,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 37,
+    "jcns_ref": 37,
     "motion": 447,
     "parent": "R_Shin",
     "pfb": 6,
@@ -4153,8 +4167,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "motion": 58,
     "parent": "R_Shin"
    }
@@ -4177,8 +4191,8 @@
     "exe_hash": 6,
     "exe_hash_table": 9,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 63,
+    "jcns_ref": 63,
     "motion": 447,
     "parent": "R_UpperArm",
     "pfb": 6,
@@ -4198,8 +4212,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 57,
+    "jcns_ref": 57,
     "motion": 177,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_01_R"
@@ -4218,8 +4232,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 55,
+    "jcns_ref": 55,
     "motion": 178,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_02_R"
@@ -4242,8 +4256,8 @@
     "collider": 1,
     "exe_hash": 25,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 64,
+    "jcns_ref": 64,
     "motion": 447,
     "parent": "R_Forearm",
     "pfb": 10,
@@ -4260,8 +4274,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_UpperArm_Twist_s2"
    }
   },
@@ -4275,8 +4289,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Forearm_Twist_s1"
    }
   },
@@ -4293,8 +4307,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 58,
+    "jcns_ref": 58,
     "motion": 177,
     "parent": "R_UpperArm"
    }
@@ -4312,8 +4326,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 50,
+    "jcns_ref": 50,
     "motion": 177,
     "parent": "R_Thigh",
     "spec_part": "aux:knee_R"
@@ -4329,8 +4343,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 33,
+    "jcns_ref": 33,
     "motion": 2,
     "parent": "R_Shoulder"
    }
@@ -4345,8 +4359,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "motion": 58,
     "parent": "R_UpperArm"
    }
@@ -4361,8 +4375,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 58,
     "parent": "R_Help_UpperArm_s0"
    }
@@ -4377,8 +4391,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Thigh"
    }
   },
@@ -4434,8 +4448,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
     "motion": 112,
     "parent": "R_Holster_Belt"
    }
@@ -4547,13 +4561,16 @@
   },
   "R_Knit_s": {
    "because": [
-    "motion"
+    "jcns_out",
+    "one_char"
    ],
-   "category": "unknown",
+   "category": "character_specific",
    "evidence": {
     "chars": [
      "ashley.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 1,
     "parent": "Hip"
    }
@@ -5139,8 +5156,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 14,
+    "jcns_ref": 14,
     "motion": 117,
     "parent": "R_Shoulder"
    }
@@ -5350,8 +5367,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_Thigh"
    }
   },
@@ -5365,8 +5382,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "R_Thigh_Twist_s1"
    }
   },
@@ -5380,8 +5397,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "parent": "R_Shoulder"
    }
   },
@@ -5395,8 +5412,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "motion": 117,
     "parent": "Spine_2"
    }
@@ -5405,8 +5422,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -5420,8 +5436,9 @@
     "exe_hash_table": 7,
     "exe_name": 1,
     "gpuc": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 2,
+    "jcns_read": 59,
+    "jcns_ref": 59,
     "motion": 447,
     "parent": "R_Thigh",
     "pfb": 6,
@@ -5438,8 +5455,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 19,
+    "jcns_ref": 19,
     "motion": 117,
     "parent": "R_Shin"
    }
@@ -5460,8 +5477,8 @@
     "exe_hash": 3,
     "exe_hash_table": 5,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 65,
+    "jcns_ref": 65,
     "motion": 742,
     "parent": "Spine_2",
     "spec_part": "clavicle_R"
@@ -5477,8 +5494,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 58,
     "parent": "R_Shoulder"
    }
@@ -5506,8 +5523,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_T_Strap_Adjust"
    }
   },
@@ -5531,8 +5548,7 @@
    "because": [
     "exe_name",
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -5547,8 +5563,9 @@
     "exe_hash_table": 6,
     "exe_name": 2,
     "gpuc": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 7,
+    "jcns_read": 67,
+    "jcns_ref": 67,
     "motion": 447,
     "parent": "Hip",
     "pfb": 6,
@@ -5565,8 +5582,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 19,
+    "jcns_ref": 19,
     "motion": 117,
     "parent": "R_Thigh"
    }
@@ -5582,8 +5599,8 @@
      "ada.fbx",
      "ashley.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 33,
+    "jcns_ref": 33,
     "motion": 60,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_01_R"
@@ -5599,8 +5616,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "motion": 58,
     "parent": "R_Thigh"
    }
@@ -5620,6 +5637,8 @@
     ],
     "collider": 1,
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 447,
     "parent": "R_Hand",
     "spec_part": "thumb_01_R"
@@ -5680,6 +5699,8 @@
     "exe_hash": 2,
     "exe_name": 1,
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 447,
     "parent": "R_Foot",
     "pfb": 6,
@@ -5725,8 +5746,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Shin"
    }
   },
@@ -5743,8 +5764,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 53,
+    "jcns_ref": 53,
     "motion": 462,
     "parent": "Spine_2"
    }
@@ -6071,8 +6092,8 @@
     "exe_hash": 10,
     "exe_hash_table": 6,
     "exe_name": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 70,
+    "jcns_ref": 70,
     "motion": 447,
     "parent": "R_Shoulder",
     "pfb": 6,
@@ -6092,8 +6113,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 59,
+    "jcns_ref": 59,
     "motion": 177,
     "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_01_R"
@@ -6112,8 +6133,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 57,
+    "jcns_ref": 57,
     "motion": 177,
     "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_02_R"
@@ -6297,8 +6318,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 54,
+    "jcns_ref": 54,
     "motion": 177,
     "parent": "R_Forearm"
    }
@@ -6329,8 +6350,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 10,
+    "jcns_ref": 10,
     "motion": 103,
     "parent": "Spine_2"
    }
@@ -6338,8 +6359,7 @@
   "Spine_0": {
    "because": [
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -6353,8 +6373,8 @@
     "exe_hash": 9,
     "exe_name_table": 1,
     "gpuc": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 24,
+    "jcns_ref": 24,
     "motion": 447,
     "parent": "Hip",
     "pfb": 6
@@ -6363,8 +6383,7 @@
   "Spine_1": {
    "because": [
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -6379,6 +6398,9 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "gpuc": 1,
+    "jcns_out": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 447,
     "parent": "Spine_0",
     "pfb": 6,
@@ -6388,8 +6410,7 @@
   "Spine_2": {
    "because": [
     "exe_hash",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -6404,6 +6425,9 @@
     "exe_hash_table": 5,
     "exe_name_table": 1,
     "gpuc": 1,
+    "jcns_out": 1,
+    "jcns_read": 20,
+    "jcns_ref": 20,
     "motion": 742,
     "parent": "Spine_1",
     "pfb": 6,
@@ -6500,8 +6524,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "motion": 102,
     "parent": "Hip"
    }
@@ -6516,28 +6540,27 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "motion": 1,
     "parent": "Hip"
    }
   },
   "Wep_chain_00": {
    "because": [
-    "motion"
+    "jcns_out",
+    "one_char"
    ],
-   "category": "unknown",
+   "category": "character_specific",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 6,
     "parent": "Spine_2"
-   },
-   "hint": [
-    "physics-like name",
-    "helper"
-   ]
+   }
   },
   "root": {
    "because": [
@@ -6561,10 +6584,10 @@
   }
  },
  "counts": {
-  "character_specific": 38,
+  "character_specific": 42,
   "regenerable": 16,
   "required": 327,
-  "unknown": 10
+  "unknown": 6
  },
  "format": 1,
  "game": "RE4",
@@ -6589,7 +6612,7 @@
   "files": {
    "chain": 7,
    "gpuc": 1,
-   "jcns": 3,
+   "jcns": 87,
    "motlist": 100,
    "pfb": 68
   },

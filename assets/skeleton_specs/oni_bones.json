@@ -82,6 +82,8 @@
     "exe_name": 4,
     "fbxskel": 2,
     "gpuc": 2,
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 1798,
     "parent": "root"
    },
@@ -136,8 +138,8 @@
     "exe_hash_table": 6,
     "exe_name": 2,
     "fbxskel": 1,
-    "jcns_read": 7,
-    "jcns_ref": 7,
+    "jcns_read": 218,
+    "jcns_ref": 218,
     "motion": 1798,
     "parent": "Neck_1",
     "pfb": 2,
@@ -146,23 +148,22 @@
   },
   "HeadRX_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 192,
+    "jcns_ref": 192,
     "parent": "Neck_1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Hip": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -175,47 +176,49 @@
     "exe_name": 2,
     "fbxskel": 2,
     "gpuc": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 23,
+    "jcns_ref": 23,
     "motion": 1798,
     "parent": "COG",
     "spec_part": "pelvis"
    }
   },
   "Hip_Cloth_HJ": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Hip_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_read": 7,
+    "jcns_ref": 13,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Katana_Yure_root": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "ancestor_of_required"
    ],
-   "category": "regenerable",
+   "category": "required",
    "evidence": {
     "chars": [
      "musashi.fbx"
@@ -223,8 +226,9 @@
     "exe_hash_table": 3,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 3,
     "motion": 142,
     "parent": "Hip"
    }
@@ -265,8 +269,7 @@
   },
   "L_Biceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -275,15 +278,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 109,
+    "jcns_read": 1,
+    "jcns_ref": 110,
     "parent": "L_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Biceps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -292,15 +296,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 105,
+    "jcns_ref": 105,
     "parent": "L_Biceps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Calf_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -309,15 +313,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 113,
+    "jcns_ref": 113,
     "parent": "L_Shin"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Deltoid_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -326,15 +330,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 13,
-    "jcns_ref": 13,
+    "jcns_out": 156,
+    "jcns_ref": 156,
     "parent": "L_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Deltoid_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -343,16 +347,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 13,
-    "jcns_read": 1,
-    "jcns_ref": 14,
+    "jcns_out": 146,
+    "jcns_read": 9,
+    "jcns_ref": 154,
     "parent": "L_Deltoid_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Elbow_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -361,19 +365,20 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 101,
+    "jcns_read": 1,
+    "jcns_ref": 102,
     "parent": "L_UpperArm",
     "spec_part": "aux:elbow_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Eye": {
    "because": [
-    "jcns_read",
-    "jcns_ref",
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
@@ -381,19 +386,16 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 3,
+    "jcns_read": 120,
+    "jcns_ref": 120,
     "motion": 124,
     "parent": "Head"
-   },
-   "hint": [
-    "face"
-   ]
+   }
   },
   "L_Foot": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -406,8 +408,8 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 8,
-    "jcns_ref": 8,
+    "jcns_read": 116,
+    "jcns_ref": 116,
     "motion": 1798,
     "parent": "L_Shin",
     "spec_part": "foot_L"
@@ -415,8 +417,7 @@
   },
   "L_Foot_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -425,14 +426,16 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 113,
+    "jcns_ref": 113,
     "parent": "L_Foot"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Forearm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -445,8 +448,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 8,
-    "jcns_ref": 8,
+    "jcns_read": 132,
+    "jcns_ref": 132,
     "motion": 1798,
     "parent": "L_UpperArm",
     "spec_part": "forearm_L"
@@ -454,8 +457,7 @@
   },
   "L_ForearmRY_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -464,15 +466,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 92,
+    "jcns_ref": 92,
     "parent": "L_Forearm"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmRY_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -481,15 +483,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "L_ForearmRY_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -498,16 +500,17 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 94,
+    "jcns_read": 1,
+    "jcns_ref": 95,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_01_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -516,16 +519,17 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 97,
+    "jcns_read": 1,
+    "jcns_ref": 98,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_02_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -534,15 +538,18 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 97,
+    "jcns_read": 3,
+    "jcns_ref": 100,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_03_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Hand": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -555,8 +562,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 8,
-    "jcns_ref": 8,
+    "jcns_read": 125,
+    "jcns_ref": 125,
     "motion": 1798,
     "parent": "L_Forearm",
     "spec_part": "hand_L"
@@ -564,8 +571,7 @@
   },
   "L_HandRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -574,15 +580,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 91,
+    "jcns_ref": 91,
     "parent": "L_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Hip_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -592,10 +598,11 @@
     "collider": 1,
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 125,
+    "jcns_ref": 125,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF1": {
    "because": [
@@ -611,8 +618,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 96,
+    "jcns_ref": 96,
     "motion": 1798,
     "parent": "L_Hand",
     "spec_part": "index_01_L"
@@ -632,8 +639,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 94,
+    "jcns_ref": 94,
     "motion": 1798,
     "parent": "L_IndexF1",
     "spec_part": "index_02_L"
@@ -653,8 +660,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 88,
+    "jcns_ref": 88,
     "motion": 1798,
     "parent": "L_IndexF2",
     "spec_part": "index_03_L"
@@ -662,8 +669,7 @@
   },
   "L_IndexF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -672,15 +678,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "L_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -689,15 +695,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "L_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -706,15 +712,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_IndexF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -723,10 +729,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "L_IndexF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Instep": {
    "because": [
@@ -748,7 +755,7 @@
   },
   "L_Knee": {
    "because": [
-    "gpuc"
+    "animated"
    ],
    "category": "required",
    "evidence": {
@@ -761,8 +768,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 11,
-    "jcns_ref": 11,
+    "jcns_read": 136,
+    "jcns_ref": 136,
     "motion": 1798,
     "parent": "L_Thigh",
     "spec_part": "aux:knee_L"
@@ -770,8 +777,7 @@
   },
   "L_KneeRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -780,15 +786,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 71,
+    "jcns_ref": 71,
     "parent": "L_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Knee_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -797,15 +803,15 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 111,
+    "jcns_ref": 111,
     "parent": "L_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Lats_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -814,15 +820,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 142,
+    "jcns_ref": 142,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Lats_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -831,10 +837,12 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 130,
+    "jcns_read": 3,
+    "jcns_ref": 133,
     "parent": "L_Lats_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF1": {
    "because": [
@@ -850,8 +858,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 90,
+    "jcns_ref": 90,
     "motion": 1798,
     "parent": "L_Hand",
     "spec_part": "middle_01_L"
@@ -871,8 +879,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 93,
+    "jcns_ref": 93,
     "motion": 1798,
     "parent": "L_MiddleF1",
     "spec_part": "middle_02_L"
@@ -892,8 +900,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 90,
+    "jcns_ref": 90,
     "motion": 1798,
     "parent": "L_MiddleF2",
     "spec_part": "middle_03_L"
@@ -901,8 +909,7 @@
   },
   "L_MiddleF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -911,15 +918,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -928,15 +935,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -945,15 +952,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_MiddleF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -962,10 +969,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "L_MiddleF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Palm": {
    "because": [
@@ -980,6 +988,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
     "motion": 1798,
     "parent": "L_Hand",
     "spec_part": "aux:palm_L"
@@ -999,8 +1009,8 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 91,
+    "jcns_ref": 91,
     "motion": 1798,
     "parent": "L_Palm",
     "spec_part": "pinky_01_L"
@@ -1020,8 +1030,8 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 88,
+    "jcns_ref": 88,
     "motion": 1798,
     "parent": "L_PinkyF1",
     "spec_part": "pinky_02_L"
@@ -1041,8 +1051,8 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 87,
+    "jcns_ref": 87,
     "motion": 1798,
     "parent": "L_PinkyF2",
     "spec_part": "pinky_03_L"
@@ -1050,8 +1060,7 @@
   },
   "L_PinkyF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1060,15 +1069,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "L_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1077,15 +1086,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1094,15 +1103,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_PinkyF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1111,10 +1120,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_PinkyF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF1": {
    "because": [
@@ -1130,8 +1140,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 93,
+    "jcns_ref": 93,
     "motion": 1798,
     "parent": "L_Palm",
     "spec_part": "ring_01_L"
@@ -1151,8 +1161,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 91,
+    "jcns_ref": 91,
     "motion": 1798,
     "parent": "L_RingF1",
     "spec_part": "ring_02_L"
@@ -1172,8 +1182,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 82,
+    "jcns_ref": 82,
     "motion": 1798,
     "parent": "L_RingF2",
     "spec_part": "ring_03_L"
@@ -1181,8 +1191,7 @@
   },
   "L_RingF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1191,15 +1200,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1208,15 +1217,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "L_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1225,15 +1234,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 87,
+    "jcns_ref": 87,
     "parent": "L_RingF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1242,14 +1251,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 80,
+    "jcns_ref": 80,
     "parent": "L_RingF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shin": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -1262,46 +1273,51 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 11,
-    "jcns_ref": 11,
+    "jcns_read": 129,
+    "jcns_ref": 129,
     "motion": 1798,
     "parent": "L_Knee",
     "spec_part": "shin_L"
    }
   },
   "L_Shin_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shin_HJ_01": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "parent": "L_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shoulder": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -1314,9 +1330,9 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_out": 2,
-    "jcns_read": 15,
-    "jcns_ref": 15,
+    "jcns_out": 9,
+    "jcns_read": 317,
+    "jcns_ref": 317,
     "motion": 1798,
     "parent": "Spine_2",
     "spec_part": "clavicle_L"
@@ -1324,8 +1340,7 @@
   },
   "L_Shoulder_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1334,57 +1349,58 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 12,
-    "jcns_read": 1,
-    "jcns_ref": 13,
+    "jcns_out": 281,
+    "jcns_read": 13,
+    "jcns_ref": 292,
     "parent": "L_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shoulder_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 18,
+    "jcns_ref": 18,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shoulder_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 9,
-    "jcns_ref": 9,
+    "jcns_out": 13,
+    "jcns_ref": 13,
     "parent": "L_Shoulder_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shoulder_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 9,
+    "jcns_out": 11,
     "jcns_read": 2,
-    "jcns_ref": 11,
+    "jcns_ref": 13,
     "parent": "L_Shoulder_HJ_02"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_SubWep": {
    "because": [
@@ -1405,8 +1421,7 @@
   },
   "L_Thigh": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -1420,9 +1435,9 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_out": 2,
-    "jcns_read": 12,
-    "jcns_ref": 12,
+    "jcns_out": 11,
+    "jcns_read": 160,
+    "jcns_ref": 160,
     "motion": 1798,
     "parent": "Hip",
     "spec_part": "thigh_L"
@@ -1430,8 +1445,7 @@
   },
   "L_ThighRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1440,15 +1454,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 124,
+    "jcns_ref": 124,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighRX_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1457,15 +1471,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 120,
+    "jcns_read": 2,
+    "jcns_ref": 122,
     "parent": "L_ThighRX_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1474,15 +1489,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 123,
+    "jcns_ref": 123,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighRZ_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1491,15 +1506,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 119,
+    "jcns_read": 5,
+    "jcns_ref": 124,
     "parent": "L_ThighRZ_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1508,16 +1524,17 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 115,
+    "jcns_read": 3,
+    "jcns_ref": 118,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_01_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1526,16 +1543,17 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 107,
+    "jcns_read": 4,
+    "jcns_ref": 111,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_02_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1544,26 +1562,28 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 108,
+    "jcns_read": 2,
+    "jcns_ref": 110,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_03_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thigh_HJ": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "Hip_Cloth_HJ"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb1": {
    "because": [
@@ -1579,8 +1599,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 5,
-    "jcns_ref": 5,
+    "jcns_read": 85,
+    "jcns_ref": 85,
     "motion": 1798,
     "parent": "L_Hand",
     "spec_part": "thumb_01_L"
@@ -1600,8 +1620,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 5,
-    "jcns_ref": 5,
+    "jcns_read": 84,
+    "jcns_ref": 84,
     "motion": 1798,
     "parent": "L_Thumb1",
     "spec_part": "thumb_02_L"
@@ -1621,8 +1641,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 93,
+    "jcns_ref": 93,
     "motion": 1798,
     "parent": "L_Thumb2",
     "spec_part": "thumb_03_L"
@@ -1630,8 +1650,7 @@
   },
   "L_Thumb_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1640,15 +1659,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 5,
-    "jcns_ref": 5,
+    "jcns_out": 84,
+    "jcns_read": 2,
+    "jcns_ref": 86,
     "parent": "L_Thumb1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1657,15 +1677,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "L_Thumb2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1674,10 +1694,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 83,
+    "jcns_ref": 83,
     "parent": "L_Thumb3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Toe": {
    "because": [
@@ -1699,8 +1720,7 @@
   },
   "L_Traps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1709,15 +1729,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 10,
-    "jcns_ref": 10,
+    "jcns_out": 260,
+    "jcns_ref": 260,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Traps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1726,15 +1746,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 10,
-    "jcns_ref": 10,
+    "jcns_out": 248,
+    "jcns_read": 6,
+    "jcns_ref": 254,
     "parent": "L_Traps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Triceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1743,14 +1764,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 5,
-    "jcns_ref": 5,
+    "jcns_out": 86,
+    "jcns_ref": 86,
     "parent": "L_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_UpperArm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -1763,9 +1786,9 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_out": 2,
-    "jcns_read": 15,
-    "jcns_ref": 15,
+    "jcns_out": 17,
+    "jcns_read": 189,
+    "jcns_ref": 189,
     "motion": 1798,
     "parent": "L_Shoulder",
     "spec_part": "upperarm_L"
@@ -1773,8 +1796,7 @@
   },
   "L_UpperArmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1783,17 +1805,17 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_read": 1,
-    "jcns_ref": 9,
+    "jcns_out": 126,
+    "jcns_read": 2,
+    "jcns_ref": 127,
     "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_02_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_UpperArmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1802,11 +1824,13 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 107,
+    "jcns_read": 1,
+    "jcns_ref": 107,
     "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_03_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Wep": {
    "because": [
@@ -1893,8 +1917,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 12,
-    "jcns_ref": 12,
+    "jcns_read": 278,
+    "jcns_ref": 278,
     "motion": 1798,
     "parent": "Spine_2",
     "spec_part": "neck"
@@ -1902,8 +1926,7 @@
   },
   "Neck_0_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1912,11 +1935,12 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_read": 1,
-    "jcns_ref": 3,
+    "jcns_out": 4,
+    "jcns_read": 8,
+    "jcns_ref": 12,
     "parent": "Neck_0"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Neck_1": {
    "because": [
@@ -1932,16 +1956,15 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 12,
-    "jcns_ref": 12,
+    "jcns_read": 125,
+    "jcns_ref": 125,
     "motion": 1798,
     "parent": "Neck_0"
    }
   },
   "Neck_1_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1950,10 +1973,12 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 8,
+    "jcns_read": 3,
+    "jcns_ref": 11,
     "parent": "Neck_1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Obi_Control_01": {
    "because": [
@@ -2008,8 +2033,7 @@
   },
   "R_Biceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2018,15 +2042,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 108,
+    "jcns_ref": 108,
     "parent": "R_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Biceps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2035,15 +2059,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 106,
+    "jcns_ref": 106,
     "parent": "R_Biceps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Calf_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2052,15 +2076,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 112,
+    "jcns_ref": 112,
     "parent": "R_Shin"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Deltoid_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2069,15 +2093,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 11,
-    "jcns_ref": 11,
+    "jcns_out": 149,
+    "jcns_ref": 149,
     "parent": "R_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Deltoid_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2086,16 +2110,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 10,
-    "jcns_read": 1,
-    "jcns_ref": 11,
+    "jcns_out": 140,
+    "jcns_read": 7,
+    "jcns_ref": 146,
     "parent": "R_Deltoid_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Elbow_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2104,17 +2128,19 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 106,
+    "jcns_ref": 106,
     "parent": "R_UpperArm",
     "spec_part": "aux:elbow_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Eye": {
    "because": [
-    "animated"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "animated": 8,
     "chars": [
@@ -2123,16 +2149,16 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 3,
+    "jcns_read": 120,
+    "jcns_ref": 120,
     "motion": 124,
     "parent": "Head"
    }
   },
   "R_Foot": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -2145,8 +2171,8 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 8,
-    "jcns_ref": 8,
+    "jcns_read": 112,
+    "jcns_ref": 112,
     "motion": 1798,
     "parent": "R_Shin",
     "spec_part": "foot_R"
@@ -2154,8 +2180,7 @@
   },
   "R_Foot_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2164,14 +2189,16 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 109,
+    "jcns_ref": 109,
     "parent": "R_Foot"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Forearm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -2184,8 +2211,8 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_read": 9,
-    "jcns_ref": 9,
+    "jcns_read": 134,
+    "jcns_ref": 134,
     "motion": 1798,
     "parent": "R_UpperArm",
     "spec_part": "forearm_R"
@@ -2193,8 +2220,7 @@
   },
   "R_ForearmRY_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2203,15 +2229,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 96,
+    "jcns_ref": 96,
     "parent": "R_Forearm"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmRY_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2220,15 +2246,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 93,
+    "jcns_ref": 93,
     "parent": "R_ForearmRY_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2237,16 +2263,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 98,
+    "jcns_ref": 98,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_01_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2255,16 +2281,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 105,
+    "jcns_ref": 105,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_02_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2273,15 +2299,17 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 9,
-    "jcns_ref": 9,
+    "jcns_out": 107,
+    "jcns_ref": 107,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_03_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hand": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -2294,8 +2322,8 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_read": 11,
-    "jcns_ref": 11,
+    "jcns_read": 129,
+    "jcns_ref": 129,
     "motion": 1798,
     "parent": "R_Forearm",
     "spec_part": "hand_R"
@@ -2303,8 +2331,7 @@
   },
   "R_HandRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2313,15 +2340,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 83,
+    "jcns_read": 2,
+    "jcns_ref": 83,
     "parent": "R_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hip_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2331,10 +2359,11 @@
     "collider": 1,
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 128,
+    "jcns_ref": 128,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF1": {
    "because": [
@@ -2350,8 +2379,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 97,
+    "jcns_ref": 97,
     "motion": 1798,
     "parent": "R_Hand",
     "spec_part": "index_01_R"
@@ -2371,8 +2400,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 96,
+    "jcns_ref": 96,
     "motion": 1798,
     "parent": "R_IndexF1",
     "spec_part": "index_02_R"
@@ -2392,8 +2421,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 91,
+    "jcns_ref": 91,
     "motion": 1798,
     "parent": "R_IndexF2",
     "spec_part": "index_03_R"
@@ -2401,8 +2430,7 @@
   },
   "R_IndexF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2411,15 +2439,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2428,15 +2456,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2445,15 +2473,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_IndexF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2462,10 +2490,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_IndexF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Instep": {
    "because": [
@@ -2487,8 +2516,7 @@
   },
   "R_Kimono_ShoulderA_HJ": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2498,12 +2526,12 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "parent": "R_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Kimono_ShoulderB_HJ": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2513,11 +2541,12 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "parent": "R_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Knee": {
    "because": [
-    "gpuc"
+    "animated"
    ],
    "category": "required",
    "evidence": {
@@ -2530,8 +2559,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 11,
-    "jcns_ref": 11,
+    "jcns_read": 134,
+    "jcns_ref": 134,
     "motion": 1798,
     "parent": "R_Thigh",
     "spec_part": "aux:knee_R"
@@ -2539,8 +2568,7 @@
   },
   "R_KneeRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2549,15 +2577,15 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 72,
+    "jcns_ref": 72,
     "parent": "R_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Knee_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2566,15 +2594,15 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 108,
+    "jcns_ref": 108,
     "parent": "R_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Lats_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2583,15 +2611,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 138,
+    "jcns_ref": 138,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Lats_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2600,10 +2628,12 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 128,
+    "jcns_read": 3,
+    "jcns_ref": 131,
     "parent": "R_Lats_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF1": {
    "because": [
@@ -2619,8 +2649,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 93,
+    "jcns_ref": 93,
     "motion": 1798,
     "parent": "R_Hand",
     "spec_part": "middle_01_R"
@@ -2640,8 +2670,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 95,
+    "jcns_ref": 95,
     "motion": 1798,
     "parent": "R_MiddleF1",
     "spec_part": "middle_02_R"
@@ -2661,8 +2691,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 92,
+    "jcns_ref": 92,
     "motion": 1798,
     "parent": "R_MiddleF2",
     "spec_part": "middle_03_R"
@@ -2670,8 +2700,7 @@
   },
   "R_MiddleF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2680,15 +2709,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "R_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2697,15 +2726,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "R_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2714,15 +2743,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "R_MiddleF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2731,10 +2760,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "R_MiddleF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Palm": {
    "because": [
@@ -2749,6 +2779,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
+    "jcns_read": 2,
+    "jcns_ref": 2,
     "motion": 1798,
     "parent": "R_Hand",
     "spec_part": "aux:palm_R"
@@ -2768,8 +2800,8 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 93,
+    "jcns_ref": 93,
     "motion": 1798,
     "parent": "R_Palm",
     "spec_part": "pinky_01_R"
@@ -2789,8 +2821,8 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 7,
-    "jcns_ref": 7,
+    "jcns_read": 91,
+    "jcns_ref": 91,
     "motion": 1798,
     "parent": "R_PinkyF1",
     "spec_part": "pinky_02_R"
@@ -2810,8 +2842,8 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 89,
+    "jcns_ref": 89,
     "motion": 1798,
     "parent": "R_PinkyF2",
     "spec_part": "pinky_03_R"
@@ -2819,8 +2851,7 @@
   },
   "R_PinkyF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2829,15 +2860,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 91,
+    "jcns_ref": 91,
     "parent": "R_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2846,15 +2877,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2863,15 +2894,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "R_PinkyF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2880,10 +2911,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "R_PinkyF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF1": {
    "because": [
@@ -2899,8 +2931,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 92,
+    "jcns_ref": 92,
     "motion": 1798,
     "parent": "R_Palm",
     "spec_part": "ring_01_R"
@@ -2920,8 +2952,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 92,
+    "jcns_ref": 92,
     "motion": 1798,
     "parent": "R_RingF1",
     "spec_part": "ring_02_R"
@@ -2941,8 +2973,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 82,
+    "jcns_ref": 82,
     "motion": 1798,
     "parent": "R_RingF2",
     "spec_part": "ring_03_R"
@@ -2950,8 +2982,7 @@
   },
   "R_RingF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2960,15 +2991,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 88,
+    "jcns_ref": 88,
     "parent": "R_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2977,15 +3008,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2994,15 +3025,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 90,
+    "jcns_ref": 90,
     "parent": "R_RingF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3011,14 +3042,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 81,
+    "jcns_ref": 81,
     "parent": "R_RingF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shin": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -3031,46 +3064,51 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 11,
-    "jcns_ref": 11,
+    "jcns_read": 128,
+    "jcns_ref": 128,
     "motion": 1798,
     "parent": "R_Knee",
     "spec_part": "shin_R"
    }
   },
   "R_Shin_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shin_HJ_01": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "parent": "R_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shoulder": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -3083,9 +3121,9 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_out": 2,
-    "jcns_read": 16,
-    "jcns_ref": 16,
+    "jcns_out": 9,
+    "jcns_read": 314,
+    "jcns_ref": 314,
     "motion": 1798,
     "parent": "Spine_2",
     "spec_part": "clavicle_R"
@@ -3093,8 +3131,7 @@
   },
   "R_Shoulder_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3103,31 +3140,46 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 10,
-    "jcns_read": 2,
-    "jcns_ref": 12,
+    "jcns_out": 114,
+    "jcns_read": 14,
+    "jcns_ref": 127,
     "parent": "R_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shoulder_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 17,
+    "jcns_ref": 17,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shoulder_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 13,
+    "jcns_ref": 13,
+    "parent": "R_Shoulder_HJ_01"
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
+  },
+  "R_Shoulder_HJ_03": {
+   "because": [
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3135,25 +3187,11 @@
      "musashi.fbx"
     ],
     "jcns_out": 9,
-    "jcns_ref": 9,
-    "parent": "R_Shoulder_HJ_01"
-   }
-  },
-  "R_Shoulder_HJ_03": {
-   "because": [
-    "jcns_out",
-    "all_chars"
-   ],
-   "category": "regenerable",
-   "evidence": {
-    "chars": [
-     "musashi.fbx"
-    ],
-    "jcns_out": 7,
     "jcns_read": 1,
-    "jcns_ref": 8,
+    "jcns_ref": 10,
     "parent": "R_Shoulder_HJ_02"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_SubWep": {
    "because": [
@@ -3174,8 +3212,7 @@
   },
   "R_Thigh": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -3189,9 +3226,9 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_out": 2,
-    "jcns_read": 12,
-    "jcns_ref": 12,
+    "jcns_out": 11,
+    "jcns_read": 163,
+    "jcns_ref": 163,
     "motion": 1798,
     "parent": "Hip",
     "spec_part": "thigh_R"
@@ -3199,8 +3236,7 @@
   },
   "R_ThighRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3209,15 +3245,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 124,
+    "jcns_ref": 124,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighRX_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3226,15 +3262,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 118,
+    "jcns_read": 2,
+    "jcns_ref": 120,
     "parent": "R_ThighRX_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3243,15 +3280,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 126,
+    "jcns_ref": 126,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighRZ_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3260,15 +3297,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 122,
+    "jcns_read": 3,
+    "jcns_ref": 125,
     "parent": "R_ThighRZ_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3277,16 +3315,17 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 124,
+    "jcns_read": 3,
+    "jcns_ref": 127,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_01_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3295,16 +3334,17 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 102,
+    "jcns_read": 3,
+    "jcns_ref": 105,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_02_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3313,26 +3353,28 @@
     ],
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "jcns_out": 7,
-    "jcns_ref": 7,
+    "jcns_out": 105,
+    "jcns_read": 4,
+    "jcns_ref": 109,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_03_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thigh_HJ": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
-    "jcns_out": 3,
-    "jcns_ref": 3,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "Hip_Cloth_HJ"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb1": {
    "because": [
@@ -3348,8 +3390,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 82,
+    "jcns_ref": 82,
     "motion": 1798,
     "parent": "R_Hand",
     "spec_part": "thumb_01_R"
@@ -3369,8 +3411,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 5,
-    "jcns_ref": 5,
+    "jcns_read": 80,
+    "jcns_ref": 80,
     "motion": 1798,
     "parent": "R_Thumb1",
     "spec_part": "thumb_02_R"
@@ -3390,8 +3432,8 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 94,
+    "jcns_ref": 94,
     "motion": 1798,
     "parent": "R_Thumb2",
     "spec_part": "thumb_03_R"
@@ -3399,8 +3441,7 @@
   },
   "R_Thumb_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3409,15 +3450,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 79,
+    "jcns_ref": 79,
     "parent": "R_Thumb1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3426,15 +3467,15 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 89,
+    "jcns_ref": 89,
     "parent": "R_Thumb2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3443,10 +3484,11 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 6,
-    "jcns_ref": 6,
+    "jcns_out": 84,
+    "jcns_ref": 84,
     "parent": "R_Thumb3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Toe": {
    "because": [
@@ -3468,8 +3510,7 @@
   },
   "R_Traps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3478,15 +3519,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 10,
-    "jcns_ref": 10,
+    "jcns_out": 259,
+    "jcns_read": 1,
+    "jcns_ref": 260,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Traps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3495,16 +3537,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 10,
-    "jcns_read": 1,
-    "jcns_ref": 11,
+    "jcns_out": 247,
+    "jcns_read": 8,
+    "jcns_ref": 255,
     "parent": "R_Traps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Triceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3513,14 +3555,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 5,
-    "jcns_ref": 5,
+    "jcns_out": 91,
+    "jcns_ref": 91,
     "parent": "R_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_UpperArm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -3533,9 +3577,9 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_out": 2,
-    "jcns_read": 14,
-    "jcns_ref": 14,
+    "jcns_out": 17,
+    "jcns_read": 186,
+    "jcns_ref": 186,
     "motion": 1798,
     "parent": "R_Shoulder",
     "spec_part": "upperarm_R"
@@ -3543,8 +3587,7 @@
   },
   "R_UpperArmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3553,16 +3596,17 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 9,
-    "jcns_ref": 9,
+    "jcns_out": 122,
+    "jcns_read": 1,
+    "jcns_ref": 122,
     "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_02_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_UpperArmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3571,11 +3615,12 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 8,
-    "jcns_ref": 8,
+    "jcns_out": 104,
+    "jcns_ref": 104,
     "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_03_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Wep": {
    "because": [
@@ -3630,8 +3675,7 @@
   },
   "R_eyeOffset_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3639,15 +3683,15 @@
      "musashi.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_eyeOffset_HJ_00_SCH": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3658,7 +3702,8 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "parent": "R_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "SageoWakizashi_const": {
    "because": [
@@ -3697,7 +3742,8 @@
   },
   "Spine_0": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -3710,8 +3756,8 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_read": 4,
-    "jcns_ref": 4,
+    "jcns_read": 45,
+    "jcns_ref": 45,
     "motion": 1798,
     "parent": "Hip",
     "spec_part": "spine_01"
@@ -3719,8 +3765,7 @@
   },
   "Spine_0_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3729,14 +3774,16 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_read": 8,
+    "jcns_ref": 24,
     "parent": "Spine_0"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Spine_1": {
    "because": [
-    "gpuc"
+    "animated"
    ],
    "category": "required",
    "evidence": {
@@ -3749,16 +3796,15 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 49,
+    "jcns_ref": 49,
     "motion": 1798,
     "parent": "Spine_0"
    }
   },
   "Spine_1_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3767,15 +3813,17 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 1,
-    "jcns_ref": 2,
+    "jcns_out": 22,
+    "jcns_read": 10,
+    "jcns_ref": 32,
     "parent": "Spine_1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Spine_2": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -3788,8 +3836,8 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "gpuc": 2,
-    "jcns_read": 6,
-    "jcns_ref": 6,
+    "jcns_read": 61,
+    "jcns_ref": 61,
     "motion": 1798,
     "parent": "Spine_1",
     "spec_part": "spine_02"
@@ -3797,8 +3845,7 @@
   },
   "Spine_2_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3807,11 +3854,12 @@
     ],
     "exe_hash_table": 1,
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 1,
-    "jcns_ref": 2,
+    "jcns_out": 12,
+    "jcns_read": 14,
+    "jcns_ref": 26,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Wakizashi_Saya_root": {
    "because": [
@@ -3843,6 +3891,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
     "motion": 1331,
     "parent": "Hip"
    }
@@ -3953,9 +4003,9 @@
   }
  },
  "counts": {
-  "regenerable": 121,
+  "regenerable": 128,
   "required": 86,
-  "unknown": 10
+  "unknown": 3
  },
  "format": 1,
  "game": "ONI",
@@ -3982,7 +4032,7 @@
    "clsp": 1,
    "fbxskel": 2,
    "gpuc": 3,
-   "jcns": 39,
+   "jcns": 789,
    "motlist": 36,
    "pfb": 120
   },

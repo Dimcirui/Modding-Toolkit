@@ -42,6 +42,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 6,
     "parent": "C_Jaw_LOD02",
     "pfb": 6
@@ -84,6 +86,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 6,
     "parent": "HeadAll_SCL",
     "pfb": 6
@@ -356,8 +360,7 @@
   "Head": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -368,8 +371,9 @@
     "exe_name": 2,
     "fbxskel": 1,
     "gpuc": 4,
-    "jcns_read": 4,
-    "jcns_ref": 9,
+    "jcns_out": 1,
+    "jcns_read": 37,
+    "jcns_ref": 86,
     "motion": 3313,
     "parent": "Neck_1",
     "pfb": 3,
@@ -392,8 +396,7 @@
   },
   "HeadRX_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -402,11 +405,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Neck_1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Head_SCL": {
    "because": [
@@ -511,8 +515,7 @@
   "Hip": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -523,6 +526,8 @@
     "exe_name": 3,
     "fbxskel": 1,
     "gpuc": 5,
+    "jcns_read": 6,
+    "jcns_ref": 10,
     "motion": 3313,
     "parent": "COG",
     "pfb": 3,
@@ -539,9 +544,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_ref": 1,
+    "jcns_out": 1,
+    "jcns_read": 10,
+    "jcns_ref": 19,
     "parent": "Hip",
     "pfb": 3
+   },
+   "label_overruled": {
+    "by": [
+     "pfb"
+    ],
+    "role": "helper_joint"
    }
   },
   "Hip_WpConst": {
@@ -574,8 +587,7 @@
   },
   "L_Biceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -584,16 +596,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "L_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Biceps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -602,44 +614,46 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "L_Biceps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Bust_HJ_00": {
    "because": [
-    "ancestor_of_required"
+    "author: helper_joint"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Bust_HJ_01": {
    "because": [
-    "gpuc"
+    "author: helper_joint"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_ref": 1,
+    "jcns_ref": 2,
     "parent": "L_Bust_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Calf_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -648,11 +662,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "L_Shin"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_CheekBone_LOD02": {
    "because": [
@@ -698,8 +713,7 @@
   },
   "L_Deltoid_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -708,16 +722,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "L_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Deltoid_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -726,16 +740,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 17,
     "motion": 1,
     "parent": "L_Deltoid_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Deltoid_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -744,11 +759,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "L_Deltoid_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_DoubleEyeLidJ_LOD02": {
    "because": [
@@ -816,8 +832,7 @@
   },
   "L_Elbow_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -826,12 +841,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "L_UpperArm",
     "spec_part": "aux:elbow_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_EyeBagJ_A_LOD00": {
    "because": [
@@ -987,8 +1003,7 @@
   "L_Foot": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -1000,8 +1015,8 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 3,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 9,
+    "jcns_ref": 19,
     "motion": 3313,
     "parent": "L_Shin",
     "pfb": 3,
@@ -1010,8 +1025,7 @@
   },
   "L_Foot_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1020,11 +1034,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_Foot"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForeHead_LOD01": {
    "because": [
@@ -1042,7 +1057,8 @@
   },
   "L_Forearm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -1053,8 +1069,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 3,
-    "jcns_ref": 4,
+    "jcns_read": 31,
+    "jcns_ref": 66,
     "motion": 3313,
     "parent": "L_UpperArm",
     "spec_part": "forearm_L"
@@ -1062,8 +1078,7 @@
   },
   "L_ForearmRY_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1072,16 +1087,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "L_Forearm"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmRY_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1090,16 +1105,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "L_ForearmRY_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1108,17 +1123,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_01_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1127,12 +1142,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_02_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ForearmTwist_HJ_02": {
    "because": [
@@ -1145,18 +1161,23 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_Forearm",
     "pfb": 4,
     "spec_part": "aux:forearm_twist_03_L"
+   },
+   "label_overruled": {
+    "by": [
+     "pfb"
+    ],
+    "role": "helper_joint"
    }
   },
   "L_Hand": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -1167,8 +1188,8 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 1,
-    "jcns_ref": 2,
+    "jcns_read": 15,
+    "jcns_ref": 33,
     "motion": 3313,
     "parent": "L_Forearm",
     "spec_part": "hand_L"
@@ -1176,8 +1197,7 @@
   },
   "L_HandRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1186,16 +1206,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Hand_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1204,16 +1224,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 3,
     "parent": "L_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Hand_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1222,16 +1242,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 3,
     "parent": "L_Palm"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Hip_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1240,16 +1260,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_read": 1,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Hip_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1258,11 +1279,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 4,
+    "jcns_ref": 18,
     "motion": 1,
     "parent": "L_Hip_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF1": {
    "because": [
@@ -1277,8 +1300,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 8,
+    "jcns_ref": 16,
     "motion": 3313,
     "parent": "L_Hand",
     "spec_part": "index_01_L"
@@ -1297,8 +1320,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 7,
+    "jcns_ref": 15,
     "motion": 3313,
     "parent": "L_IndexF1",
     "spec_part": "index_02_L"
@@ -1317,8 +1340,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "L_IndexF2",
     "spec_part": "index_03_L"
@@ -1326,8 +1349,7 @@
   },
   "L_IndexF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1336,16 +1358,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1354,16 +1376,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1372,16 +1394,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_IndexF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1390,16 +1412,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_IndexF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_IndexF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1408,11 +1430,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 3,
     "parent": "L_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_InnerEyeJ_LOD02": {
    "because": [
@@ -1456,6 +1479,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 6,
     "parent": "L_JawLine_LOD01",
     "pfb": 6
@@ -1470,6 +1495,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 6,
     "parent": "C_Jaw_LOD02",
     "pfb": 6
@@ -1477,8 +1504,7 @@
   },
   "L_Knee": {
    "because": [
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -1490,8 +1516,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 12,
+    "jcns_ref": 27,
     "motion": 3313,
     "parent": "L_Thigh",
     "pfb": 3,
@@ -1500,8 +1526,7 @@
   },
   "L_KneeRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1510,16 +1535,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 1,
+    "jcns_ref": 13,
     "motion": 1,
     "parent": "L_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Knee_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1528,16 +1554,35 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 1,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "L_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Lats_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "MHWilds_Female.fbx"
+    ],
+    "fbxskel": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
+    "motion": 1,
+    "parent": "Spine_2"
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
+  },
+  "L_Lats_HJ_01": {
+   "because": [
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1547,26 +1592,12 @@
     ],
     "fbxskel": 1,
     "jcns_out": 1,
-    "jcns_ref": 1,
-    "motion": 1,
-    "parent": "Spine_2"
-   }
-  },
-  "L_Lats_HJ_01": {
-   "because": [
-    "animated"
-   ],
-   "category": "required",
-   "evidence": {
-    "animated": 1,
-    "chars": [
-     "MHWilds_Female.fbx"
-    ],
-    "fbxskel": 1,
-    "jcns_ref": 1,
+    "jcns_read": 1,
+    "jcns_ref": 7,
     "motion": 1,
     "parent": "L_Lats_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_LoEyeLidJ_LOD02": {
    "because": [
@@ -1686,8 +1717,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 3,
+    "jcns_read": 8,
+    "jcns_ref": 19,
     "motion": 3313,
     "parent": "L_Hand",
     "spec_part": "middle_01_L"
@@ -1706,8 +1737,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 14,
     "motion": 3313,
     "parent": "L_MiddleF1",
     "spec_part": "middle_02_L"
@@ -1726,8 +1757,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "L_MiddleF2",
     "spec_part": "middle_03_L"
@@ -1735,8 +1766,7 @@
   },
   "L_MiddleF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1745,16 +1775,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1763,16 +1793,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1781,16 +1811,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_MiddleF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1799,16 +1829,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_MiddleF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_MiddleF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1817,11 +1847,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 3,
     "parent": "L_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_NasoB_LOD02": {
    "because": [
@@ -1921,6 +1952,7 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
+    "jcns_ref": 1,
     "motion": 3313,
     "parent": "L_Hand",
     "spec_part": "aux:palm_L"
@@ -1928,8 +1960,7 @@
   },
   "L_Pec_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1938,16 +1969,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Pec_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -1956,11 +1987,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 16,
     "motion": 1,
     "parent": "L_Pec_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF1": {
    "because": [
@@ -1975,8 +2008,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 6,
+    "jcns_ref": 12,
     "motion": 3313,
     "parent": "L_Palm",
     "spec_part": "pinky_01_L"
@@ -1995,8 +2028,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 11,
     "motion": 3313,
     "parent": "L_PinkyF1",
     "spec_part": "pinky_02_L"
@@ -2015,8 +2048,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 4,
+    "jcns_ref": 10,
     "motion": 3313,
     "parent": "L_PinkyF2",
     "spec_part": "pinky_03_L"
@@ -2024,8 +2057,7 @@
   },
   "L_PinkyF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2034,16 +2066,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 9,
     "motion": 1,
     "parent": "L_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2052,16 +2084,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 9,
     "motion": 1,
     "parent": "L_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2070,16 +2102,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 9,
     "motion": 1,
     "parent": "L_PinkyF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2088,16 +2120,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 9,
     "motion": 1,
     "parent": "L_PinkyF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_PinkyF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2106,11 +2138,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 9,
     "motion": 3,
     "parent": "L_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF1": {
    "because": [
@@ -2125,8 +2158,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 15,
     "motion": 3313,
     "parent": "L_Palm",
     "spec_part": "ring_01_L"
@@ -2145,8 +2178,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 15,
     "motion": 3313,
     "parent": "L_RingF1",
     "spec_part": "ring_02_L"
@@ -2165,8 +2198,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "L_RingF2",
     "spec_part": "ring_03_L"
@@ -2174,8 +2207,7 @@
   },
   "L_RingF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2184,16 +2216,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2202,16 +2234,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2220,16 +2252,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_RingF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2238,16 +2270,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_RingF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_RingF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2256,15 +2288,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 3,
     "parent": "L_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shin": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -2275,30 +2309,34 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 3,
-    "jcns_read": 6,
-    "jcns_ref": 8,
+    "jcns_read": 30,
+    "jcns_ref": 61,
     "motion": 3313,
     "parent": "L_Knee",
     "spec_part": "shin_L"
    }
   },
   "L_Shin_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "L_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shin_HJ_01": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -2306,9 +2344,7 @@
     "fbxskel": 1,
     "parent": "L_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Shoulder": {
    "because": [
@@ -2323,8 +2359,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 7,
-    "jcns_ref": 12,
+    "jcns_read": 41,
+    "jcns_ref": 79,
     "motion": 3313,
     "parent": "Spine_2",
     "spec_part": "clavicle_L"
@@ -2332,8 +2368,7 @@
   },
   "L_Shoulder_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2342,11 +2377,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 6,
+    "jcns_read": 4,
+    "jcns_ref": 22,
     "motion": 1,
     "parent": "L_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Temporal_LOD01": {
    "because": [
@@ -2364,8 +2401,7 @@
   "L_Thigh": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -2378,8 +2414,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 4,
-    "jcns_read": 15,
-    "jcns_ref": 30,
+    "jcns_read": 86,
+    "jcns_ref": 171,
     "motion": 3313,
     "parent": "Hip",
     "pfb": 3,
@@ -2388,8 +2424,7 @@
   },
   "L_ThighRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2398,16 +2433,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighRX_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2416,16 +2451,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 17,
     "motion": 1,
     "parent": "L_ThighRX_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2434,16 +2470,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighRZ_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2452,16 +2488,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 17,
     "motion": 1,
     "parent": "L_ThighRZ_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2470,17 +2507,18 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 18,
     "motion": 1,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_01_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2489,17 +2527,18 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 15,
     "motion": 1,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_02_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_ThighTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2508,12 +2547,14 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 17,
     "motion": 1,
     "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_03_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb1": {
    "because": [
@@ -2528,8 +2569,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 8,
+    "jcns_ref": 17,
     "motion": 3313,
     "parent": "L_Hand",
     "spec_part": "thumb_01_L"
@@ -2548,8 +2589,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 14,
     "motion": 3313,
     "parent": "L_Thumb1",
     "spec_part": "thumb_02_L"
@@ -2568,8 +2609,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "L_Thumb2",
     "spec_part": "thumb_03_L"
@@ -2577,8 +2618,7 @@
   },
   "L_Thumb_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2587,16 +2627,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_Thumb1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2605,16 +2645,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 13,
     "motion": 1,
     "parent": "L_Thumb2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2623,16 +2663,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 13,
     "motion": 1,
     "parent": "L_Thumb3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Thumb_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2641,16 +2681,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 13,
     "motion": 3,
     "parent": "L_Thumb1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Toe": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -2662,6 +2702,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
+    "jcns_ref": 1,
     "motion": 3313,
     "parent": "L_Instep",
     "spec_part": "toe_L"
@@ -2701,8 +2742,7 @@
   },
   "L_Traps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2711,16 +2751,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Traps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2728,16 +2768,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 1,
+    "jcns_ref": 16,
     "motion": 1,
     "parent": "L_Traps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_Triceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2746,11 +2787,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "L_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_UnderJaw_LOD02": {
    "because": [
@@ -2768,6 +2810,8 @@
   },
   "L_UpEyeLidJ_LOD02": {
    "because": [
+    "jcns_read",
+    "jcns_ref",
     "motion"
    ],
    "category": "unknown",
@@ -2775,6 +2819,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 6,
     "parent": "L_Eye_Master"
    },
@@ -2864,7 +2910,8 @@
   },
   "L_UpperArm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -2875,8 +2922,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 8,
-    "jcns_ref": 16,
+    "jcns_read": 54,
+    "jcns_ref": 114,
     "motion": 3313,
     "parent": "L_Shoulder",
     "spec_part": "upperarm_L"
@@ -2884,8 +2931,7 @@
   },
   "L_UpperArmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2894,17 +2940,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_02_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_UpperArmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -2913,12 +2959,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_03_L"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "L_cornerLipInner_LOD01": {
    "because": [
@@ -3274,8 +3321,7 @@
   },
   "Neck_0": {
    "because": [
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -3287,8 +3333,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 3,
-    "jcns_read": 3,
-    "jcns_ref": 5,
+    "jcns_read": 15,
+    "jcns_ref": 31,
     "motion": 3313,
     "parent": "Spine_2",
     "pfb": 1,
@@ -3297,24 +3343,23 @@
   },
   "Neck_0_HJ_00": {
    "because": [
-    "jcns_ref"
+    "author: helper_joint"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 4,
     "parent": "Neck_0"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Neck_1": {
    "because": [
-    "gpuc"
+    "animated"
    ],
    "category": "required",
    "evidence": {
@@ -3325,15 +3370,17 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 3,
-    "jcns_read": 5,
-    "jcns_ref": 10,
+    "jcns_read": 18,
+    "jcns_ref": 45,
     "motion": 3313,
     "parent": "Neck_0"
    }
   },
   "Neck_1_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -3341,9 +3388,7 @@
     "fbxskel": 1,
     "parent": "Neck_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_BetweenEyeBrow_LOD01": {
    "because": [
@@ -3361,8 +3406,7 @@
   },
   "R_Biceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3371,16 +3415,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "R_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Biceps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3389,30 +3433,32 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "R_Biceps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Bust_HJ_00": {
    "because": [
-    "ancestor_of_required"
+    "author: helper_joint"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Bust_HJ_01": {
    "because": [
-    "gpuc"
+    "author: helper_joint"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -3421,12 +3467,12 @@
     "gpuc": 1,
     "jcns_ref": 1,
     "parent": "R_Bust_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Calf_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3435,11 +3481,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Shin"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_CheekBone_LOD02": {
    "because": [
@@ -3485,8 +3532,7 @@
   },
   "R_Deltoid_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3495,16 +3541,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Deltoid_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3513,16 +3559,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 15,
     "motion": 1,
     "parent": "R_Deltoid_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Deltoid_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3531,11 +3578,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "R_Deltoid_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_DoubleEyeLidJ_LOD02": {
    "because": [
@@ -3603,8 +3651,7 @@
   },
   "R_Elbow_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3613,12 +3660,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_UpperArm",
     "spec_part": "aux:elbow_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_EyeBagJ_A_LOD00": {
    "because": [
@@ -3774,8 +3822,7 @@
   "R_Foot": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -3787,8 +3834,8 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 9,
+    "jcns_ref": 20,
     "motion": 3313,
     "parent": "R_Shin",
     "pfb": 3,
@@ -3797,8 +3844,7 @@
   },
   "R_Foot_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3807,11 +3853,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "R_Foot"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForeHead_LOD01": {
    "because": [
@@ -3829,7 +3876,8 @@
   },
   "R_Forearm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -3840,8 +3888,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 2,
-    "jcns_ref": 3,
+    "jcns_read": 29,
+    "jcns_ref": 63,
     "motion": 3313,
     "parent": "R_UpperArm",
     "spec_part": "forearm_R"
@@ -3849,8 +3897,7 @@
   },
   "R_ForearmRY_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3859,16 +3906,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Forearm"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmRY_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3877,16 +3924,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_ForearmRY_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3895,17 +3942,18 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 1,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_01_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3914,17 +3962,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_02_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ForearmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3933,17 +3981,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_03_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hand": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -3954,8 +4002,8 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 1,
-    "jcns_ref": 2,
+    "jcns_read": 15,
+    "jcns_ref": 33,
     "motion": 3313,
     "parent": "R_Forearm",
     "spec_part": "hand_R"
@@ -3963,8 +4011,7 @@
   },
   "R_HandRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3973,16 +4020,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hand_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -3991,16 +4038,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "R_Hand"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hand_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4009,16 +4056,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "R_Palm"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hip_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4027,16 +4074,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_read": 1,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Hip_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4045,11 +4093,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 16,
     "motion": 1,
     "parent": "R_Hip_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF1": {
    "because": [
@@ -4064,8 +4114,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 8,
+    "jcns_ref": 15,
     "motion": 3313,
     "parent": "R_Hand",
     "spec_part": "index_01_R"
@@ -4084,8 +4134,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "R_IndexF1",
     "spec_part": "index_02_R"
@@ -4104,8 +4154,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 12,
     "motion": 3313,
     "parent": "R_IndexF2",
     "spec_part": "index_03_R"
@@ -4113,8 +4163,7 @@
   },
   "R_IndexF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4123,16 +4172,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4141,16 +4190,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4159,16 +4208,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_IndexF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4177,16 +4226,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_IndexF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_IndexF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4195,11 +4244,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "R_IndexF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_InnerEyeJ_LOD02": {
    "because": [
@@ -4243,6 +4293,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 6,
     "parent": "R_JawLine_LOD01",
     "pfb": 6
@@ -4257,6 +4309,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 6,
     "parent": "C_Jaw_LOD02",
     "pfb": 6
@@ -4264,8 +4318,7 @@
   },
   "R_Knee": {
    "because": [
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -4277,8 +4330,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 4,
-    "jcns_ref": 4,
+    "jcns_read": 14,
+    "jcns_ref": 29,
     "motion": 3313,
     "parent": "R_Thigh",
     "pfb": 3,
@@ -4287,8 +4340,7 @@
   },
   "R_KneeRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4297,16 +4349,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 1,
+    "jcns_ref": 13,
     "motion": 1,
     "parent": "R_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Knee_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4315,11 +4368,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 1,
+    "jcns_ref": 13,
     "motion": 1,
     "parent": "R_Knee"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Lats_HJ_00": {
    "because": [
@@ -4333,27 +4388,36 @@
     ],
     "exe_hash": 1,
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "Spine_2"
+   },
+   "label_overruled": {
+    "by": [
+     "exe_hash"
+    ],
+    "role": "helper_joint"
    }
   },
   "R_Lats_HJ_01": {
    "because": [
-    "animated"
+    "author: helper_joint"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "animated": 1,
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_ref": 1,
+    "jcns_out": 1,
+    "jcns_read": 1,
+    "jcns_ref": 7,
     "motion": 1,
     "parent": "R_Lats_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_LoEyeLidJ_LOD02": {
    "because": [
@@ -4478,8 +4542,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 3,
+    "jcns_read": 8,
+    "jcns_ref": 18,
     "motion": 3313,
     "parent": "R_Hand",
     "spec_part": "middle_01_R"
@@ -4498,8 +4562,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "R_MiddleF1",
     "spec_part": "middle_02_R"
@@ -4518,8 +4582,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 4,
+    "jcns_ref": 11,
     "motion": 3313,
     "parent": "R_MiddleF2",
     "spec_part": "middle_03_R"
@@ -4527,8 +4591,7 @@
   },
   "R_MiddleF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4537,16 +4600,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4555,16 +4618,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4573,16 +4636,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_MiddleF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4591,16 +4654,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "R_MiddleF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_MiddleF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4609,11 +4672,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "R_MiddleF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_NasoB_LOD02": {
    "because": [
@@ -4713,6 +4777,7 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
+    "jcns_ref": 1,
     "motion": 3313,
     "parent": "R_Hand",
     "spec_part": "aux:palm_R"
@@ -4720,8 +4785,7 @@
   },
   "R_Pec_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4730,16 +4794,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Pec_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4748,11 +4812,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 4,
+    "jcns_ref": 15,
     "motion": 1,
     "parent": "R_Pec_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF1": {
    "because": [
@@ -4767,8 +4833,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 6,
+    "jcns_ref": 11,
     "motion": 3313,
     "parent": "R_Palm",
     "spec_part": "pinky_01_R"
@@ -4787,8 +4853,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 10,
     "motion": 3313,
     "parent": "R_PinkyF1",
     "spec_part": "pinky_02_R"
@@ -4807,8 +4873,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 4,
+    "jcns_ref": 9,
     "motion": 3313,
     "parent": "R_PinkyF2",
     "spec_part": "pinky_03_R"
@@ -4816,8 +4882,7 @@
   },
   "R_PinkyF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4826,16 +4891,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 8,
     "motion": 1,
     "parent": "R_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4844,16 +4909,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 8,
     "motion": 1,
     "parent": "R_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4862,16 +4927,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 8,
     "motion": 1,
     "parent": "R_PinkyF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4880,16 +4945,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 8,
     "motion": 1,
     "parent": "R_PinkyF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_PinkyF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4898,11 +4963,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 4,
+    "jcns_ref": 8,
     "motion": 3,
     "parent": "R_PinkyF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF1": {
    "because": [
@@ -4917,8 +4983,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 14,
     "motion": 3313,
     "parent": "R_Palm",
     "spec_part": "ring_01_R"
@@ -4937,8 +5003,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 14,
     "motion": 3313,
     "parent": "R_RingF1",
     "spec_part": "ring_02_R"
@@ -4957,8 +5023,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 12,
     "motion": 3313,
     "parent": "R_RingF2",
     "spec_part": "ring_03_R"
@@ -4966,8 +5032,7 @@
   },
   "R_RingF_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4976,16 +5041,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -4994,16 +5059,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5012,16 +5077,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_RingF2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5030,16 +5095,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_RingF3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_RingF_HJ_04": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5048,15 +5113,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 3,
     "parent": "R_RingF1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shin": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -5067,30 +5134,34 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 5,
-    "jcns_ref": 7,
+    "jcns_read": 29,
+    "jcns_ref": 60,
     "motion": 3313,
     "parent": "R_Knee",
     "spec_part": "shin_R"
    }
   },
   "R_Shin_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "R_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shin_HJ_01": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
@@ -5098,9 +5169,7 @@
     "fbxskel": 1,
     "parent": "R_Shin"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Shoulder": {
    "because": [
@@ -5115,8 +5184,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 7,
-    "jcns_ref": 12,
+    "jcns_read": 40,
+    "jcns_ref": 78,
     "motion": 3313,
     "parent": "Spine_2",
     "spec_part": "clavicle_R"
@@ -5124,8 +5193,7 @@
   },
   "R_Shoulder_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5134,11 +5202,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 6,
+    "jcns_read": 5,
+    "jcns_ref": 21,
     "motion": 1,
     "parent": "R_Shoulder"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Temporal_LOD01": {
    "because": [
@@ -5156,8 +5226,7 @@
   "R_Thigh": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -5170,8 +5239,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 4,
-    "jcns_read": 15,
-    "jcns_ref": 30,
+    "jcns_read": 83,
+    "jcns_ref": 168,
     "motion": 3313,
     "parent": "Hip",
     "pfb": 3,
@@ -5180,8 +5249,7 @@
   },
   "R_ThighRX_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5190,16 +5258,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighRX_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5208,16 +5276,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 16,
     "motion": 1,
     "parent": "R_ThighRX_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighRZ_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5226,16 +5295,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "Hip"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighRZ_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5244,16 +5313,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 16,
     "motion": 1,
     "parent": "R_ThighRZ_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighTwist_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5262,17 +5332,18 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 17,
     "motion": 1,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_01_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5281,17 +5352,18 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_02_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_ThighTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5300,12 +5372,14 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 3,
+    "jcns_ref": 16,
     "motion": 1,
     "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_03_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb1": {
    "because": [
@@ -5320,8 +5394,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 9,
+    "jcns_ref": 18,
     "motion": 3313,
     "parent": "R_Hand",
     "spec_part": "thumb_01_R"
@@ -5340,8 +5414,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 6,
+    "jcns_ref": 13,
     "motion": 3313,
     "parent": "R_Thumb1",
     "spec_part": "thumb_02_R"
@@ -5360,8 +5434,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 5,
+    "jcns_ref": 12,
     "motion": 3313,
     "parent": "R_Thumb2",
     "spec_part": "thumb_03_R"
@@ -5369,8 +5443,7 @@
   },
   "R_Thumb_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5379,16 +5452,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 11,
     "motion": 1,
     "parent": "R_Thumb1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5397,16 +5470,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "R_Thumb2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5415,16 +5488,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "R_Thumb3"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Thumb_HJ_03": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5433,16 +5506,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 3,
     "parent": "R_Thumb1"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Toe": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -5454,6 +5527,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
+    "jcns_ref": 1,
     "motion": 3313,
     "parent": "R_Instep",
     "spec_part": "toe_R"
@@ -5493,8 +5567,7 @@
   },
   "R_Traps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5503,16 +5576,16 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Traps_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5520,16 +5593,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 2,
+    "jcns_ref": 15,
     "motion": 1,
     "parent": "R_Traps_HJ_00"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_Triceps_HJ_00": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5538,11 +5612,12 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 10,
     "motion": 1,
     "parent": "R_UpperArmTwist_HJ_01"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_UnderJaw_LOD02": {
    "because": [
@@ -5560,6 +5635,8 @@
   },
   "R_UpEyeLidJ_LOD02": {
    "because": [
+    "jcns_read",
+    "jcns_ref",
     "motion"
    ],
    "category": "unknown",
@@ -5567,6 +5644,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 6,
     "parent": "R_Eye_Master"
    },
@@ -5656,7 +5735,8 @@
   },
   "R_UpperArm": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -5667,8 +5747,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_read": 8,
-    "jcns_ref": 16,
+    "jcns_read": 56,
+    "jcns_ref": 117,
     "motion": 3313,
     "parent": "R_Shoulder",
     "spec_part": "upperarm_R"
@@ -5676,8 +5756,7 @@
   },
   "R_UpperArmTwist_HJ_01": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5686,17 +5765,17 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 14,
     "motion": 1,
     "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_02_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_UpperArmTwist_HJ_02": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "author: helper_joint"
    ],
    "category": "regenerable",
    "evidence": {
@@ -5705,12 +5784,13 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 12,
     "motion": 1,
     "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_03_R"
-   }
+   },
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "R_cornerLipInner_LOD01": {
    "because": [
@@ -6050,7 +6130,8 @@
   },
   "Spine_0": {
    "because": [
-    "gpuc"
+    "animated",
+    "spec_part"
    ],
    "category": "required",
    "evidence": {
@@ -6061,31 +6142,33 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 7,
-    "jcns_read": 1,
-    "jcns_ref": 5,
+    "jcns_read": 16,
+    "jcns_ref": 32,
     "motion": 3313,
     "parent": "Hip",
     "spec_part": "spine_01"
    }
   },
   "Spine_0_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "Spine_0"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Spine_1": {
    "because": [
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -6096,26 +6179,28 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 6,
-    "jcns_read": 1,
-    "jcns_ref": 3,
+    "jcns_read": 9,
+    "jcns_ref": 19,
     "motion": 3313,
     "parent": "Spine_0",
     "pfb": 1
    }
   },
   "Spine_1_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_joint"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
+    "jcns_read": 4,
+    "jcns_ref": 4,
     "parent": "Spine_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Spine_1_WpConst": {
    "because": [
@@ -6133,8 +6218,7 @@
   },
   "Spine_2": {
    "because": [
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -6146,7 +6230,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 31,
     "motion": 3313,
     "parent": "Spine_1",
     "pfb": 1,
@@ -6155,20 +6240,20 @@
   },
   "Spine_2_HJ_00": {
    "because": [
-    "jcns_ref"
+    "author: helper_joint"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_ref": 1,
+    "jcns_out": 1,
+    "jcns_read": 5,
+    "jcns_ref": 12,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "helper joints are non-essential: removable, rebuilt from jcns templates in step 6"
   },
   "Spine_2_WpConst": {
    "because": [
@@ -6223,6 +6308,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 5,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6237,6 +6324,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 4,
+    "jcns_ref": 5,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6277,6 +6366,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6291,6 +6382,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6319,6 +6412,7 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6333,6 +6427,7 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6361,6 +6456,7 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6375,6 +6471,7 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6416,6 +6513,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 3,
+    "jcns_ref": 5,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6429,6 +6528,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 3,
+    "jcns_ref": 5,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6442,6 +6543,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6455,6 +6558,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6468,6 +6573,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6481,6 +6588,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6494,6 +6603,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6507,6 +6618,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6520,6 +6633,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6533,6 +6648,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6598,6 +6715,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6611,6 +6730,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6624,6 +6745,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6637,6 +6760,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6651,6 +6776,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6665,6 +6792,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6678,6 +6807,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6691,6 +6822,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6704,6 +6837,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6717,6 +6852,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6730,6 +6867,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6743,6 +6881,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6756,6 +6895,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6769,6 +6910,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6782,6 +6925,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6795,6 +6940,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6808,6 +6955,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6821,6 +6969,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6834,6 +6983,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6847,6 +6998,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6860,6 +7013,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6873,6 +7027,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6886,6 +7041,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6899,6 +7056,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 4,
+    "jcns_ref": 6,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6964,6 +7123,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6977,6 +7138,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -6990,6 +7153,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7185,6 +7350,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7198,6 +7365,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7237,6 +7406,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7250,6 +7421,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7341,6 +7514,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7354,6 +7528,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7367,6 +7543,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7380,6 +7557,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7393,6 +7571,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7406,6 +7585,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7419,6 +7599,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7432,6 +7614,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7445,6 +7628,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7458,6 +7642,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7471,6 +7656,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7537,6 +7723,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7551,6 +7739,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7593,6 +7783,7 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7607,6 +7798,7 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7620,6 +7812,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7633,6 +7826,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7647,6 +7841,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7661,6 +7857,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7674,6 +7872,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7687,6 +7887,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7700,6 +7902,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7713,6 +7917,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7895,6 +8101,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7908,6 +8115,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7921,6 +8129,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7934,6 +8144,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7947,6 +8159,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7960,6 +8173,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7973,6 +8187,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7986,6 +8202,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -7999,6 +8217,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8012,6 +8232,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8025,6 +8247,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8038,6 +8261,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8051,6 +8275,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8064,6 +8289,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8077,6 +8303,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8090,6 +8318,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8103,6 +8333,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8116,6 +8348,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8129,6 +8363,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8142,6 +8377,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8155,6 +8391,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8168,6 +8406,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8181,6 +8421,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8194,6 +8436,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8207,6 +8451,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8220,6 +8466,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8246,6 +8494,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8285,6 +8534,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8298,6 +8549,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8416,6 +8669,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8429,6 +8684,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8442,6 +8699,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8455,6 +8714,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8468,6 +8729,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8481,6 +8744,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8494,6 +8759,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8507,6 +8774,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8520,6 +8788,7 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8533,6 +8802,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8546,6 +8817,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8559,6 +8832,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8572,6 +8847,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8585,6 +8862,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8598,6 +8877,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "parent": "root"
    },
    "note": "drives the face-capture shape keys; needed for shape-key expressions"
@@ -8855,9 +9136,9 @@
   }
  },
  "counts": {
-  "regenerable": 119,
-  "required": 387,
-  "unknown": 67
+  "regenerable": 134,
+  "required": 381,
+  "unknown": 58
  },
  "format": 1,
  "game": "MHWS",
@@ -8884,13 +9165,13 @@
    "clsp": 123,
    "fbxskel": 1,
    "gpuc": 16,
-   "jcns": 74,
+   "jcns": 650,
    "motlist": 69,
    "pfb": 367
   },
   "motions": 3394,
   "parse_errors": {
-   "jcns": 33
+   "jcns": 310
   }
  }
 }

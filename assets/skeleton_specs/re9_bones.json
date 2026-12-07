@@ -298,8 +298,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "C_PantsBelt2_00Offset"
    }
   },
@@ -313,7 +313,14 @@
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "label_overruled": {
+    "by": [
+     "ancestor_of_required"
+    ],
+    "role": "helper_rest_frame"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "C_PantsBelt2_01": {
    "because": [
@@ -324,8 +331,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "C_PantsBelt2_01Offset"
    }
   },
@@ -339,7 +346,14 @@
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "label_overruled": {
+    "by": [
+     "ancestor_of_required"
+    ],
+    "role": "helper_rest_frame"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "C_Prop_HipAttach_A": {
    "because": [
@@ -600,6 +614,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 65,
     "parent": "Head_0"
    },
@@ -615,6 +631,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "motion": 65,
     "parent": "Neck_0"
    },
@@ -631,6 +649,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 4,
+    "jcns_ref": 4,
     "motion": 65,
     "parent": "Neck_1"
    },
@@ -646,14 +666,14 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "Spine_2"
    }
   },
   "Fastener_Chain_1": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -661,6 +681,8 @@
     "chars": [
      "leon.fbx"
     ],
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "parent": "Fastener_Chain_0"
    }
   },
@@ -677,9 +699,9 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_read": 9,
+    "jcns_ref": 9,
     "motion": 1317,
     "parent": "Neck_1",
     "pfb": 23,
@@ -689,8 +711,7 @@
   "Hip": {
    "because": [
     "exe_name",
-    "pfb",
-    "gpuc"
+    "pfb"
    ],
    "category": "required",
    "evidence": {
@@ -702,8 +723,8 @@
     "exe_name": 2,
     "fbxskel": 1,
     "gpuc": 2,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 123,
+    "jcns_ref": 123,
     "motion": 1314,
     "parent": "root",
     "pfb": 23,
@@ -722,9 +743,9 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "jcns_out": 3,
-    "jcns_read": 4,
-    "jcns_ref": 4,
+    "jcns_out": 69,
+    "jcns_read": 76,
+    "jcns_ref": 76,
     "motion": 1166,
     "parent": "Spine_2",
     "spec_part": "clavicle_L"
@@ -743,8 +764,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_read": 23,
+    "jcns_ref": 23,
     "motion": 1065,
     "parent": "L_Arm_Lower",
     "spec_part": "hand_L"
@@ -761,8 +783,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_read": 57,
+    "jcns_ref": 57,
     "motion": 1,
     "parent": "L_Arm_Hand"
    },
@@ -770,7 +792,7 @@
   },
   "L_Arm_HandIn_0": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -778,25 +800,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Arm_HandIn_0Offset"
    }
   },
   "L_Arm_HandIn_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_HandIn_1": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -804,25 +828,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Arm_HandIn_1Offset"
    }
   },
   "L_Arm_HandIn_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_HandIn_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_HandOut_0": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -830,25 +856,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Arm_HandOut_0Offset"
    }
   },
   "L_Arm_HandOut_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_HandOut_1": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -856,21 +884,23 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Arm_HandOut_1Offset"
    }
   },
   "L_Arm_HandOut_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_HandOut_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_Hand_PushBack": {
    "because": [
@@ -882,23 +912,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_Arm_Hand_PushBackOffset"
    }
   },
   "L_Arm_Hand_PushBackOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "L_Arm_Hand_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_Hand_PushFront": {
    "because": [
@@ -910,23 +940,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_Arm_Hand_PushFrontOffset"
    }
   },
   "L_Arm_Hand_PushFrontOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "L_Arm_Hand_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_Hand_SR": {
    "because": [
@@ -938,23 +968,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_Arm_Hand_SROffset"
    }
   },
   "L_Arm_Hand_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "L_Arm_Lower"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_Lower": {
    "because": [
@@ -969,9 +999,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 61,
+    "jcns_read": 65,
+    "jcns_ref": 65,
     "motion": 1102,
     "parent": "L_Arm_Upper",
     "spec_part": "forearm_L"
@@ -979,44 +1009,10 @@
   },
   "L_Arm_Lower_Twist_0": {
    "because": [
-    "ancestor_of_required"
+    "rest_frame_of_regenerable"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
-    "chars": [
-     "grace.fbx",
-     "leon.fbx"
-    ],
-    "exe_name_table": 1,
-    "motion": 39,
-    "parent": "L_Arm_Lower",
-    "spec_part": "aux:forearm_twist_01_L"
-   }
-  },
-  "L_Arm_Lower_Twist_1": {
-   "because": [
-    "animated"
-   ],
-   "category": "required",
-   "evidence": {
-    "animated": 38,
-    "chars": [
-     "grace.fbx",
-     "leon.fbx"
-    ],
-    "exe_name_table": 1,
-    "motion": 39,
-    "parent": "L_Arm_Lower_Twist_0",
-    "spec_part": "aux:forearm_twist_02_L"
-   }
-  },
-  "L_Arm_Lower_Twist_2": {
-   "because": [
-    "animated"
-   ],
-   "category": "required",
-   "evidence": {
-    "animated": 38,
     "chars": [
      "grace.fbx",
      "leon.fbx"
@@ -1024,6 +1020,48 @@
     "exe_name_table": 1,
     "jcns_read": 1,
     "jcns_ref": 1,
+    "motion": 39,
+    "parent": "L_Arm_Lower",
+    "spec_part": "aux:forearm_twist_01_L"
+   }
+  },
+  "L_Arm_Lower_Twist_1": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 2,
+    "motion": 39,
+    "parent": "L_Arm_Lower_Twist_0",
+    "spec_part": "aux:forearm_twist_02_L"
+   }
+  },
+  "L_Arm_Lower_Twist_2": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 38,
+    "jcns_ref": 39,
     "motion": 39,
     "parent": "L_Arm_Lower_Twist_1",
     "spec_part": "aux:forearm_twist_03_L"
@@ -1042,93 +1080,15 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 3,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 57,
+    "jcns_read": 56,
+    "jcns_ref": 57,
     "motion": 39,
     "parent": "L_Arm_Lower_Twist_2",
     "spec_part": "aux:forearm_twist_04_L"
    }
   },
   "L_Arm_Lower_Twist_Ext_0": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "L_Arm_Lower_Twist_Ext_0Offset"
-   }
-  },
-  "L_Arm_Lower_Twist_Ext_0Offset": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "L_Arm_Lower"
-   }
-  },
-  "L_Arm_Lower_Twist_Ext_1": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "L_Arm_Lower_Twist_Ext_1Offset"
-   }
-  },
-  "L_Arm_Lower_Twist_Ext_1Offset": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "L_Arm_Lower"
-   }
-  },
-  "L_Arm_Lower_Twist_Ext_2": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "L_Arm_Lower_Twist_Ext_2Offset"
-   }
-  },
-  "L_Arm_Lower_Twist_Ext_2Offset": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "L_Arm_Lower"
-   }
-  },
-  "L_Arm_Lower_Twist_Ext_3": {
    "because": [
     "jcns_out",
     "one_char"
@@ -1140,12 +1100,25 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "parent": "L_Arm_Lower_Twist_Ext_3Offset"
+    "parent": "L_Arm_Lower_Twist_Ext_0Offset"
    }
   },
-  "L_Arm_Lower_Twist_Ext_3Offset": {
+  "L_Arm_Lower_Twist_Ext_0Offset": {
    "because": [
-    "no_refs",
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "L_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
+  },
+  "L_Arm_Lower_Twist_Ext_1": {
+   "because": [
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1153,12 +1126,84 @@
     "chars": [
      "leon.fbx"
     ],
-    "parent": "L_Arm_Lower"
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "parent": "L_Arm_Lower_Twist_Ext_1Offset"
    }
+  },
+  "L_Arm_Lower_Twist_Ext_1Offset": {
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "L_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
+  },
+  "L_Arm_Lower_Twist_Ext_2": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "parent": "L_Arm_Lower_Twist_Ext_2Offset"
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_2Offset": {
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "L_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
+  },
+  "L_Arm_Lower_Twist_Ext_3": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_read": 4,
+    "jcns_ref": 7,
+    "parent": "L_Arm_Lower_Twist_Ext_3Offset"
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_3Offset": {
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "L_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_PushDown_ST": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1166,25 +1211,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Arm_PushDown_STOffset"
    }
   },
   "L_Arm_PushDown_STOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_PushUp_ST": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1192,25 +1239,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Arm_PushUp_STOffset"
    }
   },
   "L_Arm_PushUp_STOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_SR": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1218,21 +1267,23 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Arm_SROffset"
    }
   },
   "L_Arm_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_Lower_Twist_3"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Arm_Upper": {
    "because": [
@@ -1247,9 +1298,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 3,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 67,
+    "jcns_read": 68,
+    "jcns_ref": 68,
     "motion": 1166,
     "parent": "L_Arm_Clavicle",
     "spec_part": "upperarm_L"
@@ -1257,81 +1308,78 @@
   },
   "L_Arm_Upper_Twist_0": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 65,
     "parent": "L_Arm_Upper",
     "spec_part": "aux:upperarm_twist_01_L"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Arm_Upper_Twist_1": {
    "because": [
-    "jcns_read",
-    "jcns_ref",
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 4,
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_0",
     "spec_part": "aux:upperarm_twist_02_L"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Arm_Upper_Twist_2": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_1",
     "spec_part": "aux:upperarm_twist_03_L"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Arm_Upper_Twist_3": {
    "because": [
-    "motion"
+    "jcns_out",
+    "one_char"
    ],
-   "category": "unknown",
+   "category": "character_specific",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_2",
     "spec_part": "aux:upperarm_twist_04_L"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Armpit_A": {
    "because": [
@@ -1345,17 +1393,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 1,
     "parent": "L_Armpit_AOffset"
    }
   },
   "L_Armpit_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -1365,9 +1413,7 @@
     "motion": 1,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Back_protrusion_Sec_0": {
    "because": [
@@ -1380,24 +1426,24 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Back_protrusion_Sec_0Offset"
    }
   },
   "L_Back_protrusion_Sec_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "exe_name_table": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Back_protrusion_Sec_1": {
    "because": [
@@ -1410,24 +1456,24 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Back_protrusion_Sec_1Offset"
    }
   },
   "L_Back_protrusion_Sec_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Back_protrusion_Sec_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Bic_A_0": {
    "because": [
@@ -1439,17 +1485,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 65,
     "parent": "L_Bic_A_0Offset"
    }
   },
   "L_Bic_A_0Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -1457,9 +1503,7 @@
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Bic_A_1": {
    "because": [
@@ -1471,17 +1515,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 65,
     "parent": "L_Bic_A_1Offset"
    }
   },
   "L_Bic_A_1Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -1489,13 +1533,11 @@
     "motion": 65,
     "parent": "L_Bic_A_0"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Biceps": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1504,26 +1546,28 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_BicepsOffset"
    }
   },
   "L_BicepsOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Arm_Upper_Twist_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Brachioradialis": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1532,26 +1576,28 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_BrachioradialisOffset"
    }
   },
   "L_BrachioradialisOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Arm_Lower_Twist_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Breast": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -1560,22 +1606,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 20,
+    "jcns_ref": 20,
     "parent": "L_BreastOffset"
    }
   },
   "L_BreastOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_BrowSack_01": {
    "because": [
@@ -1957,17 +2005,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "L_Delt_Front_AOffset"
    }
   },
   "L_Delt_Front_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -1977,9 +2025,7 @@
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Delt_Rear_A": {
    "because": [
@@ -1993,17 +2039,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "L_Delt_Rear_AOffset"
    }
   },
   "L_Delt_Rear_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2013,9 +2059,7 @@
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Delt_Side_A": {
    "because": [
@@ -2029,17 +2073,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "L_Delt_Side_AOffset"
    }
   },
   "L_Delt_Side_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2049,9 +2093,7 @@
     "motion": 65,
     "parent": "L_Arm_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Ear_P": {
    "because": [
@@ -2080,24 +2122,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
     "parent": "L_ElbowHalfOffset"
    }
   },
   "L_ElbowHalfOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Arm_Lower"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Elbow_Down": {
    "because": [
@@ -2110,24 +2152,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
     "parent": "L_Elbow_DownOffset"
    }
   },
   "L_Elbow_DownOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_ElbowHalf"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Elbow_Point": {
    "because": [
@@ -2140,17 +2182,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 1,
     "parent": "L_Elbow_PointOffset"
    }
   },
   "L_Elbow_PointOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -2159,9 +2201,7 @@
     "motion": 1,
     "parent": "L_Arm_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Elbow_Up": {
    "because": [
@@ -2174,24 +2214,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
     "parent": "L_Elbow_UpOffset"
    }
   },
   "L_Elbow_UpOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_ElbowHalf"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Eye": {
    "because": [
@@ -2379,15 +2419,15 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "motion": 3,
     "parent": "L_GroveDawn_SROffset"
    }
   },
   "L_GroveDawn_SROffset": {
    "because": [
-    "animated"
+    "ancestor_of_required"
    ],
    "category": "required",
    "evidence": {
@@ -2397,7 +2437,14 @@
     ],
     "motion": 3,
     "parent": "L_Arm_Hand"
-   }
+   },
+   "label_overruled": {
+    "by": [
+     "ancestor_of_required"
+    ],
+    "role": "helper_rest_frame"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_GroveDawn_ST": {
    "because": [
@@ -2409,17 +2456,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "motion": 3,
     "parent": "L_GroveDawn_STOffset"
    }
   },
   "L_GroveDawn_STOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -2427,9 +2474,7 @@
     "motion": 3,
     "parent": "L_GroveDawn_SR"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_GroveUp_SR": {
    "because": [
@@ -2441,15 +2486,15 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "motion": 3,
     "parent": "L_GroveUp_SROffset"
    }
   },
   "L_GroveUp_SROffset": {
    "because": [
-    "animated"
+    "ancestor_of_required"
    ],
    "category": "required",
    "evidence": {
@@ -2459,7 +2504,14 @@
     ],
     "motion": 3,
     "parent": "L_Arm_Hand"
-   }
+   },
+   "label_overruled": {
+    "by": [
+     "ancestor_of_required"
+    ],
+    "role": "helper_rest_frame"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_GroveUp_ST": {
    "because": [
@@ -2471,17 +2523,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "motion": 3,
     "parent": "L_GroveUp_STOffset"
    }
   },
   "L_GroveUp_STOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -2489,9 +2541,7 @@
     "motion": 3,
     "parent": "L_GroveUp_SR"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_IndexF_0_SR": {
    "because": [
@@ -2505,14 +2555,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_IndexF_0_SROffset"
    }
   },
   "L_Hand_IndexF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2521,9 +2573,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_IndexF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_IndexF_1": {
    "because": [
@@ -2538,8 +2588,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Arm_Hand",
     "spec_part": "index_01_L"
@@ -2557,14 +2607,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_IndexF_1_SROffset"
    }
   },
   "L_Hand_IndexF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2573,9 +2625,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_IndexF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_IndexF_1_SS": {
    "because": [
@@ -2589,14 +2639,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_IndexF_1_SSOffset"
    }
   },
   "L_Hand_IndexF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2605,9 +2657,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_IndexF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_IndexF_2": {
    "because": [
@@ -2622,8 +2672,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Hand_IndexF_1",
     "spec_part": "index_02_L"
@@ -2641,14 +2691,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_IndexF_2_SROffset"
    }
   },
   "L_Hand_IndexF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2657,9 +2709,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_IndexF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_IndexF_2_SS": {
    "because": [
@@ -2673,14 +2723,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_IndexF_2_SSOffset"
    }
   },
   "L_Hand_IndexF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2689,9 +2741,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_IndexF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_IndexF_3": {
    "because": [
@@ -2706,8 +2756,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "L_Hand_IndexF_2",
     "spec_part": "index_03_L"
@@ -2725,14 +2775,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_IndexF_3_SROffset"
    }
   },
   "L_Hand_IndexF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2741,9 +2793,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_IndexF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_MiddleF_0_SR": {
    "because": [
@@ -2757,14 +2807,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_MiddleF_0_SROffset"
    }
   },
   "L_Hand_MiddleF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2773,9 +2825,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_MiddleF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_MiddleF_1": {
    "because": [
@@ -2790,8 +2840,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Arm_Hand",
     "spec_part": "middle_01_L"
@@ -2809,14 +2859,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_MiddleF_1_SROffset"
    }
   },
   "L_Hand_MiddleF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2825,9 +2877,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_MiddleF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_MiddleF_1_SS": {
    "because": [
@@ -2841,14 +2891,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_MiddleF_1_SSOffset"
    }
   },
   "L_Hand_MiddleF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2857,9 +2909,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_MiddleF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_MiddleF_2": {
    "because": [
@@ -2874,8 +2924,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Hand_MiddleF_1",
     "spec_part": "middle_02_L"
@@ -2893,14 +2943,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_MiddleF_2_SROffset"
    }
   },
   "L_Hand_MiddleF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2909,9 +2961,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_MiddleF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_MiddleF_2_SS": {
    "because": [
@@ -2925,14 +2975,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_MiddleF_2_SSOffset"
    }
   },
   "L_Hand_MiddleF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2941,9 +2993,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_MiddleF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_MiddleF_3": {
    "because": [
@@ -2958,8 +3008,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "L_Hand_MiddleF_2",
     "spec_part": "middle_03_L"
@@ -2977,14 +3027,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_MiddleF_3_SROffset"
    }
   },
   "L_Hand_MiddleF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -2993,9 +3045,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_MiddleF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_Palm": {
    "because": [
@@ -3026,14 +3076,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_Palm_SSOffset"
    }
   },
   "L_Hand_Palm_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3042,9 +3094,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_Palm"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_PinkyF_0_SR": {
    "because": [
@@ -3058,14 +3108,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_PinkyF_0_SROffset"
    }
   },
   "L_Hand_PinkyF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3074,9 +3126,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_PinkyF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_PinkyF_1": {
    "because": [
@@ -3091,8 +3141,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Hand_Palm",
     "spec_part": "pinky_01_L"
@@ -3110,14 +3160,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_PinkyF_1_SROffset"
    }
   },
   "L_Hand_PinkyF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3126,9 +3178,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_PinkyF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_PinkyF_1_SS": {
    "because": [
@@ -3142,14 +3192,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_PinkyF_1_SSOffset"
    }
   },
   "L_Hand_PinkyF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3158,9 +3210,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_PinkyF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_PinkyF_2": {
    "because": [
@@ -3175,8 +3225,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Hand_PinkyF_1",
     "spec_part": "pinky_02_L"
@@ -3194,14 +3244,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_PinkyF_2_SROffset"
    }
   },
   "L_Hand_PinkyF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3210,9 +3262,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_PinkyF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_PinkyF_2_SS": {
    "because": [
@@ -3226,14 +3276,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_PinkyF_2_SSOffset"
    }
   },
   "L_Hand_PinkyF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3242,9 +3294,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_PinkyF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_PinkyF_3": {
    "because": [
@@ -3259,8 +3309,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "L_Hand_PinkyF_2",
     "spec_part": "pinky_03_L"
@@ -3278,14 +3328,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_PinkyF_3_SROffset"
    }
   },
   "L_Hand_PinkyF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3294,9 +3346,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_PinkyF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_RingF_0_SR": {
    "because": [
@@ -3310,14 +3360,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_RingF_0_SROffset"
    }
   },
   "L_Hand_RingF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3326,9 +3378,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_RingF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_RingF_1": {
    "because": [
@@ -3343,8 +3393,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Hand_Palm",
     "spec_part": "ring_01_L"
@@ -3362,14 +3412,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_RingF_1_SROffset"
    }
   },
   "L_Hand_RingF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3378,9 +3430,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_RingF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_RingF_1_SS": {
    "because": [
@@ -3394,14 +3444,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_RingF_1_SSOffset"
    }
   },
   "L_Hand_RingF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3410,9 +3462,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_RingF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_RingF_2": {
    "because": [
@@ -3427,8 +3477,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "L_Hand_RingF_1",
     "spec_part": "ring_02_L"
@@ -3446,14 +3496,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_RingF_2_SROffset"
    }
   },
   "L_Hand_RingF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3462,9 +3514,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_RingF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_RingF_2_SS": {
    "because": [
@@ -3478,14 +3528,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_RingF_2_SSOffset"
    }
   },
   "L_Hand_RingF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3494,9 +3546,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_RingF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_RingF_3": {
    "because": [
@@ -3511,8 +3561,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "L_Hand_RingF_2",
     "spec_part": "ring_03_L"
@@ -3530,14 +3580,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_RingF_3_SROffset"
    }
   },
   "L_Hand_RingF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3546,9 +3598,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_RingF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_ThumbF_1": {
    "because": [
@@ -3563,9 +3613,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 14,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 994,
     "parent": "L_Arm_Hand",
     "spec_part": "thumb_01_L"
@@ -3594,8 +3644,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_Hand_ThumbF_1_SA_0"
    }
   },
@@ -3611,14 +3661,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 14,
+    "jcns_ref": 14,
     "parent": "L_Hand_ThumbF_1_SSOffset"
    }
   },
   "L_Hand_ThumbF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3627,9 +3679,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_ThumbF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_ThumbF_2": {
    "because": [
@@ -3644,8 +3694,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_read": 19,
+    "jcns_ref": 19,
     "motion": 980,
     "parent": "L_Hand_ThumbF_1",
     "spec_part": "thumb_02_L"
@@ -3663,14 +3713,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_ThumbF_2_SROffset"
    }
   },
   "L_Hand_ThumbF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3679,9 +3731,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_ThumbF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_ThumbF_2_SS": {
    "because": [
@@ -3695,14 +3745,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_ThumbF_2_SSOffset"
    }
   },
   "L_Hand_ThumbF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3711,9 +3763,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_ThumbF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hand_ThumbF_3": {
    "because": [
@@ -3728,8 +3778,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "L_Hand_ThumbF_2",
     "spec_part": "thumb_03_L"
@@ -3747,14 +3797,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "L_Hand_ThumbF_3_SROffset"
    }
   },
   "L_Hand_ThumbF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3763,9 +3815,7 @@
     "exe_name_table": 1,
     "parent": "L_Hand_ThumbF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hip_Front_A": {
    "because": [
@@ -3779,17 +3829,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 70,
+    "jcns_ref": 70,
     "motion": 1,
     "parent": "L_Hip_Front_AOffset"
    }
   },
   "L_Hip_Front_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3799,9 +3849,7 @@
     "motion": 1,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hip_Rear_A": {
    "because": [
@@ -3815,17 +3863,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 70,
+    "jcns_ref": 70,
     "motion": 1,
     "parent": "L_Hip_Rear_AOffset"
    }
   },
   "L_Hip_Rear_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3835,9 +3883,7 @@
     "motion": 1,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Hip_Side_A": {
    "because": [
@@ -3851,17 +3897,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 70,
+    "jcns_ref": 70,
     "motion": 1,
     "parent": "L_Hip_Side_AOffset"
    }
   },
   "L_Hip_Side_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3871,9 +3917,7 @@
     "motion": 1,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_JawBulge": {
    "because": [
@@ -3951,17 +3995,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "L_Knee_BackOffset"
    }
   },
   "L_Knee_BackOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -3971,9 +4015,7 @@
     "motion": 1,
     "parent": "L_Leg_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Knee_Front": {
    "because": [
@@ -3987,17 +4029,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "L_Knee_FrontOffset"
    }
   },
   "L_Knee_FrontOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -4007,9 +4049,7 @@
     "motion": 1,
     "parent": "L_Leg_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Knee_SR": {
    "because": [
@@ -4021,24 +4061,24 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_Knee_SROffset",
     "spec_part": "aux:knee_L"
    }
   },
   "L_Knee_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "L_Leg_Lower"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Lat_A": {
    "because": [
@@ -4052,17 +4092,18 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_read": 1,
+    "jcns_ref": 62,
     "motion": 1,
     "parent": "L_Lat_AOffset"
    }
   },
   "L_Lat_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -4072,9 +4113,7 @@
     "motion": 1,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Lat_A_Sec": {
    "because": [
@@ -4087,24 +4126,24 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "L_Lat_A_SecOffset"
    }
   },
   "L_Lat_A_SecOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "exe_name_table": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Leg_Ankle": {
    "because": [
@@ -4119,6 +4158,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 28,
+    "jcns_ref": 28,
     "motion": 1117,
     "parent": "L_Leg_Lower",
     "spec_part": "foot_L"
@@ -4153,9 +4194,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 73,
+    "jcns_read": 78,
+    "jcns_ref": 78,
     "motion": 1117,
     "parent": "L_Leg_Upper",
     "spec_part": "shin_L"
@@ -4172,14 +4213,16 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 15,
+    "jcns_ref": 15,
     "parent": "L_Leg_Lower_SROffset"
    }
   },
   "L_Leg_Lower_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -4187,74 +4230,76 @@
     ],
     "parent": "L_Leg_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Leg_Lower_Twist_0": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 1,
     "parent": "L_Leg_Lower_SR"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Lower_Twist_1": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "L_Leg_Lower_Twist_0"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Lower_Twist_2": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_Leg_Lower_Twist_1"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Lower_Twist_3": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_Leg_Lower_Twist_2"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Toes": {
    "because": [
@@ -4287,9 +4332,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 3,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 123,
+    "jcns_read": 124,
+    "jcns_ref": 124,
     "motion": 1117,
     "parent": "Hip",
     "spec_part": "thigh_L"
@@ -4306,14 +4351,16 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 15,
+    "jcns_ref": 15,
     "parent": "L_Leg_Upper_SROffset"
    }
   },
   "L_Leg_Upper_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -4321,74 +4368,80 @@
     ],
     "parent": "L_Leg_Upper"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Leg_Upper_Twist_0": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "L_Leg_Upper_SR"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Upper_Twist_1": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "L_Leg_Upper_Twist_0"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Upper_Twist_2": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 4,
     "parent": "L_Leg_Upper_Twist_1"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Leg_Upper_Twist_3": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "L_Leg_Upper_Twist_2"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_LipCorner_01": {
    "because": [
@@ -4440,7 +4493,7 @@
   },
   "L_LowerArm_S": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -4449,22 +4502,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_LowerArm_SOffset"
    }
   },
   "L_LowerArm_SOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Arm_Lower_Twist_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_LwrLdCornerIn_01": {
    "because": [
@@ -4836,7 +4891,7 @@
   },
   "L_Muscle_Interosseous_In": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -4844,25 +4899,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Muscle_Interosseous_InOffset"
    }
   },
   "L_Muscle_Interosseous_InOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Muscle_Interosseous_Out": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -4870,21 +4927,23 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_Muscle_Interosseous_OutOffset"
    }
   },
   "L_Muscle_Interosseous_OutOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Muscles_Shoulder_Sec": {
    "because": [
@@ -4901,16 +4960,16 @@
   },
   "L_Muscles_Shoulder_SecOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "L_Arm_Upper_Twist_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_NasoBulge_01": {
    "because": [
@@ -5140,23 +5199,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_PantsBelt2_00Offset"
    }
   },
   "L_PantsBelt2_00Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_PantsBelt2_01": {
    "because": [
@@ -5168,23 +5227,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_PantsBelt2_01Offset"
    }
   },
   "L_PantsBelt2_01Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_PantsBelt2_02": {
    "because": [
@@ -5196,23 +5255,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_PantsBelt2_02Offset"
    }
   },
   "L_PantsBelt2_02Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_PantsBelt2_03": {
    "because": [
@@ -5224,23 +5283,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "L_PantsBelt2_03Offset"
    }
   },
   "L_PantsBelt2_03Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Pec_A": {
    "because": [
@@ -5254,17 +5313,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "L_Pec_AOffset"
    }
   },
   "L_Pec_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5274,9 +5333,7 @@
     "motion": 65,
     "parent": "L_Arm_Clavicle"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Pec_B": {
    "because": [
@@ -5290,17 +5347,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "L_Pec_BOffset"
    }
   },
   "L_Pec_BOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5310,9 +5367,7 @@
     "motion": 65,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Pol_A": {
    "because": [
@@ -5324,17 +5379,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 1,
     "parent": "L_Pol_AOffset"
    }
   },
   "L_Pol_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -5342,9 +5397,7 @@
     "motion": 1,
     "parent": "L_Arm_Lower_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Scapula_0": {
    "because": [
@@ -5359,35 +5412,36 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 51,
+    "jcns_read": 1,
+    "jcns_ref": 52,
     "motion": 174,
     "parent": "L_Scapula_0Offset"
    }
   },
   "L_Scapula_0Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 174,
     "parent": "L_Arm_Clavicle"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Scapula_1": {
    "because": [
-    "motion"
+    "rest_frame_of_regenerable"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5400,9 +5454,9 @@
   },
   "L_Scapula_1Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5412,30 +5466,32 @@
     "motion": 174,
     "parent": "L_Scapula_0"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Scapula_2": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 2,
+    "jcns_ref": 3,
     "motion": 174,
     "parent": "L_Scapula_2Offset"
    }
   },
   "L_Scapula_2Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5445,9 +5501,7 @@
     "motion": 174,
     "parent": "L_Scapula_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Serratus_A": {
    "because": [
@@ -5461,17 +5515,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 1,
     "parent": "L_Serratus_AOffset"
    }
   },
   "L_Serratus_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5481,9 +5535,7 @@
     "motion": 1,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Temple_P": {
    "because": [
@@ -5513,17 +5565,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 70,
+    "jcns_ref": 70,
     "motion": 1,
     "parent": "L_Thigh_MiddleOffset"
    }
   },
   "L_Thigh_MiddleOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5533,9 +5585,7 @@
     "motion": 1,
     "parent": "L_Leg_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_Trap_A": {
    "because": [
@@ -5549,17 +5599,18 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_read": 1,
+    "jcns_ref": 62,
     "motion": 65,
     "parent": "L_Trap_AOffset"
    }
   },
   "L_Trap_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5569,9 +5620,7 @@
     "motion": 65,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_UnderChin": {
    "because": [
@@ -5591,7 +5640,7 @@
   },
   "L_UpperArm_S": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -5600,22 +5649,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_UpperArm_SOffset"
    }
   },
   "L_UpperArm_SOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Arm_Upper_Twist_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_UprLdCornerIn_01": {
    "because": [
@@ -5952,16 +6003,16 @@
   },
   "L_interdigital_A_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Hand_IndexF_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_interdigital_A_1": {
    "because": [
@@ -5978,20 +6029,22 @@
   },
   "L_interdigital_A_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "parent": "L_interdigital_A_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_interdigital_Up_A": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -5999,25 +6052,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_interdigital_Up_AOffset"
    }
   },
   "L_interdigital_Up_AOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_interdigital_A_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_tendinis_A": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6025,25 +6080,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "L_tendinis_AOffset"
    }
   },
   "L_tendinis_AOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "L_Arm_Lower_Twist_3"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "L_triceps": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6052,22 +6109,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "L_tricepsOffset"
    }
   },
   "L_tricepsOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "L_Arm_Upper_Twist_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "Neck_0": {
    "because": [
@@ -6082,9 +6141,9 @@
     ],
     "exe_name": 1,
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 5,
+    "jcns_read": 19,
+    "jcns_ref": 19,
     "motion": 1363,
     "parent": "Spine_2"
    }
@@ -6102,8 +6161,8 @@
     ],
     "exe_name": 1,
     "fbxskel": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 9,
+    "jcns_ref": 9,
     "motion": 1330,
     "parent": "Neck_0",
     "spec_part": "neck"
@@ -6118,8 +6177,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "PantsBelt2_SROffset"
    }
   },
@@ -6133,7 +6192,14 @@
      "leon.fbx"
     ],
     "parent": "Hip"
-   }
+   },
+   "label_overruled": {
+    "by": [
+     "ancestor_of_required"
+    ],
+    "role": "helper_rest_frame"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Clavicle": {
    "because": [
@@ -6147,9 +6213,9 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "jcns_out": 3,
-    "jcns_read": 4,
-    "jcns_ref": 4,
+    "jcns_out": 67,
+    "jcns_read": 74,
+    "jcns_ref": 74,
     "motion": 1166,
     "parent": "Spine_2",
     "spec_part": "clavicle_R"
@@ -6165,23 +6231,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Arm_Gloves_pushDownOffset"
    }
   },
   "R_Arm_Gloves_pushDownOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Gloves_pushUp": {
    "because": [
@@ -6193,23 +6259,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Arm_Gloves_pushUpOffset"
    }
   },
   "R_Arm_Gloves_pushUpOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Hand": {
    "because": [
@@ -6224,8 +6290,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_read": 23,
+    "jcns_ref": 23,
     "motion": 1069,
     "parent": "R_Arm_Lower",
     "spec_part": "hand_R"
@@ -6242,8 +6309,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 44,
+    "jcns_ref": 44,
     "motion": 1,
     "parent": "R_Arm_Hand"
    },
@@ -6251,7 +6318,7 @@
   },
   "R_Arm_HandIn_0": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6259,25 +6326,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Arm_HandIn_0Offset"
    }
   },
   "R_Arm_HandIn_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_HandIn_1": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6285,25 +6354,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Arm_HandIn_1Offset"
    }
   },
   "R_Arm_HandIn_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_HandIn_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_HandOut_0": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6311,25 +6382,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Arm_HandOut_0Offset"
    }
   },
   "R_Arm_HandOut_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_HandOut_1": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6337,21 +6410,23 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Arm_HandOut_1Offset"
    }
   },
   "R_Arm_HandOut_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_HandOut_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Hand_PushBack": {
    "because": [
@@ -6363,23 +6438,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Arm_Hand_PushBackOffset"
    }
   },
   "R_Arm_Hand_PushBackOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Arm_Hand_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Hand_PushFront": {
    "because": [
@@ -6391,23 +6466,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Arm_Hand_PushFrontOffset"
    }
   },
   "R_Arm_Hand_PushFrontOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Arm_Hand_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Hand_SR": {
    "because": [
@@ -6419,23 +6494,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Arm_Hand_SROffset"
    }
   },
   "R_Arm_Hand_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Arm_Lower"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Lower": {
    "because": [
@@ -6450,9 +6525,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 61,
+    "jcns_read": 64,
+    "jcns_ref": 64,
     "motion": 1166,
     "parent": "R_Arm_Upper",
     "spec_part": "forearm_R"
@@ -6460,15 +6535,17 @@
   },
   "R_Arm_Lower_Twist_0": {
    "because": [
-    "ancestor_of_required"
+    "rest_frame_of_regenerable"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
     "motion": 103,
     "parent": "R_Arm_Lower",
     "spec_part": "aux:forearm_twist_01_R"
@@ -6476,9 +6553,10 @@
   },
   "R_Arm_Lower_Twist_1": {
    "because": [
-    "animated"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "animated": 38,
     "chars": [
@@ -6486,6 +6564,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 2,
     "motion": 103,
     "parent": "R_Arm_Lower_Twist_0",
     "spec_part": "aux:forearm_twist_02_R"
@@ -6493,9 +6574,10 @@
   },
   "R_Arm_Lower_Twist_2": {
    "because": [
-    "animated"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "required",
+   "category": "regenerable",
    "evidence": {
     "animated": 38,
     "chars": [
@@ -6503,6 +6585,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 33,
+    "jcns_ref": 34,
     "motion": 103,
     "parent": "R_Arm_Lower_Twist_1",
     "spec_part": "aux:forearm_twist_03_R"
@@ -6521,93 +6606,15 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 44,
+    "jcns_read": 43,
+    "jcns_ref": 44,
     "motion": 103,
     "parent": "R_Arm_Lower_Twist_2",
     "spec_part": "aux:forearm_twist_04_R"
    }
   },
   "R_Arm_Lower_Twist_Ext_0": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "R_Arm_Lower_Twist_Ext_0Offset"
-   }
-  },
-  "R_Arm_Lower_Twist_Ext_0Offset": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "R_Arm_Lower"
-   }
-  },
-  "R_Arm_Lower_Twist_Ext_1": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "R_Arm_Lower_Twist_Ext_1Offset"
-   }
-  },
-  "R_Arm_Lower_Twist_Ext_1Offset": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "R_Arm_Lower"
-   }
-  },
-  "R_Arm_Lower_Twist_Ext_2": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "R_Arm_Lower_Twist_Ext_2Offset"
-   }
-  },
-  "R_Arm_Lower_Twist_Ext_2Offset": {
-   "because": [
-    "no_refs",
-    "one_char"
-   ],
-   "category": "character_specific",
-   "evidence": {
-    "chars": [
-     "leon.fbx"
-    ],
-    "parent": "R_Arm_Lower"
-   }
-  },
-  "R_Arm_Lower_Twist_Ext_3": {
    "because": [
     "jcns_out",
     "one_char"
@@ -6619,12 +6626,25 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "parent": "R_Arm_Lower_Twist_Ext_3Offset"
+    "parent": "R_Arm_Lower_Twist_Ext_0Offset"
    }
   },
-  "R_Arm_Lower_Twist_Ext_3Offset": {
+  "R_Arm_Lower_Twist_Ext_0Offset": {
    "because": [
-    "no_refs",
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "R_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
+  },
+  "R_Arm_Lower_Twist_Ext_1": {
+   "because": [
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6632,12 +6652,84 @@
     "chars": [
      "leon.fbx"
     ],
-    "parent": "R_Arm_Lower"
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "parent": "R_Arm_Lower_Twist_Ext_1Offset"
    }
+  },
+  "R_Arm_Lower_Twist_Ext_1Offset": {
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "R_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
+  },
+  "R_Arm_Lower_Twist_Ext_2": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "parent": "R_Arm_Lower_Twist_Ext_2Offset"
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_2Offset": {
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "R_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
+  },
+  "R_Arm_Lower_Twist_Ext_3": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_read": 2,
+    "jcns_ref": 5,
+    "parent": "R_Arm_Lower_Twist_Ext_3Offset"
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_3Offset": {
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "parent": "R_Arm_Lower"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_PushDown_ST": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6645,25 +6737,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Arm_PushDown_STOffset"
    }
   },
   "R_Arm_PushDown_STOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_PushUp_ST": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6671,25 +6765,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Arm_PushUp_STOffset"
    }
   },
   "R_Arm_PushUp_STOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_SR": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6697,21 +6793,23 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Arm_SROffset"
    }
   },
   "R_Arm_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_Lower_Twist_3"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Arm_Upper": {
    "because": [
@@ -6726,9 +6824,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 3,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 66,
+    "jcns_read": 67,
+    "jcns_ref": 67,
     "motion": 1166,
     "parent": "R_Arm_Clavicle",
     "spec_part": "upperarm_R"
@@ -6736,81 +6834,78 @@
   },
   "R_Arm_Upper_Twist_0": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 65,
     "parent": "R_Arm_Upper",
     "spec_part": "aux:upperarm_twist_01_R"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Arm_Upper_Twist_1": {
    "because": [
-    "jcns_read",
-    "jcns_ref",
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 4,
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_0",
     "spec_part": "aux:upperarm_twist_02_R"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Arm_Upper_Twist_2": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_1",
     "spec_part": "aux:upperarm_twist_03_R"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Arm_Upper_Twist_3": {
    "because": [
-    "motion"
+    "jcns_out",
+    "one_char"
    ],
-   "category": "unknown",
+   "category": "character_specific",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_2",
     "spec_part": "aux:upperarm_twist_04_R"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Armpit_A": {
    "because": [
@@ -6824,17 +6919,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 1,
     "parent": "R_Armpit_AOffset"
    }
   },
   "R_Armpit_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -6844,9 +6939,7 @@
     "motion": 1,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Back_protrusion_Sec_0": {
    "because": [
@@ -6859,24 +6952,24 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Back_protrusion_Sec_0Offset"
    }
   },
   "R_Back_protrusion_Sec_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "exe_name_table": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Back_protrusion_Sec_1": {
    "because": [
@@ -6889,24 +6982,24 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Back_protrusion_Sec_1Offset"
    }
   },
   "R_Back_protrusion_Sec_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Back_protrusion_Sec_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Bic_A_0": {
    "because": [
@@ -6918,17 +7011,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 65,
     "parent": "R_Bic_A_0Offset"
    }
   },
   "R_Bic_A_0Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -6936,9 +7029,7 @@
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Bic_A_1": {
    "because": [
@@ -6950,17 +7041,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 65,
     "parent": "R_Bic_A_1Offset"
    }
   },
   "R_Bic_A_1Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -6968,13 +7059,11 @@
     "motion": 65,
     "parent": "R_Bic_A_0"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Biceps": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -6983,26 +7072,28 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_BicepsOffset"
    }
   },
   "R_BicepsOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Arm_Upper_Twist_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Brachioradialis": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -7011,26 +7102,28 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_BrachioradialisOffset"
    }
   },
   "R_BrachioradialisOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Arm_Lower_Twist_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Breast": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -7039,22 +7132,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 20,
+    "jcns_ref": 20,
     "parent": "R_BreastOffset"
    }
   },
   "R_BreastOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_BrowSack_01": {
    "because": [
@@ -7436,17 +7531,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Delt_Front_AOffset"
    }
   },
   "R_Delt_Front_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -7456,9 +7551,7 @@
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Delt_Rear_A": {
    "because": [
@@ -7472,17 +7565,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Delt_Rear_AOffset"
    }
   },
   "R_Delt_Rear_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -7492,9 +7585,7 @@
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Delt_Side_A": {
    "because": [
@@ -7508,17 +7599,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Delt_Side_AOffset"
    }
   },
   "R_Delt_Side_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -7528,9 +7619,7 @@
     "motion": 65,
     "parent": "R_Arm_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Ear_P": {
    "because": [
@@ -7550,7 +7639,7 @@
   },
   "R_ElbowHalf": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -7559,26 +7648,28 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_ElbowHalfOffset"
    }
   },
   "R_ElbowHalfOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Arm_Lower"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Elbow_Down": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -7587,22 +7678,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Elbow_DownOffset"
    }
   },
   "R_Elbow_DownOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_ElbowHalf"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Elbow_Point": {
    "because": [
@@ -7615,17 +7708,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Elbow_PointOffset"
    }
   },
   "R_Elbow_PointOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -7634,13 +7727,11 @@
     "motion": 65,
     "parent": "R_Arm_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Elbow_Up": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -7649,22 +7740,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Elbow_UpOffset"
    }
   },
   "R_Elbow_UpOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_ElbowHalf"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Eye": {
    "because": [
@@ -7854,14 +7947,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_IndexF_0_SROffset"
    }
   },
   "R_Hand_IndexF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -7870,9 +7965,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_IndexF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_IndexF_1": {
    "because": [
@@ -7887,8 +7980,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Arm_Hand",
     "spec_part": "index_01_R"
@@ -7906,14 +7999,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_IndexF_1_SROffset"
    }
   },
   "R_Hand_IndexF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -7922,9 +8017,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_IndexF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_IndexF_1_SS": {
    "because": [
@@ -7938,14 +8031,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_IndexF_1_SSOffset"
    }
   },
   "R_Hand_IndexF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -7954,9 +8049,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_IndexF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_IndexF_2": {
    "because": [
@@ -7971,8 +8064,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Hand_IndexF_1",
     "spec_part": "index_02_R"
@@ -7990,14 +8083,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_IndexF_2_SROffset"
    }
   },
   "R_Hand_IndexF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8006,9 +8101,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_IndexF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_IndexF_2_SS": {
    "because": [
@@ -8022,14 +8115,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_IndexF_2_SSOffset"
    }
   },
   "R_Hand_IndexF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8038,9 +8133,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_IndexF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_IndexF_3": {
    "because": [
@@ -8055,8 +8148,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "R_Hand_IndexF_2",
     "spec_part": "index_03_R"
@@ -8074,14 +8167,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_IndexF_3_SROffset"
    }
   },
   "R_Hand_IndexF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8090,9 +8185,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_IndexF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_MiddleF_0_SR": {
    "because": [
@@ -8106,14 +8199,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_MiddleF_0_SROffset"
    }
   },
   "R_Hand_MiddleF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8122,9 +8217,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_MiddleF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_MiddleF_1": {
    "because": [
@@ -8139,8 +8232,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Arm_Hand",
     "spec_part": "middle_01_R"
@@ -8158,14 +8251,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_MiddleF_1_SROffset"
    }
   },
   "R_Hand_MiddleF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8174,9 +8269,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_MiddleF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_MiddleF_1_SS": {
    "because": [
@@ -8190,14 +8283,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_MiddleF_1_SSOffset"
    }
   },
   "R_Hand_MiddleF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8206,9 +8301,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_MiddleF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_MiddleF_2": {
    "because": [
@@ -8223,8 +8316,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Hand_MiddleF_1",
     "spec_part": "middle_02_R"
@@ -8242,14 +8335,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_MiddleF_2_SROffset"
    }
   },
   "R_Hand_MiddleF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8258,9 +8353,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_MiddleF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_MiddleF_2_SS": {
    "because": [
@@ -8274,14 +8367,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_MiddleF_2_SSOffset"
    }
   },
   "R_Hand_MiddleF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8290,9 +8385,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_MiddleF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_MiddleF_3": {
    "because": [
@@ -8307,8 +8400,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "R_Hand_MiddleF_2",
     "spec_part": "middle_03_R"
@@ -8326,14 +8419,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_MiddleF_3_SROffset"
    }
   },
   "R_Hand_MiddleF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8342,9 +8437,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_MiddleF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_Palm": {
    "because": [
@@ -8375,14 +8468,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_Palm_SSOffset"
    }
   },
   "R_Hand_Palm_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8391,9 +8486,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_Palm"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_PinkyF_0_SR": {
    "because": [
@@ -8407,14 +8500,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_PinkyF_0_SROffset"
    }
   },
   "R_Hand_PinkyF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8423,9 +8518,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_PinkyF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_PinkyF_1": {
    "because": [
@@ -8440,8 +8533,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Hand_Palm",
     "spec_part": "pinky_01_R"
@@ -8459,14 +8552,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_PinkyF_1_SROffset"
    }
   },
   "R_Hand_PinkyF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8475,9 +8570,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_PinkyF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_PinkyF_1_SS": {
    "because": [
@@ -8491,14 +8584,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_PinkyF_1_SSOffset"
    }
   },
   "R_Hand_PinkyF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8507,9 +8602,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_PinkyF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_PinkyF_2": {
    "because": [
@@ -8524,8 +8617,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Hand_PinkyF_1",
     "spec_part": "pinky_02_R"
@@ -8543,14 +8636,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_PinkyF_2_SROffset"
    }
   },
   "R_Hand_PinkyF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8559,9 +8654,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_PinkyF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_PinkyF_2_SS": {
    "because": [
@@ -8575,14 +8668,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_PinkyF_2_SSOffset"
    }
   },
   "R_Hand_PinkyF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8591,9 +8686,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_PinkyF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_PinkyF_3": {
    "because": [
@@ -8608,8 +8701,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "R_Hand_PinkyF_2",
     "spec_part": "pinky_03_R"
@@ -8627,14 +8720,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_PinkyF_3_SROffset"
    }
   },
   "R_Hand_PinkyF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8643,9 +8738,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_PinkyF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_RingF_0_SR": {
    "because": [
@@ -8659,14 +8752,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_RingF_0_SROffset"
    }
   },
   "R_Hand_RingF_0_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8675,9 +8770,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_RingF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_RingF_1": {
    "because": [
@@ -8692,8 +8785,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Hand_Palm",
     "spec_part": "ring_01_R"
@@ -8711,14 +8804,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_RingF_1_SROffset"
    }
   },
   "R_Hand_RingF_1_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8727,9 +8822,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_RingF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_RingF_1_SS": {
    "because": [
@@ -8743,8 +8836,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_RingF_1_SSOffset"
    }
   },
@@ -8761,6 +8854,12 @@
     "exe_hash": 1,
     "exe_name_table": 1,
     "parent": "R_Hand_RingF_1"
+   },
+   "label_overruled": {
+    "by": [
+     "exe_hash"
+    ],
+    "role": "helper_rest_frame"
    }
   },
   "R_Hand_RingF_2": {
@@ -8776,8 +8875,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 980,
     "parent": "R_Hand_RingF_1",
     "spec_part": "ring_02_R"
@@ -8795,14 +8894,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_RingF_2_SROffset"
    }
   },
   "R_Hand_RingF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8811,9 +8912,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_RingF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_RingF_2_SS": {
    "because": [
@@ -8827,14 +8926,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_RingF_2_SSOffset"
    }
   },
   "R_Hand_RingF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8843,9 +8944,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_RingF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_RingF_3": {
    "because": [
@@ -8860,8 +8959,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "R_Hand_RingF_2",
     "spec_part": "ring_03_R"
@@ -8879,14 +8978,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_RingF_3_SROffset"
    }
   },
   "R_Hand_RingF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8895,9 +8996,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_RingF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_ThumbF_1": {
    "because": [
@@ -8912,9 +9011,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_out": 14,
+    "jcns_read": 17,
+    "jcns_ref": 17,
     "motion": 994,
     "parent": "R_Arm_Hand",
     "spec_part": "thumb_01_R"
@@ -8935,7 +9034,7 @@
   },
   "R_Hand_ThumbF_1_SA_1": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -8943,6 +9042,8 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_Hand_ThumbF_1_SA_0"
    }
   },
@@ -8958,14 +9059,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 14,
+    "jcns_ref": 14,
     "parent": "R_Hand_ThumbF_1_SSOffset"
    }
   },
   "R_Hand_ThumbF_1_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -8974,9 +9077,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_ThumbF_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_ThumbF_2": {
    "because": [
@@ -8991,8 +9092,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 19,
+    "jcns_ref": 19,
     "motion": 980,
     "parent": "R_Hand_ThumbF_1",
     "spec_part": "thumb_02_R"
@@ -9010,14 +9111,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_ThumbF_2_SROffset"
    }
   },
   "R_Hand_ThumbF_2_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9026,9 +9129,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_ThumbF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_ThumbF_2_SS": {
    "because": [
@@ -9042,14 +9143,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_ThumbF_2_SSOffset"
    }
   },
   "R_Hand_ThumbF_2_SSOffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9058,9 +9161,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_ThumbF_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hand_ThumbF_3": {
    "because": [
@@ -9075,8 +9176,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 18,
+    "jcns_ref": 18,
     "motion": 980,
     "parent": "R_Hand_ThumbF_2",
     "spec_part": "thumb_03_R"
@@ -9094,14 +9195,16 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 16,
+    "jcns_ref": 16,
     "parent": "R_Hand_ThumbF_3_SROffset"
    }
   },
   "R_Hand_ThumbF_3_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9110,9 +9213,7 @@
     "exe_name_table": 1,
     "parent": "R_Hand_ThumbF_3"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hip_Front_A": {
    "because": [
@@ -9126,17 +9227,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "R_Hip_Front_AOffset"
    }
   },
   "R_Hip_Front_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9146,9 +9247,7 @@
     "motion": 1,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hip_Rear_A": {
    "because": [
@@ -9162,17 +9261,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "R_Hip_Rear_AOffset"
    }
   },
   "R_Hip_Rear_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9182,9 +9281,7 @@
     "motion": 1,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Hip_Side_A": {
    "because": [
@@ -9198,17 +9295,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "R_Hip_Side_AOffset"
    }
   },
   "R_Hip_Side_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9218,9 +9315,7 @@
     "motion": 1,
     "parent": "Hip"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_JawBulge": {
    "because": [
@@ -9298,17 +9393,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "R_Knee_BackOffset"
    }
   },
   "R_Knee_BackOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9318,9 +9413,7 @@
     "motion": 1,
     "parent": "R_Leg_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Knee_Front": {
    "because": [
@@ -9334,17 +9427,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "R_Knee_FrontOffset"
    }
   },
   "R_Knee_FrontOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9354,9 +9447,7 @@
     "motion": 1,
     "parent": "R_Leg_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Knee_SR": {
    "because": [
@@ -9368,24 +9459,24 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_Knee_SROffset",
     "spec_part": "aux:knee_R"
    }
   },
   "R_Knee_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Leg_Lower"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Lat_A": {
    "because": [
@@ -9399,17 +9490,18 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_read": 1,
+    "jcns_ref": 62,
     "motion": 1,
     "parent": "R_Lat_AOffset"
    }
   },
   "R_Lat_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9419,9 +9511,7 @@
     "motion": 1,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Lat_A_Sec": {
    "because": [
@@ -9434,24 +9524,24 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5,
     "parent": "R_Lat_A_SecOffset"
    }
   },
   "R_Lat_A_SecOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "exe_name_table": 1,
     "parent": "Spine_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Leg_Ankle": {
    "because": [
@@ -9466,6 +9556,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_read": 27,
+    "jcns_ref": 27,
     "motion": 1117,
     "parent": "R_Leg_Lower",
     "spec_part": "foot_R"
@@ -9500,9 +9592,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 73,
+    "jcns_read": 78,
+    "jcns_ref": 78,
     "motion": 1117,
     "parent": "R_Leg_Upper",
     "spec_part": "shin_R"
@@ -9519,14 +9611,16 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 15,
+    "jcns_ref": 15,
     "parent": "R_Leg_Lower_SROffset"
    }
   },
   "R_Leg_Lower_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9534,74 +9628,76 @@
     ],
     "parent": "R_Leg_Lower"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Leg_Lower_Twist_0": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 1,
     "parent": "R_Leg_Lower_SR"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Lower_Twist_1": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "R_Leg_Lower_Twist_0"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Lower_Twist_2": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_Leg_Lower_Twist_1"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Lower_Twist_3": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_Leg_Lower_Twist_2"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Toes": {
    "because": [
@@ -9634,9 +9730,9 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 3,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 123,
+    "jcns_read": 124,
+    "jcns_ref": 124,
     "motion": 1117,
     "parent": "Hip",
     "spec_part": "thigh_R"
@@ -9653,14 +9749,16 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 15,
+    "jcns_ref": 15,
     "parent": "R_Leg_Upper_SROffset"
    }
   },
   "R_Leg_Upper_SROffset": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: helper_rest_frame"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -9668,74 +9766,80 @@
     ],
     "parent": "R_Leg_Upper"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Leg_Upper_Twist_0": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "R_Leg_Upper_SR"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Upper_Twist_1": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "motion": 1,
     "parent": "R_Leg_Upper_Twist_0"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Upper_Twist_2": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 4,
     "parent": "R_Leg_Upper_Twist_1"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Leg_Upper_Twist_3": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3,
     "parent": "R_Leg_Upper_Twist_2"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_LipCorner_01": {
    "because": [
@@ -9787,7 +9891,7 @@
   },
   "R_LowerArm_S": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -9796,22 +9900,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_LowerArm_SOffset"
    }
   },
   "R_LowerArm_SOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Arm_Lower_Twist_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_LwrLdCornerIn_01": {
    "because": [
@@ -10183,7 +10289,7 @@
   },
   "R_Muscle_Interosseous_In": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -10191,25 +10297,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Muscle_Interosseous_InOffset"
    }
   },
   "R_Muscle_Interosseous_InOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Muscle_Interosseous_Out": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -10217,21 +10325,23 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_Muscle_Interosseous_OutOffset"
    }
   },
   "R_Muscle_Interosseous_OutOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_Hand"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Muscles_Shoulder_Sec": {
    "because": [
@@ -10248,16 +10358,16 @@
   },
   "R_Muscles_Shoulder_SecOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "R_Arm_Upper_Twist_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_NasoBulge_01": {
    "because": [
@@ -10487,23 +10597,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_PantsBelt2_00Offset"
    }
   },
   "R_PantsBelt2_00Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_PantsBelt2_01": {
    "because": [
@@ -10514,8 +10624,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_PantsBelt2_01Offset"
    }
   },
@@ -10529,7 +10639,14 @@
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "label_overruled": {
+    "by": [
+     "ancestor_of_required"
+    ],
+    "role": "helper_rest_frame"
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_PantsBelt2_02": {
    "because": [
@@ -10541,23 +10658,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_PantsBelt2_02Offset"
    }
   },
   "R_PantsBelt2_02Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_PantsBelt2_03": {
    "because": [
@@ -10569,23 +10686,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 3,
+    "jcns_ref": 3,
     "parent": "R_PantsBelt2_03Offset"
    }
   },
   "R_PantsBelt2_03Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "PantsBelt2_SR"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Pec_A": {
    "because": [
@@ -10599,17 +10716,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Pec_AOffset"
    }
   },
   "R_Pec_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10619,9 +10736,7 @@
     "motion": 65,
     "parent": "R_Arm_Clavicle"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Pec_B": {
    "because": [
@@ -10635,17 +10750,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Pec_BOffset"
    }
   },
   "R_Pec_BOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10655,9 +10770,7 @@
     "motion": 65,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Pol_A": {
    "because": [
@@ -10669,17 +10782,17 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "motion": 65,
     "parent": "R_Pol_AOffset"
    }
   },
   "R_Pol_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
@@ -10687,9 +10800,7 @@
     "motion": 65,
     "parent": "R_Arm_Lower_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Prop_HipAttach_A": {
    "because": [
@@ -10733,35 +10844,36 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 51,
+    "jcns_read": 1,
+    "jcns_ref": 52,
     "motion": 174,
     "parent": "R_Scapula_0Offset"
    }
   },
   "R_Scapula_0Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "motion": 174,
     "parent": "R_Arm_Clavicle"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Scapula_1": {
    "because": [
-    "motion"
+    "rest_frame_of_regenerable"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10774,9 +10886,9 @@
   },
   "R_Scapula_1Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10786,30 +10898,32 @@
     "motion": 174,
     "parent": "R_Scapula_0"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Scapula_2": {
    "because": [
-    "motion"
+    "jcns_out",
+    "all_chars"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 2,
+    "jcns_ref": 3,
     "motion": 174,
     "parent": "R_Scapula_2Offset"
    }
   },
   "R_Scapula_2Offset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10819,9 +10933,7 @@
     "motion": 174,
     "parent": "R_Scapula_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Serratus_A": {
    "because": [
@@ -10835,17 +10947,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 1,
     "parent": "R_Serratus_AOffset"
    }
   },
   "R_Serratus_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10855,9 +10967,7 @@
     "motion": 1,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Temple_P": {
    "because": [
@@ -10887,17 +10997,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 2,
-    "jcns_ref": 2,
+    "jcns_out": 64,
+    "jcns_ref": 64,
     "motion": 1,
     "parent": "R_Thigh_MiddleOffset"
    }
   },
   "R_Thigh_MiddleOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10907,9 +11017,7 @@
     "motion": 1,
     "parent": "R_Leg_Upper_Twist_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_Trap_A": {
    "because": [
@@ -10923,17 +11031,17 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 61,
+    "jcns_ref": 61,
     "motion": 65,
     "parent": "R_Trap_AOffset"
    }
   },
   "R_Trap_AOffset": {
    "because": [
-    "motion"
+    "author: helper_rest_frame"
    ],
-   "category": "unknown",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -10943,9 +11051,7 @@
     "motion": 65,
     "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_UnderChin": {
    "because": [
@@ -10965,7 +11071,7 @@
   },
   "R_UpperArm_S": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -10974,22 +11080,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_UpperArm_SOffset"
    }
   },
   "R_UpperArm_SOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Arm_Upper_Twist_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_UprLdCornerIn_01": {
    "because": [
@@ -11326,16 +11434,16 @@
   },
   "R_interdigital_A_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Hand_IndexF_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_interdigital_A_1": {
    "because": [
@@ -11352,20 +11460,22 @@
   },
   "R_interdigital_A_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
     "parent": "R_interdigital_A_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_interdigital_Up_A": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -11373,25 +11483,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_interdigital_Up_AOffset"
    }
   },
   "R_interdigital_Up_AOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_interdigital_A_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_tendinis_A": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -11399,25 +11511,27 @@
     "chars": [
      "grace.fbx"
     ],
+    "jcns_out": 7,
+    "jcns_ref": 7,
     "parent": "R_tendinis_AOffset"
    }
   },
   "R_tendinis_AOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "parent": "R_Arm_Lower_Twist_3"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "R_triceps": {
    "because": [
-    "no_refs",
+    "jcns_out",
     "one_char"
    ],
    "category": "character_specific",
@@ -11426,22 +11540,24 @@
      "grace.fbx"
     ],
     "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
     "parent": "R_tricepsOffset"
    }
   },
   "R_tricepsOffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "grace.fbx"
     ],
     "exe_name_table": 1,
     "parent": "R_Arm_Upper_Twist_2"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "Rectus_A_0": {
    "because": [
@@ -11453,23 +11569,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "parent": "Rectus_A_0Offset"
    }
   },
   "Rectus_A_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "Spine_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "Rectus_A_1": {
    "because": [
@@ -11486,16 +11602,16 @@
   },
   "Rectus_A_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "Rectus_A_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "Rectus_B_0": {
    "because": [
@@ -11507,23 +11623,23 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_out": 1,
-    "jcns_ref": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6,
     "parent": "Rectus_B_0Offset"
    }
   },
   "Rectus_B_0Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "Spine_1"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "Rectus_B_1": {
    "because": [
@@ -11540,16 +11656,16 @@
   },
   "Rectus_B_1Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "author: helper_rest_frame"
    ],
-   "category": "character_specific",
+   "category": "regenerable",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "parent": "Rectus_B_0"
-   }
+   },
+   "note": "a helper joint's rest frame (its only child is the jcns-driven helper of the same name); same class as HJ, removable"
   },
   "Spine0_RX_0": {
    "because": [
@@ -11574,17 +11690,16 @@
     "chars": [
      "leon.fbx"
     ],
-    "jcns_read": 1,
-    "jcns_ref": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
     "parent": "Spine0_RX_0"
    }
   },
   "Spine_0": {
    "because": [
-    "jcns_out",
-    "all_chars"
+    "ancestor_of_required"
    ],
-   "category": "regenerable",
+   "category": "required",
    "evidence": {
     "animated": 1150,
     "chars": [
@@ -11593,9 +11708,9 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_out": 1,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 3,
+    "jcns_read": 16,
+    "jcns_ref": 16,
     "motion": 1314,
     "parent": "Hip"
    }
@@ -11614,9 +11729,9 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "jcns_out": 2,
-    "jcns_read": 2,
-    "jcns_ref": 2,
+    "jcns_out": 8,
+    "jcns_read": 12,
+    "jcns_ref": 12,
     "motion": 1314,
     "parent": "Spine_0",
     "spec_part": "spine_01"
@@ -11624,8 +11739,7 @@
   },
   "Spine_2": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "exe_name"
    ],
    "category": "required",
    "evidence": {
@@ -11637,9 +11751,9 @@
     "exe_name": 1,
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_out": 2,
-    "jcns_read": 3,
-    "jcns_ref": 3,
+    "jcns_out": 7,
+    "jcns_read": 73,
+    "jcns_ref": 73,
     "motion": 1378,
     "parent": "Spine_1",
     "spec_part": "spine_02"
@@ -11666,10 +11780,10 @@
   }
  },
  "counts": {
-  "character_specific": 179,
-  "regenerable": 97,
-  "required": 315,
-  "unknown": 140
+  "character_specific": 100,
+  "regenerable": 316,
+  "required": 310,
+  "unknown": 5
  },
  "format": 1,
  "game": "RE9",
@@ -11696,7 +11810,7 @@
    "clsp": 6,
    "fbxskel": 1,
    "gpuc": 3,
-   "jcns": 8,
+   "jcns": 165,
    "motlist": 114,
    "pfb": 277
   },
