@@ -11,8 +11,9 @@ The spec also holds what is measured rather than derived: each bundled reference
 skeleton's body-bone frames (:func:`reference_frames`), which the cross-game port
 gives a ported rig (core/port_frames.py).
 
-And the structure generating a skeleton needs (:func:`structure`, step 3a): so far
-the parent of every bone a part names.
+And the structure generating a skeleton needs (:func:`structure`, step 3a): the
+hierarchy, the chains between parts, the extra bones the census keeps, and where
+each twist bone sits on its segment.
 
 The part names are the standard keys the presets already use (decision 1), so a
 user's own preset needs no change:
@@ -204,8 +205,8 @@ def reference_frames(code, ref_file):
 #
 # What generating a game's skeleton needs beyond part -> bone name, measured from
 # the reference skeletons by scripts/gen_skeleton_structure.py into
-# assets/skeleton_specs/<code lower>_structure.json.  So far: the hierarchy of
-# every bone a part names, closed under ancestors.
+# assets/skeleton_specs/<code lower>_structure.json: parents (with per-character
+# variants), chains, extras, twists; the script's docstring describes each key.
 
 _STRUCTURE_CACHE = {}
 

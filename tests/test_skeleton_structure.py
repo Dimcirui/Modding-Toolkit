@@ -4,9 +4,16 @@ scripts/gen_skeleton_structure.py.  Nothing in the addon reads it yet.
 What this pins:
 - the files are what the generator writes from today's presets and reference
   skeletons (a preset or reference change must regenerate them);
-- ``parents`` agrees with every reference skeleton that has the bone, has one root,
-  no cycle, and is closed under ancestors;
-- every bone a spec part names is in ``parents`` or listed as ``unmeasured``.
+- ``parents`` agrees with every reference skeleton that has the bone (or the bone
+  is in ``variants``, with that reference's parent), has one root, no cycle, and
+  is closed under ancestors;
+- every bone a spec part names is in ``parents`` or listed as ``unmeasured``;
+- each chain is a parent-to-child run, left and right alike, and MHRise's spine and
+  neck are 2 and 1 joints (the design's numbers);
+- every extra is in ``parents``, required by the census or an ancestor of one, and
+  never under the head; ``unknown`` stays out of ``parents``;
+- every twist part has its position on its segment from at least one source, the
+  bone sits on its segment (0 <= t <= 1.1; ONI's thigh HJ_02 is at 1.048).
 """
 
 import os
@@ -31,10 +38,13 @@ def main():
     for code in GAMES:
         parents = ss.parents(code)
         assert parents, code
-        unmeasured = ss.structure(code)["unmeasured"]
+        st = ss.structure(code)
+        unmeasured, variants = st["unmeasured"], st["variants"]
         for _f, bones in g._references(g.GAMES[code]):
-            for n, p in bones:
-                if n in parents:
+            for n, p, _pos in bones:
+                if n in variants:
+                    assert variants[n][_f] == p, (code, _f, n)
+                elif n in parents:
                     assert parents[n] == p, (code, _f, n, parents[n], p)
         roots = [n for n, p in parents.items() if not p]
         assert len(roots) == 1, (code, roots)
@@ -47,6 +57,27 @@ def main():
         spec = ss.get(code)
         for part, name in spec.bones.items():
             assert name in parents or unmeasured.get(part) == name, (code, part, name)
+        for name, chain in st["chains"].items():
+            for a, b in zip(chain, chain[1:]):
+                assert parents[b] == a, (code, name, a, b)
+            if name.endswith("_L"):
+                assert len(st["chains"][name[:-1] + "R"]) == len(chain), (code, name)
+        if code == "MHRS":
+            assert (len(st["chains"]["spine"]), len(st["chains"]["neck"])) == (2, 1)
+        head = spec.bones["head"]
+        for n, e in st["extras"].items():
+            assert n in parents, (code, n)
+            assert e["category"] == "required" or e["because"] == ["ancestor_of_kept"], (code, n)
+            x = n
+            while x:
+                assert x != head, (code, n)
+                x = parents[x]
+        assert not set(st["unknown"]) & set(parents), code
+        for part, name in spec.bones.items():
+            if "_twist_" in part:
+                tw = st["twists"][part]
+                assert tw["bone"] == name and tw["t"], (code, part)
+                assert all(-0.001 <= t <= 1.1 for t in tw["t"].values()), (code, part, tw["t"])
         total += len(parents)
     print(f"  structure parents            OK -> {total} bones in 6 games")
     print("test_skeleton_structure: PASS")
