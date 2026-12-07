@@ -2,18 +2,17 @@
 scripts/gen_generic_skeleton.py from RE4's Leon.  Nothing in the addon reads it yet.
 
 What this pins:
-- the file is what the generator writes today;
+- (the generator runs in Blender, so staleness is not checked here: rerun it after
+  the reference FBX, the T-pose or RE4's structure file changes);
 - its chains have RE4's structure chain lengths, its parents follow the chains;
-- every bone length is Leon's (T-posing only rotates), the arms lie on +-X, left
-  and right mirror each other, the soles are near Z = 0 and the height is a
-  person's.
+- every bone length is Leon's (the REE T-pose only rotates), the arms lie on +-X,
+  the fingers are straight along them, the legs hang straight down, left and right mirror each other, the soles are near
+  Z = 0 and the height is a person's.
 """
 
 import json
 import math
 import os
-import subprocess
-import sys
 
 import _harness
 
@@ -23,9 +22,6 @@ ROOT = _harness.ROOT
 def main():
     _harness.setup(version=(4, 3, 0))
     ss = _harness.load_standalone("skeleton_spec", "core/skeleton_spec.py")
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "gen_generic_skeleton.py"),
-                        "--check"], capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout + r.stderr
     g = ss.generic()
     J, P, C = g["joints"], g["parents"], g["chains"]
     st = ss.structure("RE4")
@@ -46,6 +42,12 @@ def main():
         for a, b in (("upperarm", "forearm"), ("forearm", "hand")):
             d = [J[f"{b}_{s}"][i] - J[f"{a}_{s}"][i] for i in range(3)]
             assert d[0] * sign > 0 and abs(d[1]) < 1e-5 and abs(d[2]) < 1e-5, (s, a, d)
+        for f in ("index", "middle", "ring", "pinky"):
+            a, b = J[f"{f}_01_{s}"], J[f"{f}_03_{s}"]
+            assert (b[0] - a[0]) * sign > 0.999 * math.dist(a, b), (s, f)
+        for a, b in (("thigh", "shin"), ("shin", "foot")):
+            d = [J[f"{b}_{s}"][i] - J[f"{a}_{s}"][i] for i in range(3)]
+            assert d[2] < 0 and abs(d[0]) < 1e-3 and abs(d[1]) < 1e-3, (s, a, d)
     for n in J:
         if n.endswith("_L"):
             m = J[n[:-1] + "R"]

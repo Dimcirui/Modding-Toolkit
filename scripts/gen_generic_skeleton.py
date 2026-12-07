@@ -1,18 +1,21 @@
 """Phase 5 step 3b: the generic skeleton -- one default human, by part, with no
 game's bone names -- written to assets/skeleton_specs/generic.json.
 
-    python scripts/gen_generic_skeleton.py            write it
-    python scripts/gen_generic_skeleton.py --check    exit 1 if it is stale
+    blender -b --python scripts/gen_generic_skeleton.py
 
-Source: RE4's Leon (assets/reference_skeletons/re4/leon.bones.json), the author's
-choice (2026-12-07).  It is the fallback 3c uses when a source model gives no
+Runs in Blender with this repo enabled as an addon (the -dev junction), like
+gen_reference_frames.py; rerun after the reference FBX, the T-pose or RE4's
+structure file changes.  The result is deterministic.
+
+Source: RE4's Leon (assets/reference_skeletons/re4/leon.fbx), the author's choice
+(2026-12-07).  It is the fallback 3c uses when a source model gives no
 proportions, so one traceable character beats an average.
 
 Frame: metres, Z up, the character faces -Y, left is +X, soles near Z = 0 (Leon's
-as imported).  Leon's rest pose holds the arms down and the forearms forward; each
-arm is T-posed by rigid rotations about the shoulder (upper arm onto +-X) and the
-elbow (forearm onto +-X), the hand and fingers riding along, so every bone length
-stays Leon's.  The legs and the rest are Leon's as they are.
+as imported).  Pose: the addon's own REE T-pose, the one a port applies
+(``mesh_port_ops._tpose`` -> ``modder.ree_to_tpose``): every limb bone, legs and
+fingers included, onto the game's zero basis; clavicles, thumbs and the torso keep
+Leon's rest.  It only rotates bones, so every bone length stays Leon's.
 
 Names are by position in a chain, not the games' preset keys: ``spine_01`` is the
 first spine joint above the pelvis in every game, even where a game's preset
@@ -22,78 +25,53 @@ The chains mirror <game>_structure.json's, so 3c pairs them index by index.
 """
 
 import json
-import math
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = ("RE4", "re4", "leon.bones.json")
+SOURCE = ("RE4", "re4", "leon.fbx")
 HEAD_TOP = "Parietal"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 
 
-def _load():
-    code, sub, f = SOURCE
-    with open(os.path.join(ROOT, "assets", "reference_skeletons", sub, f), encoding="utf-8") as fh:
-        bones = json.load(fh)["bones"]
-    with open(os.path.join(ROOT, "assets", "skeleton_specs", sub + "_structure.json"),
+def _addon_package():
+    for name, mod in list(sys.modules.items()):
+        f = getattr(mod, "__file__", None)
+        if "." not in name and f and hasattr(mod, "__path__") \
+                and os.path.basename(f) == "__init__.py" \
+                and os.path.normcase(os.path.dirname(os.path.realpath(f))) \
+                == os.path.normcase(os.path.realpath(ROOT)):
+            return name
+    raise SystemExit("this repo is not enabled as an addon in this Blender")
+
+
+def _tposed_leon():
+    """({bone: world head position}, {bone: parent}, head bone) of Leon after the
+    port's T-pose."""
+    import importlib
+    import bpy
+    pkg = _addon_package()
+    mpo = importlib.import_module(pkg + ".core.mesh_port_ops")
+    rs = importlib.import_module(pkg + ".core.ref_skeleton")
+    head = importlib.import_module(pkg + ".core.skeleton_spec").get(SOURCE[0]).bones["head"]
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    arm = rs.import_reference_armature(SOURCE[1], SOURCE[2])
+    mpo._tpose(bpy.context, arm)
+    mw = arm.matrix_world
+    pos = {b.name: [float(x) for x in mw @ b.head_local] for b in arm.data.bones}
+    parent = {b.name: b.parent.name if b.parent else "" for b in arm.data.bones}
+    return pos, parent, head
+
+
+def _structure():
+    with open(os.path.join(ROOT, "assets", "skeleton_specs", SOURCE[1] + "_structure.json"),
               encoding="utf-8") as fh:
-        st = json.load(fh)
-    pos = {b[0]: list(b[2]) for b in bones}
-    parent = {b[0]: b[1] for b in bones}
-    return pos, parent, st
+        return json.load(fh)
 
 
-def _sub(a, b):
-    return [a[i] - b[i] for i in range(3)]
-
-
-def _rotation(u, v):
-    """3x3 matrix rotating unit vector u onto unit vector v by the shortest arc."""
-    c = sum(u[i] * v[i] for i in range(3))
-    k = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
-    s = math.sqrt(sum(x * x for x in k))
-    if s < 1e-12:
-        return [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-    k = [x / s for x in k]
-    K = [[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]]
-    KK = [[sum(K[i][m] * K[m][j] for m in range(3)) for j in range(3)] for i in range(3)]
-    return [[(1 if i == j else 0) + s * K[i][j] + (1 - c) * KK[i][j] for j in range(3)]
-            for i in range(3)]
-
-
-def _unit(v):
-    L = math.sqrt(sum(x * x for x in v))
-    return [x / L for x in v]
-
-
-def _descendants(parent, top):
-    kids = {}
-    for n, p in parent.items():
-        kids.setdefault(p, []).append(n)
-    out, stack = [], [top]
-    while stack:
-        n = stack.pop()
-        out.append(n)
-        stack.extend(kids.get(n, []))
-    return out
-
-
-def _rotate_subtree(pos, parent, top, pivot, R):
-    o = pos[pivot]
-    for n in _descendants(parent, top):
-        v = _sub(pos[n], o)
-        pos[n] = [o[i] + sum(R[i][j] * v[j] for j in range(3)) for i in range(3)]
-
-
-def generic():
-    pos, parent, st = _load()
-    ch = st["chains"]
-    for s, sign in (("L", 1.0), ("R", -1.0)):
-        _clav, upper, fore, hand = ch["arm_" + s]
-        for a, b in ((upper, fore), (fore, hand)):
-            R = _rotation(_unit(_sub(pos[b], pos[a])), [sign, 0.0, 0.0])
-            _rotate_subtree(pos, parent, b, a, R)
+def generic(pos, parent, head):
+    ch = _structure()["chains"]
     names = {}                      # generic name -> Leon's bone
     chains = {}
 
@@ -106,9 +84,8 @@ def generic():
     names["pelvis"] = parent[ch["spine"][0]]
     chain("spine", ["spine_%02d" % (i + 1) for i in range(len(ch["spine"]))], ch["spine"])
     chain("neck", ["neck"] + ["neck_%02d" % (i + 1) for i in range(1, len(ch["neck"]))], ch["neck"])
-    # the head: the neck's last joint's child in the structure, not a clavicle
-    names["head"] =[n for n, p in parent.items() if p == ch["neck"][-1] and n in st["parents"]
-                     and n not in ch["arm_L"] + ch["arm_R"]][0]
+    names["head"] = head
+    assert parent[head] == ch["neck"][-1], (head, parent[head])
     names["head_top"] = HEAD_TOP
     for s in ("L", "R"):
         chain("arm_" + s, [f"{k}_{s}" for k in ("clavicle", "upperarm", "forearm", "hand")],
@@ -135,7 +112,7 @@ def generic():
         "format": 1,
         "note": "generated by scripts/gen_generic_skeleton.py; see its docstring",
         "source": "/".join(SOURCE[1:]),
-        "frame": "metres, Z up, faces -Y, left +X, arms T-posed",
+        "frame": "metres, Z up, faces -Y, left +X, the port's REE T-pose",
         "height": joints["head_top"][2],
         "joints": joints,
         "parents": gparent,
@@ -144,25 +121,23 @@ def generic():
     }
 
 
-def _out_path():
-    return os.path.join(ROOT, "assets", "skeleton_specs", "generic.json")
-
-
-def main(argv):
-    text = json.dumps(generic(), indent=1, ensure_ascii=False) + "\n"
-    path = _out_path()
-    old = open(path, encoding="utf-8").read() if os.path.isfile(path) else None
-    if "--check" in argv:
-        if old != text:
-            raise SystemExit("stale: generic.json -- run scripts/gen_generic_skeleton.py")
-        return
-    if old != text:
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-    d = json.loads(text)
-    print(f"  generic: {len(d['joints'])} joints, height {d['height']:.3f} m, "
-          f"chains { {k: len(v) for k, v in d['chains'].items() if not k.endswith('_R')} }")
+def main():
+    data = generic(*_tposed_leon())
+    path = os.path.join(ROOT, "assets", "skeleton_specs", "generic.json")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    print(f"  generic: {len(data['joints'])} joints, height {data['height']:.3f} m, "
+          f"chains { {k: len(v) for k, v in data['chains'].items() if not k.endswith('_R')} }")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    rc = 0
+    try:
+        main()
+    except BaseException:
+        import traceback
+        print(traceback.format_exc())     # Blender's background stderr can be lost
+        rc = 1
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(rc)
