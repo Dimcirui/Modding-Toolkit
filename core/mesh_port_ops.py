@@ -163,7 +163,14 @@ def _reference_sidecar(game_code, ref_name):
             data = json.load(f)
         return [port_mapping.Bone(n, p, tuple(h)) for n, p, h in data["bones"]]
     except (OSError, ValueError, KeyError, TypeError):
+        pass
+    # no table beside it: the generated stand-in (phase 5 step 3e), what the run
+    # would import in its place
+    from .ref_skeleton import built_reference_bones
+    built = built_reference_bones(_REF_DIRS.get(game_code, ""), ref_name)
+    if built is None:
         return None
+    return [port_mapping.Bone(b.name, b.parent, tuple(b.head)) for b in built]
 
 
 #: ``{cache key: (counts, rows, per_mesh)}`` -- reading every vertex of a large model

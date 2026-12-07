@@ -1,6 +1,11 @@
 import os
 import bpy
 
+#: reference directory -> game code, for the generated fallback (phase 5 step 3e);
+#: MHWI and ONI's face skeleton have no spec, so no fallback
+_SPEC_GAME = {"mhws": "MHWS", "re4": "RE4", "re9": "RE9", "oni": "ONI", "dmc5": "DMC5",
+              "mhrs": "MHRS"}
+
 
 def _addon_root_dir():
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,11 +27,14 @@ def get_reference_skeleton_items(game_code, labels=None):
     cache = _ref_skeleton_item_caches.setdefault(game_code, [])
     cache.clear()
     d = get_reference_skeleton_dir(game_code)
+    names = set()
     if os.path.isdir(d):
-        for fname in sorted(os.listdir(d)):
-            if fname.lower().endswith(".fbx"):
-                stem = os.path.splitext(fname)[0]
-                cache.append((fname, (labels or {}).get(fname, stem), ""))
+        names |= {f for f in os.listdir(d) if f.lower().endswith(".fbx")}
+    # a reference whose FBX is gone is still offered when it can be generated
+    names |= set(_generated_references(game_code))
+    for fname in sorted(names):
+        stem = os.path.splitext(fname)[0]
+        cache.append((fname, (labels or {}).get(fname, stem), ""))
     if not cache:
         cache.append(("NONE", "无可用参考骨架", ""))
     return cache
@@ -37,11 +45,14 @@ def import_reference_armature(game_code, filename):
 
     只保留导入产生的骨架物体本身（其余网格等物体一并清除，避免残留），骨架会被
     重新挂到场景根集合，所在的导入集合若因此变空也会一并清理。不依赖任何外部插件。
-    返回骨架物体；文件不存在或导入结果中没有骨架时返回 None。
+    返回骨架物体；导入结果中没有骨架时返回 None。
+
+    文件不存在时退回由规格生成的骨架（:func:`build_reference_armature`，第五阶段
+    3e），生成不了才返回 None。
     """
     filepath = os.path.join(get_reference_skeleton_dir(game_code), filename)
     if not os.path.isfile(filepath):
-        return None
+        return build_reference_armature(game_code, filename)
 
     before_objs = set(bpy.data.objects)
     before_cols = set(bpy.data.collections)
@@ -79,3 +90,75 @@ def import_reference_armature(game_code, filename):
             bpy.data.collections.remove(col)
 
     return arm_obj
+
+
+# ── generated fallback (phase 5 step 3e) ───────────────────────────────────────
+
+def _generated_references(game_code):
+    """Reference files of *game_code* (a reference directory) that can be generated."""
+    from . import skeleton_build
+    code = _SPEC_GAME.get(game_code)
+    return sorted(skeleton_build.tpose_table(code)) if code else []
+
+
+def built_reference_bones(game_code, filename):
+    """The generated stand-in for reference *filename*: core.skeleton_build's bones
+    with that character's own proportions, or None when it cannot be generated."""
+    from . import skeleton_build
+    code = _SPEC_GAME.get(game_code)
+    if not code or filename not in skeleton_build.tpose_table(code):
+        return None
+    return skeleton_build.build_skeleton(
+        code, filename, skeleton_build.reference_proportions(code, filename)).bones
+
+
+def build_reference_armature(game_code, filename):
+    """An armature standing in for a reference whose FBX is missing.
+
+    Its bones are the spec's (parts, the extra bones the census keeps, their
+    ancestors), each where the reference holds it after the port's REE T-pose and
+    turned as it is there -- exactly that reference for those bones.  Face,
+    physics and character-specific bones the census leaves out are not in it.
+    Returns None when the reference cannot be generated.
+    """
+    import mathutils
+    bones = built_reference_bones(game_code, filename)
+    if bones is None:
+        return None
+    if bpy.context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    name = os.path.splitext(filename)[0]
+    data = bpy.data.armatures.new(name)
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    children = {}
+    for b in bones:
+        children.setdefault(b.parent, []).append(b)
+    bpy.ops.object.mode_set(mode='EDIT')
+    try:
+        made = {}
+        for b in bones:
+            head = mathutils.Vector(b.head)
+            rot = mathutils.Matrix(b.rotation)
+            length = 0.05
+            for c in children.get(b.name, ()):
+                d = (mathutils.Vector(c.head) - head).length
+                if d > 1e-3:
+                    length = d
+                    break
+            eb = data.edit_bones.new(b.name)
+            eb.head = (0.0, 0.0, 0.0)
+            eb.tail = (0.0, length, 0.0)
+            m = rot.to_4x4()
+            m.translation = head
+            eb.matrix = m
+            if b.parent:
+                eb.parent = made[b.parent]
+            made[b.name] = eb
+    finally:
+        bpy.ops.object.mode_set(mode='OBJECT')
+    obj["mtk_generated_reference"] = filename
+    return obj
