@@ -52,7 +52,20 @@ def main():
             continue
         keys = set(json.load(open(os.path.join(import_dir, f), encoding="utf-8"))["mappings"])
         assert keys <= set(ss.PARTS), (f, sorted(keys - set(ss.PARTS)))
-    print("  bone + import presets        OK -> every key is in the vocabulary")
+    # ... and a bone sits under one part only.  Standardizing walks the parts in
+    # order and deletes each one's aux after merging it, so a bone listed twice
+    # goes to whichever part comes first: mhwr.json had R_Finger_09 (the right
+    # ring finger's first joint) in hand_R's aux too, and the finger was merged
+    # into the hand.
+    for d in (bone_dir, import_dir):
+        for f in sorted(os.listdir(d)):
+            if not f.endswith(".json"):
+                continue
+            seen = {}
+            for part, entry in json.load(open(os.path.join(d, f), encoding="utf-8"))["mappings"].items():
+                for name in list(entry.get("main", ())) + list(entry.get("aux", ())):
+                    assert seen.setdefault(name, part) == part, (f, name, seen[name], part)
+    print("  bone + import presets        OK -> every key is in the vocabulary, every bone in one part")
 
     # ── derived specs: preset main[0], key for key ──────────────────────────
     with_spec = []
