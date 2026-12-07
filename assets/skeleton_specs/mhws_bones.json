@@ -2,8 +2,7 @@
  "bones": {
   "COG": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "author: control"
    ],
    "category": "required",
    "evidence": {
@@ -15,8 +14,10 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "gpuc": 3,
-    "motion": 3313
-   }
+    "motion": 3313,
+    "parent": "root"
+   },
+   "note": "skeleton root / centre of gravity"
   },
   "C_Chin_LOD00": {
    "because": [
@@ -28,6 +29,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Chin_LOD01",
     "pfb": 6
    }
   },
@@ -41,6 +43,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Jaw_LOD02",
     "pfb": 6
    }
   },
@@ -54,6 +57,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -67,6 +71,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -80,6 +85,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -94,6 +100,7 @@
     ],
     "exe_name_table": 1,
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -107,6 +114,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master_LOD02",
     "pfb": 6
    }
   },
@@ -120,6 +128,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master",
     "pfb": 6
    }
   },
@@ -134,6 +143,7 @@
     ],
     "exe_name_table": 1,
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -147,6 +157,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master",
     "pfb": 6
    }
   },
@@ -159,7 +170,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_Jaw_LOD02"
    },
    "hint": [
     "face"
@@ -174,7 +186,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_TongueA_LOD01"
    },
    "hint": [
     "face"
@@ -189,7 +202,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_TongueB_LOD01"
    },
    "hint": [
     "face"
@@ -205,6 +219,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -218,6 +233,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -231,6 +247,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -245,6 +262,7 @@
     ],
     "exe_name_table": 1,
     "motion": 6,
+    "parent": "C_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -258,6 +276,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -271,6 +290,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -285,6 +305,7 @@
     ],
     "exe_name_table": 1,
     "motion": 6,
+    "parent": "C_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -297,7 +318,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name": 1
+    "exe_name": 1,
+    "parent": "Hip_HJ_00"
    }
   },
   "Cage_L": {
@@ -309,7 +331,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name": 1
+    "exe_name": 1,
+    "parent": "Hip_HJ_00"
    }
   },
   "Ear_SCL": {
@@ -322,7 +345,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "HeadAll_SCL"
    },
    "hint": [
     "face",
@@ -347,25 +371,24 @@
     "jcns_read": 4,
     "jcns_ref": 9,
     "motion": 3313,
+    "parent": "Neck_1",
     "pfb": 3,
     "spec_part": "head"
    }
   },
   "HeadAll_SCL": {
    "because": [
-    "motion"
+    "ancestor_of_required"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 3
-   },
-   "hint": [
-    "helper"
-   ]
+    "motion": 3,
+    "parent": "Head"
+   }
   },
   "HeadRX_HJ_01": {
    "because": [
@@ -381,7 +404,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Neck_1"
    }
   },
   "Head_SCL": {
@@ -394,7 +418,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "HeadAll_SCL"
    },
    "hint": [
     "helper"
@@ -410,6 +435,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -423,6 +449,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -436,6 +463,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -448,7 +476,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "HeadAll_SCL"
    }
   },
   "HelmJoint_R_Era": {
@@ -461,6 +490,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -474,6 +504,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 3,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -493,6 +524,7 @@
     "fbxskel": 1,
     "gpuc": 5,
     "motion": 3313,
+    "parent": "COG",
     "pfb": 3,
     "spec_part": "pelvis"
    }
@@ -508,21 +540,23 @@
     ],
     "fbxskel": 1,
     "jcns_ref": 1,
+    "parent": "Hip",
     "pfb": 3
    }
   },
   "Hip_WpConst": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: weapon_constraint"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Hip_HJ_00"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "sets where the weapon is attached"
   },
   "L_BetweenEyeBrow_LOD01": {
    "because": [
@@ -534,6 +568,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
+    "parent": "C_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -551,7 +586,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_UpperArmTwist_HJ_01"
    }
   },
   "L_Biceps_HJ_01": {
@@ -568,21 +604,22 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Biceps_HJ_00"
    }
   },
   "L_Bust_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
-   },
-   "hint": [
-    "helper"
-   ]
+    "fbxskel": 1,
+    "parent": "Spine_2"
+   }
   },
   "L_Bust_HJ_01": {
    "because": [
@@ -595,7 +632,8 @@
     ],
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Bust_HJ_00"
    }
   },
   "L_Calf_HJ_00": {
@@ -612,7 +650,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Shin"
    }
   },
   "L_CheekBone_LOD02": {
@@ -625,6 +664,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -638,6 +678,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
+    "parent": "L_Cheek_LOD02",
     "pfb": 6
    }
   },
@@ -651,6 +692,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -668,7 +710,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Shoulder"
    }
   },
   "L_Deltoid_HJ_01": {
@@ -685,7 +728,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Deltoid_HJ_00"
    }
   },
   "L_Deltoid_HJ_02": {
@@ -702,7 +746,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_Deltoid_HJ_00"
    }
   },
   "L_DoubleEyeLidJ_LOD02": {
@@ -714,7 +759,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_Eye_Master"
    },
    "hint": [
     "face"
@@ -729,7 +775,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_DoubleEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -744,7 +791,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_DoubleEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -759,7 +807,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_DoubleEyeLidJ_LOD02"
    },
    "hint": [
     "face"
@@ -780,6 +829,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "L_UpperArm",
     "spec_part": "aux:elbow_L"
    }
   },
@@ -792,7 +842,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_EyeBagJ_LOD01"
    },
    "hint": [
     "face"
@@ -807,7 +858,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_EyeBagJ_LOD01"
    },
    "hint": [
     "face"
@@ -822,7 +874,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_EyeBagJ_LOD02"
    },
    "hint": [
     "face"
@@ -837,7 +890,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_Eye_Master"
    },
    "hint": [
     "face"
@@ -853,6 +907,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -866,6 +921,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -879,6 +935,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -892,6 +949,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -905,7 +963,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 6
+    "motion": 6,
+    "parent": "L_Eye_Master"
    },
    "hint": [
     "face"
@@ -921,6 +980,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -943,6 +1003,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "L_Shin",
     "pfb": 3,
     "spec_part": "foot_L"
    }
@@ -961,7 +1022,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Foot"
    }
   },
   "L_ForeHead_LOD01": {
@@ -974,6 +1036,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_ForeHead_LOD02",
     "pfb": 6
    }
   },
@@ -993,6 +1056,7 @@
     "jcns_read": 3,
     "jcns_ref": 4,
     "motion": 3313,
+    "parent": "L_UpperArm",
     "spec_part": "forearm_L"
    }
   },
@@ -1010,7 +1074,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Forearm"
    }
   },
   "L_ForearmRY_HJ_01": {
@@ -1027,7 +1092,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_ForearmRY_HJ_00"
    }
   },
   "L_ForearmTwist_HJ_00": {
@@ -1045,6 +1111,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_01_L"
    }
   },
@@ -1063,6 +1130,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_02_L"
    }
   },
@@ -1080,6 +1148,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "L_Forearm",
     "pfb": 4,
     "spec_part": "aux:forearm_twist_03_L"
    }
@@ -1101,6 +1170,7 @@
     "jcns_read": 1,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "L_Forearm",
     "spec_part": "hand_L"
    }
   },
@@ -1118,7 +1188,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Hand"
    }
   },
   "L_Hand_HJ_00": {
@@ -1135,7 +1206,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_Hand"
    }
   },
   "L_Hand_HJ_01": {
@@ -1152,7 +1224,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_Palm"
    }
   },
   "L_Hip_HJ_00": {
@@ -1169,7 +1242,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "L_Hip_HJ_01": {
@@ -1186,7 +1260,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Hip_HJ_00"
    }
   },
   "L_IndexF1": {
@@ -1205,6 +1280,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "L_Hand",
     "spec_part": "index_01_L"
    }
   },
@@ -1224,6 +1300,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_IndexF1",
     "spec_part": "index_02_L"
    }
   },
@@ -1243,6 +1320,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_IndexF2",
     "spec_part": "index_03_L"
    }
   },
@@ -1260,7 +1338,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF_HJ_01": {
@@ -1277,7 +1356,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF_HJ_02": {
@@ -1294,7 +1374,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_IndexF2"
    }
   },
   "L_IndexF_HJ_03": {
@@ -1311,7 +1392,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_IndexF3"
    }
   },
   "L_IndexF_HJ_04": {
@@ -1328,7 +1410,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_IndexF1"
    }
   },
   "L_InnerEyeJ_LOD02": {
@@ -1340,7 +1423,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_Eye_Master"
    },
    "hint": [
     "face"
@@ -1359,6 +1443,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 3313,
+    "parent": "L_Foot",
     "spec_part": "aux:instep_L"
    }
   },
@@ -1372,6 +1457,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_JawLine_LOD01",
     "pfb": 6
    }
   },
@@ -1385,6 +1471,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Jaw_LOD02",
     "pfb": 6
    }
   },
@@ -1406,6 +1493,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 3313,
+    "parent": "L_Thigh",
     "pfb": 3,
     "spec_part": "aux:knee_L"
    }
@@ -1424,7 +1512,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Knee"
    }
   },
   "L_Knee_HJ_00": {
@@ -1441,7 +1530,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Knee"
    }
   },
   "L_Lats_HJ_00": {
@@ -1458,7 +1548,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    }
   },
   "L_Lats_HJ_01": {
@@ -1473,23 +1564,22 @@
     ],
     "fbxskel": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Lats_HJ_00"
    }
   },
   "L_LoEyeLidJ_LOD02": {
    "because": [
-    "motion"
+    "ancestor_of_required"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
-   },
-   "hint": [
-    "face"
-   ]
+    "motion": 6,
+    "parent": "L_Eye_Master"
+   }
   },
   "L_LoEyeLid_A_LOD00": {
    "because": [
@@ -1500,7 +1590,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_LoEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -1515,7 +1606,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_LoEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -1531,7 +1623,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_hash": 1,
-    "motion": 6
+    "motion": 6,
+    "parent": "L_LoEyeLidJ_LOD02"
    }
   },
   "L_LoInnerEyeJ_LOD01": {
@@ -1543,7 +1636,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_InnerEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -1558,7 +1652,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_OuterEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -1574,6 +1669,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -1593,6 +1689,7 @@
     "jcns_read": 2,
     "jcns_ref": 3,
     "motion": 3313,
+    "parent": "L_Hand",
     "spec_part": "middle_01_L"
    }
   },
@@ -1612,6 +1709,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_MiddleF1",
     "spec_part": "middle_02_L"
    }
   },
@@ -1631,6 +1729,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_MiddleF2",
     "spec_part": "middle_03_L"
    }
   },
@@ -1648,7 +1747,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF_HJ_01": {
@@ -1665,7 +1765,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF_HJ_02": {
@@ -1682,7 +1783,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_MiddleF2"
    }
   },
   "L_MiddleF_HJ_03": {
@@ -1699,7 +1801,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_MiddleF3"
    }
   },
   "L_MiddleF_HJ_04": {
@@ -1716,7 +1819,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_MiddleF1"
    }
   },
   "L_NasoB_LOD02": {
@@ -1729,6 +1833,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -1742,6 +1847,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -1755,6 +1861,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master",
     "pfb": 6
    }
   },
@@ -1768,6 +1875,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_Nose_LOD01",
     "pfb": 6
    }
   },
@@ -1781,6 +1889,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master_LOD02",
     "pfb": 6
    }
   },
@@ -1793,7 +1902,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_Eye_Master"
    },
    "hint": [
     "face"
@@ -1812,6 +1922,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 3313,
+    "parent": "L_Hand",
     "spec_part": "aux:palm_L"
    }
   },
@@ -1829,7 +1940,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    }
   },
   "L_Pec_HJ_01": {
@@ -1846,7 +1958,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Pec_HJ_00"
    }
   },
   "L_PinkyF1": {
@@ -1865,6 +1978,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "L_Palm",
     "spec_part": "pinky_01_L"
    }
   },
@@ -1884,6 +1998,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_PinkyF1",
     "spec_part": "pinky_02_L"
    }
   },
@@ -1903,6 +2018,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_PinkyF2",
     "spec_part": "pinky_03_L"
    }
   },
@@ -1920,7 +2036,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF_HJ_01": {
@@ -1937,7 +2054,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF_HJ_02": {
@@ -1954,7 +2072,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_PinkyF2"
    }
   },
   "L_PinkyF_HJ_03": {
@@ -1971,7 +2090,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_PinkyF3"
    }
   },
   "L_PinkyF_HJ_04": {
@@ -1988,7 +2108,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_PinkyF1"
    }
   },
   "L_RingF1": {
@@ -2007,6 +2128,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_Palm",
     "spec_part": "ring_01_L"
    }
   },
@@ -2026,6 +2148,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_RingF1",
     "spec_part": "ring_02_L"
    }
   },
@@ -2045,6 +2168,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_RingF2",
     "spec_part": "ring_03_L"
    }
   },
@@ -2062,7 +2186,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_RingF1"
    }
   },
   "L_RingF_HJ_01": {
@@ -2079,7 +2204,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_RingF1"
    }
   },
   "L_RingF_HJ_02": {
@@ -2096,7 +2222,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_RingF2"
    }
   },
   "L_RingF_HJ_03": {
@@ -2113,7 +2240,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_RingF3"
    }
   },
   "L_RingF_HJ_04": {
@@ -2130,7 +2258,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_RingF1"
    }
   },
   "L_Shin": {
@@ -2149,6 +2278,7 @@
     "jcns_read": 6,
     "jcns_ref": 8,
     "motion": 3313,
+    "parent": "L_Knee",
     "spec_part": "shin_L"
    }
   },
@@ -2159,7 +2289,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "L_Shin"
    },
    "hint": [
     "helper"
@@ -2172,7 +2303,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "L_Shin"
    },
    "hint": [
     "helper"
@@ -2194,6 +2326,7 @@
     "jcns_read": 7,
     "jcns_ref": 12,
     "motion": 3313,
+    "parent": "Spine_2",
     "spec_part": "clavicle_L"
    }
   },
@@ -2211,7 +2344,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Shoulder"
    }
   },
   "L_Temporal_LOD01": {
@@ -2223,7 +2357,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "HeadAll_SCL"
    }
   },
   "L_Thigh": {
@@ -2246,6 +2381,7 @@
     "jcns_read": 15,
     "jcns_ref": 30,
     "motion": 3313,
+    "parent": "Hip",
     "pfb": 3,
     "spec_part": "thigh_L"
    }
@@ -2264,7 +2400,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "L_ThighRX_HJ_01": {
@@ -2281,7 +2418,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_ThighRX_HJ_00"
    }
   },
   "L_ThighRZ_HJ_00": {
@@ -2298,7 +2436,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "L_ThighRZ_HJ_01": {
@@ -2315,7 +2454,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_ThighRZ_HJ_00"
    }
   },
   "L_ThighTwist_HJ_00": {
@@ -2333,6 +2473,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_01_L"
    }
   },
@@ -2351,6 +2492,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_02_L"
    }
   },
@@ -2369,6 +2511,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_03_L"
    }
   },
@@ -2388,6 +2531,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "L_Hand",
     "spec_part": "thumb_01_L"
    }
   },
@@ -2407,6 +2551,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_Thumb1",
     "spec_part": "thumb_02_L"
    }
   },
@@ -2426,6 +2571,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "L_Thumb2",
     "spec_part": "thumb_03_L"
    }
   },
@@ -2443,7 +2589,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Thumb1"
    }
   },
   "L_Thumb_HJ_01": {
@@ -2460,7 +2607,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Thumb2"
    }
   },
   "L_Thumb_HJ_02": {
@@ -2477,7 +2625,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Thumb3"
    }
   },
   "L_Thumb_HJ_03": {
@@ -2494,7 +2643,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_Thumb1"
    }
   },
   "L_Toe": {
@@ -2513,6 +2663,7 @@
     "fbxskel": 1,
     "gpuc": 1,
     "motion": 3313,
+    "parent": "L_Instep",
     "spec_part": "toe_L"
    }
   },
@@ -2525,7 +2676,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_TongueB_LOD01"
    },
    "hint": [
     "face"
@@ -2540,7 +2692,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_TongueC_LOD01"
    },
    "hint": [
     "face"
@@ -2560,7 +2713,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    }
   },
   "L_Traps_HJ_01": {
@@ -2576,7 +2730,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Traps_HJ_00"
    }
   },
   "L_Triceps_HJ_00": {
@@ -2593,7 +2748,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_UpperArmTwist_HJ_01"
    }
   },
   "L_UnderJaw_LOD02": {
@@ -2606,6 +2762,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -2618,7 +2775,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_Eye_Master"
    },
    "hint": [
     "face"
@@ -2633,7 +2791,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_UpEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -2648,7 +2807,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_UpEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -2663,7 +2823,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_UpEyeLidJ_LOD02"
    },
    "hint": [
     "face"
@@ -2678,7 +2839,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_InnerEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -2693,7 +2855,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "L_OuterEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -2715,6 +2878,7 @@
     "jcns_read": 8,
     "jcns_ref": 16,
     "motion": 3313,
+    "parent": "L_Shoulder",
     "spec_part": "upperarm_L"
    }
   },
@@ -2733,6 +2897,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_02_L"
    }
   },
@@ -2751,6 +2916,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_03_L"
    }
   },
@@ -2764,6 +2930,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_cornerLip_LOD02",
     "pfb": 6
    }
   },
@@ -2777,6 +2944,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_cornerLip_LOD02",
     "pfb": 6
    }
   },
@@ -2790,6 +2958,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_cornerLip_LOD02",
     "pfb": 6
    }
   },
@@ -2803,6 +2972,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -2816,6 +2986,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -2829,6 +3000,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -2842,6 +3014,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -2855,6 +3028,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -2868,6 +3042,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -2881,6 +3056,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -2894,6 +3070,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -2907,6 +3084,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -2920,6 +3098,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -2933,6 +3112,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_CheekBone_LOD02",
     "pfb": 6
    }
   },
@@ -2946,6 +3126,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_CheekBone_LOD02",
     "pfb": 6
    }
   },
@@ -2959,6 +3140,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -2972,6 +3154,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -2985,6 +3168,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -2998,6 +3182,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -3011,6 +3196,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -3024,6 +3210,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -3037,6 +3224,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -3050,6 +3238,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -3063,6 +3252,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "L_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -3075,7 +3265,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "C_Jaw_LOD02"
    },
    "hint": [
     "face"
@@ -3099,6 +3290,7 @@
     "jcns_read": 3,
     "jcns_ref": 5,
     "motion": 3313,
+    "parent": "Spine_2",
     "pfb": 1,
     "spec_part": "neck"
    }
@@ -3113,7 +3305,8 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Neck_0"
    },
    "hint": [
     "helper"
@@ -3134,7 +3327,8 @@
     "gpuc": 3,
     "jcns_read": 5,
     "jcns_ref": 10,
-    "motion": 3313
+    "motion": 3313,
+    "parent": "Neck_0"
    }
   },
   "Neck_1_HJ_00": {
@@ -3144,7 +3338,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "Neck_1"
    },
    "hint": [
     "helper"
@@ -3160,6 +3355,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
+    "parent": "C_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -3177,7 +3373,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_UpperArmTwist_HJ_01"
    }
   },
   "R_Biceps_HJ_01": {
@@ -3194,21 +3391,22 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Biceps_HJ_00"
    }
   },
   "R_Bust_HJ_00": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
-   },
-   "hint": [
-    "helper"
-   ]
+    "fbxskel": 1,
+    "parent": "Spine_2"
+   }
   },
   "R_Bust_HJ_01": {
    "because": [
@@ -3221,7 +3419,8 @@
     ],
     "fbxskel": 1,
     "gpuc": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Bust_HJ_00"
    }
   },
   "R_Calf_HJ_00": {
@@ -3238,7 +3437,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Shin"
    }
   },
   "R_CheekBone_LOD02": {
@@ -3251,6 +3451,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -3264,6 +3465,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 5,
+    "parent": "R_Cheek_LOD02",
     "pfb": 6
    }
   },
@@ -3277,6 +3479,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -3294,7 +3497,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Shoulder"
    }
   },
   "R_Deltoid_HJ_01": {
@@ -3311,7 +3515,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Deltoid_HJ_00"
    }
   },
   "R_Deltoid_HJ_02": {
@@ -3328,7 +3533,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_Deltoid_HJ_00"
    }
   },
   "R_DoubleEyeLidJ_LOD02": {
@@ -3340,7 +3546,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -3355,7 +3562,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_DoubleEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -3370,7 +3578,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_DoubleEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -3385,7 +3594,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_DoubleEyeLidJ_LOD02"
    },
    "hint": [
     "face"
@@ -3406,6 +3616,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "R_UpperArm",
     "spec_part": "aux:elbow_R"
    }
   },
@@ -3418,7 +3629,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_EyeBagJ_LOD01"
    },
    "hint": [
     "face"
@@ -3433,7 +3645,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_EyeBagJ_LOD01"
    },
    "hint": [
     "face"
@@ -3448,7 +3661,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_EyeBagJ_LOD02"
    },
    "hint": [
     "face"
@@ -3463,7 +3677,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -3479,6 +3694,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -3492,6 +3708,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -3505,6 +3722,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_EyeBrow_LOD02",
     "pfb": 6
    }
   },
@@ -3518,6 +3736,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -3531,7 +3750,8 @@
      "MHWilds_Female.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -3547,6 +3767,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -3569,6 +3790,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "R_Shin",
     "pfb": 3,
     "spec_part": "foot_R"
    }
@@ -3587,7 +3809,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Foot"
    }
   },
   "R_ForeHead_LOD01": {
@@ -3600,6 +3823,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_ForeHead_LOD02",
     "pfb": 6
    }
   },
@@ -3619,6 +3843,7 @@
     "jcns_read": 2,
     "jcns_ref": 3,
     "motion": 3313,
+    "parent": "R_UpperArm",
     "spec_part": "forearm_R"
    }
   },
@@ -3636,7 +3861,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Forearm"
    }
   },
   "R_ForearmRY_HJ_01": {
@@ -3653,7 +3879,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_ForearmRY_HJ_00"
    }
   },
   "R_ForearmTwist_HJ_00": {
@@ -3671,6 +3898,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_01_R"
    }
   },
@@ -3689,6 +3917,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_02_R"
    }
   },
@@ -3707,6 +3936,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_03_R"
    }
   },
@@ -3727,6 +3957,7 @@
     "jcns_read": 1,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "R_Forearm",
     "spec_part": "hand_R"
    }
   },
@@ -3744,7 +3975,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Hand"
    }
   },
   "R_Hand_HJ_00": {
@@ -3761,7 +3993,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_Hand"
    }
   },
   "R_Hand_HJ_01": {
@@ -3778,7 +4011,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_Palm"
    }
   },
   "R_Hip_HJ_00": {
@@ -3795,7 +4029,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "R_Hip_HJ_01": {
@@ -3812,7 +4047,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Hip_HJ_00"
    }
   },
   "R_IndexF1": {
@@ -3831,6 +4067,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "R_Hand",
     "spec_part": "index_01_R"
    }
   },
@@ -3850,6 +4087,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_IndexF1",
     "spec_part": "index_02_R"
    }
   },
@@ -3869,6 +4107,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_IndexF2",
     "spec_part": "index_03_R"
    }
   },
@@ -3886,7 +4125,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF_HJ_01": {
@@ -3903,7 +4143,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF_HJ_02": {
@@ -3920,7 +4161,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_IndexF2"
    }
   },
   "R_IndexF_HJ_03": {
@@ -3937,7 +4179,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_IndexF3"
    }
   },
   "R_IndexF_HJ_04": {
@@ -3954,7 +4197,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_IndexF1"
    }
   },
   "R_InnerEyeJ_LOD02": {
@@ -3966,7 +4210,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -3985,6 +4230,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 3313,
+    "parent": "R_Foot",
     "spec_part": "aux:instep_R"
    }
   },
@@ -3998,6 +4244,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_JawLine_LOD01",
     "pfb": 6
    }
   },
@@ -4011,6 +4258,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Jaw_LOD02",
     "pfb": 6
    }
   },
@@ -4032,6 +4280,7 @@
     "jcns_read": 4,
     "jcns_ref": 4,
     "motion": 3313,
+    "parent": "R_Thigh",
     "pfb": 3,
     "spec_part": "aux:knee_R"
    }
@@ -4050,7 +4299,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Knee"
    }
   },
   "R_Knee_HJ_00": {
@@ -4067,7 +4317,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Knee"
    }
   },
   "R_Lats_HJ_00": {
@@ -4084,7 +4335,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    }
   },
   "R_Lats_HJ_01": {
@@ -4099,7 +4351,8 @@
     ],
     "fbxskel": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Lats_HJ_00"
    }
   },
   "R_LoEyeLidJ_LOD02": {
@@ -4111,7 +4364,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -4126,7 +4380,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_LoEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -4141,7 +4396,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_LoEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -4156,7 +4412,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_LoEyeLidJ_LOD02"
    },
    "hint": [
     "face"
@@ -4171,7 +4428,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_InnerEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -4186,7 +4444,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_OuterEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -4202,6 +4461,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -4221,6 +4481,7 @@
     "jcns_read": 2,
     "jcns_ref": 3,
     "motion": 3313,
+    "parent": "R_Hand",
     "spec_part": "middle_01_R"
    }
   },
@@ -4240,6 +4501,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_MiddleF1",
     "spec_part": "middle_02_R"
    }
   },
@@ -4259,6 +4521,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_MiddleF2",
     "spec_part": "middle_03_R"
    }
   },
@@ -4276,7 +4539,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF_HJ_01": {
@@ -4293,7 +4557,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF_HJ_02": {
@@ -4310,7 +4575,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_MiddleF2"
    }
   },
   "R_MiddleF_HJ_03": {
@@ -4327,7 +4593,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_MiddleF3"
    }
   },
   "R_MiddleF_HJ_04": {
@@ -4344,7 +4611,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_MiddleF1"
    }
   },
   "R_NasoB_LOD02": {
@@ -4357,6 +4625,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -4370,6 +4639,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -4383,6 +4653,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master",
     "pfb": 6
    }
   },
@@ -4396,6 +4667,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_Nose_LOD01",
     "pfb": 6
    }
   },
@@ -4409,6 +4681,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Nose_Master_LOD02",
     "pfb": 6
    }
   },
@@ -4421,7 +4694,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -4440,6 +4714,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 3313,
+    "parent": "R_Hand",
     "spec_part": "aux:palm_R"
    }
   },
@@ -4457,7 +4732,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    }
   },
   "R_Pec_HJ_01": {
@@ -4474,7 +4750,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Pec_HJ_00"
    }
   },
   "R_PinkyF1": {
@@ -4493,6 +4770,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "R_Palm",
     "spec_part": "pinky_01_R"
    }
   },
@@ -4512,6 +4790,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_PinkyF1",
     "spec_part": "pinky_02_R"
    }
   },
@@ -4531,6 +4810,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_PinkyF2",
     "spec_part": "pinky_03_R"
    }
   },
@@ -4548,7 +4828,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF_HJ_01": {
@@ -4565,7 +4846,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF_HJ_02": {
@@ -4582,7 +4864,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_PinkyF2"
    }
   },
   "R_PinkyF_HJ_03": {
@@ -4599,7 +4882,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_PinkyF3"
    }
   },
   "R_PinkyF_HJ_04": {
@@ -4616,7 +4900,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_PinkyF1"
    }
   },
   "R_RingF1": {
@@ -4635,6 +4920,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_Palm",
     "spec_part": "ring_01_R"
    }
   },
@@ -4654,6 +4940,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_RingF1",
     "spec_part": "ring_02_R"
    }
   },
@@ -4673,6 +4960,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_RingF2",
     "spec_part": "ring_03_R"
    }
   },
@@ -4690,7 +4978,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_RingF1"
    }
   },
   "R_RingF_HJ_01": {
@@ -4707,7 +4996,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_RingF1"
    }
   },
   "R_RingF_HJ_02": {
@@ -4724,7 +5014,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_RingF2"
    }
   },
   "R_RingF_HJ_03": {
@@ -4741,7 +5032,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_RingF3"
    }
   },
   "R_RingF_HJ_04": {
@@ -4758,7 +5050,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_RingF1"
    }
   },
   "R_Shin": {
@@ -4777,6 +5070,7 @@
     "jcns_read": 5,
     "jcns_ref": 7,
     "motion": 3313,
+    "parent": "R_Knee",
     "spec_part": "shin_R"
    }
   },
@@ -4787,7 +5081,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "R_Shin"
    },
    "hint": [
     "helper"
@@ -4800,7 +5095,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "R_Shin"
    },
    "hint": [
     "helper"
@@ -4822,6 +5118,7 @@
     "jcns_read": 7,
     "jcns_ref": 12,
     "motion": 3313,
+    "parent": "Spine_2",
     "spec_part": "clavicle_R"
    }
   },
@@ -4839,7 +5136,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Shoulder"
    }
   },
   "R_Temporal_LOD01": {
@@ -4851,7 +5149,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "HeadAll_SCL"
    }
   },
   "R_Thigh": {
@@ -4874,6 +5173,7 @@
     "jcns_read": 15,
     "jcns_ref": 30,
     "motion": 3313,
+    "parent": "Hip",
     "pfb": 3,
     "spec_part": "thigh_R"
    }
@@ -4892,7 +5192,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "R_ThighRX_HJ_01": {
@@ -4909,7 +5210,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_ThighRX_HJ_00"
    }
   },
   "R_ThighRZ_HJ_00": {
@@ -4926,7 +5228,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "R_ThighRZ_HJ_01": {
@@ -4943,7 +5246,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_ThighRZ_HJ_00"
    }
   },
   "R_ThighTwist_HJ_00": {
@@ -4961,6 +5265,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_01_R"
    }
   },
@@ -4979,6 +5284,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_02_R"
    }
   },
@@ -4997,6 +5303,7 @@
     "jcns_out": 1,
     "jcns_ref": 2,
     "motion": 1,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_03_R"
    }
   },
@@ -5016,6 +5323,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 3313,
+    "parent": "R_Hand",
     "spec_part": "thumb_01_R"
    }
   },
@@ -5035,6 +5343,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_Thumb1",
     "spec_part": "thumb_02_R"
    }
   },
@@ -5054,6 +5363,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "R_Thumb2",
     "spec_part": "thumb_03_R"
    }
   },
@@ -5071,7 +5381,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Thumb1"
    }
   },
   "R_Thumb_HJ_01": {
@@ -5088,7 +5399,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Thumb2"
    }
   },
   "R_Thumb_HJ_02": {
@@ -5105,7 +5417,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Thumb3"
    }
   },
   "R_Thumb_HJ_03": {
@@ -5122,7 +5435,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "R_Thumb1"
    }
   },
   "R_Toe": {
@@ -5141,6 +5455,7 @@
     "fbxskel": 1,
     "gpuc": 1,
     "motion": 3313,
+    "parent": "R_Instep",
     "spec_part": "toe_R"
    }
   },
@@ -5153,7 +5468,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_TongueB_LOD01"
    },
    "hint": [
     "face"
@@ -5168,7 +5484,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "C_TongueC_LOD01"
    },
    "hint": [
     "face"
@@ -5188,7 +5505,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    }
   },
   "R_Traps_HJ_01": {
@@ -5204,7 +5522,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Traps_HJ_00"
    }
   },
   "R_Triceps_HJ_00": {
@@ -5221,7 +5540,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_UpperArmTwist_HJ_01"
    }
   },
   "R_UnderJaw_LOD02": {
@@ -5234,6 +5554,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "HeadAll_SCL",
     "pfb": 6
    }
   },
@@ -5246,7 +5567,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_Eye_Master"
    },
    "hint": [
     "face"
@@ -5261,7 +5583,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_UpEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -5276,7 +5599,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_UpEyeLid_LOD01"
    },
    "hint": [
     "face"
@@ -5291,7 +5615,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_UpEyeLidJ_LOD02"
    },
    "hint": [
     "face"
@@ -5306,7 +5631,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_InnerEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -5321,7 +5647,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "R_OuterEyeJ_LOD02"
    },
    "hint": [
     "face"
@@ -5343,6 +5670,7 @@
     "jcns_read": 8,
     "jcns_ref": 16,
     "motion": 3313,
+    "parent": "R_Shoulder",
     "spec_part": "upperarm_R"
    }
   },
@@ -5361,6 +5689,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_02_R"
    }
   },
@@ -5379,6 +5708,7 @@
     "jcns_out": 1,
     "jcns_ref": 1,
     "motion": 1,
+    "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_03_R"
    }
   },
@@ -5392,6 +5722,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_cornerLip_LOD02",
     "pfb": 6
    }
   },
@@ -5405,6 +5736,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_cornerLip_LOD02",
     "pfb": 6
    }
   },
@@ -5418,6 +5750,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_cornerLip_LOD02",
     "pfb": 6
    }
   },
@@ -5431,6 +5764,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -5444,6 +5778,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -5457,6 +5792,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -5470,6 +5806,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -5483,6 +5820,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -5496,6 +5834,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -5509,6 +5848,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -5522,6 +5862,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -5535,6 +5876,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -5548,6 +5890,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_loLip_LOD02",
     "pfb": 6
    }
   },
@@ -5561,6 +5904,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_CheekBone_LOD02",
     "pfb": 6
    }
   },
@@ -5574,6 +5918,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_CheekBone_LOD02",
     "pfb": 6
    }
   },
@@ -5587,6 +5932,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -5600,6 +5946,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_A_LOD01",
     "pfb": 6
    }
   },
@@ -5613,6 +5960,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -5626,6 +5974,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -5639,6 +5988,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_B_LOD01",
     "pfb": 6
    }
   },
@@ -5652,6 +6002,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -5665,6 +6016,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -5678,6 +6030,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "C_Mouth_Master",
     "pfb": 6
    }
   },
@@ -5691,6 +6044,7 @@
      "MHWilds_Female.fbx"
     ],
     "motion": 6,
+    "parent": "R_upLip_LOD02",
     "pfb": 6
    }
   },
@@ -5710,6 +6064,7 @@
     "jcns_read": 1,
     "jcns_ref": 5,
     "motion": 3313,
+    "parent": "Hip",
     "spec_part": "spine_01"
    }
   },
@@ -5720,7 +6075,8 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "Spine_0"
    },
    "hint": [
     "helper"
@@ -5743,6 +6099,7 @@
     "jcns_read": 1,
     "jcns_ref": 3,
     "motion": 3313,
+    "parent": "Spine_0",
     "pfb": 1
    }
   },
@@ -5753,24 +6110,26 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "fbxskel": 1
+    "fbxskel": 1,
+    "parent": "Spine_1"
    },
    "hint": [
     "helper"
    ]
   },
   "Spine_1_WpConst": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: weapon_constraint"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_1"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "sets where the weapon is attached"
   },
   "Spine_2": {
    "because": [
@@ -5789,6 +6148,7 @@
     "gpuc": 2,
     "jcns_ref": 1,
     "motion": 3313,
+    "parent": "Spine_1",
     "pfb": 1,
     "spec_part": "spine_02"
    }
@@ -5803,24 +6163,26 @@
      "MHWilds_Female.fbx"
     ],
     "fbxskel": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
    ]
   },
   "Spine_2_WpConst": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: weapon_constraint"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "sets where the weapon is attached"
   },
   "UpperTeeth": {
    "because": [
@@ -5831,1849 +6193,2652 @@
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "HeadAll_SCL"
    },
    "hint": [
     "face"
    ]
   },
   "fcParam_000": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_001": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_002": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_003": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_004": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_005": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_006": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_007": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_008": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_009": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_010": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_011": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_012": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_013": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_014": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_015": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_016": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_017": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_018": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_019": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_020": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_021": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_022": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_023": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_024": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_025": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_026": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_027": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_028": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_029": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_030": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_031": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_032": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_033": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_034": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_035": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_036": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_037": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_038": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_039": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_040": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_041": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_042": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_043": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_044": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_045": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_046": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_047": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_048": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_049": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_050": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_051": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_052": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_053": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_054": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_055": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_056": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_057": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_058": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_059": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_060": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_061": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_062": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_063": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_064": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_065": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_066": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_067": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_068": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_069": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_070": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_071": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_072": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_073": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_074": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_075": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_076": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_077": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_078": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_079": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_080": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_081": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_082": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_083": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_084": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_085": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_086": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_087": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_088": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_089": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_090": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_091": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_092": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_093": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_094": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_095": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_096": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_097": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_098": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_099": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_100": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_101": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_102": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_103": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_104": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_105": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_106": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_107": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_108": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_109": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_110": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "exe_name_table": 1
-   }
+    "exe_name_table": 1,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_111": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_112": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_113": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_114": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_115": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_116": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_117": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_118": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_119": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_120": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_121": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_122": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_123": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_124": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_125": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_126": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_127": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_128": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_129": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_130": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_131": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_132": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_133": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_134": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_135": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_136": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_137": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_138": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_139": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_140": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_141": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_142": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_143": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_144": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_145": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_146": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_147": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_148": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_149": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_150": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_151": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_152": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_153": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_154": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_155": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_156": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_157": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_158": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_159": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_160": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_161": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_162": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_163": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_164": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_165": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_166": {
    "because": [
-    "motion"
+    "author: shape_key_driver"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
     ],
-    "motion": 31
-   }
+    "motion": 31,
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_167": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_168": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_169": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_170": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_171": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_172": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_173": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_174": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_175": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_176": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_177": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_178": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_179": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_180": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_181": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_182": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_183": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_184": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_185": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_186": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_187": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_188": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_189": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_190": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_191": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_192": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_193": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_194": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_195": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_196": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_197": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_198": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_199": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "fcParam_200": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: shape_key_driver"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "MHWilds_Female.fbx"
-    ]
-   }
+    ],
+    "parent": "root"
+   },
+   "note": "drives the face-capture shape keys; needed for shape-key expressions"
   },
   "root": {
    "because": [
-    "exe_name"
+    "author: control"
    ],
    "category": "required",
    "evidence": {
@@ -7683,14 +8848,16 @@
     ],
     "exe_name": 3,
     "fbxskel": 1,
-    "motion": 3310
-   }
+    "motion": 3310,
+    "parent": ""
+   },
+   "note": "skeleton root / centre of gravity"
   }
  },
  "counts": {
   "regenerable": 119,
-  "required": 179,
-  "unknown": 275
+  "required": 387,
+  "unknown": 67
  },
  "format": 1,
  "game": "MHWS",

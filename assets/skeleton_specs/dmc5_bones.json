@@ -9,7 +9,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth00_start"
    }
   },
   "BootsCloth00_end": {
@@ -21,7 +22,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth00_00"
    }
   },
   "BootsCloth00_end_end": {
@@ -33,7 +35,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth00_end"
    }
   },
   "BootsCloth00_start": {
@@ -45,7 +48,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin"
    }
   },
   "BootsCloth01_00": {
@@ -57,7 +61,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth01_start"
    }
   },
   "BootsCloth01_end": {
@@ -69,7 +74,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth01_00"
    }
   },
   "BootsCloth01_end_end": {
@@ -81,7 +87,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth01_end"
    }
   },
   "BootsCloth01_start": {
@@ -93,7 +100,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin"
    }
   },
   "BootsCloth02_00": {
@@ -105,7 +113,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth02_start"
    }
   },
   "BootsCloth02_end": {
@@ -117,7 +126,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth02_00"
    }
   },
   "BootsCloth02_end_end": {
@@ -129,7 +139,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth02_end"
    }
   },
   "BootsCloth02_start": {
@@ -141,7 +152,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin"
    }
   },
   "BootsCloth03_00": {
@@ -153,7 +165,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth03_start"
    }
   },
   "BootsCloth03_end": {
@@ -165,7 +178,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth03_00"
    }
   },
   "BootsCloth03_end_end": {
@@ -177,7 +191,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth03_end"
    }
   },
   "BootsCloth03_start": {
@@ -189,7 +204,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Foot"
    }
   },
   "BootsCloth04_00": {
@@ -201,7 +217,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth04_start"
    }
   },
   "BootsCloth04_end": {
@@ -213,7 +230,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth04_00"
    }
   },
   "BootsCloth04_end_end": {
@@ -225,7 +243,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth04_end"
    }
   },
   "BootsCloth04_start": {
@@ -237,7 +256,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin"
    }
   },
   "BootsCloth05_00": {
@@ -249,7 +269,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth05_start"
    }
   },
   "BootsCloth05_end": {
@@ -261,7 +282,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth05_00"
    }
   },
   "BootsCloth05_end_end": {
@@ -273,7 +295,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth05_end"
    }
   },
   "BootsCloth05_start": {
@@ -285,7 +308,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin"
    }
   },
   "BootsCloth06_00": {
@@ -297,7 +321,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth06_start"
    }
   },
   "BootsCloth06_end": {
@@ -309,7 +334,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth06_00"
    }
   },
   "BootsCloth06_end_end": {
@@ -321,7 +347,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth06_end"
    }
   },
   "BootsCloth06_start": {
@@ -333,7 +360,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin"
    }
   },
   "BootsCloth07_00": {
@@ -345,7 +373,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth07_start"
    }
   },
   "BootsCloth07_end": {
@@ -357,7 +386,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth07_00"
    }
   },
   "BootsCloth07_end_end": {
@@ -369,7 +399,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "BootsCloth07_end"
    }
   },
   "BootsCloth07_start": {
@@ -381,7 +412,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Foot"
    }
   },
   "C_Back_SR": {
@@ -393,7 +425,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "R_Back_SR"
    }
   },
   "C_Back_SR_end": {
@@ -405,7 +438,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "C_Back_SR"
    }
   },
   "ChainCloth_00_00": {
@@ -417,7 +451,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_start"
    }
   },
   "ChainCloth_00_01": {
@@ -429,7 +464,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_00"
    }
   },
   "ChainCloth_00_02": {
@@ -441,7 +477,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_01"
    }
   },
   "ChainCloth_00_03": {
@@ -453,7 +490,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_02"
    }
   },
   "ChainCloth_00_04_const": {
@@ -465,7 +503,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "ChainCloth_00_04_const_end": {
@@ -477,7 +516,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_04_const"
    }
   },
   "ChainCloth_00_end": {
@@ -489,7 +529,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_03"
    }
   },
   "ChainCloth_00_end_end": {
@@ -501,7 +542,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_end"
    }
   },
   "ChainCloth_00_start": {
@@ -513,7 +555,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "Hip"
    }
   },
   "ChainCloth_01_00": {
@@ -525,7 +568,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_01_start"
    }
   },
   "ChainCloth_01_01": {
@@ -537,7 +581,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_01_00"
    }
   },
   "ChainCloth_01_02": {
@@ -549,7 +594,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_01_01"
    }
   },
   "ChainCloth_01_03_const": {
@@ -561,7 +607,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "ChainCloth_01_03_const_end": {
@@ -573,7 +620,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_01_03_const"
    }
   },
   "ChainCloth_01_end": {
@@ -585,7 +633,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_01_02"
    }
   },
   "ChainCloth_01_end_end": {
@@ -597,7 +646,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_01_end"
    }
   },
   "ChainCloth_01_start": {
@@ -609,7 +659,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "ChainCloth_00_01"
    }
   },
   "Chest": {
@@ -624,6 +675,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Stomach",
     "spec_part": "spine_02"
    }
   },
@@ -636,7 +688,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "ChestWeaponConst_end": {
@@ -648,7 +701,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "ChestWeaponConst"
    }
   },
   "CoatCloth_00_00": {
@@ -660,7 +714,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_start"
    }
   },
   "CoatCloth_00_01": {
@@ -672,7 +727,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_00"
    }
   },
   "CoatCloth_00_02": {
@@ -684,7 +740,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_01"
    }
   },
   "CoatCloth_00_03": {
@@ -696,7 +753,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_02"
    }
   },
   "CoatCloth_00_04": {
@@ -708,7 +766,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_03"
    }
   },
   "CoatCloth_00_05": {
@@ -719,7 +778,8 @@
      "dante.fbx",
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_04"
    }
   },
   "CoatCloth_00_06": {
@@ -730,7 +790,8 @@
      "dante.fbx",
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_05"
    }
   },
   "CoatCloth_00_07": {
@@ -741,7 +802,8 @@
      "dante.fbx",
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_06"
    }
   },
   "CoatCloth_00_08": {
@@ -753,7 +815,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_07"
    }
   },
   "CoatCloth_00_end": {
@@ -765,7 +828,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_07"
    },
    "hint": [
     "physics-like name"
@@ -780,7 +844,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_end"
    },
    "hint": [
     "physics-like name"
@@ -795,7 +860,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_01_00": {
@@ -807,7 +873,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_start"
    }
   },
   "CoatCloth_01_01": {
@@ -819,7 +886,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_00"
    }
   },
   "CoatCloth_01_02": {
@@ -831,7 +899,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_01"
    }
   },
   "CoatCloth_01_03": {
@@ -843,7 +912,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_02"
    }
   },
   "CoatCloth_01_04": {
@@ -855,7 +925,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_03"
    }
   },
   "CoatCloth_01_05": {
@@ -865,7 +936,8 @@
     "chars": [
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_04"
    }
   },
   "CoatCloth_01_end": {
@@ -877,7 +949,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_04"
    },
    "hint": [
     "physics-like name"
@@ -892,7 +965,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_01_end"
    },
    "hint": [
     "physics-like name"
@@ -907,7 +981,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_02_00": {
@@ -919,7 +994,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_start"
    }
   },
   "CoatCloth_02_01": {
@@ -931,7 +1007,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_00"
    }
   },
   "CoatCloth_02_02": {
@@ -943,7 +1020,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_01"
    }
   },
   "CoatCloth_02_03": {
@@ -955,7 +1033,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_02"
    }
   },
   "CoatCloth_02_04": {
@@ -967,7 +1046,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_03"
    }
   },
   "CoatCloth_02_05": {
@@ -977,7 +1057,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_04"
    }
   },
   "CoatCloth_02_06": {
@@ -989,7 +1070,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_05"
    }
   },
   "CoatCloth_02_end": {
@@ -1001,7 +1083,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_04"
    },
    "hint": [
     "physics-like name"
@@ -1016,7 +1099,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_02_end"
    },
    "hint": [
     "physics-like name"
@@ -1031,7 +1115,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_03_00": {
@@ -1043,7 +1128,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_start"
    }
   },
   "CoatCloth_03_01": {
@@ -1055,7 +1141,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_00"
    }
   },
   "CoatCloth_03_02": {
@@ -1067,7 +1154,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_01"
    }
   },
   "CoatCloth_03_03": {
@@ -1079,7 +1167,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_02"
    }
   },
   "CoatCloth_03_04": {
@@ -1091,7 +1180,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_03"
    }
   },
   "CoatCloth_03_05": {
@@ -1101,7 +1191,8 @@
     "chars": [
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_04"
    }
   },
   "CoatCloth_03_end": {
@@ -1113,7 +1204,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_04"
    },
    "hint": [
     "physics-like name"
@@ -1128,7 +1220,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_03_end"
    },
    "hint": [
     "physics-like name"
@@ -1143,7 +1236,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_04_00": {
@@ -1155,7 +1249,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_start"
    }
   },
   "CoatCloth_04_01": {
@@ -1167,7 +1262,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_00"
    }
   },
   "CoatCloth_04_02": {
@@ -1179,7 +1275,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_01"
    }
   },
   "CoatCloth_04_03": {
@@ -1191,7 +1288,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_02"
    }
   },
   "CoatCloth_04_04": {
@@ -1203,7 +1301,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_03"
    }
   },
   "CoatCloth_04_05": {
@@ -1214,7 +1313,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_04"
    }
   },
   "CoatCloth_04_06": {
@@ -1226,7 +1326,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_05"
    }
   },
   "CoatCloth_04_end": {
@@ -1238,7 +1339,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_04"
    },
    "hint": [
     "physics-like name"
@@ -1253,7 +1355,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_04_end"
    },
    "hint": [
     "physics-like name"
@@ -1268,7 +1371,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_05_00": {
@@ -1280,7 +1384,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_start"
    }
   },
   "CoatCloth_05_01": {
@@ -1292,7 +1397,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_00"
    }
   },
   "CoatCloth_05_02": {
@@ -1304,7 +1410,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_01"
    }
   },
   "CoatCloth_05_03": {
@@ -1316,7 +1423,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_02"
    }
   },
   "CoatCloth_05_04": {
@@ -1328,7 +1436,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_03"
    }
   },
   "CoatCloth_05_05": {
@@ -1340,7 +1449,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_04"
    }
   },
   "CoatCloth_05_end": {
@@ -1352,7 +1462,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_04"
    },
    "hint": [
     "physics-like name"
@@ -1367,7 +1478,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_05_end"
    },
    "hint": [
     "physics-like name"
@@ -1382,7 +1494,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_06_00": {
@@ -1394,7 +1507,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_start"
    }
   },
   "CoatCloth_06_01": {
@@ -1406,7 +1520,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_00"
    }
   },
   "CoatCloth_06_02": {
@@ -1418,7 +1533,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_01"
    }
   },
   "CoatCloth_06_03": {
@@ -1430,7 +1546,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_02"
    }
   },
   "CoatCloth_06_04": {
@@ -1442,7 +1559,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_03"
    }
   },
   "CoatCloth_06_05": {
@@ -1453,7 +1571,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_04"
    }
   },
   "CoatCloth_06_06": {
@@ -1465,7 +1584,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_05"
    }
   },
   "CoatCloth_06_end": {
@@ -1477,7 +1597,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_04"
    },
    "hint": [
     "physics-like name"
@@ -1492,7 +1613,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_06_end"
    },
    "hint": [
     "physics-like name"
@@ -1507,7 +1629,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_07_00": {
@@ -1519,7 +1642,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_start"
    }
   },
   "CoatCloth_07_01": {
@@ -1531,7 +1655,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_00"
    }
   },
   "CoatCloth_07_02": {
@@ -1543,7 +1668,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_01"
    }
   },
   "CoatCloth_07_03": {
@@ -1555,7 +1681,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_02"
    }
   },
   "CoatCloth_07_04": {
@@ -1567,7 +1694,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_03"
    }
   },
   "CoatCloth_07_05": {
@@ -1578,7 +1706,8 @@
      "dante.fbx",
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_04"
    }
   },
   "CoatCloth_07_06": {
@@ -1588,7 +1717,8 @@
     "chars": [
      "dante.fbx",
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_05"
    }
   },
   "CoatCloth_07_07": {
@@ -1598,7 +1728,8 @@
     "chars": [
      "dante.fbx",
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_06"
    }
   },
   "CoatCloth_07_end": {
@@ -1610,7 +1741,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_07"
    },
    "hint": [
     "physics-like name"
@@ -1625,7 +1757,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_end"
    },
    "hint": [
     "physics-like name"
@@ -1640,7 +1773,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCloth_08_00": {
@@ -1650,7 +1784,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_start"
    }
   },
   "CoatCloth_08_01": {
@@ -1660,7 +1795,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_00"
    }
   },
   "CoatCloth_08_02": {
@@ -1670,7 +1806,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_01"
    }
   },
   "CoatCloth_08_03": {
@@ -1680,7 +1817,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_02"
    }
   },
   "CoatCloth_08_04": {
@@ -1690,7 +1828,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_03"
    }
   },
   "CoatCloth_08_05": {
@@ -1702,7 +1841,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_04"
    }
   },
   "CoatCloth_08_06": {
@@ -1714,7 +1854,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_05"
    }
   },
   "CoatCloth_08_07": {
@@ -1726,7 +1867,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_06"
    }
   },
   "CoatCloth_08_08": {
@@ -1738,7 +1880,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_07"
    }
   },
   "CoatCloth_08_end": {
@@ -1748,7 +1891,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_04"
    },
    "hint": [
     "physics-like name"
@@ -1761,7 +1905,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_end"
    },
    "hint": [
     "physics-like name"
@@ -1774,7 +1919,8 @@
     "chars": [
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Waist"
    }
   },
   "CoatCollarCloth_00_00": {
@@ -1786,7 +1932,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_01"
    }
   },
   "CoatCollarCloth_00_col": {
@@ -1798,7 +1945,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_00_end"
    }
   },
   "CoatCollarCloth_00_col_end": {
@@ -1810,7 +1958,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_00_col"
    }
   },
   "CoatCollarCloth_00_end": {
@@ -1822,7 +1971,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_00_00"
    }
   },
   "CoatCollarCloth_01_00": {
@@ -1834,7 +1984,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCollarCloth_01_end": {
@@ -1846,7 +1997,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_01_00"
    }
   },
   "CoatCollarCloth_01_end_end": {
@@ -1858,7 +2010,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_01_end"
    }
   },
   "CoatCollarCloth_02_00": {
@@ -1870,7 +2023,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCollarCloth_02_00_end": {
@@ -1882,7 +2036,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_02_00"
    }
   },
   "CoatCollarCloth_03_00": {
@@ -1894,7 +2049,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CoatCollarCloth_03_end": {
@@ -1906,7 +2062,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_03_00"
    }
   },
   "CoatCollarCloth_03_end_end": {
@@ -1918,7 +2075,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_03_end"
    }
   },
   "CoatCollarCloth_04_00": {
@@ -1930,7 +2088,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_08_01"
    }
   },
   "CoatCollarCloth_04_col": {
@@ -1942,7 +2101,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_04_end"
    }
   },
   "CoatCollarCloth_04_col_end": {
@@ -1954,7 +2114,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_04_col"
    }
   },
   "CoatCollarCloth_04_end": {
@@ -1966,7 +2127,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "CoatCollarCloth_04_00"
    }
   },
   "CoatCollorCloth00_00": {
@@ -1978,7 +2140,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_01"
    }
   },
   "CoatCollorCloth00_end": {
@@ -1990,7 +2153,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCollorCloth00_00"
    }
   },
   "CoatCollorCloth00_end_end": {
@@ -2002,7 +2166,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCollorCloth00_end"
    }
   },
   "CoatCollorCloth01_00": {
@@ -2014,7 +2179,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_01"
    }
   },
   "CoatCollorCloth01_end": {
@@ -2026,7 +2192,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCollorCloth01_00"
    }
   },
   "CoatCollorCloth01_end_end": {
@@ -2038,7 +2205,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "CoatCollorCloth01_end"
    }
   },
   "CoatCoverCloth_00_00": {
@@ -2050,7 +2218,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_00_start"
    }
   },
   "CoatCoverCloth_00_end": {
@@ -2062,7 +2231,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_00_00"
    }
   },
   "CoatCoverCloth_00_end_end": {
@@ -2074,7 +2244,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_00_end"
    }
   },
   "CoatCoverCloth_00_start": {
@@ -2086,7 +2257,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "CoatCoverCloth_01_00": {
@@ -2098,7 +2270,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_01_start"
    }
   },
   "CoatCoverCloth_01_end": {
@@ -2110,7 +2283,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_01_00"
    }
   },
   "CoatCoverCloth_01_end_end": {
@@ -2122,7 +2296,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_01_end"
    }
   },
   "CoatCoverCloth_01_start": {
@@ -2134,7 +2309,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "CoatCoverCloth_02_00": {
@@ -2146,7 +2322,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_02_start"
    }
   },
   "CoatCoverCloth_02_end": {
@@ -2158,7 +2335,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_02_00"
    }
   },
   "CoatCoverCloth_02_end_end": {
@@ -2170,7 +2348,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_02_end"
    }
   },
   "CoatCoverCloth_02_start": {
@@ -2182,7 +2361,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "CoatCoverCloth_03_00": {
@@ -2194,7 +2374,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_03_start"
    }
   },
   "CoatCoverCloth_03_end": {
@@ -2206,7 +2387,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_03_00"
    }
   },
   "CoatCoverCloth_03_end_end": {
@@ -2218,7 +2400,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CoatCoverCloth_03_end"
    }
   },
   "CoatCoverCloth_03_start": {
@@ -2230,7 +2413,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "CollarCloth_00_00": {
@@ -2240,7 +2424,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_00_01"
    }
   },
   "CollarCloth_00_end": {
@@ -2250,7 +2435,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_00_00"
    },
    "hint": [
     "physics-like name"
@@ -2263,7 +2449,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_00_end"
    },
    "hint": [
     "physics-like name"
@@ -2276,7 +2463,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CollarCloth_01_00_end": {
@@ -2288,7 +2476,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_01_00"
    }
   },
   "CollarCloth_01_01": {
@@ -2300,7 +2489,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_01_00"
    }
   },
   "CollarCloth_01_end": {
@@ -2312,7 +2502,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_01_01"
    }
   },
   "CollarCloth_01_end_end": {
@@ -2324,7 +2515,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_01_end"
    }
   },
   "CollarCloth_01_start": {
@@ -2336,7 +2528,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CollarCloth_02_00": {
@@ -2346,7 +2539,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CollarCloth_02_00_end": {
@@ -2356,7 +2550,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_02_00"
    },
    "hint": [
     "physics-like name"
@@ -2369,7 +2564,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "CoatCloth_07_01"
    }
   },
   "CollarCloth_03_00_end": {
@@ -2381,7 +2577,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_03_00"
    }
   },
   "CollarCloth_03_end": {
@@ -2393,7 +2590,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_03_00"
    }
   },
   "CollarCloth_03_end_end": {
@@ -2405,7 +2603,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_03_end"
    }
   },
   "CollarCloth_04_00": {
@@ -2417,7 +2616,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_04_start"
    }
   },
   "CollarCloth_04_01": {
@@ -2429,7 +2629,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_04_00"
    }
   },
   "CollarCloth_04_end": {
@@ -2441,7 +2642,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_04_01"
    }
   },
   "CollarCloth_04_end_end": {
@@ -2453,7 +2655,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_04_end"
    }
   },
   "CollarCloth_04_start": {
@@ -2465,7 +2668,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "CollarCloth_05_00": {
@@ -2477,7 +2681,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_04_01"
    }
   },
   "CollarCloth_05_end": {
@@ -2489,7 +2694,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_05_00"
    }
   },
   "CollarCloth_05_end_end": {
@@ -2501,7 +2707,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "CollarCloth_05_end"
    }
   },
   "Head": {
@@ -2516,6 +2723,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Neck_Middle",
     "spec_part": "head"
    }
   },
@@ -2528,7 +2736,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "root"
    }
   },
   "Head_Direction_end": {
@@ -2540,7 +2749,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Head_Direction"
    },
    "hint": [
     "physics-like name"
@@ -2555,7 +2765,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Head"
    },
    "hint": [
     "physics-like name"
@@ -2573,6 +2784,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "root",
     "spec_part": "pelvis"
    }
   },
@@ -2585,7 +2797,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "HoodCloth_start"
    }
   },
   "HoodCloth_01": {
@@ -2597,7 +2810,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "HoodCloth_00"
    }
   },
   "HoodCloth_02": {
@@ -2609,7 +2823,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "HoodCloth_01"
    }
   },
   "HoodCloth_end": {
@@ -2621,7 +2836,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "HoodCloth_02"
    }
   },
   "HoodCloth_end_end": {
@@ -2633,7 +2849,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "HoodCloth_end"
    }
   },
   "HoodCloth_start": {
@@ -2645,7 +2862,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "L_BA_UpperArmRoot": {
@@ -2657,7 +2875,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_BA_UpperArmRoot_end": {
@@ -2669,7 +2888,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_BA_UpperArmRoot"
    }
   },
   "L_B_UpperArmRoot": {
@@ -2681,7 +2901,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_B_UpperArmRoot_end": {
@@ -2693,7 +2914,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_B_UpperArmRoot"
    }
   },
   "L_Back_SR": {
@@ -2705,7 +2927,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "L_Back_Thigh_ST": {
@@ -2717,7 +2940,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_SR"
    }
   },
   "L_Back_Thigh_ST_end": {
@@ -2729,7 +2953,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Back_Thigh_ST"
    },
    "hint": [
     "physics-like name"
@@ -2743,7 +2968,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder_upper_ST"
    }
   },
   "L_Breast_ST_end": {
@@ -2754,7 +2980,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Breast_ST"
    },
    "hint": [
     "physics-like name"
@@ -2769,7 +2996,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm_SR"
    }
   },
   "L_Elbow_ST": {
@@ -2780,7 +3008,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Elbow_SR"
    }
   },
   "L_Elbow_ST_end": {
@@ -2791,7 +3020,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Elbow_ST"
    },
    "hint": [
     "physics-like name"
@@ -2809,6 +3039,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Shin",
     "spec_part": "foot_L"
    }
   },
@@ -2821,7 +3052,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Foot"
    }
   },
   "L_Foot_SR_end": {
@@ -2833,22 +3065,26 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Foot_SR"
    },
    "hint": [
     "physics-like name"
    ]
   },
   "L_Foot_twist": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Foot"
    }
   },
   "L_Forearm": {
@@ -2863,6 +3099,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_UpperArm",
     "spec_part": "forearm_L"
    }
   },
@@ -2875,7 +3112,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm"
    }
   },
   "L_Forearm_push_ST": {
@@ -2887,7 +3125,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Elbow_SR"
    }
   },
   "L_Forearm_push_ST_end": {
@@ -2899,7 +3138,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -2914,7 +3154,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_SR"
    }
   },
   "L_Front_Thigh_ST_end": {
@@ -2926,7 +3167,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Front_Thigh_ST"
    },
    "hint": [
     "physics-like name"
@@ -2944,6 +3186,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Forearm",
     "spec_part": "hand_L"
    }
   },
@@ -2956,7 +3199,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm"
    }
   },
   "L_Hand_twistX1_Const": {
@@ -2968,7 +3212,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX1_SR"
    }
   },
   "L_Hand_twistX1_Const_end": {
@@ -2980,7 +3225,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX1_Const"
    }
   },
   "L_Hand_twistX1_SR": {
@@ -2992,7 +3238,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm_SR"
    }
   },
   "L_Hand_twistX1_SR_end": {
@@ -3003,7 +3250,8 @@
      "dante.fbx",
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX1_SR"
    },
    "hint": [
     "physics-like name"
@@ -3018,7 +3266,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX2_SR"
    }
   },
   "L_Hand_twistX2_Const_end": {
@@ -3030,7 +3279,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX2_Const"
    }
   },
   "L_Hand_twistX2_SR": {
@@ -3042,7 +3292,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm_SR"
    }
   },
   "L_Hand_twistX2_SR_end": {
@@ -3053,7 +3304,8 @@
      "dante.fbx",
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX2_SR"
    },
    "hint": [
     "physics-like name"
@@ -3068,7 +3320,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm_SR"
    }
   },
   "L_Hand_twistX3_SR_end": {
@@ -3080,7 +3333,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_twistX3_SR"
    },
    "hint": [
     "physics-like name"
@@ -3095,7 +3349,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_SR"
    }
   },
   "L_Hand_under_ST_end": {
@@ -3107,7 +3362,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_under_ST"
    },
    "hint": [
     "physics-like name"
@@ -3122,7 +3378,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_SR"
    }
   },
   "L_Hand_upper_ST_end": {
@@ -3134,7 +3391,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand_upper_ST"
    },
    "hint": [
     "physics-like name"
@@ -3149,7 +3407,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF0_SS_end": {
@@ -3161,7 +3420,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -3179,6 +3439,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Hand",
     "spec_part": "index_01_L"
    }
   },
@@ -3191,7 +3452,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF1_Glove_SR_end": {
@@ -3203,7 +3465,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -3218,7 +3481,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF1_SR_end": {
@@ -3230,7 +3494,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -3245,7 +3510,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF1_SS_end": {
@@ -3257,7 +3523,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -3272,7 +3539,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1_rev_top"
    }
   },
   "L_IndexF1_rev_SR_end": {
@@ -3284,7 +3552,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -3299,7 +3568,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand"
    }
   },
   "L_IndexF2": {
@@ -3314,6 +3584,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_IndexF1",
     "spec_part": "index_02_L"
    }
   },
@@ -3325,7 +3596,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF2"
    }
   },
   "L_IndexF2_SR_end": {
@@ -3336,7 +3608,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -3351,7 +3624,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF2"
    }
   },
   "L_IndexF2_SS_end": {
@@ -3363,7 +3637,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -3381,6 +3656,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_IndexF2",
     "spec_part": "index_03_L"
    }
   },
@@ -3393,7 +3669,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF3"
    }
   },
   "L_IndexF3_SR_end": {
@@ -3405,7 +3682,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -3420,7 +3698,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF3"
    }
   },
   "L_IndexF3_SS_end": {
@@ -3432,7 +3711,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_IndexF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -3447,7 +3727,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh"
    }
   },
   "L_Knee_SR_end": {
@@ -3459,7 +3740,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Knee_SR"
    },
    "hint": [
     "physics-like name"
@@ -3473,7 +3755,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin_SR"
    }
   },
   "L_Knee_ST_end": {
@@ -3484,7 +3767,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Knee_ST"
    },
    "hint": [
     "physics-like name"
@@ -3499,7 +3783,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF0_SS_end": {
@@ -3511,7 +3796,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -3529,6 +3815,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Hand",
     "spec_part": "middle_01_L"
    }
   },
@@ -3541,7 +3828,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF1_Glove_SR_end": {
@@ -3553,7 +3841,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -3568,7 +3857,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF1_SR_end": {
@@ -3580,7 +3870,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -3595,7 +3886,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF1_SS_end": {
@@ -3607,7 +3899,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -3622,7 +3915,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1_rev_top"
    }
   },
   "L_MiddleF1_rev_SR_end": {
@@ -3634,7 +3928,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -3649,7 +3944,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand"
    }
   },
   "L_MiddleF2": {
@@ -3664,6 +3960,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_MiddleF1",
     "spec_part": "middle_02_L"
    }
   },
@@ -3675,7 +3972,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF2"
    }
   },
   "L_MiddleF2_SR_end": {
@@ -3686,7 +3984,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -3701,7 +4000,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF2"
    }
   },
   "L_MiddleF2_SS_end": {
@@ -3713,7 +4013,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -3731,6 +4032,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_MiddleF2",
     "spec_part": "middle_03_L"
    }
   },
@@ -3743,7 +4045,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF3"
    }
   },
   "L_MiddleF3_SR_end": {
@@ -3755,7 +4058,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -3770,7 +4074,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF3"
    }
   },
   "L_MiddleF3_SS_end": {
@@ -3782,7 +4087,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_MiddleF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -3796,7 +4102,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Neck_SR"
    }
   },
   "L_Neck_Middle_SR_end": {
@@ -3807,7 +4114,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Neck_Middle_SR"
    },
    "hint": [
     "physics-like name"
@@ -3821,19 +4129,23 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "L_Palm": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand"
    }
   },
   "L_PinkyF0_SS": {
@@ -3845,7 +4157,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF0_SS_end": {
@@ -3857,7 +4170,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -3875,6 +4189,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Palm",
     "spec_part": "pinky_01_L"
    }
   },
@@ -3887,7 +4202,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF1_Glove_SR_end": {
@@ -3899,7 +4215,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -3914,7 +4231,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF1_SR_end": {
@@ -3926,7 +4244,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -3941,7 +4260,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF1_SS_end": {
@@ -3953,7 +4273,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -3968,7 +4289,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1_rev_top"
    }
   },
   "L_PinkyF1_rev_SR_end": {
@@ -3980,7 +4302,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -3995,7 +4318,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Palm"
    }
   },
   "L_PinkyF2": {
@@ -4010,6 +4334,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_PinkyF1",
     "spec_part": "pinky_02_L"
    }
   },
@@ -4021,7 +4346,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF2"
    }
   },
   "L_PinkyF2_SR_end": {
@@ -4032,7 +4358,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -4047,7 +4374,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF2"
    }
   },
   "L_PinkyF2_SS_end": {
@@ -4059,7 +4387,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -4077,6 +4406,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_PinkyF2",
     "spec_part": "pinky_03_L"
    }
   },
@@ -4089,7 +4419,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF3"
    }
   },
   "L_PinkyF3_SR_end": {
@@ -4101,7 +4432,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -4116,7 +4448,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF3"
    }
   },
   "L_PinkyF3_SS_end": {
@@ -4128,7 +4461,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -4143,7 +4477,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Palm"
    }
   },
   "L_PinkyF_base_SS_end": {
@@ -4155,7 +4490,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_PinkyF_base_SS"
    },
    "hint": [
     "physics-like name"
@@ -4170,7 +4506,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1"
    }
   },
   "L_RingF0_SS_end": {
@@ -4182,7 +4519,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -4200,6 +4538,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Palm",
     "spec_part": "ring_01_L"
    }
   },
@@ -4212,7 +4551,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1"
    }
   },
   "L_RingF1_Glove_SR_end": {
@@ -4224,7 +4564,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -4239,7 +4580,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1"
    }
   },
   "L_RingF1_SR_end": {
@@ -4251,7 +4593,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -4266,7 +4609,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1"
    }
   },
   "L_RingF1_SS_end": {
@@ -4278,7 +4622,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -4293,7 +4638,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1_rev_top"
    }
   },
   "L_RingF1_rev_SR_end": {
@@ -4305,7 +4651,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -4320,7 +4667,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Palm"
    }
   },
   "L_RingF2": {
@@ -4335,6 +4683,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_RingF1",
     "spec_part": "ring_02_L"
    }
   },
@@ -4346,7 +4695,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF2"
    }
   },
   "L_RingF2_SR_end": {
@@ -4357,7 +4707,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -4372,7 +4723,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF2"
    }
   },
   "L_RingF2_SS_end": {
@@ -4384,7 +4736,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -4402,6 +4755,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_RingF2",
     "spec_part": "ring_03_L"
    }
   },
@@ -4414,7 +4768,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF3"
    }
   },
   "L_RingF3_SR_end": {
@@ -4426,7 +4781,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -4441,7 +4797,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF3"
    }
   },
   "L_RingF3_SS_end": {
@@ -4453,7 +4810,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_RingF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -4471,6 +4829,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Thigh",
     "spec_part": "shin_L"
    }
   },
@@ -4483,7 +4842,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin"
    }
   },
   "L_Shin_SR_end": {
@@ -4495,7 +4855,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Shin_SR"
    }
   },
   "L_Shin_push_ST": {
@@ -4507,7 +4868,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin"
    }
   },
   "L_Shin_push_ST_end": {
@@ -4519,7 +4881,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -4533,7 +4896,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin_SR"
    }
   },
   "L_Shin_twist_SR_end": {
@@ -4544,7 +4908,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shin_twist_SR"
    },
    "hint": [
     "physics-like name"
@@ -4562,6 +4927,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Chest",
     "spec_part": "clavicle_L"
    }
   },
@@ -4574,7 +4940,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_ShoulderPad_ST": {
@@ -4586,7 +4953,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_ShoulderPad_SR"
    }
   },
   "L_ShoulderPad_forward_SR": {
@@ -4598,7 +4966,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_ShoulderPad_ST"
    }
   },
   "L_ShoulderPad_forward_SR_end": {
@@ -4610,7 +4979,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_ShoulderPad_forward_SR"
    },
    "hint": [
     "physics-like name"
@@ -4625,7 +4995,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_ShoulderPad_ST"
    }
   },
   "L_ShoulderPad_rev_SR_end": {
@@ -4637,7 +5008,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_ShoulderPad_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -4652,7 +5024,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_Shoulder_Back_SR_end": {
@@ -4664,7 +5037,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder_Back_SR"
    }
   },
   "L_Shoulder_SR": {
@@ -4675,7 +5049,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twistX2_SR"
    }
   },
   "L_Shoulder_upper_ST": {
@@ -4686,7 +5061,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder_SR"
    }
   },
   "L_Side_Thigh_ST": {
@@ -4698,7 +5074,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_SR"
    }
   },
   "L_Side_Thigh_ST_end": {
@@ -4710,7 +5087,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Side_Thigh_ST"
    },
    "hint": [
     "physics-like name"
@@ -4725,7 +5103,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_SleeveCloth00_start"
    }
   },
   "L_SleeveCloth00_end": {
@@ -4737,7 +5116,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_SleeveCloth00_00"
    }
   },
   "L_SleeveCloth00_end_end": {
@@ -4749,7 +5129,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_SleeveCloth00_end"
    }
   },
   "L_SleeveCloth00_start": {
@@ -4761,7 +5142,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Forearm"
    }
   },
   "L_SleeveCloth01_00": {
@@ -4773,7 +5155,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_SleeveCloth01_start"
    }
   },
   "L_SleeveCloth01_end": {
@@ -4785,7 +5168,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_SleeveCloth01_00"
    }
   },
   "L_SleeveCloth01_end_end": {
@@ -4797,7 +5181,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_SleeveCloth01_end"
    }
   },
   "L_SleeveCloth01_start": {
@@ -4809,7 +5194,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Forearm"
    }
   },
   "L_Sleeve_Const": {
@@ -4821,7 +5207,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Forearm_SR"
    }
   },
   "L_Sleeve_Const_end": {
@@ -4833,7 +5220,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Sleeve_Const"
    }
   },
   "L_Sleeve_SR": {
@@ -4845,7 +5233,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm"
    }
   },
   "L_Sleeve_SR_end": {
@@ -4855,7 +5244,8 @@
     "chars": [
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Sleeve_SR"
    },
    "hint": [
     "physics-like name"
@@ -4868,7 +5258,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Sleeve_SR"
    }
   },
   "L_Sleeve_ST_end": {
@@ -4878,7 +5269,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Sleeve_ST"
    },
    "hint": [
     "physics-like name"
@@ -4896,6 +5288,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Hip",
     "spec_part": "thigh_L"
    }
   },
@@ -4908,7 +5301,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh"
    }
   },
   "L_Thigh_pull_ST": {
@@ -4920,7 +5314,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_twist2_SR"
    }
   },
   "L_Thigh_pull_ST_end": {
@@ -4932,7 +5327,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_pull_ST"
    },
    "hint": [
     "physics-like name"
@@ -4946,7 +5342,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh"
    }
   },
   "L_Thigh_push_ST_end": {
@@ -4957,7 +5354,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -4971,7 +5369,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh"
    }
   },
   "L_Thigh_twist1_SR_end": {
@@ -4982,7 +5381,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh_twist1_SR"
    },
    "hint": [
     "physics-like name"
@@ -4996,7 +5396,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thigh"
    }
   },
   "L_Thigh_twist_SR": {
@@ -5008,7 +5409,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Thigh"
    }
   },
   "L_Thumb1": {
@@ -5023,6 +5425,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Hand",
     "spec_part": "thumb_01_L"
    }
   },
@@ -5035,7 +5438,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Thumb1"
    }
   },
   "L_Thumb1_SR_end": {
@@ -5047,7 +5451,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "L_Thumb1_SR"
    }
   },
   "L_Thumb1_SS": {
@@ -5059,7 +5464,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb1"
    }
   },
   "L_Thumb1_SS_end": {
@@ -5071,7 +5477,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb1_SS"
    },
    "hint": [
     "physics-like name"
@@ -5086,7 +5493,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand"
    }
   },
   "L_Thumb1_front_ST_end": {
@@ -5098,7 +5506,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb1_front_ST"
    },
    "hint": [
     "physics-like name"
@@ -5113,7 +5522,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand"
    }
   },
   "L_Thumb1_push_ST_end": {
@@ -5125,7 +5535,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb1_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -5143,6 +5554,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Thumb1",
     "spec_part": "thumb_02_L"
    }
   },
@@ -5155,7 +5567,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb2"
    }
   },
   "L_Thumb2_Glove_SR_end": {
@@ -5167,7 +5580,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb2_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -5182,7 +5596,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb2"
    }
   },
   "L_Thumb2_SR_end": {
@@ -5194,7 +5609,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb2_SR"
    },
    "hint": [
     "physics-like name"
@@ -5209,7 +5625,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb2"
    }
   },
   "L_Thumb2_SS_end": {
@@ -5221,7 +5638,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb2_SS"
    },
    "hint": [
     "physics-like name"
@@ -5239,6 +5657,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Thumb2",
     "spec_part": "thumb_03_L"
    }
   },
@@ -5251,7 +5670,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb3"
    }
   },
   "L_Thumb3_SR_end": {
@@ -5263,7 +5683,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb3_SR"
    },
    "hint": [
     "physics-like name"
@@ -5277,7 +5698,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb3"
    }
   },
   "L_Thumb3_SS_end": {
@@ -5288,7 +5710,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Thumb3_SS"
    },
    "hint": [
     "physics-like name"
@@ -5306,6 +5729,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Foot_twist",
     "spec_part": "toe_L"
    }
   },
@@ -5318,7 +5742,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Toe"
    },
    "hint": [
     "physics-like name"
@@ -5336,6 +5761,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "L_Shoulder",
     "spec_part": "upperarm_L"
    }
   },
@@ -5347,7 +5773,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm"
    }
   },
   "L_UpperArm_ST_end": {
@@ -5358,7 +5785,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_ST"
    },
    "hint": [
     "physics-like name"
@@ -5372,7 +5800,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm"
    }
   },
   "L_UpperArm_twistX1_SR_end": {
@@ -5383,7 +5812,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twistX1_SR"
    },
    "hint": [
     "physics-like name"
@@ -5397,7 +5827,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm"
    }
   },
   "L_UpperArm_twistX2_ST": {
@@ -5408,7 +5839,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twistX2_SR"
    }
   },
   "L_UpperArm_twistX2_ST_end": {
@@ -5419,7 +5851,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twistX2_ST"
    },
    "hint": [
     "physics-like name"
@@ -5433,7 +5866,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twistX2_SR"
    }
   },
   "L_UpperArm_twistX2_armpit_ST_end": {
@@ -5444,7 +5878,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twistX2_armpit_ST"
    },
    "hint": [
     "physics-like name"
@@ -5459,7 +5894,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm"
    }
   },
   "L_UpperArm_twist_SR_end": {
@@ -5471,7 +5907,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_UpperArm_twist_SR"
    }
   },
   "L_WeaponHand": {
@@ -5483,7 +5920,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_Hand"
    },
    "hint": [
     "helper"
@@ -5498,7 +5936,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "L_WeaponHand"
    },
    "hint": [
     "physics-like name",
@@ -5514,7 +5953,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_Wing00Root_end": {
@@ -5526,7 +5966,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "L_Wing00Root"
    }
   },
   "Neck": {
@@ -5541,6 +5982,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Chest",
     "spec_part": "neck"
    }
   },
@@ -5551,7 +5993,8 @@
     "chars": [
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "NeckCloth_start"
    }
   },
   "NeckCloth_01": {
@@ -5563,7 +6006,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "NeckCloth_00"
    }
   },
   "NeckCloth_end": {
@@ -5573,7 +6017,8 @@
     "chars": [
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "NeckCloth_01"
    },
    "hint": [
     "physics-like name"
@@ -5586,7 +6031,8 @@
     "chars": [
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "NeckCloth_end"
    },
    "hint": [
     "physics-like name"
@@ -5599,7 +6045,8 @@
     "chars": [
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "NeckGameCloth_00": {
@@ -5611,7 +6058,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "NeckGameCloth_start"
    }
   },
   "NeckGameCloth_01": {
@@ -5623,7 +6071,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "NeckGameCloth_00"
    }
   },
   "NeckGameCloth_end": {
@@ -5635,7 +6084,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "NeckGameCloth_01"
    }
   },
   "NeckGameCloth_end_end": {
@@ -5647,7 +6097,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "NeckGameCloth_end"
    }
   },
   "NeckGameCloth_start": {
@@ -5659,7 +6110,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "NeckOffset_00": {
@@ -5671,7 +6123,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "NeckOffset_00_end": {
@@ -5683,7 +6136,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "NeckOffset_00"
    }
   },
   "NeckOffset_01": {
@@ -5695,7 +6149,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "NeckOffset_02": {
@@ -5707,7 +6162,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "NeckOffset_02_end": {
@@ -5719,19 +6175,23 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "NeckOffset_02"
    }
   },
   "Neck_Middle": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "Neck_Middle_SR": {
@@ -5742,7 +6202,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck_SR"
    }
   },
   "Neck_Middle_SR_end": {
@@ -5753,7 +6214,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck_Middle_SR"
    },
    "hint": [
     "physics-like name"
@@ -5767,7 +6229,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "Null_Offset": {
@@ -5779,7 +6242,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "root"
    },
    "hint": [
     "helper"
@@ -5794,7 +6258,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Null_Offset"
    },
    "hint": [
     "physics-like name",
@@ -5810,7 +6275,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_BA_UpperArmRoot_end": {
@@ -5822,7 +6288,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_BA_UpperArmRoot"
    }
   },
   "R_B_UpperArmRoot": {
@@ -5834,7 +6301,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_B_UpperArmRoot_end": {
@@ -5846,7 +6314,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_B_UpperArmRoot"
    }
   },
   "R_Back_SR": {
@@ -5858,7 +6327,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "L_Back_SR"
    }
   },
   "R_Back_Thigh_ST": {
@@ -5870,7 +6340,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_SR"
    }
   },
   "R_Back_Thigh_ST_end": {
@@ -5882,7 +6353,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Back_Thigh_ST"
    },
    "hint": [
     "physics-like name"
@@ -5896,7 +6368,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder_upper_ST"
    }
   },
   "R_Breast_ST_end": {
@@ -5907,7 +6380,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Breast_ST"
    },
    "hint": [
     "physics-like name"
@@ -5922,7 +6396,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm_SR"
    }
   },
   "R_Elbow_ST": {
@@ -5933,7 +6408,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Elbow_SR"
    }
   },
   "R_Elbow_ST_end": {
@@ -5944,7 +6420,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Elbow_ST"
    },
    "hint": [
     "physics-like name"
@@ -5962,6 +6439,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Shin",
     "spec_part": "foot_R"
    }
   },
@@ -5974,7 +6452,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Foot"
    }
   },
   "R_Foot_SR_end": {
@@ -5986,22 +6465,26 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Foot_SR"
    },
    "hint": [
     "physics-like name"
    ]
   },
   "R_Foot_twist": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Foot"
    }
   },
   "R_Forearm": {
@@ -6016,6 +6499,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_UpperArm",
     "spec_part": "forearm_R"
    }
   },
@@ -6028,7 +6512,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm"
    }
   },
   "R_Forearm_push_ST": {
@@ -6040,7 +6525,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Elbow_SR"
    }
   },
   "R_Forearm_push_ST_end": {
@@ -6052,7 +6538,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -6067,7 +6554,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_SR"
    }
   },
   "R_Front_Thigh_ST_end": {
@@ -6079,7 +6567,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Front_Thigh_ST"
    },
    "hint": [
     "physics-like name"
@@ -6097,6 +6586,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Forearm",
     "spec_part": "hand_R"
    }
   },
@@ -6109,7 +6599,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm"
    }
   },
   "R_Hand_twistX1_Const": {
@@ -6121,7 +6612,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX1_SR"
    }
   },
   "R_Hand_twistX1_Const_end": {
@@ -6133,7 +6625,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX1_Const"
    }
   },
   "R_Hand_twistX1_SR": {
@@ -6145,7 +6638,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm_SR"
    }
   },
   "R_Hand_twistX1_SR_end": {
@@ -6156,7 +6650,8 @@
      "dante.fbx",
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX1_SR"
    },
    "hint": [
     "physics-like name"
@@ -6171,7 +6666,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX2_SR"
    }
   },
   "R_Hand_twistX2_Const_end": {
@@ -6183,7 +6679,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX2_Const"
    }
   },
   "R_Hand_twistX2_SR": {
@@ -6195,7 +6692,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm_SR"
    }
   },
   "R_Hand_twistX2_SR_end": {
@@ -6206,7 +6704,8 @@
      "dante.fbx",
      "nero.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX2_SR"
    },
    "hint": [
     "physics-like name"
@@ -6221,7 +6720,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm_SR"
    }
   },
   "R_Hand_twistX3_SR_end": {
@@ -6233,7 +6733,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_twistX3_SR"
    },
    "hint": [
     "physics-like name"
@@ -6248,7 +6749,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_SR"
    }
   },
   "R_Hand_under_ST_end": {
@@ -6260,7 +6762,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_under_ST"
    },
    "hint": [
     "physics-like name"
@@ -6275,7 +6778,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_SR"
    }
   },
   "R_Hand_upper_ST_end": {
@@ -6287,7 +6791,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand_upper_ST"
    },
    "hint": [
     "physics-like name"
@@ -6302,7 +6807,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF0_SS_end": {
@@ -6314,7 +6820,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -6332,6 +6839,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Hand",
     "spec_part": "index_01_R"
    }
   },
@@ -6343,7 +6851,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF1_Glove_SR_end": {
@@ -6354,7 +6863,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -6369,7 +6879,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF1_SR_end": {
@@ -6381,7 +6892,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -6396,7 +6908,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF1_SS_end": {
@@ -6408,7 +6921,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -6423,7 +6937,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1_rev_top"
    }
   },
   "R_IndexF1_rev_SR_end": {
@@ -6435,7 +6950,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -6450,7 +6966,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand"
    }
   },
   "R_IndexF2": {
@@ -6465,6 +6982,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_IndexF1",
     "spec_part": "index_02_R"
    }
   },
@@ -6477,7 +6995,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF2"
    }
   },
   "R_IndexF2_SR_end": {
@@ -6489,7 +7008,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -6504,7 +7024,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF2"
    }
   },
   "R_IndexF2_SS_end": {
@@ -6516,7 +7037,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -6534,6 +7056,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_IndexF2",
     "spec_part": "index_03_R"
    }
   },
@@ -6546,7 +7069,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF3"
    }
   },
   "R_IndexF3_SR_end": {
@@ -6558,7 +7082,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -6573,7 +7098,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF3"
    }
   },
   "R_IndexF3_SS_end": {
@@ -6585,7 +7111,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_IndexF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -6600,7 +7127,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "R_Knee_SR_end": {
@@ -6612,7 +7140,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Knee_SR"
    },
    "hint": [
     "physics-like name"
@@ -6626,7 +7155,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin_SR"
    }
   },
   "R_Knee_ST_end": {
@@ -6637,7 +7167,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Knee_ST"
    },
    "hint": [
     "physics-like name"
@@ -6652,7 +7183,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF0_SS_end": {
@@ -6664,7 +7196,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -6682,6 +7215,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Hand",
     "spec_part": "middle_01_R"
    }
   },
@@ -6693,7 +7227,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF1_Glove_SR_end": {
@@ -6704,7 +7239,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -6719,7 +7255,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF1_SR_end": {
@@ -6731,7 +7268,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -6746,7 +7284,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF1_SS_end": {
@@ -6758,7 +7297,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -6773,7 +7313,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1_rev_top"
    }
   },
   "R_MiddleF1_rev_SR_end": {
@@ -6785,7 +7326,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -6800,7 +7342,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand"
    }
   },
   "R_MiddleF2": {
@@ -6815,6 +7358,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_MiddleF1",
     "spec_part": "middle_02_R"
    }
   },
@@ -6827,7 +7371,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF2"
    }
   },
   "R_MiddleF2_SR_end": {
@@ -6839,7 +7384,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -6854,7 +7400,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF2"
    }
   },
   "R_MiddleF2_SS_end": {
@@ -6866,7 +7413,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -6884,6 +7432,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_MiddleF2",
     "spec_part": "middle_03_R"
    }
   },
@@ -6896,7 +7445,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF3"
    }
   },
   "R_MiddleF3_SR_end": {
@@ -6908,7 +7458,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -6923,7 +7474,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF3"
    }
   },
   "R_MiddleF3_SS_end": {
@@ -6935,7 +7487,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_MiddleF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -6949,7 +7502,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Neck_SR"
    }
   },
   "R_Neck_Middle_SR_end": {
@@ -6960,7 +7514,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Neck_Middle_SR"
    },
    "hint": [
     "physics-like name"
@@ -6974,19 +7529,23 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck"
    }
   },
   "R_Palm": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand"
    }
   },
   "R_PinkyF0_SS": {
@@ -6998,7 +7557,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF0_SS_end": {
@@ -7010,7 +7570,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -7028,6 +7589,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Palm",
     "spec_part": "pinky_01_R"
    }
   },
@@ -7039,7 +7601,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF1_Glove_SR_end": {
@@ -7050,7 +7613,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -7065,7 +7629,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF1_SR_end": {
@@ -7077,7 +7642,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -7092,7 +7658,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF1_SS_end": {
@@ -7104,7 +7671,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -7119,7 +7687,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1_rev_top"
    }
   },
   "R_PinkyF1_rev_SR_end": {
@@ -7131,7 +7700,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -7146,7 +7716,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Palm"
    }
   },
   "R_PinkyF2": {
@@ -7161,6 +7732,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_PinkyF1",
     "spec_part": "pinky_02_R"
    }
   },
@@ -7173,7 +7745,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF2"
    }
   },
   "R_PinkyF2_SR_end": {
@@ -7185,7 +7758,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -7200,7 +7774,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF2"
    }
   },
   "R_PinkyF2_SS_end": {
@@ -7212,7 +7787,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -7230,6 +7806,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_PinkyF2",
     "spec_part": "pinky_03_R"
    }
   },
@@ -7242,7 +7819,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF3"
    }
   },
   "R_PinkyF3_SR_end": {
@@ -7254,7 +7832,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -7269,7 +7848,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF3"
    }
   },
   "R_PinkyF3_SS_end": {
@@ -7281,7 +7861,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -7296,7 +7877,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Palm"
    }
   },
   "R_PinkyF_base_SS_end": {
@@ -7308,7 +7890,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_PinkyF_base_SS"
    },
    "hint": [
     "physics-like name"
@@ -7323,7 +7906,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1"
    }
   },
   "R_RingF0_SS_end": {
@@ -7335,7 +7919,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF0_SS"
    },
    "hint": [
     "physics-like name"
@@ -7353,6 +7938,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Palm",
     "spec_part": "ring_01_R"
    }
   },
@@ -7364,7 +7950,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1"
    }
   },
   "R_RingF1_Glove_SR_end": {
@@ -7375,7 +7962,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -7390,7 +7978,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1"
    }
   },
   "R_RingF1_SR_end": {
@@ -7402,7 +7991,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1_SR"
    },
    "hint": [
     "physics-like name"
@@ -7417,7 +8007,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1"
    }
   },
   "R_RingF1_SS_end": {
@@ -7429,7 +8020,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1_SS"
    },
    "hint": [
     "physics-like name"
@@ -7444,7 +8036,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1_rev_top"
    }
   },
   "R_RingF1_rev_SR_end": {
@@ -7456,7 +8049,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF1_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -7471,7 +8065,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Palm"
    }
   },
   "R_RingF2": {
@@ -7486,6 +8081,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_RingF1",
     "spec_part": "ring_02_R"
    }
   },
@@ -7498,7 +8094,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF2"
    }
   },
   "R_RingF2_SR_end": {
@@ -7510,7 +8107,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF2_SR"
    },
    "hint": [
     "physics-like name"
@@ -7525,7 +8123,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF2"
    }
   },
   "R_RingF2_SS_end": {
@@ -7537,7 +8136,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF2_SS"
    },
    "hint": [
     "physics-like name"
@@ -7555,6 +8155,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_RingF2",
     "spec_part": "ring_03_R"
    }
   },
@@ -7567,7 +8168,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF3"
    }
   },
   "R_RingF3_SR_end": {
@@ -7579,7 +8181,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF3_SR"
    },
    "hint": [
     "physics-like name"
@@ -7594,7 +8197,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF3"
    }
   },
   "R_RingF3_SS_end": {
@@ -7606,7 +8210,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_RingF3_SS"
    },
    "hint": [
     "physics-like name"
@@ -7624,6 +8229,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Thigh",
     "spec_part": "shin_R"
    }
   },
@@ -7636,7 +8242,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin"
    }
   },
   "R_Shin_SR_end": {
@@ -7648,7 +8255,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_Shin_SR"
    }
   },
   "R_Shin_push_ST": {
@@ -7660,7 +8268,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin"
    }
   },
   "R_Shin_push_ST_end": {
@@ -7672,7 +8281,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -7686,7 +8296,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin_SR"
    }
   },
   "R_Shin_twist_SR_end": {
@@ -7697,7 +8308,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shin_twist_SR"
    },
    "hint": [
     "physics-like name"
@@ -7715,6 +8327,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Chest",
     "spec_part": "clavicle_R"
    }
   },
@@ -7727,7 +8340,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_ShoulderPad_ST": {
@@ -7739,7 +8353,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_ShoulderPad_SR"
    }
   },
   "R_ShoulderPad_forward_SR": {
@@ -7751,7 +8366,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_ShoulderPad_ST"
    }
   },
   "R_ShoulderPad_forward_SR_end": {
@@ -7763,7 +8379,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_ShoulderPad_forward_SR"
    },
    "hint": [
     "physics-like name"
@@ -7778,7 +8395,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_ShoulderPad_ST"
    }
   },
   "R_ShoulderPad_rev_SR_end": {
@@ -7790,7 +8408,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_ShoulderPad_rev_SR"
    },
    "hint": [
     "physics-like name"
@@ -7805,7 +8424,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_Shoulder_Back_SR_end": {
@@ -7817,7 +8437,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder_Back_SR"
    }
   },
   "R_Shoulder_SR": {
@@ -7828,7 +8449,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twistX2_SR"
    }
   },
   "R_Shoulder_upper_ST": {
@@ -7839,7 +8461,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder_SR"
    }
   },
   "R_Side_Thigh_ST": {
@@ -7851,7 +8474,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_SR"
    }
   },
   "R_Side_Thigh_ST_end": {
@@ -7863,7 +8487,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Side_Thigh_ST"
    },
    "hint": [
     "physics-like name"
@@ -7878,7 +8503,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_SleeveCloth_00_start"
    }
   },
   "R_SleeveCloth_00_end": {
@@ -7890,7 +8516,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_SleeveCloth_00_00"
    }
   },
   "R_SleeveCloth_00_end_end": {
@@ -7902,7 +8529,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_SleeveCloth_00_end"
    }
   },
   "R_SleeveCloth_00_start": {
@@ -7914,7 +8542,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_SleeveCloth_01_00": {
@@ -7926,7 +8555,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_SleeveCloth_01_start"
    }
   },
   "R_SleeveCloth_01_end": {
@@ -7938,7 +8568,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_SleeveCloth_01_00"
    }
   },
   "R_SleeveCloth_01_end_end": {
@@ -7950,7 +8581,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_SleeveCloth_01_end"
    }
   },
   "R_SleeveCloth_01_start": {
@@ -7962,7 +8594,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_Sleeve_Const": {
@@ -7974,7 +8607,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Forearm_SR"
    }
   },
   "R_Sleeve_Const_end": {
@@ -7986,7 +8620,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Sleeve_Const"
    }
   },
   "R_Sleeve_SR": {
@@ -7997,7 +8632,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_Sleeve_SR_end": {
@@ -8009,7 +8645,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Sleeve_SR"
    }
   },
   "R_Sleeve_ST": {
@@ -8019,7 +8656,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Sleeve_SR"
    }
   },
   "R_Sleeve_ST_end": {
@@ -8029,7 +8667,8 @@
     "chars": [
      "dante.fbx",
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Sleeve_ST"
    },
    "hint": [
     "physics-like name"
@@ -8047,6 +8686,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Hip",
     "spec_part": "thigh_R"
    }
   },
@@ -8059,7 +8699,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "R_Thigh_pull_ST": {
@@ -8071,7 +8712,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_twist2_SR"
    }
   },
   "R_Thigh_pull_ST_end": {
@@ -8083,7 +8725,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_pull_ST"
    },
    "hint": [
     "physics-like name"
@@ -8097,7 +8740,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "R_Thigh_push_ST_end": {
@@ -8108,7 +8752,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -8122,7 +8767,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "R_Thigh_twist1_SR_end": {
@@ -8133,7 +8779,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh_twist1_SR"
    },
    "hint": [
     "physics-like name"
@@ -8147,7 +8794,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "R_Thigh_twist_SR": {
@@ -8159,7 +8807,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_Thigh"
    }
   },
   "R_Thumb1": {
@@ -8174,6 +8823,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Hand",
     "spec_part": "thumb_01_R"
    }
   },
@@ -8186,7 +8836,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Thumb1"
    }
   },
   "R_Thumb1_SR_end": {
@@ -8198,7 +8849,8 @@
    "evidence": {
     "chars": [
      "v.fbx"
-    ]
+    ],
+    "parent": "R_Thumb1_SR"
    }
   },
   "R_Thumb1_SS": {
@@ -8210,7 +8862,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb1"
    }
   },
   "R_Thumb1_SS_end": {
@@ -8222,7 +8875,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb1_SS"
    },
    "hint": [
     "physics-like name"
@@ -8237,7 +8891,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand"
    }
   },
   "R_Thumb1_front_ST_end": {
@@ -8249,7 +8904,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb1_front_ST"
    },
    "hint": [
     "physics-like name"
@@ -8264,7 +8920,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand"
    }
   },
   "R_Thumb1_push_ST_end": {
@@ -8276,7 +8933,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb1_push_ST"
    },
    "hint": [
     "physics-like name"
@@ -8294,6 +8952,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Thumb1",
     "spec_part": "thumb_02_R"
    }
   },
@@ -8305,7 +8964,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb2"
    }
   },
   "R_Thumb2_Glove_SR_end": {
@@ -8316,7 +8976,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb2_Glove_SR"
    },
    "hint": [
     "physics-like name"
@@ -8331,7 +8992,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb2"
    }
   },
   "R_Thumb2_SR_end": {
@@ -8343,7 +9005,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb2_SR"
    },
    "hint": [
     "physics-like name"
@@ -8358,7 +9021,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb2"
    }
   },
   "R_Thumb2_SS_end": {
@@ -8370,7 +9034,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb2_SS"
    },
    "hint": [
     "physics-like name"
@@ -8388,6 +9053,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Thumb2",
     "spec_part": "thumb_03_R"
    }
   },
@@ -8400,7 +9066,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb3"
    }
   },
   "R_Thumb3_SR_end": {
@@ -8412,7 +9079,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb3_SR"
    },
    "hint": [
     "physics-like name"
@@ -8426,7 +9094,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb3"
    }
   },
   "R_Thumb3_SS_end": {
@@ -8437,7 +9106,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Thumb3_SS"
    },
    "hint": [
     "physics-like name"
@@ -8455,6 +9125,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Foot_twist",
     "spec_part": "toe_R"
    }
   },
@@ -8467,7 +9138,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Toe"
    },
    "hint": [
     "physics-like name"
@@ -8485,6 +9157,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "R_Shoulder",
     "spec_part": "upperarm_R"
    }
   },
@@ -8497,7 +9170,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_UpperArm_ST_end": {
@@ -8509,7 +9183,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_ST"
    },
    "hint": [
     "physics-like name"
@@ -8523,7 +9198,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_UpperArm_twistX1_SR_end": {
@@ -8534,7 +9210,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twistX1_SR"
    },
    "hint": [
     "physics-like name"
@@ -8548,7 +9225,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_UpperArm_twistX2_ST": {
@@ -8559,7 +9237,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twistX2_SR"
    }
   },
   "R_UpperArm_twistX2_ST_end": {
@@ -8570,7 +9249,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twistX2_ST"
    },
    "hint": [
     "physics-like name"
@@ -8584,7 +9264,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twistX2_SR"
    }
   },
   "R_UpperArm_twistX2_armpit_ST_end": {
@@ -8595,7 +9276,8 @@
      "dante.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twistX2_armpit_ST"
    },
    "hint": [
     "physics-like name"
@@ -8610,7 +9292,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm"
    }
   },
   "R_UpperArm_twist_SR_end": {
@@ -8622,7 +9305,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_UpperArm_twist_SR"
    }
   },
   "R_WeaponHand": {
@@ -8634,7 +9318,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_Hand"
    },
    "hint": [
     "helper"
@@ -8649,7 +9334,8 @@
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "R_WeaponHand"
    },
    "hint": [
     "physics-like name",
@@ -8665,7 +9351,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_Wing00Root_end": {
@@ -8677,7 +9364,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "R_Wing00Root"
    }
   },
   "ShirtCollarCloth00_00": {
@@ -8689,7 +9377,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "ShirtCollarCloth00_start"
    }
   },
   "ShirtCollarCloth00_end": {
@@ -8701,7 +9390,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "ShirtCollarCloth00_00"
    }
   },
   "ShirtCollarCloth00_end_end": {
@@ -8713,7 +9403,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "ShirtCollarCloth00_end"
    }
   },
   "ShirtCollarCloth00_start": {
@@ -8725,7 +9416,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "ShirtCollarCloth01_00": {
@@ -8737,7 +9429,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "ShirtCollarCloth01_start"
    }
   },
   "ShirtCollarCloth01_end": {
@@ -8749,7 +9442,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "ShirtCollarCloth01_00"
    }
   },
   "ShirtCollarCloth01_end_end": {
@@ -8761,7 +9455,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "ShirtCollarCloth01_end"
    }
   },
   "ShirtCollarCloth01_start": {
@@ -8773,7 +9468,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "Chest"
    }
   },
   "Stomach": {
@@ -8788,6 +9484,7 @@
      "v.fbx",
      "vergil.fbx"
     ],
+    "parent": "Waist",
     "spec_part": "spine_01"
    }
   },
@@ -8800,7 +9497,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "StomachCloth_start"
    }
   },
   "StomachCloth_end": {
@@ -8812,7 +9510,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "StomachCloth_00"
    }
   },
   "StomachCloth_end_end": {
@@ -8824,7 +9523,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "StomachCloth_end"
    }
   },
   "StomachCloth_start": {
@@ -8836,7 +9536,8 @@
    "evidence": {
     "chars": [
      "nero.fbx"
-    ]
+    ],
+    "parent": "Stomach"
    }
   },
   "StomatchCloth_00": {
@@ -8848,7 +9549,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "StomatchCloth_start"
    }
   },
   "StomatchCloth_end": {
@@ -8860,7 +9562,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "StomatchCloth_00"
    }
   },
   "StomatchCloth_end_end": {
@@ -8872,7 +9575,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "StomatchCloth_end"
    }
   },
   "StomatchCloth_start": {
@@ -8884,19 +9588,23 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "Stomach"
    }
   },
   "Waist": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "ancestor_of_required"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Hip"
    }
   },
   "WaistCloth_00": {
@@ -8906,7 +9614,8 @@
     "chars": [
      "dante.fbx",
      "nero.fbx"
-    ]
+    ],
+    "parent": "WaistCloth_start"
    }
   },
   "WaistCloth_end": {
@@ -8916,7 +9625,8 @@
     "chars": [
      "dante.fbx",
      "nero.fbx"
-    ]
+    ],
+    "parent": "WaistCloth_00"
    },
    "hint": [
     "physics-like name"
@@ -8929,7 +9639,8 @@
     "chars": [
      "dante.fbx",
      "nero.fbx"
-    ]
+    ],
+    "parent": "WaistCloth_end"
    },
    "hint": [
     "physics-like name"
@@ -8942,7 +9653,8 @@
     "chars": [
      "dante.fbx",
      "nero.fbx"
-    ]
+    ],
+    "parent": "Hip"
    }
   },
   "WaistWeaponConst": {
@@ -8954,7 +9666,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "Waist"
    }
   },
   "WaistWeaponConst_end": {
@@ -8966,7 +9679,8 @@
    "evidence": {
     "chars": [
      "dante.fbx"
-    ]
+    ],
+    "parent": "WaistWeaponConst"
    }
   },
   "WeaponConst": {
@@ -8977,7 +9691,8 @@
      "dante.fbx",
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Stomach"
    },
    "hint": [
     "helper"
@@ -8991,7 +9706,8 @@
      "dante.fbx",
      "nero.fbx",
      "vergil.fbx"
-    ]
+    ],
+    "parent": "WeaponConst"
    },
    "hint": [
     "physics-like name",
@@ -9007,7 +9723,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "ZipperCloth_start"
    }
   },
   "ZipperCloth_end": {
@@ -9019,7 +9736,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "ZipperCloth_00"
    }
   },
   "ZipperCloth_end_end": {
@@ -9031,7 +9749,8 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "ZipperCloth_end"
    }
   },
   "ZipperCloth_start": {
@@ -9043,26 +9762,31 @@
    "evidence": {
     "chars": [
      "vergil.fbx"
-    ]
+    ],
+    "parent": "Neck_SR"
    }
   },
   "root": {
-   "because": [],
-   "category": "unknown",
+   "because": [
+    "author: control"
+   ],
+   "category": "required",
    "evidence": {
     "chars": [
      "dante.fbx",
      "nero.fbx",
      "v.fbx",
      "vergil.fbx"
-    ]
-   }
+    ],
+    "parent": ""
+   },
+   "note": "skeleton root / centre of gravity"
   }
  },
  "counts": {
   "character_specific": 214,
-  "required": 51,
-  "unknown": 444
+  "required": 58,
+  "unknown": 437
  },
  "format": 1,
  "game": "DMC5",

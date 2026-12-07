@@ -15,7 +15,8 @@
     "fbxskel": 1,
     "jcns_read": 1,
     "jcns_ref": 1,
-    "motion": 1571
+    "motion": 1571,
+    "parent": "root"
    }
   },
   "Attach_02": {
@@ -31,49 +32,45 @@
     "exe_hash_table": 1,
     "exe_name": 1,
     "fbxskel": 1,
-    "motion": 1431
+    "motion": 1431,
+    "parent": "root"
    }
   },
   "BS_KimonoDriver": {
    "because": [
-    "jcns_read",
-    "jcns_ref"
+    "author: shape_key_driver"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_name_table": 1,
     "jcns_read": 2,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "root"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "shape-key driver bone"
   },
   "BS_UdeDriver": {
    "because": [
-    "jcns_read",
-    "jcns_ref"
+    "author: shape_key_driver"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "musashi.fbx"
     ],
     "exe_name_table": 1,
     "jcns_read": 4,
-    "jcns_ref": 4
+    "jcns_ref": 4,
+    "parent": "root"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "shape-key driver bone"
   },
   "COG": {
    "because": [
-    "exe_name",
-    "gpuc"
+    "author: control"
    ],
    "category": "required",
    "evidence": {
@@ -85,8 +82,10 @@
     "exe_name": 4,
     "fbxskel": 2,
     "gpuc": 2,
-    "motion": 1798
-   }
+    "motion": 1798,
+    "parent": "root"
+   },
+   "note": "skeleton root / centre of gravity"
   },
   "Control": {
    "because": [
@@ -101,14 +100,15 @@
     "exe_hash_table": 5,
     "exe_name": 1,
     "fbxskel": 1,
-    "motion": 1798
+    "motion": 1798,
+    "parent": "Spine_2"
    }
   },
   "Ground_Angle": {
    "because": [
-    "motion"
+    "author: control"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "musashi.fbx"
@@ -116,8 +116,10 @@
     "exe_hash_table": 6,
     "exe_name_table": 1,
     "fbxskel": 2,
-    "motion": 124
-   }
+    "motion": 124,
+    "parent": "root"
+   },
+   "note": "key control bone; never delete"
   },
   "Head": {
    "because": [
@@ -137,6 +139,7 @@
     "jcns_read": 7,
     "jcns_ref": 7,
     "motion": 1798,
+    "parent": "Neck_1",
     "pfb": 2,
     "spec_part": "head"
    }
@@ -152,7 +155,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 3,
-    "jcns_ref": 3
+    "jcns_ref": 3,
+    "parent": "Neck_1"
    }
   },
   "Hip": {
@@ -174,6 +178,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1798,
+    "parent": "COG",
     "spec_part": "pelvis"
    }
   },
@@ -183,7 +188,8 @@
    "evidence": {
     "chars": [
      "musashi.fbx"
-    ]
+    ],
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -197,7 +203,8 @@
      "musashi.fbx"
     ],
     "exe_hash_table": 1,
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -218,7 +225,8 @@
     "fbxskel": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 142
+    "motion": 142,
+    "parent": "Hip"
    }
   },
   "Katana_root": {
@@ -234,7 +242,8 @@
     "exe_hash_table": 3,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 298
+    "motion": 298,
+    "parent": "Katana_Yure_root"
    }
   },
   "L_Attach_01": {
@@ -250,7 +259,8 @@
     "exe_hash_table": 2,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1477
+    "motion": 1477,
+    "parent": "L_Hand"
    }
   },
   "L_Biceps_HJ_00": {
@@ -266,7 +276,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "L_UpperArmTwist_HJ_01"
    }
   },
   "L_Biceps_HJ_01": {
@@ -282,7 +293,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "L_Biceps_HJ_00"
    }
   },
   "L_Calf_HJ_00": {
@@ -298,7 +310,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 8,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "L_Shin"
    }
   },
   "L_Deltoid_HJ_00": {
@@ -314,7 +327,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 13,
-    "jcns_ref": 13
+    "jcns_ref": 13,
+    "parent": "L_Shoulder"
    }
   },
   "L_Deltoid_HJ_01": {
@@ -331,7 +345,8 @@
     "exe_name_table": 1,
     "jcns_out": 13,
     "jcns_read": 1,
-    "jcns_ref": 14
+    "jcns_ref": 14,
+    "parent": "L_Deltoid_HJ_00"
    }
   },
   "L_Elbow_HJ_00": {
@@ -348,6 +363,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "L_UpperArm",
     "spec_part": "aux:elbow_L"
    }
   },
@@ -367,7 +383,8 @@
     "fbxskel": 1,
     "jcns_read": 2,
     "jcns_ref": 2,
-    "motion": 124
+    "motion": 124,
+    "parent": "Head"
    },
    "hint": [
     "face"
@@ -392,6 +409,7 @@
     "jcns_read": 8,
     "jcns_ref": 8,
     "motion": 1798,
+    "parent": "L_Shin",
     "spec_part": "foot_L"
    }
   },
@@ -408,7 +426,8 @@
     "exe_hash_table": 2,
     "exe_name_table": 1,
     "jcns_out": 8,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "L_Foot"
    }
   },
   "L_Forearm": {
@@ -429,6 +448,7 @@
     "jcns_read": 8,
     "jcns_ref": 8,
     "motion": 1798,
+    "parent": "L_UpperArm",
     "spec_part": "forearm_L"
    }
   },
@@ -445,7 +465,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_Forearm"
    }
   },
   "L_ForearmRY_HJ_01": {
@@ -461,7 +482,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_ForearmRY_HJ_00"
    }
   },
   "L_ForearmTwist_HJ_00": {
@@ -478,6 +500,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_01_L"
    }
   },
@@ -495,6 +518,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_02_L"
    }
   },
@@ -512,6 +536,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_03_L"
    }
   },
@@ -533,6 +558,7 @@
     "jcns_read": 8,
     "jcns_ref": 8,
     "motion": 1798,
+    "parent": "L_Forearm",
     "spec_part": "hand_L"
    }
   },
@@ -549,7 +575,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "L_Hand"
    }
   },
   "L_Hip_HJ_00": {
@@ -566,7 +593,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Hip"
    }
   },
   "L_IndexF1": {
@@ -586,6 +614,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_Hand",
     "spec_part": "index_01_L"
    }
   },
@@ -606,6 +635,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_IndexF1",
     "spec_part": "index_02_L"
    }
   },
@@ -626,6 +656,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_IndexF2",
     "spec_part": "index_03_L"
    }
   },
@@ -642,7 +673,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF_HJ_01": {
@@ -658,7 +690,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_IndexF1"
    }
   },
   "L_IndexF_HJ_02": {
@@ -674,7 +707,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_IndexF2"
    }
   },
   "L_IndexF_HJ_03": {
@@ -690,7 +724,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_IndexF3"
    }
   },
   "L_Instep": {
@@ -707,6 +742,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 1798,
+    "parent": "L_Foot",
     "spec_part": "aux:instep_L"
    }
   },
@@ -728,6 +764,7 @@
     "jcns_read": 11,
     "jcns_ref": 11,
     "motion": 1798,
+    "parent": "L_Thigh",
     "spec_part": "aux:knee_L"
    }
   },
@@ -744,7 +781,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "L_Knee"
    }
   },
   "L_Knee_HJ_00": {
@@ -760,7 +798,8 @@
     "exe_hash_table": 2,
     "exe_name_table": 1,
     "jcns_out": 8,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "L_Knee"
    }
   },
   "L_Lats_HJ_00": {
@@ -776,7 +815,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Spine_2"
    }
   },
   "L_Lats_HJ_01": {
@@ -792,7 +832,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_Lats_HJ_00"
    }
   },
   "L_MiddleF1": {
@@ -812,6 +853,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_Hand",
     "spec_part": "middle_01_L"
    }
   },
@@ -832,6 +874,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_MiddleF1",
     "spec_part": "middle_02_L"
    }
   },
@@ -852,6 +895,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_MiddleF2",
     "spec_part": "middle_03_L"
    }
   },
@@ -868,7 +912,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF_HJ_01": {
@@ -884,7 +929,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_MiddleF1"
    }
   },
   "L_MiddleF_HJ_02": {
@@ -900,7 +946,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_MiddleF2"
    }
   },
   "L_MiddleF_HJ_03": {
@@ -916,7 +963,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_MiddleF3"
    }
   },
   "L_Palm": {
@@ -933,6 +981,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 1798,
+    "parent": "L_Hand",
     "spec_part": "aux:palm_L"
    }
   },
@@ -953,6 +1002,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_Palm",
     "spec_part": "pinky_01_L"
    }
   },
@@ -973,6 +1023,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_PinkyF1",
     "spec_part": "pinky_02_L"
    }
   },
@@ -993,6 +1044,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_PinkyF2",
     "spec_part": "pinky_03_L"
    }
   },
@@ -1009,7 +1061,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF_HJ_01": {
@@ -1025,7 +1078,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_PinkyF1"
    }
   },
   "L_PinkyF_HJ_02": {
@@ -1041,7 +1095,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_PinkyF2"
    }
   },
   "L_PinkyF_HJ_03": {
@@ -1057,7 +1112,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_PinkyF3"
    }
   },
   "L_RingF1": {
@@ -1077,6 +1133,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_Palm",
     "spec_part": "ring_01_L"
    }
   },
@@ -1097,6 +1154,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_RingF1",
     "spec_part": "ring_02_L"
    }
   },
@@ -1117,6 +1175,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_RingF2",
     "spec_part": "ring_03_L"
    }
   },
@@ -1133,7 +1192,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_RingF1"
    }
   },
   "L_RingF_HJ_01": {
@@ -1149,7 +1209,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_RingF1"
    }
   },
   "L_RingF_HJ_02": {
@@ -1165,7 +1226,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_RingF2"
    }
   },
   "L_RingF_HJ_03": {
@@ -1181,7 +1243,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_RingF3"
    }
   },
   "L_Shin": {
@@ -1202,6 +1265,7 @@
     "jcns_read": 11,
     "jcns_ref": 11,
     "motion": 1798,
+    "parent": "L_Knee",
     "spec_part": "shin_L"
    }
   },
@@ -1213,7 +1277,8 @@
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Shin"
    },
    "hint": [
     "helper"
@@ -1227,7 +1292,8 @@
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Shin"
    },
    "hint": [
     "helper"
@@ -1252,6 +1318,7 @@
     "jcns_read": 15,
     "jcns_ref": 15,
     "motion": 1798,
+    "parent": "Spine_2",
     "spec_part": "clavicle_L"
    }
   },
@@ -1269,7 +1336,8 @@
     "exe_name_table": 1,
     "jcns_out": 12,
     "jcns_read": 1,
-    "jcns_ref": 13
+    "jcns_ref": 13,
+    "parent": "L_Shoulder"
    }
   },
   "L_Shoulder_HJ_01": {
@@ -1283,7 +1351,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Spine_2"
    }
   },
   "L_Shoulder_HJ_02": {
@@ -1297,7 +1366,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 9,
-    "jcns_ref": 9
+    "jcns_ref": 9,
+    "parent": "L_Shoulder_HJ_01"
    }
   },
   "L_Shoulder_HJ_03": {
@@ -1312,7 +1382,8 @@
     ],
     "jcns_out": 9,
     "jcns_read": 2,
-    "jcns_ref": 11
+    "jcns_ref": 11,
+    "parent": "L_Shoulder_HJ_02"
    }
   },
   "L_SubWep": {
@@ -1328,7 +1399,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1491
+    "motion": 1491,
+    "parent": "L_Hand"
    }
   },
   "L_Thigh": {
@@ -1352,6 +1424,7 @@
     "jcns_read": 12,
     "jcns_ref": 12,
     "motion": 1798,
+    "parent": "Hip",
     "spec_part": "thigh_L"
    }
   },
@@ -1368,7 +1441,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Hip"
    }
   },
   "L_ThighRX_HJ_01": {
@@ -1384,7 +1458,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_ThighRX_HJ_00"
    }
   },
   "L_ThighRZ_HJ_00": {
@@ -1400,7 +1475,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Hip"
    }
   },
   "L_ThighRZ_HJ_01": {
@@ -1416,7 +1492,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "L_ThighRZ_HJ_00"
    }
   },
   "L_ThighTwist_HJ_00": {
@@ -1433,6 +1510,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_01_L"
    }
   },
@@ -1450,6 +1528,7 @@
     "exe_name_table": 1,
     "jcns_out": 7,
     "jcns_ref": 7,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_02_L"
    }
   },
@@ -1467,6 +1546,7 @@
     "exe_name_table": 1,
     "jcns_out": 7,
     "jcns_ref": 7,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_03_L"
    }
   },
@@ -1481,7 +1561,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 3,
-    "jcns_ref": 3
+    "jcns_ref": 3,
+    "parent": "Hip_Cloth_HJ"
    }
   },
   "L_Thumb1": {
@@ -1501,6 +1582,7 @@
     "jcns_read": 5,
     "jcns_ref": 5,
     "motion": 1798,
+    "parent": "L_Hand",
     "spec_part": "thumb_01_L"
    }
   },
@@ -1521,6 +1603,7 @@
     "jcns_read": 5,
     "jcns_ref": 5,
     "motion": 1798,
+    "parent": "L_Thumb1",
     "spec_part": "thumb_02_L"
    }
   },
@@ -1541,6 +1624,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "L_Thumb2",
     "spec_part": "thumb_03_L"
    }
   },
@@ -1557,7 +1641,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 5,
-    "jcns_ref": 5
+    "jcns_ref": 5,
+    "parent": "L_Thumb1"
    }
   },
   "L_Thumb_HJ_01": {
@@ -1573,7 +1658,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_Thumb2"
    }
   },
   "L_Thumb_HJ_02": {
@@ -1589,7 +1675,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "L_Thumb3"
    }
   },
   "L_Toe": {
@@ -1606,6 +1693,7 @@
     "exe_name": 2,
     "fbxskel": 1,
     "motion": 1798,
+    "parent": "L_Instep",
     "spec_part": "toe_L"
    }
   },
@@ -1622,7 +1710,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 10,
-    "jcns_ref": 10
+    "jcns_ref": 10,
+    "parent": "Spine_2"
    }
   },
   "L_Traps_HJ_01": {
@@ -1638,7 +1727,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 10,
-    "jcns_ref": 10
+    "jcns_ref": 10,
+    "parent": "L_Traps_HJ_00"
    }
   },
   "L_Triceps_HJ_00": {
@@ -1654,7 +1744,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 5,
-    "jcns_ref": 5
+    "jcns_ref": 5,
+    "parent": "L_UpperArmTwist_HJ_01"
    }
   },
   "L_UpperArm": {
@@ -1676,6 +1767,7 @@
     "jcns_read": 15,
     "jcns_ref": 15,
     "motion": 1798,
+    "parent": "L_Shoulder",
     "spec_part": "upperarm_L"
    }
   },
@@ -1694,6 +1786,7 @@
     "jcns_out": 8,
     "jcns_read": 1,
     "jcns_ref": 9,
+    "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_02_L"
    }
   },
@@ -1711,6 +1804,7 @@
     "exe_name_table": 1,
     "jcns_out": 7,
     "jcns_ref": 7,
+    "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_03_L"
    }
   },
@@ -1727,7 +1821,8 @@
     "exe_hash_table": 5,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1798
+    "motion": 1798,
+    "parent": "L_Hand"
    }
   },
   "L_Wep_Mark": {
@@ -1743,7 +1838,8 @@
     "exe_hash_table": 5,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1571
+    "motion": 1571,
+    "parent": "L_Wep"
    }
   },
   "L_Wep_Mark_02": {
@@ -1758,7 +1854,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1431
+    "motion": 1431,
+    "parent": "L_Wep"
    },
    "hint": [
     "helper"
@@ -1777,7 +1874,8 @@
     "exe_hash_table": 5,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1798
+    "motion": 1798,
+    "parent": "Spine_2"
    }
   },
   "Neck_0": {
@@ -1798,6 +1896,7 @@
     "jcns_read": 12,
     "jcns_ref": 12,
     "motion": 1798,
+    "parent": "Spine_2",
     "spec_part": "neck"
    }
   },
@@ -1815,7 +1914,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_read": 1,
-    "jcns_ref": 3
+    "jcns_ref": 3,
+    "parent": "Neck_0"
    }
   },
   "Neck_1": {
@@ -1834,7 +1934,8 @@
     "fbxskel": 1,
     "jcns_read": 12,
     "jcns_ref": 12,
-    "motion": 1798
+    "motion": 1798,
+    "parent": "Neck_0"
    }
   },
   "Neck_1_HJ_00": {
@@ -1850,7 +1951,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 2,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "Neck_1"
    }
   },
   "Obi_Control_01": {
@@ -1866,7 +1968,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 177
+    "motion": 177,
+    "parent": "Hip"
    }
   },
   "Obi_Control_02": {
@@ -1882,7 +1985,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 177
+    "motion": 177,
+    "parent": "Hip"
    }
   },
   "R_Attach_01": {
@@ -1898,7 +2002,8 @@
     "exe_hash_table": 2,
     "exe_name": 1,
     "fbxskel": 1,
-    "motion": 1477
+    "motion": 1477,
+    "parent": "R_Hand"
    }
   },
   "R_Biceps_HJ_00": {
@@ -1914,7 +2019,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "R_UpperArmTwist_HJ_01"
    }
   },
   "R_Biceps_HJ_01": {
@@ -1930,7 +2036,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "R_Biceps_HJ_00"
    }
   },
   "R_Calf_HJ_00": {
@@ -1946,7 +2053,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 8,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "R_Shin"
    }
   },
   "R_Deltoid_HJ_00": {
@@ -1962,7 +2070,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 11,
-    "jcns_ref": 11
+    "jcns_ref": 11,
+    "parent": "R_Shoulder"
    }
   },
   "R_Deltoid_HJ_01": {
@@ -1979,7 +2088,8 @@
     "exe_name_table": 1,
     "jcns_out": 10,
     "jcns_read": 1,
-    "jcns_ref": 11
+    "jcns_ref": 11,
+    "parent": "R_Deltoid_HJ_00"
    }
   },
   "R_Elbow_HJ_00": {
@@ -1996,6 +2106,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "R_UpperArm",
     "spec_part": "aux:elbow_R"
    }
   },
@@ -2014,7 +2125,8 @@
     "fbxskel": 1,
     "jcns_read": 2,
     "jcns_ref": 2,
-    "motion": 124
+    "motion": 124,
+    "parent": "Head"
    }
   },
   "R_Foot": {
@@ -2036,6 +2148,7 @@
     "jcns_read": 8,
     "jcns_ref": 8,
     "motion": 1798,
+    "parent": "R_Shin",
     "spec_part": "foot_R"
    }
   },
@@ -2052,7 +2165,8 @@
     "exe_hash_table": 2,
     "exe_name_table": 1,
     "jcns_out": 8,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "R_Foot"
    }
   },
   "R_Forearm": {
@@ -2073,6 +2187,7 @@
     "jcns_read": 9,
     "jcns_ref": 9,
     "motion": 1798,
+    "parent": "R_UpperArm",
     "spec_part": "forearm_R"
    }
   },
@@ -2089,7 +2204,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_Forearm"
    }
   },
   "R_ForearmRY_HJ_01": {
@@ -2105,7 +2221,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_ForearmRY_HJ_00"
    }
   },
   "R_ForearmTwist_HJ_00": {
@@ -2122,6 +2239,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_01_R"
    }
   },
@@ -2139,6 +2257,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_02_R"
    }
   },
@@ -2156,6 +2275,7 @@
     "exe_name_table": 1,
     "jcns_out": 9,
     "jcns_ref": 9,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_03_R"
    }
   },
@@ -2177,6 +2297,7 @@
     "jcns_read": 11,
     "jcns_ref": 11,
     "motion": 1798,
+    "parent": "R_Forearm",
     "spec_part": "hand_R"
    }
   },
@@ -2193,7 +2314,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_Hand"
    }
   },
   "R_Hip_HJ_00": {
@@ -2210,7 +2332,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Hip"
    }
   },
   "R_IndexF1": {
@@ -2230,6 +2353,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_Hand",
     "spec_part": "index_01_R"
    }
   },
@@ -2250,6 +2374,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_IndexF1",
     "spec_part": "index_02_R"
    }
   },
@@ -2270,6 +2395,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_IndexF2",
     "spec_part": "index_03_R"
    }
   },
@@ -2286,7 +2412,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF_HJ_01": {
@@ -2302,7 +2429,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_IndexF1"
    }
   },
   "R_IndexF_HJ_02": {
@@ -2318,7 +2446,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_IndexF2"
    }
   },
   "R_IndexF_HJ_03": {
@@ -2334,7 +2463,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_IndexF3"
    }
   },
   "R_Instep": {
@@ -2351,6 +2481,7 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "motion": 1798,
+    "parent": "R_Foot",
     "spec_part": "aux:instep_R"
    }
   },
@@ -2365,7 +2496,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Shoulder"
    }
   },
   "R_Kimono_ShoulderB_HJ": {
@@ -2379,7 +2511,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Shoulder"
    }
   },
   "R_Knee": {
@@ -2400,6 +2533,7 @@
     "jcns_read": 11,
     "jcns_ref": 11,
     "motion": 1798,
+    "parent": "R_Thigh",
     "spec_part": "aux:knee_R"
    }
   },
@@ -2416,7 +2550,8 @@
     "exe_hash_table": 2,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "R_Knee"
    }
   },
   "R_Knee_HJ_00": {
@@ -2432,7 +2567,8 @@
     "exe_hash_table": 2,
     "exe_name_table": 1,
     "jcns_out": 8,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "R_Knee"
    }
   },
   "R_Lats_HJ_00": {
@@ -2448,7 +2584,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Spine_2"
    }
   },
   "R_Lats_HJ_01": {
@@ -2464,7 +2601,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "R_Lats_HJ_00"
    }
   },
   "R_MiddleF1": {
@@ -2484,6 +2622,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_Hand",
     "spec_part": "middle_01_R"
    }
   },
@@ -2504,6 +2643,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_MiddleF1",
     "spec_part": "middle_02_R"
    }
   },
@@ -2524,6 +2664,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_MiddleF2",
     "spec_part": "middle_03_R"
    }
   },
@@ -2540,7 +2681,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF_HJ_01": {
@@ -2556,7 +2698,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_MiddleF1"
    }
   },
   "R_MiddleF_HJ_02": {
@@ -2572,7 +2715,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_MiddleF2"
    }
   },
   "R_MiddleF_HJ_03": {
@@ -2588,7 +2732,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_MiddleF3"
    }
   },
   "R_Palm": {
@@ -2605,6 +2750,7 @@
     "exe_name_table": 1,
     "fbxskel": 2,
     "motion": 1798,
+    "parent": "R_Hand",
     "spec_part": "aux:palm_R"
    }
   },
@@ -2625,6 +2771,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_Palm",
     "spec_part": "pinky_01_R"
    }
   },
@@ -2645,6 +2792,7 @@
     "jcns_read": 7,
     "jcns_ref": 7,
     "motion": 1798,
+    "parent": "R_PinkyF1",
     "spec_part": "pinky_02_R"
    }
   },
@@ -2665,6 +2813,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_PinkyF2",
     "spec_part": "pinky_03_R"
    }
   },
@@ -2681,7 +2830,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF_HJ_01": {
@@ -2697,7 +2847,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "R_PinkyF1"
    }
   },
   "R_PinkyF_HJ_02": {
@@ -2713,7 +2864,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_PinkyF2"
    }
   },
   "R_PinkyF_HJ_03": {
@@ -2729,7 +2881,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_PinkyF3"
    }
   },
   "R_RingF1": {
@@ -2749,6 +2902,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_Palm",
     "spec_part": "ring_01_R"
    }
   },
@@ -2769,6 +2923,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_RingF1",
     "spec_part": "ring_02_R"
    }
   },
@@ -2789,6 +2944,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_RingF2",
     "spec_part": "ring_03_R"
    }
   },
@@ -2805,7 +2961,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_RingF1"
    }
   },
   "R_RingF_HJ_01": {
@@ -2821,7 +2978,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_RingF1"
    }
   },
   "R_RingF_HJ_02": {
@@ -2837,7 +2995,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_RingF2"
    }
   },
   "R_RingF_HJ_03": {
@@ -2853,7 +3012,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_RingF3"
    }
   },
   "R_Shin": {
@@ -2874,6 +3034,7 @@
     "jcns_read": 11,
     "jcns_ref": 11,
     "motion": 1798,
+    "parent": "R_Knee",
     "spec_part": "shin_R"
    }
   },
@@ -2885,7 +3046,8 @@
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Shin"
    },
    "hint": [
     "helper"
@@ -2899,7 +3061,8 @@
      "musashi.fbx"
     ],
     "exe_hash_table": 2,
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Shin"
    },
    "hint": [
     "helper"
@@ -2924,6 +3087,7 @@
     "jcns_read": 16,
     "jcns_ref": 16,
     "motion": 1798,
+    "parent": "Spine_2",
     "spec_part": "clavicle_R"
    }
   },
@@ -2941,7 +3105,8 @@
     "exe_name_table": 1,
     "jcns_out": 10,
     "jcns_read": 2,
-    "jcns_ref": 12
+    "jcns_ref": 12,
+    "parent": "R_Shoulder"
    }
   },
   "R_Shoulder_HJ_01": {
@@ -2955,7 +3120,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Spine_2"
    }
   },
   "R_Shoulder_HJ_02": {
@@ -2969,7 +3135,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 9,
-    "jcns_ref": 9
+    "jcns_ref": 9,
+    "parent": "R_Shoulder_HJ_01"
    }
   },
   "R_Shoulder_HJ_03": {
@@ -2984,7 +3151,8 @@
     ],
     "jcns_out": 7,
     "jcns_read": 1,
-    "jcns_ref": 8
+    "jcns_ref": 8,
+    "parent": "R_Shoulder_HJ_02"
    }
   },
   "R_SubWep": {
@@ -3000,7 +3168,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1491
+    "motion": 1491,
+    "parent": "R_Hand"
    }
   },
   "R_Thigh": {
@@ -3024,6 +3193,7 @@
     "jcns_read": 12,
     "jcns_ref": 12,
     "motion": 1798,
+    "parent": "Hip",
     "spec_part": "thigh_R"
    }
   },
@@ -3040,7 +3210,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Hip"
    }
   },
   "R_ThighRX_HJ_01": {
@@ -3056,7 +3227,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_ThighRX_HJ_00"
    }
   },
   "R_ThighRZ_HJ_00": {
@@ -3072,7 +3244,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "Hip"
    }
   },
   "R_ThighRZ_HJ_01": {
@@ -3088,7 +3261,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 7,
-    "jcns_ref": 7
+    "jcns_ref": 7,
+    "parent": "R_ThighRZ_HJ_00"
    }
   },
   "R_ThighTwist_HJ_00": {
@@ -3105,6 +3279,7 @@
     "exe_name_table": 1,
     "jcns_out": 7,
     "jcns_ref": 7,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_01_R"
    }
   },
@@ -3122,6 +3297,7 @@
     "exe_name_table": 1,
     "jcns_out": 7,
     "jcns_ref": 7,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_02_R"
    }
   },
@@ -3139,6 +3315,7 @@
     "exe_name_table": 1,
     "jcns_out": 7,
     "jcns_ref": 7,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_03_R"
    }
   },
@@ -3153,7 +3330,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 3,
-    "jcns_ref": 3
+    "jcns_ref": 3,
+    "parent": "Hip_Cloth_HJ"
    }
   },
   "R_Thumb1": {
@@ -3173,6 +3351,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_Hand",
     "spec_part": "thumb_01_R"
    }
   },
@@ -3193,6 +3372,7 @@
     "jcns_read": 5,
     "jcns_ref": 5,
     "motion": 1798,
+    "parent": "R_Thumb1",
     "spec_part": "thumb_02_R"
    }
   },
@@ -3213,6 +3393,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "R_Thumb2",
     "spec_part": "thumb_03_R"
    }
   },
@@ -3229,7 +3410,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_Thumb1"
    }
   },
   "R_Thumb_HJ_01": {
@@ -3245,7 +3427,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_Thumb2"
    }
   },
   "R_Thumb_HJ_02": {
@@ -3261,7 +3444,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 6,
-    "jcns_ref": 6
+    "jcns_ref": 6,
+    "parent": "R_Thumb3"
    }
   },
   "R_Toe": {
@@ -3278,6 +3462,7 @@
     "exe_name": 2,
     "fbxskel": 1,
     "motion": 1798,
+    "parent": "R_Instep",
     "spec_part": "toe_R"
    }
   },
@@ -3294,7 +3479,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 10,
-    "jcns_ref": 10
+    "jcns_ref": 10,
+    "parent": "Spine_2"
    }
   },
   "R_Traps_HJ_01": {
@@ -3311,7 +3497,8 @@
     "exe_name_table": 1,
     "jcns_out": 10,
     "jcns_read": 1,
-    "jcns_ref": 11
+    "jcns_ref": 11,
+    "parent": "R_Traps_HJ_00"
    }
   },
   "R_Triceps_HJ_00": {
@@ -3327,7 +3514,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 5,
-    "jcns_ref": 5
+    "jcns_ref": 5,
+    "parent": "R_UpperArmTwist_HJ_01"
    }
   },
   "R_UpperArm": {
@@ -3349,6 +3537,7 @@
     "jcns_read": 14,
     "jcns_ref": 14,
     "motion": 1798,
+    "parent": "R_Shoulder",
     "spec_part": "upperarm_R"
    }
   },
@@ -3366,6 +3555,7 @@
     "exe_name_table": 1,
     "jcns_out": 9,
     "jcns_ref": 9,
+    "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_02_R"
    }
   },
@@ -3383,6 +3573,7 @@
     "exe_name_table": 1,
     "jcns_out": 8,
     "jcns_ref": 8,
+    "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_03_R"
    }
   },
@@ -3399,7 +3590,8 @@
     "exe_hash_table": 5,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1798
+    "motion": 1798,
+    "parent": "R_Hand"
    }
   },
   "R_Wep_Mark": {
@@ -3415,7 +3607,8 @@
     "exe_hash_table": 5,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1571
+    "motion": 1571,
+    "parent": "R_Wep"
    }
   },
   "R_Wep_Mark_02": {
@@ -3431,7 +3624,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1431
+    "motion": 1431,
+    "parent": "R_Wep"
    }
   },
   "R_eyeOffset_HJ_00": {
@@ -3446,7 +3640,8 @@
     ],
     "fbxskel": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand"
    }
   },
   "R_eyeOffset_HJ_00_SCH": {
@@ -3461,7 +3656,8 @@
     ],
     "fbxskel": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand"
    }
   },
   "SageoWakizashi_const": {
@@ -3478,7 +3674,8 @@
     "exe_name_table": 1,
     "fbxskel": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Hip"
    }
   },
   "Saya_root": {
@@ -3494,7 +3691,8 @@
     "exe_hash_table": 3,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 74
+    "motion": 74,
+    "parent": "Katana_root"
    }
   },
   "Spine_0": {
@@ -3515,6 +3713,7 @@
     "jcns_read": 4,
     "jcns_ref": 4,
     "motion": 1798,
+    "parent": "Hip",
     "spec_part": "spine_01"
    }
   },
@@ -3531,7 +3730,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Spine_0"
    }
   },
   "Spine_1": {
@@ -3551,7 +3751,8 @@
     "gpuc": 2,
     "jcns_read": 2,
     "jcns_ref": 2,
-    "motion": 1798
+    "motion": 1798,
+    "parent": "Spine_0"
    }
   },
   "Spine_1_HJ_00": {
@@ -3568,7 +3769,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_read": 1,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "Spine_1"
    }
   },
   "Spine_2": {
@@ -3589,6 +3791,7 @@
     "jcns_read": 6,
     "jcns_ref": 6,
     "motion": 1798,
+    "parent": "Spine_1",
     "spec_part": "spine_02"
    }
   },
@@ -3606,7 +3809,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_read": 1,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "Spine_2"
    }
   },
   "Wakizashi_Saya_root": {
@@ -3622,7 +3826,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1331
+    "motion": 1331,
+    "parent": "Wakizashi_root"
    }
   },
   "Wakizashi_Yure_root": {
@@ -3638,7 +3843,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1331
+    "motion": 1331,
+    "parent": "Hip"
    }
   },
   "Wakizashi_root": {
@@ -3654,7 +3860,8 @@
     "exe_hash_table": 1,
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 1330
+    "motion": 1330,
+    "parent": "Wakizashi_Yure_root"
    }
   },
   "kote_eye_00": {
@@ -3668,7 +3875,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_eyeOffset_HJ_00"
    }
   },
   "kote_eye_00_SCH": {
@@ -3683,7 +3891,8 @@
     ],
     "fbxskel": 1,
     "jcns_read": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_eyeOffset_HJ_00_SCH"
    },
    "hint": [
     "helper"
@@ -3700,7 +3909,8 @@
      "musashi.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "kote_eye_00"
    }
   },
   "kote_eye_01_SCH": {
@@ -3715,7 +3925,8 @@
     ],
     "fbxskel": 1,
     "jcns_read": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "kote_eye_00_SCH"
    },
    "hint": [
     "helper"
@@ -3723,8 +3934,7 @@
   },
   "root": {
    "because": [
-    "exe_name",
-    "exe_hash"
+    "author: control"
    ],
    "category": "required",
    "evidence": {
@@ -3736,14 +3946,16 @@
     "exe_hash_table": 8,
     "exe_name": 3,
     "fbxskel": 2,
-    "motion": 1797
-   }
+    "motion": 1797,
+    "parent": ""
+   },
+   "note": "skeleton root / centre of gravity"
   }
  },
  "counts": {
   "regenerable": 121,
-  "required": 83,
-  "unknown": 13
+  "required": 86,
+  "unknown": 10
  },
  "format": 1,
  "game": "ONI",

@@ -43,6 +43,25 @@ def main():
                 assert b["because"], (code, n)
             assert b["evidence"]["chars"], (code, n)
         assert counts == census["counts"], code
+        # the author's labels win over the evidence
+        import re
+        labels = json.load(open(os.path.join(ROOT, "assets", "skeleton_specs", "bone_labels.json"),
+                                encoding="utf-8"))["labels"]
+        for lab in labels:
+            if lab["games"] and code not in lab["games"]:
+                continue
+            for n in bones:
+                if re.search(lab["pattern"], n):
+                    assert bones[n]["category"] == lab["category"], (code, n, lab["role"])
+        # nothing a required bone hangs from is left unknown or character-specific
+        parents = {n: b["evidence"].get("parent") for n, b in bones.items()}
+        for n, b in bones.items():
+            if b["category"] != "required":
+                continue
+            p = parents.get(n)
+            while p in bones:
+                assert bones[p]["category"] not in ("unknown", "character_specific"), (code, n, p)
+                p = parents.get(p)
         spec = ss.get(code)
         for part in ss.CORE_PARTS:
             name = spec.bones.get(part)

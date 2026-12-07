@@ -12,7 +12,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "B_Knit_s": {
@@ -26,7 +27,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Hip"
    }
   },
   "C_Chin": {
@@ -41,7 +43,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "C_D_Chin": {
@@ -56,7 +59,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Chin"
    }
   },
   "C_D_Forehead": {
@@ -71,7 +75,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "C_D_Jaw": {
@@ -86,7 +91,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "C_Depressor": {
@@ -101,7 +107,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Nose"
    }
   },
   "C_Jaw": {
@@ -116,7 +123,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "C_LowerLip": {
@@ -131,7 +139,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "C_LowerLipThickness": {
@@ -146,7 +155,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_LowerLip"
    }
   },
   "C_LowerLip_A": {
@@ -161,7 +171,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "C_Mouth": {
@@ -177,7 +188,8 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 236
+    "motion": 236,
+    "parent": "FacialDef_Face"
    }
   },
   "C_Nose": {
@@ -192,7 +204,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "C_NoseTip": {
@@ -207,7 +220,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Nose"
    }
   },
   "C_U_Chin": {
@@ -222,7 +236,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Chin"
    }
   },
   "C_U_Forehead": {
@@ -237,7 +252,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "C_U_Nose": {
@@ -252,7 +268,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "C_UpperLip": {
@@ -267,7 +284,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "C_UpperLipThickness": {
@@ -282,7 +300,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_UpperLip"
    }
   },
   "C_UpperLip_A1": {
@@ -297,7 +316,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "F_Cloth_s": {
@@ -309,7 +329,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "F_Knit_s": {
@@ -323,7 +344,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Hip"
    }
   },
   "FacialDef_Face": {
@@ -339,25 +361,24 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 236
+    "motion": 236,
+    "parent": "Head"
    }
   },
   "FacialDef_Neck": {
    "because": [
-    "motion"
+    "ancestor_of_required"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "ada.fbx",
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 236
-   },
-   "hint": [
-    "face"
-   ]
+    "motion": 236,
+    "parent": "Neck_1"
+   }
   },
   "Head": {
    "because": [
@@ -377,6 +398,7 @@
     "exe_hash_table": 11,
     "exe_name": 3,
     "motion": 775,
+    "parent": "Neck_1",
     "pfb": 23,
     "spec_part": "head"
    }
@@ -401,6 +423,7 @@
     "exe_name": 7,
     "gpuc": 1,
     "motion": 448,
+    "parent": "root",
     "spec_part": "pelvis"
    }
   },
@@ -414,7 +437,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 97
+    "motion": 97,
+    "parent": "Spine_2"
    }
   },
   "HolsterRing_End": {
@@ -428,7 +452,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Hip"
    }
   },
   "HolsterRing_s": {
@@ -442,7 +467,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Thigh"
    }
   },
   "KnifeSheath_offset": {
@@ -455,7 +481,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 96
+    "motion": 96,
+    "parent": "KnifeSheath_s"
    }
   },
   "KnifeSheath_s": {
@@ -470,7 +497,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 97
+    "motion": 97,
+    "parent": "L_Holster_s"
    }
   },
   "L_Axillary_s": {
@@ -484,7 +512,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Spine_2"
    }
   },
   "L_B_Knit_s": {
@@ -498,7 +527,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Thigh_Twist_s1"
    }
   },
   "L_B_Strap_Adjust": {
@@ -510,7 +540,8 @@
    "evidence": {
     "chars": [
      "ada.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_B_Strap_s": {
@@ -524,7 +555,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_B_Strap_Adjust"
    }
   },
   "L_Boots_Help_00": {
@@ -537,7 +569,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 58
+    "motion": 58,
+    "parent": "L_Shin"
    }
   },
   "L_Boots_Help_01": {
@@ -550,7 +583,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 58
+    "motion": 58,
+    "parent": "L_Shin"
    }
   },
   "L_Boots_s": {
@@ -565,7 +599,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 10
+    "motion": 10,
+    "parent": "L_Shin"
    }
   },
   "L_Cheek": {
@@ -580,7 +615,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Cheek01": {
@@ -595,7 +631,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Cheek"
    }
   },
   "L_Cheek02": {
@@ -610,7 +647,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Cheek"
    }
   },
   "L_Cheek03": {
@@ -625,7 +663,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Cheek"
    }
   },
   "L_Cheek04": {
@@ -640,7 +679,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Chest2_s": {
@@ -655,7 +695,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "Spine_2"
    }
   },
   "L_Chest_s": {
@@ -670,7 +711,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "Spine_2"
    }
   },
   "L_DI_Eyebag": {
@@ -685,7 +727,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_D_Eyebag"
    }
   },
   "L_DI_Eyebrow_01": {
@@ -700,7 +743,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_I_Eyebrow"
    }
   },
   "L_DI_Eyebrow_02": {
@@ -715,7 +759,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_I_Eyebrow"
    }
   },
   "L_DO_Eyebag": {
@@ -730,7 +775,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_D_Eyebag"
    }
   },
   "L_DO_Eyebrow_01": {
@@ -745,7 +791,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_O_Eyebrow"
    }
   },
   "L_DO_Eyebrow_02": {
@@ -760,7 +807,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_O_Eyebrow"
    }
   },
   "L_D_Chin": {
@@ -775,7 +823,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Chin"
    }
   },
   "L_D_Ear": {
@@ -790,7 +839,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_Eyebag": {
@@ -805,7 +855,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_Eyelid01": {
@@ -820,7 +871,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_D_Eyelid1"
    }
   },
   "L_D_Eyelid02": {
@@ -835,7 +887,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_D_Eyelid2"
    }
   },
   "L_D_Eyelid03": {
@@ -850,7 +903,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_D_Eyelid3"
    }
   },
   "L_D_Eyelid04": {
@@ -865,7 +919,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_D_Eyelid4"
    }
   },
   "L_D_Eyelid1": {
@@ -880,7 +935,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_Eyelid2": {
@@ -895,7 +951,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_Eyelid3": {
@@ -910,7 +967,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_Eyelid4": {
@@ -925,7 +983,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_Jaw": {
@@ -940,7 +999,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_D_MouthCornerInner": {
@@ -955,7 +1015,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_DepressorAnguliOris": {
@@ -970,7 +1031,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "L_DepressorSupercilii": {
@@ -985,7 +1047,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_I_Eyebrow"
    }
   },
   "L_Eye": {
@@ -1001,7 +1064,8 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_EyeIris": {
@@ -1015,7 +1079,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Eye"
    },
    "hint": [
     "face"
@@ -1033,7 +1098,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_F_Knit_s": {
@@ -1047,7 +1113,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Thigh_Twist_s1"
    }
   },
   "L_F_Shoulder_s": {
@@ -1062,7 +1129,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "L_Shoulder"
    }
   },
   "L_F_Strap_Adjust": {
@@ -1074,7 +1142,8 @@
    "evidence": {
     "chars": [
      "ada.fbx"
-    ]
+    ],
+    "parent": "Spine_2"
    }
   },
   "L_F_Strap_s": {
@@ -1088,7 +1157,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_F_Strap_Adjust"
    }
   },
   "L_Foot": {
@@ -1111,6 +1181,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "L_Shin",
     "pfb": 6,
     "spec_part": "foot_L"
    }
@@ -1127,7 +1198,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "L_Shin"
    }
   },
   "L_Forearm": {
@@ -1151,6 +1223,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "L_UpperArm",
     "pfb": 6,
     "spec_part": "forearm_L"
    }
@@ -1171,6 +1244,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_01_L"
    }
   },
@@ -1190,6 +1264,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 178,
+    "parent": "L_Forearm",
     "spec_part": "aux:forearm_twist_02_L"
    }
   },
@@ -1214,6 +1289,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "L_Forearm",
     "pfb": 10,
     "spec_part": "hand_L"
    }
@@ -1229,7 +1305,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_UpperArm_Twist_s2"
    }
   },
   "L_Help_CubitalFossa_s1": {
@@ -1243,7 +1320,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Forearm_Twist_s1"
    }
   },
   "L_Help_Elbow_s": {
@@ -1261,7 +1339,8 @@
     ],
     "jcns_out": 3,
     "jcns_ref": 3,
-    "motion": 177
+    "motion": 177,
+    "parent": "L_UpperArm"
    }
   },
   "L_Help_Knee_s": {
@@ -1280,6 +1359,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "L_Thigh",
     "spec_part": "aux:knee_L"
    }
   },
@@ -1295,7 +1375,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 2
+    "motion": 2,
+    "parent": "L_Shoulder"
    }
   },
   "L_Help_UpperArm_s0": {
@@ -1310,7 +1391,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "L_UpperArm"
    }
   },
   "L_Help_UpperArm_s1": {
@@ -1325,7 +1407,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "L_Help_UpperArm_s0"
    }
   },
   "L_Hip_s": {
@@ -1339,7 +1422,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Thigh"
    }
   },
   "L_HolsterBase_s": {
@@ -1352,7 +1436,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 97
+    "motion": 97,
+    "parent": "Spine_1"
    }
   },
   "L_HolsterUp_s": {
@@ -1365,7 +1450,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 97
+    "motion": 97,
+    "parent": "Spine_2"
    }
   },
   "L_Holster_Belt": {
@@ -1378,7 +1464,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 110
+    "motion": 110,
+    "parent": "L_Shoulder"
    }
   },
   "L_Holster_s": {
@@ -1393,7 +1480,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 112
+    "motion": 112,
+    "parent": "L_Holster_Belt"
    }
   },
   "L_I_EyeCorner": {
@@ -1408,7 +1496,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_I_Eyebrow": {
@@ -1423,7 +1512,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_I_EyelidFurrow": {
@@ -1438,7 +1528,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_EyelidFurrow"
    }
   },
   "L_IndexF1": {
@@ -1456,6 +1547,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Hand",
     "spec_part": "index_01_L"
    }
   },
@@ -1474,6 +1566,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_IndexF1",
     "spec_part": "index_02_L"
    }
   },
@@ -1492,6 +1585,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_IndexF2",
     "spec_part": "index_03_L"
    }
   },
@@ -1504,7 +1598,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "L_LLSAN": {
@@ -1519,7 +1614,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_LevatorAnguliOris01": {
@@ -1534,7 +1630,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_LevatorAnguliOris02": {
@@ -1549,7 +1646,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_LevatorAnguliOris03": {
@@ -1564,7 +1662,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_LowerLip01": {
@@ -1579,7 +1678,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_LowerLip01Thickness": {
@@ -1594,7 +1694,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_LowerLip01"
    }
   },
   "L_LowerLip02": {
@@ -1609,7 +1710,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_LowerLip02Thickness": {
@@ -1624,7 +1726,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_LowerLip02"
    }
   },
   "L_LowerLip03": {
@@ -1639,7 +1742,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_LowerLip03Thickness": {
@@ -1654,7 +1758,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_LowerLip03"
    }
   },
   "L_LowerLip_A1": {
@@ -1669,7 +1774,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "L_LowerLip_A2": {
@@ -1684,7 +1790,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "L_LowerLip_A3": {
@@ -1699,7 +1806,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "L_MiddleF1": {
@@ -1717,6 +1825,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Hand",
     "spec_part": "middle_01_L"
    }
   },
@@ -1735,6 +1844,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_MiddleF1",
     "spec_part": "middle_02_L"
    }
   },
@@ -1753,6 +1863,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_MiddleF2",
     "spec_part": "middle_03_L"
    }
   },
@@ -1768,7 +1879,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_MouthCornerInner": {
@@ -1783,7 +1895,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_MouthCornerThickness": {
@@ -1798,7 +1911,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_MouthCorner"
    }
   },
   "L_MouthCorner_A1": {
@@ -1813,7 +1927,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Nasalis": {
@@ -1828,7 +1943,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Nose"
    }
   },
   "L_NasalisThickness": {
@@ -1843,7 +1959,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Nasalis"
    }
   },
   "L_Nasalis_corner": {
@@ -1858,7 +1975,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Nasolabial01": {
@@ -1873,7 +1991,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Nasolabial02": {
@@ -1888,7 +2007,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Nasolabial03": {
@@ -1903,7 +2023,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Nasolabial03_base"
    }
   },
   "L_Nasolabial03_base": {
@@ -1918,7 +2039,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Nasolabial04": {
@@ -1933,7 +2055,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_Nasolabial03_base"
    }
   },
   "L_NasolabialLine01": {
@@ -1948,7 +2071,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_NasolabialLine02": {
@@ -1963,7 +2087,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_NoseCorner": {
@@ -1978,7 +2103,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_O_EyeCorner": {
@@ -1993,7 +2119,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_O_Eyebrow": {
@@ -2008,7 +2135,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_O_EyelidFurrow": {
@@ -2023,7 +2151,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_EyelidFurrow"
    }
   },
   "L_Palm": {
@@ -2040,6 +2169,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Hand",
     "spec_part": "aux:palm_L"
    }
   },
@@ -2055,7 +2185,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "L_Shoulder"
    }
   },
   "L_PinkyF1": {
@@ -2073,6 +2204,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Palm",
     "spec_part": "pinky_01_L"
    }
   },
@@ -2091,6 +2223,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_PinkyF1",
     "spec_part": "pinky_02_L"
    }
   },
@@ -2109,6 +2242,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_PinkyF2",
     "spec_part": "pinky_03_L"
    }
   },
@@ -2124,7 +2258,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "L_Platysma02": {
@@ -2139,7 +2274,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "L_Platysma03": {
@@ -2154,7 +2290,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "L_Platysma04": {
@@ -2169,7 +2306,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "L_RingF1": {
@@ -2188,6 +2326,7 @@
     "collider": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Palm",
     "spec_part": "ring_01_L"
    }
   },
@@ -2206,6 +2345,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_RingF1",
     "spec_part": "ring_02_L"
    }
   },
@@ -2224,6 +2364,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_RingF2",
     "spec_part": "ring_03_L"
    }
   },
@@ -2239,7 +2380,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "L_S_Knit_Adjust": {
@@ -2253,7 +2395,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Thigh"
    }
   },
   "L_S_Knit_s": {
@@ -2267,7 +2410,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Thigh_Twist_s1"
    }
   },
   "L_Scapula": {
@@ -2281,7 +2425,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Shoulder"
    }
   },
   "L_Scapula_s": {
@@ -2296,7 +2441,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "Spine_2"
    }
   },
   "L_Shin": {
@@ -2321,6 +2467,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "L_Thigh",
     "pfb": 6,
     "spec_part": "shin_L"
    }
@@ -2337,7 +2484,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "L_Shin"
    }
   },
   "L_Shoulder": {
@@ -2359,6 +2507,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 742,
+    "parent": "Spine_2",
     "spec_part": "clavicle_L"
    }
   },
@@ -2374,7 +2523,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 15
+    "motion": 15,
+    "parent": "L_Shoulder"
    }
   },
   "L_T_Strap_Adjust": {
@@ -2386,7 +2536,8 @@
    "evidence": {
     "chars": [
      "ada.fbx"
-    ]
+    ],
+    "parent": "L_Shoulder"
    }
   },
   "L_T_Strap_s": {
@@ -2400,7 +2551,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_T_Strap_Adjust"
    }
   },
   "L_Temporalis": {
@@ -2415,7 +2567,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Thigh": {
@@ -2441,6 +2594,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "Hip",
     "pfb": 6,
     "spec_part": "thigh_L"
    }
@@ -2457,7 +2611,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "L_Thigh"
    }
   },
   "L_Thigh_Twist_s1": {
@@ -2474,6 +2629,7 @@
     "jcns_out": 2,
     "jcns_ref": 2,
     "motion": 60,
+    "parent": "L_Thigh",
     "spec_part": "aux:thigh_twist_01_L"
    }
   },
@@ -2493,6 +2649,7 @@
     "collider": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Hand",
     "spec_part": "thumb_01_L"
    }
   },
@@ -2511,6 +2668,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Thumb1",
     "spec_part": "thumb_02_L"
    }
   },
@@ -2529,6 +2687,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Thumb2",
     "spec_part": "thumb_03_L"
    }
   },
@@ -2550,6 +2709,7 @@
     "exe_name": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "L_Foot",
     "pfb": 6,
     "spec_part": "toe_L"
    }
@@ -2566,6 +2726,7 @@
     ],
     "exe_name_table": 1,
     "motion": 30,
+    "parent": "L_Toe",
     "spec_part": "aux:toe_end_L"
    }
   },
@@ -2578,7 +2739,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "motion": 2
+    "motion": 2,
+    "parent": "L_Toe"
    }
   },
   "L_Toe_Twist_s": {
@@ -2592,7 +2754,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Shin"
    }
   },
   "L_Trap_s": {
@@ -2610,7 +2773,8 @@
     ],
     "jcns_out": 3,
     "jcns_ref": 3,
-    "motion": 462
+    "motion": 462,
+    "parent": "Spine_2"
    }
   },
   "L_UI_Eyebag": {
@@ -2625,7 +2789,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_U_Eyebag"
    }
   },
   "L_UI_Eyebrow_01": {
@@ -2640,7 +2805,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_I_Eyebrow"
    }
   },
   "L_UI_Eyebrow_02": {
@@ -2655,7 +2821,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_I_Eyebrow"
    }
   },
   "L_UO_Eyebag": {
@@ -2670,7 +2837,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_U_Eyebag"
    }
   },
   "L_UO_Eyebrow_01": {
@@ -2685,7 +2853,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_O_Eyebrow"
    }
   },
   "L_UO_Eyebrow_02": {
@@ -2700,7 +2869,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_O_Eyebrow"
    }
   },
   "L_U_Chin": {
@@ -2715,7 +2885,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Chin"
    }
   },
   "L_U_Ear": {
@@ -2730,7 +2901,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_U_Eyebag": {
@@ -2745,7 +2917,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_U_Eyelid01": {
@@ -2760,7 +2933,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_U_Eyelid1"
    }
   },
   "L_U_Eyelid02": {
@@ -2775,7 +2949,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_U_Eyelid2"
    }
   },
   "L_U_Eyelid03": {
@@ -2790,7 +2965,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_U_Eyelid3"
    }
   },
   "L_U_Eyelid04": {
@@ -2805,7 +2981,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_U_Eyelid4"
    }
   },
   "L_U_Eyelid1": {
@@ -2820,7 +2997,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_U_Eyelid2": {
@@ -2835,7 +3013,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_U_Eyelid3": {
@@ -2850,7 +3029,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_U_Eyelid4": {
@@ -2865,7 +3045,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "L_U_MouthCornerInner": {
@@ -2880,7 +3061,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_U_Nose": {
@@ -2895,7 +3077,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_UpperArm": {
@@ -2919,6 +3102,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "L_Shoulder",
     "pfb": 6,
     "spec_part": "upperarm_L"
    }
@@ -2939,6 +3123,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_01_L"
    }
   },
@@ -2958,6 +3143,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "L_UpperArm",
     "spec_part": "aux:upperarm_twist_02_L"
    }
   },
@@ -2973,7 +3159,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_UpperLip01Thickness": {
@@ -2988,7 +3175,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_UpperLip01"
    }
   },
   "L_UpperLip02": {
@@ -3003,7 +3191,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_UpperLip02Thickness": {
@@ -3018,7 +3207,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_UpperLip02"
    }
   },
   "L_UpperLip03": {
@@ -3033,7 +3223,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "L_UpperLip03Thickness": {
@@ -3048,7 +3239,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "L_UpperLip03"
    }
   },
   "L_UpperLip_A1": {
@@ -3063,7 +3255,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_UpperLip_A2": {
@@ -3078,7 +3271,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_UpperLip_A3": {
@@ -3093,7 +3287,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_Wep": {
@@ -3111,7 +3306,8 @@
     "exe_hash": 22,
     "exe_hash_table": 3,
     "exe_name_table": 1,
-    "motion": 447
+    "motion": 447,
+    "parent": "L_Hand"
    }
   },
   "L_Wrist_Twist_s": {
@@ -3129,7 +3325,8 @@
     ],
     "jcns_out": 3,
     "jcns_ref": 3,
-    "motion": 177
+    "motion": 177,
+    "parent": "L_Forearm"
    }
   },
   "L_cheek05": {
@@ -3144,7 +3341,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "L_side_s": {
@@ -3159,7 +3357,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 103
+    "motion": 103,
+    "parent": "Spine_2"
    }
   },
   "Neck_0": {
@@ -3181,6 +3380,7 @@
     "exe_name_table": 1,
     "gpuc": 1,
     "motion": 742,
+    "parent": "Spine_2",
     "pfb": 7
    }
   },
@@ -3202,6 +3402,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 775,
+    "parent": "Neck_0",
     "pfb": 6,
     "spec_part": "neck"
    }
@@ -3218,7 +3419,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Neck_1"
    }
   },
   "Null_Offset": {
@@ -3236,7 +3438,8 @@
     "exe_hash": 44,
     "exe_hash_table": 2,
     "exe_name_table": 1,
-    "motion": 447
+    "motion": 447,
+    "parent": "root"
    }
   },
   "Parietal": {
@@ -3251,7 +3454,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Axillary_s": {
@@ -3265,7 +3469,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Spine_2"
    }
   },
   "R_B_Knit_s": {
@@ -3279,7 +3484,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Thigh_Twist_s1"
    }
   },
   "R_B_Strap_Adjust": {
@@ -3291,7 +3497,8 @@
    "evidence": {
     "chars": [
      "ada.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_B_Strap_s": {
@@ -3305,7 +3512,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_B_Strap_Adjust"
    }
   },
   "R_Boots_Help_00": {
@@ -3318,7 +3526,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 58
+    "motion": 58,
+    "parent": "R_Shin"
    }
   },
   "R_Boots_Help_01": {
@@ -3331,7 +3540,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 58
+    "motion": 58,
+    "parent": "R_Shin"
    }
   },
   "R_Boots_s": {
@@ -3346,7 +3556,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 10
+    "motion": 10,
+    "parent": "R_Shin"
    }
   },
   "R_Cheek": {
@@ -3361,7 +3572,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Cheek01": {
@@ -3376,7 +3588,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Cheek"
    }
   },
   "R_Cheek02": {
@@ -3391,7 +3604,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Cheek"
    }
   },
   "R_Cheek03": {
@@ -3406,7 +3620,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Cheek"
    }
   },
   "R_Cheek04": {
@@ -3421,7 +3636,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Chest2_s": {
@@ -3436,7 +3652,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "Spine_2"
    }
   },
   "R_Chest_s": {
@@ -3451,7 +3668,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "Spine_2"
    }
   },
   "R_DI_Eyebag": {
@@ -3466,7 +3684,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_D_Eyebag"
    }
   },
   "R_DI_Eyebrow_01": {
@@ -3481,7 +3700,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_I_Eyebrow"
    }
   },
   "R_DI_Eyebrow_02": {
@@ -3496,7 +3716,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_I_Eyebrow"
    }
   },
   "R_DO_Eyebag": {
@@ -3511,7 +3732,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_D_Eyebag"
    }
   },
   "R_DO_Eyebrow_01": {
@@ -3526,7 +3748,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_O_Eyebrow"
    }
   },
   "R_DO_Eyebrow_02": {
@@ -3541,7 +3764,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_O_Eyebrow"
    }
   },
   "R_D_Chin": {
@@ -3556,7 +3780,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Chin"
    }
   },
   "R_D_Ear": {
@@ -3571,7 +3796,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_Eyebag": {
@@ -3586,7 +3812,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_Eyelid01": {
@@ -3601,7 +3828,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_D_Eyelid1"
    }
   },
   "R_D_Eyelid02": {
@@ -3616,7 +3844,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_D_Eyelid2"
    }
   },
   "R_D_Eyelid03": {
@@ -3631,7 +3860,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_D_Eyelid3"
    }
   },
   "R_D_Eyelid04": {
@@ -3646,7 +3876,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_D_Eyelid4"
    }
   },
   "R_D_Eyelid1": {
@@ -3661,7 +3892,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_Eyelid2": {
@@ -3676,7 +3908,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_Eyelid3": {
@@ -3691,7 +3924,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_Eyelid4": {
@@ -3706,7 +3940,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_Jaw": {
@@ -3721,7 +3956,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_D_MouthCornerInner": {
@@ -3736,7 +3972,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_DepressorAnguliOris": {
@@ -3751,7 +3988,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "R_DepressorSupercilii": {
@@ -3766,7 +4004,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_I_Eyebrow"
    }
   },
   "R_Eye": {
@@ -3782,7 +4021,8 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_EyeIris": {
@@ -3796,7 +4036,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Eye"
    },
    "hint": [
     "face"
@@ -3814,7 +4055,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_F_Knit_s": {
@@ -3828,7 +4070,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Thigh_Twist_s1"
    }
   },
   "R_F_Shoulder_s": {
@@ -3843,7 +4086,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "R_Shoulder"
    }
   },
   "R_F_Strap_Adjust": {
@@ -3855,7 +4099,8 @@
    "evidence": {
     "chars": [
      "ada.fbx"
-    ]
+    ],
+    "parent": "Spine_2"
    }
   },
   "R_F_Strap_s": {
@@ -3869,7 +4114,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_F_Strap_Adjust"
    }
   },
   "R_Foot": {
@@ -3892,6 +4138,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "R_Shin",
     "pfb": 6,
     "spec_part": "foot_R"
    }
@@ -3908,7 +4155,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "R_Shin"
    }
   },
   "R_Forearm": {
@@ -3932,6 +4180,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "R_UpperArm",
     "pfb": 6,
     "spec_part": "forearm_R"
    }
@@ -3952,6 +4201,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_01_R"
    }
   },
@@ -3971,6 +4221,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 178,
+    "parent": "R_Forearm",
     "spec_part": "aux:forearm_twist_02_R"
    }
   },
@@ -3994,6 +4245,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "R_Forearm",
     "pfb": 10,
     "spec_part": "hand_R"
    }
@@ -4009,7 +4261,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_UpperArm_Twist_s2"
    }
   },
   "R_Help_CubitalFossa_s1": {
@@ -4023,7 +4276,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Forearm_Twist_s1"
    }
   },
   "R_Help_Elbow_s": {
@@ -4041,7 +4295,8 @@
     ],
     "jcns_out": 3,
     "jcns_ref": 3,
-    "motion": 177
+    "motion": 177,
+    "parent": "R_UpperArm"
    }
   },
   "R_Help_Knee_s": {
@@ -4060,6 +4315,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "R_Thigh",
     "spec_part": "aux:knee_R"
    }
   },
@@ -4075,7 +4331,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 2
+    "motion": 2,
+    "parent": "R_Shoulder"
    }
   },
   "R_Help_UpperArm_s0": {
@@ -4090,7 +4347,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "R_UpperArm"
    }
   },
   "R_Help_UpperArm_s1": {
@@ -4105,7 +4363,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "R_Help_UpperArm_s0"
    }
   },
   "R_Hip_s": {
@@ -4119,7 +4378,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Thigh"
    }
   },
   "R_HolsterBase_s": {
@@ -4132,7 +4392,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 97
+    "motion": 97,
+    "parent": "Spine_1"
    }
   },
   "R_HolsterUp_s": {
@@ -4145,7 +4406,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 97
+    "motion": 97,
+    "parent": "Spine_2"
    }
   },
   "R_Holster_Belt": {
@@ -4158,7 +4420,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 110
+    "motion": 110,
+    "parent": "R_Shoulder"
    }
   },
   "R_Holster_s": {
@@ -4173,7 +4436,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 112
+    "motion": 112,
+    "parent": "R_Holster_Belt"
    }
   },
   "R_I_EyeCorner": {
@@ -4188,7 +4452,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_I_Eyebrow": {
@@ -4203,7 +4468,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_I_EyelidFurrow": {
@@ -4218,7 +4484,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_EyelidFurrow"
    }
   },
   "R_IndexF1": {
@@ -4236,6 +4503,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Hand",
     "spec_part": "index_01_R"
    }
   },
@@ -4254,6 +4522,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_IndexF1",
     "spec_part": "index_02_R"
    }
   },
@@ -4272,6 +4541,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_IndexF2",
     "spec_part": "index_03_R"
    }
   },
@@ -4284,7 +4554,8 @@
     "chars": [
      "ashley.fbx"
     ],
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "R_LLSAN": {
@@ -4299,7 +4570,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_LevatorAnguliOris01": {
@@ -4314,7 +4586,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_LevatorAnguliOris02": {
@@ -4329,7 +4602,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_LevatorAnguliOris03": {
@@ -4344,7 +4618,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_LowerLip01": {
@@ -4359,7 +4634,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_LowerLip01Thickness": {
@@ -4374,7 +4650,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_LowerLip01"
    }
   },
   "R_LowerLip02": {
@@ -4389,7 +4666,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_LowerLip02Thickness": {
@@ -4404,7 +4682,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_LowerLip02"
    }
   },
   "R_LowerLip03": {
@@ -4419,7 +4698,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_LowerLip03Thickness": {
@@ -4434,7 +4714,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_LowerLip03"
    }
   },
   "R_LowerLip_A1": {
@@ -4449,7 +4730,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "R_LowerLip_A2": {
@@ -4464,7 +4746,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "R_LowerLip_A3": {
@@ -4479,7 +4762,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "R_MiddleF1": {
@@ -4497,6 +4781,7 @@
     "exe_hash": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Hand",
     "spec_part": "middle_01_R"
    }
   },
@@ -4515,6 +4800,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_MiddleF1",
     "spec_part": "middle_02_R"
    }
   },
@@ -4533,6 +4819,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_MiddleF2",
     "spec_part": "middle_03_R"
    }
   },
@@ -4548,7 +4835,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_MouthCornerInner": {
@@ -4563,7 +4851,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_MouthCornerThickness": {
@@ -4578,7 +4867,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_MouthCorner"
    }
   },
   "R_MouthCorner_A1": {
@@ -4593,7 +4883,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Nasalis": {
@@ -4608,7 +4899,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Nose"
    }
   },
   "R_NasalisThickness": {
@@ -4623,7 +4915,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Nasalis"
    }
   },
   "R_Nasalis_corner": {
@@ -4638,7 +4931,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Nasolabial01": {
@@ -4653,7 +4947,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Nasolabial02": {
@@ -4668,7 +4963,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Nasolabial03": {
@@ -4683,7 +4979,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Nasolabial03_base"
    }
   },
   "R_Nasolabial03_base": {
@@ -4698,7 +4995,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Nasolabial04": {
@@ -4713,7 +5011,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_Nasolabial03_base"
    }
   },
   "R_NasolabialLine01": {
@@ -4728,7 +5027,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_NasolabialLine02": {
@@ -4743,7 +5043,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_NoseCorner": {
@@ -4758,7 +5059,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_O_EyeCorner": {
@@ -4773,7 +5075,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_O_Eyebrow": {
@@ -4788,7 +5091,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_O_EyelidFurrow": {
@@ -4803,7 +5107,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_EyelidFurrow"
    }
   },
   "R_Palm": {
@@ -4820,6 +5125,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Hand",
     "spec_part": "aux:palm_R"
    }
   },
@@ -4835,7 +5141,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "R_Shoulder"
    }
   },
   "R_PinkyF1": {
@@ -4853,6 +5160,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Palm",
     "spec_part": "pinky_01_R"
    }
   },
@@ -4871,6 +5179,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_PinkyF1",
     "spec_part": "pinky_02_R"
    }
   },
@@ -4889,6 +5198,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_PinkyF2",
     "spec_part": "pinky_03_R"
    }
   },
@@ -4904,7 +5214,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "R_Platysma02": {
@@ -4919,7 +5230,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "R_Platysma03": {
@@ -4934,7 +5246,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "R_Platysma04": {
@@ -4949,7 +5262,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Neck"
    }
   },
   "R_RingF1": {
@@ -4968,6 +5282,7 @@
     "collider": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Palm",
     "spec_part": "ring_01_R"
    }
   },
@@ -4986,6 +5301,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_RingF1",
     "spec_part": "ring_02_R"
    }
   },
@@ -5004,6 +5320,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_RingF2",
     "spec_part": "ring_03_R"
    }
   },
@@ -5019,7 +5336,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "R_S_Knit_Adjust": {
@@ -5033,7 +5351,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Thigh"
    }
   },
   "R_S_Knit_s": {
@@ -5047,7 +5366,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Thigh_Twist_s1"
    }
   },
   "R_Scapula": {
@@ -5061,7 +5381,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Shoulder"
    }
   },
   "R_Scapula_s": {
@@ -5076,7 +5397,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "Spine_2"
    }
   },
   "R_Shin": {
@@ -5101,6 +5423,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "R_Thigh",
     "pfb": 6,
     "spec_part": "shin_R"
    }
@@ -5117,7 +5440,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "R_Shin"
    }
   },
   "R_Shoulder": {
@@ -5139,6 +5463,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 742,
+    "parent": "Spine_2",
     "spec_part": "clavicle_R"
    }
   },
@@ -5154,7 +5479,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "R_Shoulder"
    }
   },
   "R_T_Strap_Adjust": {
@@ -5166,7 +5492,8 @@
    "evidence": {
     "chars": [
      "ada.fbx"
-    ]
+    ],
+    "parent": "R_Shoulder"
    }
   },
   "R_T_Strap_s": {
@@ -5180,7 +5507,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_T_Strap_Adjust"
    }
   },
   "R_Temporalis": {
@@ -5195,7 +5523,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Thigh": {
@@ -5221,6 +5550,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "Hip",
     "pfb": 6,
     "spec_part": "thigh_R"
    }
@@ -5237,7 +5567,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 117
+    "motion": 117,
+    "parent": "R_Thigh"
    }
   },
   "R_Thigh_Twist_s1": {
@@ -5254,6 +5585,7 @@
     "jcns_out": 2,
     "jcns_ref": 2,
     "motion": 60,
+    "parent": "R_Thigh",
     "spec_part": "aux:thigh_twist_01_R"
    }
   },
@@ -5269,7 +5601,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 58
+    "motion": 58,
+    "parent": "R_Thigh"
    }
   },
   "R_Thumb1": {
@@ -5288,6 +5621,7 @@
     "collider": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Hand",
     "spec_part": "thumb_01_R"
    }
   },
@@ -5306,6 +5640,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Thumb1",
     "spec_part": "thumb_02_R"
    }
   },
@@ -5324,6 +5659,7 @@
     ],
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Thumb2",
     "spec_part": "thumb_03_R"
    }
   },
@@ -5345,6 +5681,7 @@
     "exe_name": 1,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Foot",
     "pfb": 6,
     "spec_part": "toe_R"
    }
@@ -5361,6 +5698,7 @@
     ],
     "exe_name_table": 1,
     "motion": 30,
+    "parent": "R_Toe",
     "spec_part": "aux:toe_end_R"
    }
   },
@@ -5373,7 +5711,8 @@
     "chars": [
      "ada.fbx"
     ],
-    "motion": 2
+    "motion": 2,
+    "parent": "R_Toe"
    }
   },
   "R_Toe_Twist_s": {
@@ -5387,7 +5726,8 @@
      "ada.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Shin"
    }
   },
   "R_Trap_s": {
@@ -5405,7 +5745,8 @@
     ],
     "jcns_out": 3,
     "jcns_ref": 3,
-    "motion": 462
+    "motion": 462,
+    "parent": "Spine_2"
    }
   },
   "R_UI_Eyebag": {
@@ -5420,7 +5761,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_U_Eyebag"
    }
   },
   "R_UI_Eyebrow_01": {
@@ -5435,7 +5777,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_I_Eyebrow"
    }
   },
   "R_UI_Eyebrow_02": {
@@ -5450,7 +5793,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_I_Eyebrow"
    }
   },
   "R_UO_Eyebag": {
@@ -5465,7 +5809,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_U_Eyebag"
    }
   },
   "R_UO_Eyebrow_01": {
@@ -5480,7 +5825,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_O_Eyebrow"
    }
   },
   "R_UO_Eyebrow_02": {
@@ -5495,7 +5841,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_O_Eyebrow"
    }
   },
   "R_U_Chin": {
@@ -5510,7 +5857,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Chin"
    }
   },
   "R_U_Ear": {
@@ -5525,7 +5873,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_U_Eyebag": {
@@ -5540,7 +5889,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_U_Eyelid01": {
@@ -5555,7 +5905,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_U_Eyelid1"
    }
   },
   "R_U_Eyelid02": {
@@ -5570,7 +5921,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_U_Eyelid2"
    }
   },
   "R_U_Eyelid03": {
@@ -5585,7 +5937,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_U_Eyelid3"
    }
   },
   "R_U_Eyelid04": {
@@ -5600,7 +5953,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_U_Eyelid4"
    }
   },
   "R_U_Eyelid1": {
@@ -5615,7 +5969,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_U_Eyelid2": {
@@ -5630,7 +5985,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_U_Eyelid3": {
@@ -5645,7 +6001,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_U_Eyelid4": {
@@ -5660,7 +6017,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 264
+    "motion": 264,
+    "parent": "FacialDef_Face"
    }
   },
   "R_U_MouthCornerInner": {
@@ -5675,7 +6033,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_U_Nose": {
@@ -5690,7 +6049,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_UpperArm": {
@@ -5714,6 +6074,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 447,
+    "parent": "R_Shoulder",
     "pfb": 6,
     "spec_part": "upperarm_R"
    }
@@ -5734,6 +6095,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_01_R"
    }
   },
@@ -5753,6 +6115,7 @@
     "jcns_out": 3,
     "jcns_ref": 3,
     "motion": 177,
+    "parent": "R_UpperArm",
     "spec_part": "aux:upperarm_twist_02_R"
    }
   },
@@ -5768,7 +6131,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_UpperLip01Thickness": {
@@ -5783,7 +6147,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_UpperLip01"
    }
   },
   "R_UpperLip02": {
@@ -5798,7 +6163,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_UpperLip02Thickness": {
@@ -5813,7 +6179,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_UpperLip02"
    }
   },
   "R_UpperLip03": {
@@ -5828,7 +6195,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Mouth"
    }
   },
   "R_UpperLip03Thickness": {
@@ -5843,7 +6211,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "R_UpperLip03"
    }
   },
   "R_UpperLip_A1": {
@@ -5858,7 +6227,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_UpperLip_A2": {
@@ -5873,7 +6243,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_UpperLip_A3": {
@@ -5888,7 +6259,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_Wep": {
@@ -5908,6 +6280,7 @@
     "exe_hash_table": 4,
     "exe_name_table": 1,
     "motion": 447,
+    "parent": "R_Hand",
     "pfb": 2
    }
   },
@@ -5926,7 +6299,8 @@
     ],
     "jcns_out": 3,
     "jcns_ref": 3,
-    "motion": 177
+    "motion": 177,
+    "parent": "R_Forearm"
    }
   },
   "R_cheek05": {
@@ -5941,7 +6315,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "FacialDef_Face"
    }
   },
   "R_side_s": {
@@ -5956,7 +6331,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 103
+    "motion": 103,
+    "parent": "Spine_2"
    }
   },
   "Spine_0": {
@@ -5980,6 +6356,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 447,
+    "parent": "Hip",
     "pfb": 6
    }
   },
@@ -6003,6 +6380,7 @@
     "exe_name_table": 1,
     "gpuc": 1,
     "motion": 447,
+    "parent": "Spine_0",
     "pfb": 6,
     "spec_part": "spine_01"
    }
@@ -6027,6 +6405,7 @@
     "exe_name_table": 1,
     "gpuc": 1,
     "motion": 742,
+    "parent": "Spine_1",
     "pfb": 6,
     "spec_part": "spine_02"
    }
@@ -6043,7 +6422,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "Tongue02": {
@@ -6058,7 +6438,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "Tongue03": {
@@ -6073,7 +6454,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "Tongue04": {
@@ -6088,7 +6470,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "Tongue05": {
@@ -6103,7 +6486,8 @@
      "ashley.fbx",
      "leon.fbx"
     ],
-    "motion": 274
+    "motion": 274,
+    "parent": "C_Jaw"
    }
   },
   "UniversalToolCase_s": {
@@ -6118,7 +6502,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 102
+    "motion": 102,
+    "parent": "Hip"
    }
   },
   "Wep_Hip_s": {
@@ -6133,7 +6518,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    }
   },
   "Wep_chain_00": {
@@ -6145,7 +6531,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 6
+    "motion": 6,
+    "parent": "Spine_2"
    },
    "hint": [
     "physics-like name",
@@ -6154,8 +6541,7 @@
   },
   "root": {
    "because": [
-    "exe_name",
-    "exe_hash"
+    "author: control"
    ],
    "category": "required",
    "evidence": {
@@ -6168,15 +6554,17 @@
     "exe_hash": 55,
     "exe_hash_table": 3,
     "exe_name": 3,
-    "motion": 448
-   }
+    "motion": 448,
+    "parent": ""
+   },
+   "note": "skeleton root / centre of gravity"
   }
  },
  "counts": {
   "character_specific": 38,
   "regenerable": 16,
-  "required": 326,
-  "unknown": 11
+  "required": 327,
+  "unknown": 10
  },
  "format": 1,
  "game": "RE4",

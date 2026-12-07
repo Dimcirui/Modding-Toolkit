@@ -12,7 +12,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_Chin_02": {
@@ -27,7 +28,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_Forehead": {
@@ -43,6 +45,7 @@
     ],
     "exe_name_table": 1,
     "motion": 272,
+    "parent": "FacialJnt_Face",
     "pfb": 10
    }
   },
@@ -56,7 +59,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 225
+    "motion": 225,
+    "parent": "C_Prop_Hip_B"
    },
    "hint": [
     "helper"
@@ -72,7 +76,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 225
+    "motion": 225,
+    "parent": "C_HipWepChainA_0_0"
    },
    "hint": [
     "helper"
@@ -90,7 +95,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_LwrLpOut": {
@@ -105,7 +111,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_LwrLp_01": {
@@ -120,7 +127,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_LwrLp_02": {
@@ -135,7 +143,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_LwrLp_03": {
@@ -150,7 +159,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_MouthBag": {
@@ -165,7 +175,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_NeckA": {
@@ -179,7 +190,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "C_NeckB": {
@@ -193,7 +205,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "C_NeckLine": {
@@ -208,7 +221,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_NoseBase": {
@@ -223,7 +237,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_NoseBone": {
@@ -238,7 +253,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_NoseBridge": {
@@ -253,7 +269,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_NoseTip": {
@@ -268,59 +285,60 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_PantsBelt2_00": {
    "because": [
-    "jcns_out",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "C_PantsBelt2_00Offset"
    }
   },
   "C_PantsBelt2_00Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "C_PantsBelt2_01": {
    "because": [
-    "jcns_out",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "C_PantsBelt2_01Offset"
    }
   },
   "C_PantsBelt2_01Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "C_Prop_HipAttach_A": {
@@ -332,7 +350,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name": 1
+    "exe_name": 1,
+    "parent": "C_PantsBelt2_00"
    }
   },
   "C_Prop_HipAttach_B": {
@@ -344,7 +363,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name": 1
+    "exe_name": 1,
+    "parent": "C_PantsBelt2_01"
    }
   },
   "C_Prop_Hip_A": {
@@ -357,7 +377,8 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 225
+    "motion": 225,
+    "parent": "Hip"
    }
   },
   "C_Prop_Hip_B": {
@@ -370,7 +391,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 225
+    "motion": 225,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -387,7 +409,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_UnderChin": {
@@ -402,7 +425,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_UprLpOut": {
@@ -417,7 +441,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_UprLp_01": {
@@ -432,7 +457,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_UprLp_02": {
@@ -447,7 +473,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_UprLp_03": {
@@ -462,7 +489,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "C_tongue_00": {
@@ -477,7 +505,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "C_Jaw"
    }
   },
   "C_tongue_01": {
@@ -492,7 +521,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "C_Jaw"
    }
   },
   "C_tongue_02": {
@@ -507,7 +537,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "C_Jaw"
    }
   },
   "C_tongue_03": {
@@ -522,7 +553,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "C_Jaw"
    }
   },
   "C_tongue_04": {
@@ -537,7 +569,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "C_Jaw"
    }
   },
   "C_tongue_05": {
@@ -552,58 +585,56 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "C_Jaw"
    }
   },
   "FacialJnt_Face": {
    "because": [
-    "motion"
+    "author: shape_key_driver"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "Head_0"
    },
-   "hint": [
-    "face"
-   ]
+   "note": "shape-key expression bone"
   },
   "FacialJnt_Neck_0": {
    "because": [
-    "motion"
+    "author: shape_key_driver"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 65
+    "motion": 65,
+    "parent": "Neck_0"
    },
-   "hint": [
-    "face"
-   ]
+   "note": "shape-key expression bone"
   },
   "FacialJnt_Neck_1": {
    "because": [
-    "motion"
+    "author: shape_key_driver"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "Neck_1"
    },
-   "hint": [
-    "face"
-   ]
+   "note": "shape-key expression bone"
   },
   "Fastener_Chain_0": {
    "because": [
@@ -616,7 +647,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Spine_2"
    }
   },
   "Fastener_Chain_1": {
@@ -628,7 +660,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Fastener_Chain_0"
    }
   },
   "Head_0": {
@@ -648,6 +681,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 1317,
+    "parent": "Neck_1",
     "pfb": 23,
     "spec_part": "head"
    }
@@ -671,6 +705,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1314,
+    "parent": "root",
     "pfb": 23,
     "spec_part": "pelvis"
    }
@@ -691,6 +726,7 @@
     "jcns_read": 4,
     "jcns_ref": 4,
     "motion": 1166,
+    "parent": "Spine_2",
     "spec_part": "clavicle_L"
    }
   },
@@ -710,16 +746,15 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 1065,
+    "parent": "L_Arm_Lower",
     "spec_part": "hand_L"
    }
   },
   "L_Arm_HandDriver": {
    "because": [
-    "jcns_read",
-    "jcns_ref",
-    "motion"
+    "author: vehicle"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -728,11 +763,10 @@
     "exe_name_table": 1,
     "jcns_read": 3,
     "jcns_ref": 3,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Arm_Hand"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "used when driving vehicles"
   },
   "L_Arm_HandIn_0": {
    "because": [
@@ -743,7 +777,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_HandIn_0Offset"
    }
   },
   "L_Arm_HandIn_0Offset": {
@@ -755,7 +790,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand"
    }
   },
   "L_Arm_HandIn_1": {
@@ -767,7 +803,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_HandIn_1Offset"
    }
   },
   "L_Arm_HandIn_1Offset": {
@@ -779,7 +816,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_HandIn_0"
    }
   },
   "L_Arm_HandOut_0": {
@@ -791,7 +829,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_HandOut_0Offset"
    }
   },
   "L_Arm_HandOut_0Offset": {
@@ -803,7 +842,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand"
    }
   },
   "L_Arm_HandOut_1": {
@@ -815,7 +855,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_HandOut_1Offset"
    }
   },
   "L_Arm_HandOut_1Offset": {
@@ -827,7 +868,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_HandOut_0"
    }
   },
   "L_Arm_Hand_PushBack": {
@@ -841,7 +883,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Arm_Hand_PushBackOffset"
    }
   },
   "L_Arm_Hand_PushBackOffset": {
@@ -853,7 +896,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand_SR"
    }
   },
   "L_Arm_Hand_PushFront": {
@@ -867,7 +911,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Arm_Hand_PushFrontOffset"
    }
   },
   "L_Arm_Hand_PushFrontOffset": {
@@ -879,7 +924,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand_SR"
    }
   },
   "L_Arm_Hand_SR": {
@@ -893,7 +939,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Arm_Hand_SROffset"
    }
   },
   "L_Arm_Hand_SROffset": {
@@ -905,7 +952,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower"
    }
   },
   "L_Arm_Lower": {
@@ -925,14 +973,15 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1102,
+    "parent": "L_Arm_Upper",
     "spec_part": "forearm_L"
    }
   },
   "L_Arm_Lower_Twist_0": {
    "because": [
-    "motion"
+    "ancestor_of_required"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -940,11 +989,9 @@
     ],
     "exe_name_table": 1,
     "motion": 39,
+    "parent": "L_Arm_Lower",
     "spec_part": "aux:forearm_twist_01_L"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "L_Arm_Lower_Twist_1": {
    "because": [
@@ -959,6 +1006,7 @@
     ],
     "exe_name_table": 1,
     "motion": 39,
+    "parent": "L_Arm_Lower_Twist_0",
     "spec_part": "aux:forearm_twist_02_L"
    }
   },
@@ -977,6 +1025,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 39,
+    "parent": "L_Arm_Lower_Twist_1",
     "spec_part": "aux:forearm_twist_03_L"
    }
   },
@@ -997,6 +1046,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 39,
+    "parent": "L_Arm_Lower_Twist_2",
     "spec_part": "aux:forearm_twist_04_L"
    }
   },
@@ -1009,7 +1059,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower_Twist_Ext_0Offset"
    }
   },
   "L_Arm_Lower_Twist_Ext_0Offset": {
@@ -1021,7 +1072,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower"
    }
   },
   "L_Arm_Lower_Twist_Ext_1": {
@@ -1033,7 +1085,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower_Twist_Ext_1Offset"
    }
   },
   "L_Arm_Lower_Twist_Ext_1Offset": {
@@ -1045,7 +1098,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower"
    }
   },
   "L_Arm_Lower_Twist_Ext_2": {
@@ -1057,7 +1111,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower_Twist_Ext_2Offset"
    }
   },
   "L_Arm_Lower_Twist_Ext_2Offset": {
@@ -1069,7 +1124,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower"
    }
   },
   "L_Arm_Lower_Twist_Ext_3": {
@@ -1083,7 +1139,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Arm_Lower_Twist_Ext_3Offset"
    }
   },
   "L_Arm_Lower_Twist_Ext_3Offset": {
@@ -1095,7 +1152,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower"
    }
   },
   "L_Arm_PushDown_ST": {
@@ -1107,7 +1165,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_PushDown_STOffset"
    }
   },
   "L_Arm_PushDown_STOffset": {
@@ -1119,7 +1178,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_SR"
    }
   },
   "L_Arm_PushUp_ST": {
@@ -1131,7 +1191,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_PushUp_STOffset"
    }
   },
   "L_Arm_PushUp_STOffset": {
@@ -1143,7 +1204,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_SR"
    }
   },
   "L_Arm_SR": {
@@ -1155,7 +1217,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_SROffset"
    }
   },
   "L_Arm_SROffset": {
@@ -1167,7 +1230,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower_Twist_3"
    }
   },
   "L_Arm_Upper": {
@@ -1187,6 +1251,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1166,
+    "parent": "L_Arm_Clavicle",
     "spec_part": "upperarm_L"
    }
   },
@@ -1202,6 +1267,7 @@
     ],
     "exe_name_table": 1,
     "motion": 65,
+    "parent": "L_Arm_Upper",
     "spec_part": "aux:upperarm_twist_01_L"
    },
    "hint": [
@@ -1224,6 +1290,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 65,
+    "parent": "L_Arm_Upper_Twist_0",
     "spec_part": "aux:upperarm_twist_02_L"
    },
    "hint": [
@@ -1242,6 +1309,7 @@
     ],
     "exe_name_table": 1,
     "motion": 65,
+    "parent": "L_Arm_Upper_Twist_1",
     "spec_part": "aux:upperarm_twist_03_L"
    },
    "hint": [
@@ -1258,6 +1326,7 @@
      "leon.fbx"
     ],
     "motion": 65,
+    "parent": "L_Arm_Upper_Twist_2",
     "spec_part": "aux:upperarm_twist_04_L"
    },
    "hint": [
@@ -1278,7 +1347,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Armpit_AOffset"
    }
   },
   "L_Armpit_AOffset": {
@@ -1292,7 +1362,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -1310,7 +1381,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Back_protrusion_Sec_0Offset"
    }
   },
   "L_Back_protrusion_Sec_0Offset": {
@@ -1323,7 +1395,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    }
   },
   "L_Back_protrusion_Sec_1": {
@@ -1338,7 +1411,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Back_protrusion_Sec_1Offset"
    }
   },
   "L_Back_protrusion_Sec_1Offset": {
@@ -1351,7 +1425,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Back_protrusion_Sec_0"
    }
   },
   "L_Bic_A_0": {
@@ -1366,7 +1441,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Bic_A_0Offset"
    }
   },
   "L_Bic_A_0Offset": {
@@ -1378,7 +1454,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Arm_Upper_Twist_3"
    },
    "hint": [
     "helper"
@@ -1396,7 +1473,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Bic_A_1Offset"
    }
   },
   "L_Bic_A_1Offset": {
@@ -1408,7 +1486,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Bic_A_0"
    },
    "hint": [
     "helper"
@@ -1424,7 +1503,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_BicepsOffset"
    }
   },
   "L_BicepsOffset": {
@@ -1437,7 +1517,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Arm_Upper_Twist_2"
    }
   },
   "L_Brachioradialis": {
@@ -1450,7 +1531,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_BrachioradialisOffset"
    }
   },
   "L_BrachioradialisOffset": {
@@ -1463,7 +1545,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Arm_Lower_Twist_1"
    }
   },
   "L_Breast": {
@@ -1476,7 +1559,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_BreastOffset"
    }
   },
   "L_BreastOffset": {
@@ -1489,7 +1573,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    }
   },
   "L_BrowSack_01": {
@@ -1504,7 +1589,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_BrowSack_02": {
@@ -1519,7 +1605,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_BrowSack_03": {
@@ -1534,7 +1621,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Brow_01": {
@@ -1549,7 +1637,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Brow_02": {
@@ -1564,7 +1653,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Brow_03": {
@@ -1579,7 +1669,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Brow_04": {
@@ -1594,7 +1685,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekBoneOut": {
@@ -1609,7 +1701,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekBone_03": {
@@ -1624,7 +1717,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekBone_P": {
@@ -1639,7 +1733,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekIn_01": {
@@ -1654,7 +1749,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekIn_02": {
@@ -1669,7 +1765,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekIn_03": {
@@ -1684,7 +1781,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CheekIn_04": {
@@ -1699,7 +1797,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Cheek_01": {
@@ -1714,7 +1813,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Cheek_02": {
@@ -1729,7 +1829,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Cheek_03": {
@@ -1744,7 +1845,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Cheek_04": {
@@ -1759,7 +1861,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_ChinSide": {
@@ -1774,7 +1877,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Chin_01": {
@@ -1789,7 +1893,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Chin_02": {
@@ -1804,7 +1909,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CrowFeet_01": {
@@ -1819,7 +1925,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_CrowFeet_02": {
@@ -1834,7 +1941,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Delt_Front_A": {
@@ -1851,7 +1959,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Delt_Front_AOffset"
    }
   },
   "L_Delt_Front_AOffset": {
@@ -1865,7 +1974,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Arm_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -1885,7 +1995,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Delt_Rear_AOffset"
    }
   },
   "L_Delt_Rear_AOffset": {
@@ -1899,7 +2010,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Arm_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -1919,7 +2031,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Delt_Side_AOffset"
    }
   },
   "L_Delt_Side_AOffset": {
@@ -1933,7 +2046,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Arm_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -1951,7 +2065,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_ElbowHalf": {
@@ -1966,7 +2081,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_ElbowHalfOffset"
    }
   },
   "L_ElbowHalfOffset": {
@@ -1979,7 +2095,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Arm_Lower"
    }
   },
   "L_Elbow_Down": {
@@ -1994,7 +2111,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Elbow_DownOffset"
    }
   },
   "L_Elbow_DownOffset": {
@@ -2007,7 +2125,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_ElbowHalf"
    }
   },
   "L_Elbow_Point": {
@@ -2023,7 +2142,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Elbow_PointOffset"
    }
   },
   "L_Elbow_PointOffset": {
@@ -2036,7 +2156,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Arm_Lower"
    },
    "hint": [
     "helper"
@@ -2054,7 +2175,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Elbow_UpOffset"
    }
   },
   "L_Elbow_UpOffset": {
@@ -2067,7 +2189,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_ElbowHalf"
    }
   },
   "L_Eye": {
@@ -2082,7 +2205,8 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeBag_01": {
@@ -2097,7 +2221,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeBag_02": {
@@ -2112,7 +2237,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeBag_03": {
@@ -2127,7 +2253,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeFold_01": {
@@ -2142,7 +2269,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeFold_02": {
@@ -2157,7 +2285,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeFold_03": {
@@ -2172,7 +2301,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_EyeFold_04": {
@@ -2187,7 +2317,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Forehead_01": {
@@ -2202,7 +2333,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Forehead_02": {
@@ -2217,7 +2349,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Forehead_03": {
@@ -2232,7 +2365,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_GroveDawn_SR": {
@@ -2247,7 +2381,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_GroveDawn_SROffset"
    }
   },
   "L_GroveDawn_SROffset": {
@@ -2260,7 +2395,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "L_Arm_Hand"
    }
   },
   "L_GroveDawn_ST": {
@@ -2275,7 +2411,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_GroveDawn_STOffset"
    }
   },
   "L_GroveDawn_STOffset": {
@@ -2287,7 +2424,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "L_GroveDawn_SR"
    },
    "hint": [
     "helper"
@@ -2305,7 +2443,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_GroveUp_SROffset"
    }
   },
   "L_GroveUp_SROffset": {
@@ -2318,7 +2457,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "L_Arm_Hand"
    }
   },
   "L_GroveUp_ST": {
@@ -2333,7 +2473,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 3
+    "motion": 3,
+    "parent": "L_GroveUp_STOffset"
    }
   },
   "L_GroveUp_STOffset": {
@@ -2345,7 +2486,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 3
+    "motion": 3,
+    "parent": "L_GroveUp_SR"
    },
    "hint": [
     "helper"
@@ -2364,7 +2506,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_IndexF_0_SROffset"
    }
   },
   "L_Hand_IndexF_0_SROffset": {
@@ -2375,7 +2518,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_IndexF_1"
    },
    "hint": [
     "helper"
@@ -2397,6 +2541,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Arm_Hand",
     "spec_part": "index_01_L"
    }
   },
@@ -2413,7 +2558,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_IndexF_1_SROffset"
    }
   },
   "L_Hand_IndexF_1_SROffset": {
@@ -2424,7 +2570,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_IndexF_1"
    },
    "hint": [
     "helper"
@@ -2443,7 +2590,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_IndexF_1_SSOffset"
    }
   },
   "L_Hand_IndexF_1_SSOffset": {
@@ -2454,7 +2602,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_IndexF_1"
    },
    "hint": [
     "helper"
@@ -2476,6 +2625,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_IndexF_1",
     "spec_part": "index_02_L"
    }
   },
@@ -2492,7 +2642,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_IndexF_2_SROffset"
    }
   },
   "L_Hand_IndexF_2_SROffset": {
@@ -2503,7 +2654,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_IndexF_2"
    },
    "hint": [
     "helper"
@@ -2522,7 +2674,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_IndexF_2_SSOffset"
    }
   },
   "L_Hand_IndexF_2_SSOffset": {
@@ -2533,7 +2686,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_IndexF_2"
    },
    "hint": [
     "helper"
@@ -2555,6 +2709,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_IndexF_2",
     "spec_part": "index_03_L"
    }
   },
@@ -2571,7 +2726,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_IndexF_3_SROffset"
    }
   },
   "L_Hand_IndexF_3_SROffset": {
@@ -2582,7 +2738,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_IndexF_3"
    },
    "hint": [
     "helper"
@@ -2601,7 +2758,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_MiddleF_0_SROffset"
    }
   },
   "L_Hand_MiddleF_0_SROffset": {
@@ -2612,7 +2770,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_MiddleF_1"
    },
    "hint": [
     "helper"
@@ -2634,6 +2793,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Arm_Hand",
     "spec_part": "middle_01_L"
    }
   },
@@ -2650,7 +2810,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_MiddleF_1_SROffset"
    }
   },
   "L_Hand_MiddleF_1_SROffset": {
@@ -2661,7 +2822,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_MiddleF_1"
    },
    "hint": [
     "helper"
@@ -2680,7 +2842,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_MiddleF_1_SSOffset"
    }
   },
   "L_Hand_MiddleF_1_SSOffset": {
@@ -2691,7 +2854,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_MiddleF_1"
    },
    "hint": [
     "helper"
@@ -2713,6 +2877,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_MiddleF_1",
     "spec_part": "middle_02_L"
    }
   },
@@ -2729,7 +2894,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_MiddleF_2_SROffset"
    }
   },
   "L_Hand_MiddleF_2_SROffset": {
@@ -2740,7 +2906,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_MiddleF_2"
    },
    "hint": [
     "helper"
@@ -2759,7 +2926,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_MiddleF_2_SSOffset"
    }
   },
   "L_Hand_MiddleF_2_SSOffset": {
@@ -2770,7 +2938,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_MiddleF_2"
    },
    "hint": [
     "helper"
@@ -2792,6 +2961,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_MiddleF_2",
     "spec_part": "middle_03_L"
    }
   },
@@ -2808,7 +2978,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_MiddleF_3_SROffset"
    }
   },
   "L_Hand_MiddleF_3_SROffset": {
@@ -2819,7 +2990,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_MiddleF_3"
    },
    "hint": [
     "helper"
@@ -2838,6 +3010,7 @@
     ],
     "exe_name_table": 1,
     "motion": 994,
+    "parent": "L_Arm_Hand",
     "spec_part": "aux:palm_L"
    }
   },
@@ -2854,7 +3027,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_Palm_SSOffset"
    }
   },
   "L_Hand_Palm_SSOffset": {
@@ -2865,7 +3039,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_Palm"
    },
    "hint": [
     "helper"
@@ -2884,7 +3059,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_PinkyF_0_SROffset"
    }
   },
   "L_Hand_PinkyF_0_SROffset": {
@@ -2895,7 +3071,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_PinkyF_1"
    },
    "hint": [
     "helper"
@@ -2917,6 +3094,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_Palm",
     "spec_part": "pinky_01_L"
    }
   },
@@ -2933,7 +3111,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_PinkyF_1_SROffset"
    }
   },
   "L_Hand_PinkyF_1_SROffset": {
@@ -2944,7 +3123,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_PinkyF_1"
    },
    "hint": [
     "helper"
@@ -2963,7 +3143,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_PinkyF_1_SSOffset"
    }
   },
   "L_Hand_PinkyF_1_SSOffset": {
@@ -2974,7 +3155,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_PinkyF_1"
    },
    "hint": [
     "helper"
@@ -2996,6 +3178,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_PinkyF_1",
     "spec_part": "pinky_02_L"
    }
   },
@@ -3012,7 +3195,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_PinkyF_2_SROffset"
    }
   },
   "L_Hand_PinkyF_2_SROffset": {
@@ -3023,7 +3207,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_PinkyF_2"
    },
    "hint": [
     "helper"
@@ -3042,7 +3227,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_PinkyF_2_SSOffset"
    }
   },
   "L_Hand_PinkyF_2_SSOffset": {
@@ -3053,7 +3239,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_PinkyF_2"
    },
    "hint": [
     "helper"
@@ -3075,6 +3262,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_PinkyF_2",
     "spec_part": "pinky_03_L"
    }
   },
@@ -3091,7 +3279,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_PinkyF_3_SROffset"
    }
   },
   "L_Hand_PinkyF_3_SROffset": {
@@ -3102,7 +3291,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_PinkyF_3"
    },
    "hint": [
     "helper"
@@ -3121,7 +3311,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_RingF_0_SROffset"
    }
   },
   "L_Hand_RingF_0_SROffset": {
@@ -3132,7 +3323,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_RingF_1"
    },
    "hint": [
     "helper"
@@ -3154,6 +3346,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_Palm",
     "spec_part": "ring_01_L"
    }
   },
@@ -3170,7 +3363,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_RingF_1_SROffset"
    }
   },
   "L_Hand_RingF_1_SROffset": {
@@ -3181,7 +3375,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_RingF_1"
    },
    "hint": [
     "helper"
@@ -3200,7 +3395,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_RingF_1_SSOffset"
    }
   },
   "L_Hand_RingF_1_SSOffset": {
@@ -3211,7 +3407,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_RingF_1"
    },
    "hint": [
     "helper"
@@ -3233,6 +3430,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_RingF_1",
     "spec_part": "ring_02_L"
    }
   },
@@ -3249,7 +3447,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_RingF_2_SROffset"
    }
   },
   "L_Hand_RingF_2_SROffset": {
@@ -3260,7 +3459,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_RingF_2"
    },
    "hint": [
     "helper"
@@ -3279,7 +3479,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_RingF_2_SSOffset"
    }
   },
   "L_Hand_RingF_2_SSOffset": {
@@ -3290,7 +3491,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_RingF_2"
    },
    "hint": [
     "helper"
@@ -3312,6 +3514,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_RingF_2",
     "spec_part": "ring_03_L"
    }
   },
@@ -3328,7 +3531,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_RingF_3_SROffset"
    }
   },
   "L_Hand_RingF_3_SROffset": {
@@ -3339,7 +3543,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_RingF_3"
    },
    "hint": [
     "helper"
@@ -3362,6 +3567,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 994,
+    "parent": "L_Arm_Hand",
     "spec_part": "thumb_01_L"
    }
   },
@@ -3374,7 +3580,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand"
    }
   },
   "L_Hand_ThumbF_1_SA_1": {
@@ -3388,7 +3595,8 @@
      "grace.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_ThumbF_1_SA_0"
    }
   },
   "L_Hand_ThumbF_1_SS": {
@@ -3404,7 +3612,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_ThumbF_1_SSOffset"
    }
   },
   "L_Hand_ThumbF_1_SSOffset": {
@@ -3415,7 +3624,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_ThumbF_1"
    },
    "hint": [
     "helper"
@@ -3437,6 +3647,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 980,
+    "parent": "L_Hand_ThumbF_1",
     "spec_part": "thumb_02_L"
    }
   },
@@ -3453,7 +3664,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_ThumbF_2_SROffset"
    }
   },
   "L_Hand_ThumbF_2_SROffset": {
@@ -3464,7 +3676,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_ThumbF_2"
    },
    "hint": [
     "helper"
@@ -3483,7 +3696,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_ThumbF_2_SSOffset"
    }
   },
   "L_Hand_ThumbF_2_SSOffset": {
@@ -3494,7 +3708,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_ThumbF_2"
    },
    "hint": [
     "helper"
@@ -3516,6 +3731,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "L_Hand_ThumbF_2",
     "spec_part": "thumb_03_L"
    }
   },
@@ -3532,7 +3748,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Hand_ThumbF_3_SROffset"
    }
   },
   "L_Hand_ThumbF_3_SROffset": {
@@ -3543,7 +3760,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Hand_ThumbF_3"
    },
    "hint": [
     "helper"
@@ -3563,7 +3781,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Hip_Front_AOffset"
    }
   },
   "L_Hip_Front_AOffset": {
@@ -3577,7 +3796,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -3597,7 +3817,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Hip_Rear_AOffset"
    }
   },
   "L_Hip_Rear_AOffset": {
@@ -3611,7 +3832,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -3631,7 +3853,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Hip_Side_AOffset"
    }
   },
   "L_Hip_Side_AOffset": {
@@ -3645,7 +3868,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -3663,7 +3887,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_JawLine_01": {
@@ -3678,7 +3903,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_JawLine_02": {
@@ -3693,7 +3919,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_JawLine_03": {
@@ -3708,7 +3935,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Knee_Back": {
@@ -3725,7 +3953,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Knee_BackOffset"
    }
   },
   "L_Knee_BackOffset": {
@@ -3739,7 +3968,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Lower"
    },
    "hint": [
     "helper"
@@ -3759,7 +3989,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Knee_FrontOffset"
    }
   },
   "L_Knee_FrontOffset": {
@@ -3773,7 +4004,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Lower"
    },
    "hint": [
     "helper"
@@ -3791,6 +4023,7 @@
     ],
     "jcns_out": 2,
     "jcns_ref": 2,
+    "parent": "L_Knee_SROffset",
     "spec_part": "aux:knee_L"
    }
   },
@@ -3803,7 +4036,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Leg_Lower"
    }
   },
   "L_Lat_A": {
@@ -3820,7 +4054,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Lat_AOffset"
    }
   },
   "L_Lat_AOffset": {
@@ -3834,7 +4069,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -3852,7 +4088,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_Lat_A_SecOffset"
    }
   },
   "L_Lat_A_SecOffset": {
@@ -3865,7 +4102,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    }
   },
   "L_Leg_Ankle": {
@@ -3882,6 +4120,7 @@
     ],
     "exe_name_table": 1,
     "motion": 1117,
+    "parent": "L_Leg_Lower",
     "spec_part": "foot_L"
    }
   },
@@ -3897,7 +4136,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1117
+    "motion": 1117,
+    "parent": "L_Leg_Ankle"
    }
   },
   "L_Leg_Lower": {
@@ -3917,6 +4157,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 1117,
+    "parent": "L_Leg_Upper",
     "spec_part": "shin_L"
    }
   },
@@ -3932,7 +4173,8 @@
      "leon.fbx"
     ],
     "jcns_out": 2,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "L_Leg_Lower_SROffset"
    }
   },
   "L_Leg_Lower_SROffset": {
@@ -3942,7 +4184,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Leg_Lower"
    },
    "hint": [
     "helper"
@@ -3959,7 +4202,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Lower_SR"
    },
    "hint": [
     "twist"
@@ -3976,7 +4220,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Lower_Twist_0"
    },
    "hint": [
     "twist"
@@ -3990,7 +4235,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Leg_Lower_Twist_1"
    },
    "hint": [
     "twist"
@@ -4003,7 +4249,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Leg_Lower_Twist_2"
    },
    "hint": [
     "twist"
@@ -4023,6 +4270,7 @@
     ],
     "exe_name_table": 1,
     "motion": 1033,
+    "parent": "L_Leg_Foot",
     "spec_part": "toe_L"
    }
   },
@@ -4043,6 +4291,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1117,
+    "parent": "Hip",
     "spec_part": "thigh_L"
    }
   },
@@ -4058,7 +4307,8 @@
      "leon.fbx"
     ],
     "jcns_out": 2,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "L_Leg_Upper_SROffset"
    }
   },
   "L_Leg_Upper_SROffset": {
@@ -4068,7 +4318,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Leg_Upper"
    },
    "hint": [
     "helper"
@@ -4085,7 +4336,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Upper_SR"
    },
    "hint": [
     "twist"
@@ -4102,7 +4354,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Upper_Twist_0"
    },
    "hint": [
     "twist"
@@ -4116,7 +4369,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Leg_Upper_Twist_1"
    },
    "hint": [
     "twist"
@@ -4129,7 +4383,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Leg_Upper_Twist_2"
    },
    "hint": [
     "twist"
@@ -4147,7 +4402,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LipCorner_02": {
@@ -4162,7 +4418,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LipCorner_03": {
@@ -4177,7 +4434,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LowerArm_S": {
@@ -4190,7 +4448,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_LowerArm_SOffset"
    }
   },
   "L_LowerArm_SOffset": {
@@ -4203,7 +4462,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Arm_Lower_Twist_1"
    }
   },
   "L_LwrLdCornerIn_01": {
@@ -4218,7 +4478,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLdCornerIn_02": {
@@ -4233,7 +4494,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLdCornerOut": {
@@ -4248,7 +4510,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLdEdge_01": {
@@ -4263,7 +4526,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLdEdge_02": {
@@ -4278,7 +4542,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLdEdge_03": {
@@ -4293,7 +4558,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLd_01": {
@@ -4308,7 +4574,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLd_02": {
@@ -4323,7 +4590,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLd_03": {
@@ -4338,7 +4606,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLd_04": {
@@ -4353,7 +4622,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpCorner_01": {
@@ -4368,7 +4638,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpCorner_02": {
@@ -4383,7 +4654,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpCorner_03": {
@@ -4398,7 +4670,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpOut_01": {
@@ -4413,7 +4686,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpOut_02": {
@@ -4428,7 +4702,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpSide_01": {
@@ -4443,7 +4718,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpSide_02": {
@@ -4458,7 +4734,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLpSide_03": {
@@ -4473,7 +4750,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLp_01": {
@@ -4488,7 +4766,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLp_02": {
@@ -4503,7 +4782,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_LwrLp_03": {
@@ -4518,7 +4798,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Masseter": {
@@ -4533,7 +4814,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_MouthCornerOut": {
@@ -4548,7 +4830,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Muscle_Interosseous_In": {
@@ -4560,7 +4843,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Muscle_Interosseous_InOffset"
    }
   },
   "L_Muscle_Interosseous_InOffset": {
@@ -4572,7 +4856,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand"
    }
   },
   "L_Muscle_Interosseous_Out": {
@@ -4584,7 +4869,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Muscle_Interosseous_OutOffset"
    }
   },
   "L_Muscle_Interosseous_OutOffset": {
@@ -4596,7 +4882,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Hand"
    }
   },
   "L_Muscles_Shoulder_Sec": {
@@ -4608,7 +4895,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Muscles_Shoulder_SecOffset"
    }
   },
   "L_Muscles_Shoulder_SecOffset": {
@@ -4620,7 +4908,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Upper_Twist_1"
    }
   },
   "L_NasoBulge_01": {
@@ -4635,7 +4924,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_NasoBulge_02": {
@@ -4650,7 +4940,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_NasoBulge_03": {
@@ -4665,7 +4956,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_NasoFold": {
@@ -4680,7 +4972,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_NeckA_01": {
@@ -4694,7 +4987,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "L_NeckA_02": {
@@ -4708,7 +5002,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "L_NeckA_03": {
@@ -4722,7 +5017,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "L_NeckB_01": {
@@ -4736,7 +5032,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "L_NeckB_02": {
@@ -4750,7 +5047,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "L_NeckB_03": {
@@ -4764,7 +5062,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "L_NeckLine": {
@@ -4779,7 +5078,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_NoseBridgeSide": {
@@ -4794,7 +5094,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_NoseSide": {
@@ -4809,7 +5110,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Nostril_P": {
@@ -4824,7 +5126,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_PantsBelt2_00": {
@@ -4838,7 +5141,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_PantsBelt2_00Offset"
    }
   },
   "L_PantsBelt2_00Offset": {
@@ -4850,7 +5154,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "L_PantsBelt2_01": {
@@ -4864,7 +5169,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_PantsBelt2_01Offset"
    }
   },
   "L_PantsBelt2_01Offset": {
@@ -4876,7 +5182,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "L_PantsBelt2_02": {
@@ -4890,7 +5197,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_PantsBelt2_02Offset"
    }
   },
   "L_PantsBelt2_02Offset": {
@@ -4902,7 +5210,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "L_PantsBelt2_03": {
@@ -4916,7 +5225,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "L_PantsBelt2_03Offset"
    }
   },
   "L_PantsBelt2_03Offset": {
@@ -4928,7 +5238,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "L_Pec_A": {
@@ -4945,7 +5256,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Pec_AOffset"
    }
   },
   "L_Pec_AOffset": {
@@ -4959,7 +5271,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Arm_Clavicle"
    },
    "hint": [
     "helper"
@@ -4979,7 +5292,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Pec_BOffset"
    }
   },
   "L_Pec_BOffset": {
@@ -4993,7 +5307,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -5011,7 +5326,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Pol_AOffset"
    }
   },
   "L_Pol_AOffset": {
@@ -5023,7 +5339,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Arm_Lower_Twist_1"
    },
    "hint": [
     "helper"
@@ -5044,7 +5361,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "L_Scapula_0Offset"
    }
   },
   "L_Scapula_0Offset": {
@@ -5058,7 +5376,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "L_Arm_Clavicle"
    },
    "hint": [
     "helper"
@@ -5075,7 +5394,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "L_Scapula_1Offset"
    }
   },
   "L_Scapula_1Offset": {
@@ -5089,7 +5409,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "L_Scapula_0"
    },
    "hint": [
     "helper"
@@ -5106,7 +5427,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "L_Scapula_2Offset"
    }
   },
   "L_Scapula_2Offset": {
@@ -5120,7 +5442,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "L_Scapula_1"
    },
    "hint": [
     "helper"
@@ -5140,7 +5463,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Serratus_AOffset"
    }
   },
   "L_Serratus_AOffset": {
@@ -5154,7 +5478,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -5172,7 +5497,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_Thigh_Middle": {
@@ -5189,7 +5515,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Thigh_MiddleOffset"
    }
   },
   "L_Thigh_MiddleOffset": {
@@ -5203,7 +5530,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "L_Leg_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -5223,7 +5551,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "L_Trap_AOffset"
    }
   },
   "L_Trap_AOffset": {
@@ -5237,7 +5566,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -5255,7 +5585,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UpperArm_S": {
@@ -5268,7 +5599,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_UpperArm_SOffset"
    }
   },
   "L_UpperArm_SOffset": {
@@ -5281,7 +5613,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Arm_Upper_Twist_2"
    }
   },
   "L_UprLdCornerIn_01": {
@@ -5296,7 +5629,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLdCornerIn_02": {
@@ -5311,7 +5645,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLdCornerOut": {
@@ -5326,7 +5661,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLdEdge_01": {
@@ -5341,7 +5677,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLdEdge_02": {
@@ -5356,7 +5693,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLdEdge_03": {
@@ -5371,7 +5709,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLd_01": {
@@ -5386,7 +5725,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLd_02": {
@@ -5401,7 +5741,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLd_03": {
@@ -5416,7 +5757,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpCorner_01": {
@@ -5431,7 +5773,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpCorner_02": {
@@ -5446,7 +5789,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpCorner_03": {
@@ -5461,7 +5805,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpOut_01": {
@@ -5476,7 +5821,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpOut_02": {
@@ -5491,7 +5837,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpSide_01": {
@@ -5506,7 +5853,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpSide_02": {
@@ -5521,7 +5869,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLpSide_03": {
@@ -5536,7 +5885,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLp_01": {
@@ -5551,7 +5901,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLp_02": {
@@ -5566,7 +5917,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_UprLp_03": {
@@ -5581,7 +5933,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "L_interdigital_A_0": {
@@ -5593,7 +5946,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_interdigital_A_0Offset"
    }
   },
   "L_interdigital_A_0Offset": {
@@ -5605,7 +5959,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Hand_IndexF_1"
    }
   },
   "L_interdigital_A_1": {
@@ -5617,7 +5972,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_interdigital_A_1Offset"
    }
   },
   "L_interdigital_A_1Offset": {
@@ -5629,7 +5985,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_interdigital_A_0"
    }
   },
   "L_interdigital_Up_A": {
@@ -5641,7 +5998,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_interdigital_Up_AOffset"
    }
   },
   "L_interdigital_Up_AOffset": {
@@ -5653,7 +6011,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_interdigital_A_1"
    }
   },
   "L_tendinis_A": {
@@ -5665,7 +6024,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_tendinis_AOffset"
    }
   },
   "L_tendinis_AOffset": {
@@ -5677,7 +6037,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "L_Arm_Lower_Twist_3"
    }
   },
   "L_triceps": {
@@ -5690,7 +6051,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_tricepsOffset"
    }
   },
   "L_tricepsOffset": {
@@ -5703,7 +6065,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "L_Arm_Upper_Twist_2"
    }
   },
   "Neck_0": {
@@ -5722,7 +6085,8 @@
     "jcns_out": 1,
     "jcns_read": 2,
     "jcns_ref": 2,
-    "motion": 1363
+    "motion": 1363,
+    "parent": "Spine_2"
    }
   },
   "Neck_1": {
@@ -5741,33 +6105,34 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 1330,
+    "parent": "Neck_0",
     "spec_part": "neck"
    }
   },
   "PantsBelt2_SR": {
    "because": [
-    "jcns_out",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "PantsBelt2_SROffset"
    }
   },
   "PantsBelt2_SROffset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Hip"
    }
   },
   "R_Arm_Clavicle": {
@@ -5786,6 +6151,7 @@
     "jcns_read": 4,
     "jcns_ref": 4,
     "motion": 1166,
+    "parent": "Spine_2",
     "spec_part": "clavicle_R"
    }
   },
@@ -5800,7 +6166,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Arm_Gloves_pushDownOffset"
    }
   },
   "R_Arm_Gloves_pushDownOffset": {
@@ -5812,7 +6179,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Arm_Gloves_pushUp": {
@@ -5826,7 +6194,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Arm_Gloves_pushUpOffset"
    }
   },
   "R_Arm_Gloves_pushUpOffset": {
@@ -5838,7 +6207,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Arm_Hand": {
@@ -5857,16 +6227,15 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 1069,
+    "parent": "R_Arm_Lower",
     "spec_part": "hand_R"
    }
   },
   "R_Arm_HandDriver": {
    "because": [
-    "jcns_read",
-    "jcns_ref",
-    "motion"
+    "author: vehicle"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -5875,11 +6244,10 @@
     "exe_name_table": 1,
     "jcns_read": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Arm_Hand"
    },
-   "hint": [
-    "helper"
-   ]
+   "note": "used when driving vehicles"
   },
   "R_Arm_HandIn_0": {
    "because": [
@@ -5890,7 +6258,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_HandIn_0Offset"
    }
   },
   "R_Arm_HandIn_0Offset": {
@@ -5902,7 +6271,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Arm_HandIn_1": {
@@ -5914,7 +6284,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_HandIn_1Offset"
    }
   },
   "R_Arm_HandIn_1Offset": {
@@ -5926,7 +6297,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_HandIn_0"
    }
   },
   "R_Arm_HandOut_0": {
@@ -5938,7 +6310,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_HandOut_0Offset"
    }
   },
   "R_Arm_HandOut_0Offset": {
@@ -5950,7 +6323,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Arm_HandOut_1": {
@@ -5962,7 +6336,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_HandOut_1Offset"
    }
   },
   "R_Arm_HandOut_1Offset": {
@@ -5974,7 +6349,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_HandOut_0"
    }
   },
   "R_Arm_Hand_PushBack": {
@@ -5988,7 +6364,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Arm_Hand_PushBackOffset"
    }
   },
   "R_Arm_Hand_PushBackOffset": {
@@ -6000,7 +6377,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand_SR"
    }
   },
   "R_Arm_Hand_PushFront": {
@@ -6014,7 +6392,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Arm_Hand_PushFrontOffset"
    }
   },
   "R_Arm_Hand_PushFrontOffset": {
@@ -6026,7 +6405,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand_SR"
    }
   },
   "R_Arm_Hand_SR": {
@@ -6040,7 +6420,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Arm_Hand_SROffset"
    }
   },
   "R_Arm_Hand_SROffset": {
@@ -6052,7 +6433,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower"
    }
   },
   "R_Arm_Lower": {
@@ -6072,14 +6454,15 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 1166,
+    "parent": "R_Arm_Upper",
     "spec_part": "forearm_R"
    }
   },
   "R_Arm_Lower_Twist_0": {
    "because": [
-    "motion"
+    "ancestor_of_required"
    ],
-   "category": "unknown",
+   "category": "required",
    "evidence": {
     "chars": [
      "grace.fbx",
@@ -6087,11 +6470,9 @@
     ],
     "exe_name_table": 1,
     "motion": 103,
+    "parent": "R_Arm_Lower",
     "spec_part": "aux:forearm_twist_01_R"
-   },
-   "hint": [
-    "twist"
-   ]
+   }
   },
   "R_Arm_Lower_Twist_1": {
    "because": [
@@ -6106,6 +6487,7 @@
     ],
     "exe_name_table": 1,
     "motion": 103,
+    "parent": "R_Arm_Lower_Twist_0",
     "spec_part": "aux:forearm_twist_02_R"
    }
   },
@@ -6122,6 +6504,7 @@
     ],
     "exe_name_table": 1,
     "motion": 103,
+    "parent": "R_Arm_Lower_Twist_1",
     "spec_part": "aux:forearm_twist_03_R"
    }
   },
@@ -6142,6 +6525,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 103,
+    "parent": "R_Arm_Lower_Twist_2",
     "spec_part": "aux:forearm_twist_04_R"
    }
   },
@@ -6154,7 +6538,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower_Twist_Ext_0Offset"
    }
   },
   "R_Arm_Lower_Twist_Ext_0Offset": {
@@ -6166,7 +6551,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower"
    }
   },
   "R_Arm_Lower_Twist_Ext_1": {
@@ -6178,7 +6564,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower_Twist_Ext_1Offset"
    }
   },
   "R_Arm_Lower_Twist_Ext_1Offset": {
@@ -6190,7 +6577,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower"
    }
   },
   "R_Arm_Lower_Twist_Ext_2": {
@@ -6202,7 +6590,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower_Twist_Ext_2Offset"
    }
   },
   "R_Arm_Lower_Twist_Ext_2Offset": {
@@ -6214,7 +6603,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower"
    }
   },
   "R_Arm_Lower_Twist_Ext_3": {
@@ -6228,7 +6618,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Arm_Lower_Twist_Ext_3Offset"
    }
   },
   "R_Arm_Lower_Twist_Ext_3Offset": {
@@ -6240,7 +6631,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower"
    }
   },
   "R_Arm_PushDown_ST": {
@@ -6252,7 +6644,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_PushDown_STOffset"
    }
   },
   "R_Arm_PushDown_STOffset": {
@@ -6264,7 +6657,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_SR"
    }
   },
   "R_Arm_PushUp_ST": {
@@ -6276,7 +6670,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_PushUp_STOffset"
    }
   },
   "R_Arm_PushUp_STOffset": {
@@ -6288,7 +6683,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_SR"
    }
   },
   "R_Arm_SR": {
@@ -6300,7 +6696,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_SROffset"
    }
   },
   "R_Arm_SROffset": {
@@ -6312,7 +6709,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower_Twist_3"
    }
   },
   "R_Arm_Upper": {
@@ -6332,6 +6730,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1166,
+    "parent": "R_Arm_Clavicle",
     "spec_part": "upperarm_R"
    }
   },
@@ -6347,6 +6746,7 @@
     ],
     "exe_name_table": 1,
     "motion": 65,
+    "parent": "R_Arm_Upper",
     "spec_part": "aux:upperarm_twist_01_R"
    },
    "hint": [
@@ -6369,6 +6769,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 65,
+    "parent": "R_Arm_Upper_Twist_0",
     "spec_part": "aux:upperarm_twist_02_R"
    },
    "hint": [
@@ -6387,6 +6788,7 @@
     ],
     "exe_name_table": 1,
     "motion": 65,
+    "parent": "R_Arm_Upper_Twist_1",
     "spec_part": "aux:upperarm_twist_03_R"
    },
    "hint": [
@@ -6403,6 +6805,7 @@
      "leon.fbx"
     ],
     "motion": 65,
+    "parent": "R_Arm_Upper_Twist_2",
     "spec_part": "aux:upperarm_twist_04_R"
    },
    "hint": [
@@ -6423,7 +6826,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Armpit_AOffset"
    }
   },
   "R_Armpit_AOffset": {
@@ -6437,7 +6841,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -6455,7 +6860,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Back_protrusion_Sec_0Offset"
    }
   },
   "R_Back_protrusion_Sec_0Offset": {
@@ -6468,7 +6874,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    }
   },
   "R_Back_protrusion_Sec_1": {
@@ -6483,7 +6890,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Back_protrusion_Sec_1Offset"
    }
   },
   "R_Back_protrusion_Sec_1Offset": {
@@ -6496,7 +6904,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Back_protrusion_Sec_0"
    }
   },
   "R_Bic_A_0": {
@@ -6511,7 +6920,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Bic_A_0Offset"
    }
   },
   "R_Bic_A_0Offset": {
@@ -6523,7 +6933,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Upper_Twist_3"
    },
    "hint": [
     "helper"
@@ -6541,7 +6952,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Bic_A_1Offset"
    }
   },
   "R_Bic_A_1Offset": {
@@ -6553,7 +6965,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Bic_A_0"
    },
    "hint": [
     "helper"
@@ -6569,7 +6982,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_BicepsOffset"
    }
   },
   "R_BicepsOffset": {
@@ -6582,7 +6996,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Arm_Upper_Twist_2"
    }
   },
   "R_Brachioradialis": {
@@ -6595,7 +7010,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_BrachioradialisOffset"
    }
   },
   "R_BrachioradialisOffset": {
@@ -6608,7 +7024,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Arm_Lower_Twist_1"
    }
   },
   "R_Breast": {
@@ -6621,7 +7038,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_BreastOffset"
    }
   },
   "R_BreastOffset": {
@@ -6634,7 +7052,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    }
   },
   "R_BrowSack_01": {
@@ -6649,7 +7068,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_BrowSack_02": {
@@ -6664,7 +7084,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_BrowSack_03": {
@@ -6679,7 +7100,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Brow_01": {
@@ -6694,7 +7116,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Brow_02": {
@@ -6709,7 +7132,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Brow_03": {
@@ -6724,7 +7148,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Brow_04": {
@@ -6739,7 +7164,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekBoneOut": {
@@ -6754,7 +7180,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekBone_03": {
@@ -6769,7 +7196,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekBone_P": {
@@ -6784,7 +7212,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekIn_01": {
@@ -6799,7 +7228,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekIn_02": {
@@ -6814,7 +7244,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekIn_03": {
@@ -6829,7 +7260,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CheekIn_04": {
@@ -6844,7 +7276,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Cheek_01": {
@@ -6859,7 +7292,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Cheek_02": {
@@ -6874,7 +7308,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Cheek_03": {
@@ -6889,7 +7324,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Cheek_04": {
@@ -6904,7 +7340,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_ChinSide": {
@@ -6919,7 +7356,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Chin_01": {
@@ -6934,7 +7372,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Chin_02": {
@@ -6949,7 +7388,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CrowFeet_01": {
@@ -6964,7 +7404,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_CrowFeet_02": {
@@ -6979,7 +7420,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Delt_Front_A": {
@@ -6996,7 +7438,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Delt_Front_AOffset"
    }
   },
   "R_Delt_Front_AOffset": {
@@ -7010,7 +7453,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -7030,7 +7474,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Delt_Rear_AOffset"
    }
   },
   "R_Delt_Rear_AOffset": {
@@ -7044,7 +7489,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -7064,7 +7510,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Delt_Side_AOffset"
    }
   },
   "R_Delt_Side_AOffset": {
@@ -7078,7 +7525,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -7096,7 +7544,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_ElbowHalf": {
@@ -7109,7 +7558,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_ElbowHalfOffset"
    }
   },
   "R_ElbowHalfOffset": {
@@ -7122,7 +7572,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Arm_Lower"
    }
   },
   "R_Elbow_Down": {
@@ -7135,7 +7586,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Elbow_DownOffset"
    }
   },
   "R_Elbow_DownOffset": {
@@ -7148,7 +7600,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_ElbowHalf"
    }
   },
   "R_Elbow_Point": {
@@ -7164,7 +7617,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Elbow_PointOffset"
    }
   },
   "R_Elbow_PointOffset": {
@@ -7177,7 +7631,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Lower"
    },
    "hint": [
     "helper"
@@ -7193,7 +7648,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Elbow_UpOffset"
    }
   },
   "R_Elbow_UpOffset": {
@@ -7206,7 +7662,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_ElbowHalf"
    }
   },
   "R_Eye": {
@@ -7221,7 +7678,8 @@
      "leon.fbx"
     ],
     "exe_name": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeBag_01": {
@@ -7236,7 +7694,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeBag_02": {
@@ -7251,7 +7710,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeBag_03": {
@@ -7266,7 +7726,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeFold_01": {
@@ -7281,7 +7742,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeFold_02": {
@@ -7296,7 +7758,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeFold_03": {
@@ -7311,7 +7774,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_EyeFold_04": {
@@ -7326,7 +7790,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Forehead_01": {
@@ -7341,7 +7806,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Forehead_02": {
@@ -7356,7 +7822,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Forehead_03": {
@@ -7371,7 +7838,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Hand_IndexF_0_SR": {
@@ -7387,7 +7855,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_IndexF_0_SROffset"
    }
   },
   "R_Hand_IndexF_0_SROffset": {
@@ -7398,7 +7867,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_IndexF_1"
    },
    "hint": [
     "helper"
@@ -7420,6 +7890,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Arm_Hand",
     "spec_part": "index_01_R"
    }
   },
@@ -7436,7 +7907,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_IndexF_1_SROffset"
    }
   },
   "R_Hand_IndexF_1_SROffset": {
@@ -7447,7 +7919,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_IndexF_1"
    },
    "hint": [
     "helper"
@@ -7466,7 +7939,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_IndexF_1_SSOffset"
    }
   },
   "R_Hand_IndexF_1_SSOffset": {
@@ -7477,7 +7951,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_IndexF_1"
    },
    "hint": [
     "helper"
@@ -7499,6 +7974,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_IndexF_1",
     "spec_part": "index_02_R"
    }
   },
@@ -7515,7 +7991,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_IndexF_2_SROffset"
    }
   },
   "R_Hand_IndexF_2_SROffset": {
@@ -7526,7 +8003,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_IndexF_2"
    },
    "hint": [
     "helper"
@@ -7545,7 +8023,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_IndexF_2_SSOffset"
    }
   },
   "R_Hand_IndexF_2_SSOffset": {
@@ -7556,7 +8035,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_IndexF_2"
    },
    "hint": [
     "helper"
@@ -7578,6 +8058,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_IndexF_2",
     "spec_part": "index_03_R"
    }
   },
@@ -7594,7 +8075,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_IndexF_3_SROffset"
    }
   },
   "R_Hand_IndexF_3_SROffset": {
@@ -7605,7 +8087,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_IndexF_3"
    },
    "hint": [
     "helper"
@@ -7624,7 +8107,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_MiddleF_0_SROffset"
    }
   },
   "R_Hand_MiddleF_0_SROffset": {
@@ -7635,7 +8119,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_MiddleF_1"
    },
    "hint": [
     "helper"
@@ -7657,6 +8142,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Arm_Hand",
     "spec_part": "middle_01_R"
    }
   },
@@ -7673,7 +8159,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_MiddleF_1_SROffset"
    }
   },
   "R_Hand_MiddleF_1_SROffset": {
@@ -7684,7 +8171,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_MiddleF_1"
    },
    "hint": [
     "helper"
@@ -7703,7 +8191,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_MiddleF_1_SSOffset"
    }
   },
   "R_Hand_MiddleF_1_SSOffset": {
@@ -7714,7 +8203,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_MiddleF_1"
    },
    "hint": [
     "helper"
@@ -7736,6 +8226,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_MiddleF_1",
     "spec_part": "middle_02_R"
    }
   },
@@ -7752,7 +8243,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_MiddleF_2_SROffset"
    }
   },
   "R_Hand_MiddleF_2_SROffset": {
@@ -7763,7 +8255,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_MiddleF_2"
    },
    "hint": [
     "helper"
@@ -7782,7 +8275,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_MiddleF_2_SSOffset"
    }
   },
   "R_Hand_MiddleF_2_SSOffset": {
@@ -7793,7 +8287,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_MiddleF_2"
    },
    "hint": [
     "helper"
@@ -7815,6 +8310,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_MiddleF_2",
     "spec_part": "middle_03_R"
    }
   },
@@ -7831,7 +8327,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_MiddleF_3_SROffset"
    }
   },
   "R_Hand_MiddleF_3_SROffset": {
@@ -7842,7 +8339,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_MiddleF_3"
    },
    "hint": [
     "helper"
@@ -7861,6 +8359,7 @@
     ],
     "exe_name_table": 1,
     "motion": 994,
+    "parent": "R_Arm_Hand",
     "spec_part": "aux:palm_R"
    }
   },
@@ -7877,7 +8376,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_Palm_SSOffset"
    }
   },
   "R_Hand_Palm_SSOffset": {
@@ -7888,7 +8388,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_Palm"
    },
    "hint": [
     "helper"
@@ -7907,7 +8408,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_PinkyF_0_SROffset"
    }
   },
   "R_Hand_PinkyF_0_SROffset": {
@@ -7918,7 +8420,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_PinkyF_1"
    },
    "hint": [
     "helper"
@@ -7940,6 +8443,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_Palm",
     "spec_part": "pinky_01_R"
    }
   },
@@ -7956,7 +8460,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_PinkyF_1_SROffset"
    }
   },
   "R_Hand_PinkyF_1_SROffset": {
@@ -7967,7 +8472,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_PinkyF_1"
    },
    "hint": [
     "helper"
@@ -7986,7 +8492,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_PinkyF_1_SSOffset"
    }
   },
   "R_Hand_PinkyF_1_SSOffset": {
@@ -7997,7 +8504,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_PinkyF_1"
    },
    "hint": [
     "helper"
@@ -8019,6 +8527,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_PinkyF_1",
     "spec_part": "pinky_02_R"
    }
   },
@@ -8035,7 +8544,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_PinkyF_2_SROffset"
    }
   },
   "R_Hand_PinkyF_2_SROffset": {
@@ -8046,7 +8556,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_PinkyF_2"
    },
    "hint": [
     "helper"
@@ -8065,7 +8576,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_PinkyF_2_SSOffset"
    }
   },
   "R_Hand_PinkyF_2_SSOffset": {
@@ -8076,7 +8588,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_PinkyF_2"
    },
    "hint": [
     "helper"
@@ -8098,6 +8611,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_PinkyF_2",
     "spec_part": "pinky_03_R"
    }
   },
@@ -8114,7 +8628,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_PinkyF_3_SROffset"
    }
   },
   "R_Hand_PinkyF_3_SROffset": {
@@ -8125,7 +8640,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_PinkyF_3"
    },
    "hint": [
     "helper"
@@ -8144,7 +8660,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_RingF_0_SROffset"
    }
   },
   "R_Hand_RingF_0_SROffset": {
@@ -8155,7 +8672,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_RingF_1"
    },
    "hint": [
     "helper"
@@ -8177,6 +8695,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_Palm",
     "spec_part": "ring_01_R"
    }
   },
@@ -8193,7 +8712,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_RingF_1_SROffset"
    }
   },
   "R_Hand_RingF_1_SROffset": {
@@ -8204,7 +8724,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_RingF_1"
    },
    "hint": [
     "helper"
@@ -8223,7 +8744,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_RingF_1_SSOffset"
    }
   },
   "R_Hand_RingF_1_SSOffset": {
@@ -8237,7 +8759,8 @@
      "leon.fbx"
     ],
     "exe_hash": 1,
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_RingF_1"
    }
   },
   "R_Hand_RingF_2": {
@@ -8256,6 +8779,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_RingF_1",
     "spec_part": "ring_02_R"
    }
   },
@@ -8272,7 +8796,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_RingF_2_SROffset"
    }
   },
   "R_Hand_RingF_2_SROffset": {
@@ -8283,7 +8808,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_RingF_2"
    },
    "hint": [
     "helper"
@@ -8302,7 +8828,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_RingF_2_SSOffset"
    }
   },
   "R_Hand_RingF_2_SSOffset": {
@@ -8313,7 +8840,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_RingF_2"
    },
    "hint": [
     "helper"
@@ -8335,6 +8863,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_RingF_2",
     "spec_part": "ring_03_R"
    }
   },
@@ -8351,7 +8880,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_RingF_3_SROffset"
    }
   },
   "R_Hand_RingF_3_SROffset": {
@@ -8362,7 +8892,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_RingF_3"
    },
    "hint": [
     "helper"
@@ -8385,6 +8916,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 994,
+    "parent": "R_Arm_Hand",
     "spec_part": "thumb_01_R"
    }
   },
@@ -8397,7 +8929,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Hand_ThumbF_1_SA_1": {
@@ -8409,7 +8942,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Hand_ThumbF_1_SA_0"
    }
   },
   "R_Hand_ThumbF_1_SS": {
@@ -8425,7 +8959,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_ThumbF_1_SSOffset"
    }
   },
   "R_Hand_ThumbF_1_SSOffset": {
@@ -8436,7 +8971,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_ThumbF_1"
    },
    "hint": [
     "helper"
@@ -8458,6 +8994,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_ThumbF_1",
     "spec_part": "thumb_02_R"
    }
   },
@@ -8474,7 +9011,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_ThumbF_2_SROffset"
    }
   },
   "R_Hand_ThumbF_2_SROffset": {
@@ -8485,7 +9023,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_ThumbF_2"
    },
    "hint": [
     "helper"
@@ -8504,7 +9043,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_ThumbF_2_SSOffset"
    }
   },
   "R_Hand_ThumbF_2_SSOffset": {
@@ -8515,7 +9055,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_ThumbF_2"
    },
    "hint": [
     "helper"
@@ -8537,6 +9078,7 @@
     "jcns_read": 1,
     "jcns_ref": 1,
     "motion": 980,
+    "parent": "R_Hand_ThumbF_2",
     "spec_part": "thumb_03_R"
    }
   },
@@ -8553,7 +9095,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Hand_ThumbF_3_SROffset"
    }
   },
   "R_Hand_ThumbF_3_SROffset": {
@@ -8564,7 +9107,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Hand_ThumbF_3"
    },
    "hint": [
     "helper"
@@ -8584,7 +9128,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Hip_Front_AOffset"
    }
   },
   "R_Hip_Front_AOffset": {
@@ -8598,7 +9143,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -8618,7 +9164,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Hip_Rear_AOffset"
    }
   },
   "R_Hip_Rear_AOffset": {
@@ -8632,7 +9179,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -8652,7 +9200,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Hip_Side_AOffset"
    }
   },
   "R_Hip_Side_AOffset": {
@@ -8666,7 +9215,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Hip"
    },
    "hint": [
     "helper"
@@ -8684,7 +9234,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_JawLine_01": {
@@ -8699,7 +9250,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_JawLine_02": {
@@ -8714,7 +9266,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_JawLine_03": {
@@ -8729,7 +9282,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Knee_Back": {
@@ -8746,7 +9300,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Knee_BackOffset"
    }
   },
   "R_Knee_BackOffset": {
@@ -8760,7 +9315,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Lower"
    },
    "hint": [
     "helper"
@@ -8780,7 +9336,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Knee_FrontOffset"
    }
   },
   "R_Knee_FrontOffset": {
@@ -8794,7 +9351,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Lower"
    },
    "hint": [
     "helper"
@@ -8812,6 +9370,7 @@
     ],
     "jcns_out": 2,
     "jcns_ref": 2,
+    "parent": "R_Knee_SROffset",
     "spec_part": "aux:knee_R"
    }
   },
@@ -8824,7 +9383,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Leg_Lower"
    }
   },
   "R_Lat_A": {
@@ -8841,7 +9401,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Lat_AOffset"
    }
   },
   "R_Lat_AOffset": {
@@ -8855,7 +9416,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -8873,7 +9435,8 @@
     ],
     "exe_name_table": 1,
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_Lat_A_SecOffset"
    }
   },
   "R_Lat_A_SecOffset": {
@@ -8886,7 +9449,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "Spine_2"
    }
   },
   "R_Leg_Ankle": {
@@ -8903,6 +9467,7 @@
     ],
     "exe_name_table": 1,
     "motion": 1117,
+    "parent": "R_Leg_Lower",
     "spec_part": "foot_R"
    }
   },
@@ -8918,7 +9483,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1117
+    "motion": 1117,
+    "parent": "R_Leg_Ankle"
    }
   },
   "R_Leg_Lower": {
@@ -8938,6 +9504,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 1117,
+    "parent": "R_Leg_Upper",
     "spec_part": "shin_R"
    }
   },
@@ -8953,7 +9520,8 @@
      "leon.fbx"
     ],
     "jcns_out": 2,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "R_Leg_Lower_SROffset"
    }
   },
   "R_Leg_Lower_SROffset": {
@@ -8963,7 +9531,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Leg_Lower"
    },
    "hint": [
     "helper"
@@ -8980,7 +9549,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Lower_SR"
    },
    "hint": [
     "twist"
@@ -8997,7 +9567,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Lower_Twist_0"
    },
    "hint": [
     "twist"
@@ -9011,7 +9582,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Leg_Lower_Twist_1"
    },
    "hint": [
     "twist"
@@ -9024,7 +9596,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Leg_Lower_Twist_2"
    },
    "hint": [
     "twist"
@@ -9044,6 +9617,7 @@
     ],
     "exe_name_table": 1,
     "motion": 1033,
+    "parent": "R_Leg_Foot",
     "spec_part": "toe_R"
    }
   },
@@ -9064,6 +9638,7 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1117,
+    "parent": "Hip",
     "spec_part": "thigh_R"
    }
   },
@@ -9079,7 +9654,8 @@
      "leon.fbx"
     ],
     "jcns_out": 2,
-    "jcns_ref": 2
+    "jcns_ref": 2,
+    "parent": "R_Leg_Upper_SROffset"
    }
   },
   "R_Leg_Upper_SROffset": {
@@ -9089,7 +9665,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Leg_Upper"
    },
    "hint": [
     "helper"
@@ -9106,7 +9683,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Upper_SR"
    },
    "hint": [
     "twist"
@@ -9123,7 +9701,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Upper_Twist_0"
    },
    "hint": [
     "twist"
@@ -9137,7 +9716,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Leg_Upper_Twist_1"
    },
    "hint": [
     "twist"
@@ -9150,7 +9730,8 @@
     "chars": [
      "grace.fbx",
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Leg_Upper_Twist_2"
    },
    "hint": [
     "twist"
@@ -9168,7 +9749,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LipCorner_02": {
@@ -9183,7 +9765,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LipCorner_03": {
@@ -9198,7 +9781,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LowerArm_S": {
@@ -9211,7 +9795,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_LowerArm_SOffset"
    }
   },
   "R_LowerArm_SOffset": {
@@ -9224,7 +9809,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Arm_Lower_Twist_1"
    }
   },
   "R_LwrLdCornerIn_01": {
@@ -9239,7 +9825,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLdCornerIn_02": {
@@ -9254,7 +9841,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLdCornerOut": {
@@ -9269,7 +9857,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLdEdge_01": {
@@ -9284,7 +9873,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLdEdge_02": {
@@ -9299,7 +9889,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLdEdge_03": {
@@ -9314,7 +9905,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLd_01": {
@@ -9329,7 +9921,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLd_02": {
@@ -9344,7 +9937,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLd_03": {
@@ -9359,7 +9953,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLd_04": {
@@ -9374,7 +9969,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpCorner_01": {
@@ -9389,7 +9985,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpCorner_02": {
@@ -9404,7 +10001,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpCorner_03": {
@@ -9419,7 +10017,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpOut_01": {
@@ -9434,7 +10033,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpOut_02": {
@@ -9449,7 +10049,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpSide_01": {
@@ -9464,7 +10065,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpSide_02": {
@@ -9479,7 +10081,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLpSide_03": {
@@ -9494,7 +10097,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLp_01": {
@@ -9509,7 +10113,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLp_02": {
@@ -9524,7 +10129,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_LwrLp_03": {
@@ -9539,7 +10145,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Masseter": {
@@ -9554,7 +10161,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_MouthCornerOut": {
@@ -9569,7 +10177,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Muscle_Interosseous_In": {
@@ -9581,7 +10190,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Muscle_Interosseous_InOffset"
    }
   },
   "R_Muscle_Interosseous_InOffset": {
@@ -9593,7 +10203,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Muscle_Interosseous_Out": {
@@ -9605,7 +10216,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Muscle_Interosseous_OutOffset"
    }
   },
   "R_Muscle_Interosseous_OutOffset": {
@@ -9617,7 +10229,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Hand"
    }
   },
   "R_Muscles_Shoulder_Sec": {
@@ -9629,7 +10242,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Muscles_Shoulder_SecOffset"
    }
   },
   "R_Muscles_Shoulder_SecOffset": {
@@ -9641,7 +10255,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Upper_Twist_1"
    }
   },
   "R_NasoBulge_01": {
@@ -9656,7 +10271,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_NasoBulge_02": {
@@ -9671,7 +10287,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_NasoBulge_03": {
@@ -9686,7 +10303,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_NasoFold": {
@@ -9701,7 +10319,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_NeckA_01": {
@@ -9715,7 +10334,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "R_NeckA_02": {
@@ -9729,7 +10349,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "R_NeckA_03": {
@@ -9743,7 +10364,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_1"
    }
   },
   "R_NeckB_01": {
@@ -9757,7 +10379,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "R_NeckB_02": {
@@ -9771,7 +10394,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "R_NeckB_03": {
@@ -9785,7 +10409,8 @@
      "grace.fbx",
      "leon.fbx"
     ],
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Neck_0"
    }
   },
   "R_NeckLine": {
@@ -9800,7 +10425,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_NoseBridgeSide": {
@@ -9815,7 +10441,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_NoseSide": {
@@ -9830,7 +10457,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Nostril_P": {
@@ -9845,7 +10473,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_PantsBelt2_00": {
@@ -9859,7 +10488,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_PantsBelt2_00Offset"
    }
   },
   "R_PantsBelt2_00Offset": {
@@ -9871,33 +10501,34 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "R_PantsBelt2_01": {
    "because": [
-    "jcns_out",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_PantsBelt2_01Offset"
    }
   },
   "R_PantsBelt2_01Offset": {
    "because": [
-    "no_refs",
-    "one_char"
+    "ancestor_of_required"
    ],
-   "category": "character_specific",
+   "category": "required",
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "R_PantsBelt2_02": {
@@ -9911,7 +10542,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_PantsBelt2_02Offset"
    }
   },
   "R_PantsBelt2_02Offset": {
@@ -9923,7 +10555,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "R_PantsBelt2_03": {
@@ -9937,7 +10570,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "R_PantsBelt2_03Offset"
    }
   },
   "R_PantsBelt2_03Offset": {
@@ -9949,7 +10583,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "PantsBelt2_SR"
    }
   },
   "R_Pec_A": {
@@ -9966,7 +10601,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Pec_AOffset"
    }
   },
   "R_Pec_AOffset": {
@@ -9980,7 +10616,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Clavicle"
    },
    "hint": [
     "helper"
@@ -10000,7 +10637,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Pec_BOffset"
    }
   },
   "R_Pec_BOffset": {
@@ -10014,7 +10652,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -10032,7 +10671,8 @@
     ],
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Pol_AOffset"
    }
   },
   "R_Pol_AOffset": {
@@ -10044,7 +10684,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Arm_Lower_Twist_1"
    },
    "hint": [
     "helper"
@@ -10059,7 +10700,8 @@
     "chars": [
      "leon.fbx"
     ],
-    "exe_name": 1
+    "exe_name": 1,
+    "parent": "R_PantsBelt2_01"
    }
   },
   "R_Prop_Hip_A": {
@@ -10074,7 +10716,8 @@
     ],
     "exe_name_table": 1,
     "fbxskel": 1,
-    "motion": 487
+    "motion": 487,
+    "parent": "Hip"
    }
   },
   "R_Scapula_0": {
@@ -10092,7 +10735,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "R_Scapula_0Offset"
    }
   },
   "R_Scapula_0Offset": {
@@ -10106,7 +10750,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "R_Arm_Clavicle"
    },
    "hint": [
     "helper"
@@ -10123,7 +10768,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "R_Scapula_1Offset"
    }
   },
   "R_Scapula_1Offset": {
@@ -10137,7 +10783,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "R_Scapula_0"
    },
    "hint": [
     "helper"
@@ -10154,7 +10801,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "R_Scapula_2Offset"
    }
   },
   "R_Scapula_2Offset": {
@@ -10168,7 +10816,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 174
+    "motion": 174,
+    "parent": "R_Scapula_1"
    },
    "hint": [
     "helper"
@@ -10188,7 +10837,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Serratus_AOffset"
    }
   },
   "R_Serratus_AOffset": {
@@ -10202,7 +10852,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -10220,7 +10871,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_Thigh_Middle": {
@@ -10237,7 +10889,8 @@
     "exe_name_table": 1,
     "jcns_out": 2,
     "jcns_ref": 2,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Thigh_MiddleOffset"
    }
   },
   "R_Thigh_MiddleOffset": {
@@ -10251,7 +10904,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 1
+    "motion": 1,
+    "parent": "R_Leg_Upper_Twist_1"
    },
    "hint": [
     "helper"
@@ -10271,7 +10925,8 @@
     "exe_name_table": 1,
     "jcns_out": 1,
     "jcns_ref": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "R_Trap_AOffset"
    }
   },
   "R_Trap_AOffset": {
@@ -10285,7 +10940,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 65
+    "motion": 65,
+    "parent": "Spine_2"
    },
    "hint": [
     "helper"
@@ -10303,7 +10959,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UpperArm_S": {
@@ -10316,7 +10973,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_UpperArm_SOffset"
    }
   },
   "R_UpperArm_SOffset": {
@@ -10329,7 +10987,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Arm_Upper_Twist_2"
    }
   },
   "R_UprLdCornerIn_01": {
@@ -10344,7 +11003,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLdCornerIn_02": {
@@ -10359,7 +11019,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLdCornerOut": {
@@ -10374,7 +11035,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLdEdge_01": {
@@ -10389,7 +11051,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLdEdge_02": {
@@ -10404,7 +11067,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLdEdge_03": {
@@ -10419,7 +11083,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLd_01": {
@@ -10434,7 +11099,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLd_02": {
@@ -10449,7 +11115,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLd_03": {
@@ -10464,7 +11131,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpCorner_01": {
@@ -10479,7 +11147,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpCorner_02": {
@@ -10494,7 +11163,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpCorner_03": {
@@ -10509,7 +11179,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpOut_01": {
@@ -10524,7 +11195,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpOut_02": {
@@ -10539,7 +11211,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpSide_01": {
@@ -10554,7 +11227,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpSide_02": {
@@ -10569,7 +11243,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLpSide_03": {
@@ -10584,7 +11259,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLp_01": {
@@ -10599,7 +11275,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLp_02": {
@@ -10614,7 +11291,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_UprLp_03": {
@@ -10629,7 +11307,8 @@
      "leon.fbx"
     ],
     "exe_name_table": 1,
-    "motion": 272
+    "motion": 272,
+    "parent": "FacialJnt_Face"
    }
   },
   "R_interdigital_A_0": {
@@ -10641,7 +11320,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_interdigital_A_0Offset"
    }
   },
   "R_interdigital_A_0Offset": {
@@ -10653,7 +11333,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Hand_IndexF_1"
    }
   },
   "R_interdigital_A_1": {
@@ -10665,7 +11346,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_interdigital_A_1Offset"
    }
   },
   "R_interdigital_A_1Offset": {
@@ -10677,7 +11359,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_interdigital_A_0"
    }
   },
   "R_interdigital_Up_A": {
@@ -10689,7 +11372,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_interdigital_Up_AOffset"
    }
   },
   "R_interdigital_Up_AOffset": {
@@ -10701,7 +11385,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_interdigital_A_1"
    }
   },
   "R_tendinis_A": {
@@ -10713,7 +11398,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_tendinis_AOffset"
    }
   },
   "R_tendinis_AOffset": {
@@ -10725,7 +11411,8 @@
    "evidence": {
     "chars": [
      "grace.fbx"
-    ]
+    ],
+    "parent": "R_Arm_Lower_Twist_3"
    }
   },
   "R_triceps": {
@@ -10738,7 +11425,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_tricepsOffset"
    }
   },
   "R_tricepsOffset": {
@@ -10751,7 +11439,8 @@
     "chars": [
      "grace.fbx"
     ],
-    "exe_name_table": 1
+    "exe_name_table": 1,
+    "parent": "R_Arm_Upper_Twist_2"
    }
   },
   "Rectus_A_0": {
@@ -10765,7 +11454,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Rectus_A_0Offset"
    }
   },
   "Rectus_A_0Offset": {
@@ -10777,7 +11467,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Spine_1"
    }
   },
   "Rectus_A_1": {
@@ -10789,7 +11480,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Rectus_A_1Offset"
    }
   },
   "Rectus_A_1Offset": {
@@ -10801,7 +11493,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Rectus_A_0"
    }
   },
   "Rectus_B_0": {
@@ -10815,7 +11508,8 @@
      "leon.fbx"
     ],
     "jcns_out": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Rectus_B_0Offset"
    }
   },
   "Rectus_B_0Offset": {
@@ -10827,7 +11521,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Spine_1"
    }
   },
   "Rectus_B_1": {
@@ -10839,7 +11534,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Rectus_B_1Offset"
    }
   },
   "Rectus_B_1Offset": {
@@ -10851,7 +11547,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Rectus_B_0"
    }
   },
   "Spine0_RX_0": {
@@ -10863,7 +11560,8 @@
    "evidence": {
     "chars": [
      "leon.fbx"
-    ]
+    ],
+    "parent": "Spine_0"
    }
   },
   "Spine0_RX_1": {
@@ -10877,7 +11575,8 @@
      "leon.fbx"
     ],
     "jcns_read": 1,
-    "jcns_ref": 1
+    "jcns_ref": 1,
+    "parent": "Spine0_RX_0"
    }
   },
   "Spine_0": {
@@ -10897,7 +11596,8 @@
     "jcns_out": 1,
     "jcns_read": 3,
     "jcns_ref": 3,
-    "motion": 1314
+    "motion": 1314,
+    "parent": "Hip"
    }
   },
   "Spine_1": {
@@ -10918,6 +11618,7 @@
     "jcns_read": 2,
     "jcns_ref": 2,
     "motion": 1314,
+    "parent": "Spine_0",
     "spec_part": "spine_01"
    }
   },
@@ -10940,13 +11641,13 @@
     "jcns_read": 3,
     "jcns_ref": 3,
     "motion": 1378,
+    "parent": "Spine_1",
     "spec_part": "spine_02"
    }
   },
   "root": {
    "because": [
-    "exe_name",
-    "pfb"
+    "author: control"
    ],
    "category": "required",
    "evidence": {
@@ -10958,15 +11659,17 @@
     "exe_name": 3,
     "fbxskel": 1,
     "motion": 1310,
+    "parent": "",
     "pfb": 6
-   }
+   },
+   "note": "skeleton root / centre of gravity"
   }
  },
  "counts": {
-  "character_specific": 187,
+  "character_specific": 179,
   "regenerable": 97,
-  "required": 300,
-  "unknown": 147
+  "required": 315,
+  "unknown": 140
  },
  "format": 1,
  "game": "RE9",

@@ -32,6 +32,7 @@ Evidence per bone (a-f follow docs/phase5-design.md step 3-0):
                   ``collider`` = a chain / clsp collider is attached to it
     spec_part     the bone preset's part for it (core = a body-chain part)
     chars         which of the game's reference characters have it
+    parent        its parent in the first reference skeleton that has it
 
 DMC5 and MHRise have neither paks nor exe on the census machine: their evidence
 is the spec part and presence alone (plus MHRise's few loose extracted files).
@@ -569,7 +570,11 @@ def classify(e, n_chars):
     required            a body-chain part, in a game with no body motions sampled
     character_specific  no references and one character has it (or only a jcns
                         writes it and one character has it)
-    unknown             the rest
+    unknown             the rest: no evidence found here, which does not
+                        make a bone deletable
+
+    build() then applies the author's labels (assets/skeleton_specs/
+    bone_labels.json) and makes every ancestor of a required bone required.
     """
     hard =[k for k in ("exe_name", "exe_hash", "pfb", "gpuc") if e.get(k)]
     if hard:
@@ -609,6 +614,19 @@ def hint(name):
     return [label for label, rx in _HINTS if re.search(rx, name)]
 
 
+def _labels(code, bones):
+    """[(bone, label)] of assets/skeleton_specs/bone_labels.json's entries that
+    apply to *code*'s bones: the author's word, over the evidence."""
+    path = os.path.join(ROOT, "assets", "skeleton_specs", "bone_labels.json")
+    out = []
+    for lab in json.load(open(path, encoding="utf-8"))["labels"]:
+        if lab["games"] and code not in lab["games"]:
+            continue
+        rx = re.compile(lab["pattern"])
+        out += [(n, lab) for n in sorted(bones) if rx.search(n)]
+    return out
+
+
 def build():
     summary = {}
     for code in GAMES:
@@ -628,10 +646,27 @@ def build():
             e = dict(e)
             e["_motion_data"] = has_motion
             cat, why = classify(e, n_chars)
-            ev = {k: v for k, v in e.items() if k not in ("_motion_data", "parent")}
+            ev = {k: v for k, v in e.items() if k != "_motion_data"}
             bones[n] = {"category": cat, "because": why, "evidence": ev}
-            if cat == "unknown" and hint(n):
-                bones[n]["hint"] = hint(n)
+        for n, lab in _labels(code, bones):
+            bones[n]["category"] = lab["category"]
+            bones[n]["because"] = ["author: " + lab["role"]]
+            bones[n]["note"] = lab["note"]
+        # A bone the skeleton needs keeps its parents: deleting one breaks the
+        # child's hierarchy (DMC5's and MHRise's root and Cog have no evidence).
+        parents = {n: e.get("parent", "") for n, e in data["bones"].items()}
+        for n in sorted(bones):
+            if bones[n]["category"] != "required":
+                continue
+            p = parents.get(n)
+            while p in bones:
+                if bones[p]["category"] in ("unknown", "character_specific"):
+                    bones[p]["category"] = "required"
+                    bones[p]["because"] = ["ancestor_of_required"]
+                p = parents.get(p)
+        for n, b in bones.items():
+            if b["category"] == "unknown" and hint(n):
+                b["hint"] = hint(n)
         cats = {}
         for b in bones.values():
             cats[b["category"]] = cats.get(b["category"], 0) + 1
