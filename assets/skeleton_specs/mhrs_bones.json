@@ -1,0 +1,1095 @@
+{
+ "bones": {
+  "Cog": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   }
+  },
+  "Face_Parts": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "Head_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 3,
+    "spec_part": "head"
+   }
+  },
+  "L_Arm_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 1,
+    "spec_part": "clavicle_L"
+   }
+  },
+  "L_Arm_00_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 51
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52,
+    "spec_part": "upperarm_L"
+   }
+  },
+  "L_Arm_01_T": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 51
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_01_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_02": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52,
+    "spec_part": "forearm_L"
+   }
+  },
+  "L_Arm_02_T": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 51
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_03": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 51,
+    "spec_part": "hand_L"
+   }
+  },
+  "L_Finger_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "thumb_01_L"
+   }
+  },
+  "L_Finger_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "thumb_02_L"
+   }
+  },
+  "L_Finger_02": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "thumb_03_L"
+   }
+  },
+  "L_Finger_03": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "index_01_L"
+   }
+  },
+  "L_Finger_04": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "index_02_L"
+   }
+  },
+  "L_Finger_05": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "index_03_L"
+   }
+  },
+  "L_Finger_06": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "middle_01_L"
+   }
+  },
+  "L_Finger_07": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "middle_02_L"
+   }
+  },
+  "L_Finger_08": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "middle_03_L"
+   }
+  },
+  "L_Finger_09": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   }
+  },
+  "L_Finger_10": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "ring_01_L"
+   }
+  },
+  "L_Finger_11": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "ring_02_L"
+   }
+  },
+  "L_Finger_12": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "ring_03_L"
+   }
+  },
+  "L_Finger_13": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "pinky_01_L"
+   }
+  },
+  "L_Finger_14": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "pinky_02_L"
+   }
+  },
+  "L_Finger_15": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "pinky_03_L"
+   }
+  },
+  "L_Foot_IK": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IK": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Leg_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 196,
+    "spec_part": "thigh_L"
+   }
+  },
+  "L_Leg_00_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 65
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 62,
+    "spec_part": "shin_L"
+   }
+  },
+  "L_Leg_01_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 60
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_02": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 42,
+    "spec_part": "foot_L"
+   }
+  },
+  "L_Leg_02_T": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 35
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_03": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "toe_L"
+   }
+  },
+  "L_Weapon_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "LookAt": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "Neck_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "neck"
+   }
+  },
+  "Neck_00_S": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 3
+   }
+  },
+  "PL_Cam": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Arm_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "clavicle_R"
+   }
+  },
+  "R_Arm_00_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 49
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52,
+    "spec_part": "upperarm_R"
+   }
+  },
+  "R_Arm_01_T": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_01_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_02": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 52,
+    "spec_part": "forearm_R"
+   }
+  },
+  "R_Arm_02_T": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 51
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_03": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 51,
+    "spec_part": "hand_R"
+   }
+  },
+  "R_Finger_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "thumb_01_R"
+   }
+  },
+  "R_Finger_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "thumb_02_R"
+   }
+  },
+  "R_Finger_02": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "thumb_03_R"
+   }
+  },
+  "R_Finger_03": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "index_01_R"
+   }
+  },
+  "R_Finger_04": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "index_02_R"
+   }
+  },
+  "R_Finger_05": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "index_03_R"
+   }
+  },
+  "R_Finger_06": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "middle_01_R"
+   }
+  },
+  "R_Finger_07": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "middle_02_R"
+   }
+  },
+  "R_Finger_08": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "middle_03_R"
+   }
+  },
+  "R_Finger_09": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "ring_01_R"
+   }
+  },
+  "R_Finger_10": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "ring_02_R"
+   }
+  },
+  "R_Finger_11": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "ring_03_R"
+   }
+  },
+  "R_Finger_12": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "pinky_01_R"
+   }
+  },
+  "R_Finger_13": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "pinky_02_R"
+   }
+  },
+  "R_Finger_14": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "pinky_03_R"
+   }
+  },
+  "R_Foot_IK": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Grip_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   }
+  },
+  "R_Hand_IK": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Leg_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 196,
+    "spec_part": "thigh_R"
+   }
+  },
+  "R_Leg_00_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 64
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 61,
+    "spec_part": "shin_R"
+   }
+  },
+  "R_Leg_01_W": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 59
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_02": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 42,
+    "spec_part": "foot_R"
+   }
+  },
+  "R_Leg_02_T": {
+   "because": [
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 35
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_03": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "toe_R"
+   }
+  },
+  "R_Weapon_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "Root": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ]
+   }
+  },
+  "Spine_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "spine_01"
+   }
+  },
+  "Spine_01": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "spec_part": "spine_02"
+   }
+  },
+  "Waist_00": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "f_shadow.fbx",
+     "m_shadow.fbx"
+    ],
+    "jcns_ref": 9,
+    "spec_part": "pelvis"
+   }
+  }
+ },
+ "counts": {
+  "required": 51,
+  "unknown": 28
+ },
+ "format": 1,
+ "game": "MHRS",
+ "note": "generated by scripts/bone_census.py; see its docstring",
+ "sources": {
+  "exe": "no exe on the census machine",
+  "files": {
+   "jcns": 199,
+   "motlist": 26,
+   "pfb": 13
+  },
+  "motions": 600,
+  "parse_errors": {
+   "jcns": 199
+  }
+ }
+}

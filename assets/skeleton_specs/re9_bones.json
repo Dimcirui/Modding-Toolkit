@@ -1,0 +1,11003 @@
+{
+ "bones": {
+  "C_Chin_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_Chin_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_Forehead": {
+   "because": [
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272,
+    "pfb": 10
+   }
+  },
+  "C_HipWepChainA_0_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 225
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "C_HipWepChainA_0_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 225
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "C_Jaw": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_LwrLpOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_LwrLp_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_LwrLp_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_LwrLp_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_MouthBag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_NeckA": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "C_NeckB": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 176,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "C_NeckLine": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_NoseBase": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 186,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_NoseBone": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 124,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_NoseBridge": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_NoseTip": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_PantsBelt2_00": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "C_PantsBelt2_00Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "C_PantsBelt2_01": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "C_PantsBelt2_01Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "C_Prop_HipAttach_A": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name": 1
+   }
+  },
+  "C_Prop_HipAttach_B": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name": 1
+   }
+  },
+  "C_Prop_Hip_A": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 225
+   }
+  },
+  "C_Prop_Hip_B": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 225
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "C_Skull": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   }
+  },
+  "C_UnderChin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_UprLpOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_UprLp_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_UprLp_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_UprLp_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_tongue_00": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 3,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_tongue_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 12,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_tongue_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 12,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_tongue_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 12,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_tongue_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 12,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "C_tongue_05": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 12,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "FacialJnt_Face": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "FacialJnt_Neck_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 65
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "FacialJnt_Neck_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "Fastener_Chain_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "Fastener_Chain_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Head_0": {
+   "because": [
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1152,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 1317,
+    "pfb": 23,
+    "spec_part": "head"
+   }
+  },
+  "Hip": {
+   "because": [
+    "exe_name",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1150,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 2,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1314,
+    "pfb": 23,
+    "spec_part": "pelvis"
+   }
+  },
+  "L_Arm_Clavicle": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1110,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "jcns_out": 3,
+    "jcns_read": 4,
+    "jcns_ref": 4,
+    "motion": 1166,
+    "spec_part": "clavicle_L"
+   }
+  },
+  "L_Arm_Hand": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1014,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 1065,
+    "spec_part": "hand_L"
+   }
+  },
+  "L_Arm_HandDriver": {
+   "because": [
+    "jcns_read",
+    "jcns_ref",
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Arm_HandIn_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandIn_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandIn_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandIn_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandOut_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandOut_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandOut_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_HandOut_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_Hand_PushBack": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Arm_Hand_PushBackOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Hand_PushFront": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Arm_Hand_PushFrontOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Hand_SR": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Arm_Hand_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1050,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1102,
+    "spec_part": "forearm_L"
+   }
+  },
+  "L_Arm_Lower_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 39,
+    "spec_part": "aux:forearm_twist_01_L"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_Lower_Twist_1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 39,
+    "spec_part": "aux:forearm_twist_02_L"
+   }
+  },
+  "L_Arm_Lower_Twist_2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 39,
+    "spec_part": "aux:forearm_twist_03_L"
+   }
+  },
+  "L_Arm_Lower_Twist_3": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 39,
+    "spec_part": "aux:forearm_twist_04_L"
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_2": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_2Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_3": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Arm_Lower_Twist_Ext_3Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Arm_PushDown_ST": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_PushDown_STOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_PushUp_ST": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_PushUp_STOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Arm_Upper": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1113,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1166,
+    "spec_part": "upperarm_L"
+   }
+  },
+  "L_Arm_Upper_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_01_L"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_Upper_Twist_1": {
+   "because": [
+    "jcns_read",
+    "jcns_ref",
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_02_L"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_Upper_Twist_2": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_03_L"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Arm_Upper_Twist_3": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_04_L"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Armpit_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "L_Armpit_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Back_protrusion_Sec_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Back_protrusion_Sec_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Back_protrusion_Sec_1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Back_protrusion_Sec_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Bic_A_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Bic_A_0Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Bic_A_1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Bic_A_1Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Biceps": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_BicepsOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Brachioradialis": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_BrachioradialisOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Breast": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_BreastOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_BrowSack_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_BrowSack_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_BrowSack_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 187,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Brow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Brow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Brow_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Brow_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 185,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekBoneOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 183,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekBone_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekBone_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekIn_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekIn_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekIn_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CheekIn_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Cheek_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Cheek_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Cheek_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Cheek_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_ChinSide": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Chin_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Chin_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CrowFeet_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 188,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_CrowFeet_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 184,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Delt_Front_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Delt_Front_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Delt_Rear_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Delt_Rear_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Delt_Side_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Delt_Side_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Ear_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_ElbowHalf": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_ElbowHalfOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Elbow_Down": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Elbow_DownOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Elbow_Point": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "L_Elbow_PointOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Elbow_Up": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Elbow_UpOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Eye": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeBag_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeBag_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeBag_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 188,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeFold_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeFold_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeFold_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_EyeFold_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 187,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Forehead_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Forehead_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Forehead_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 182,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_GroveDawn_SR": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 3,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 3
+   }
+  },
+  "L_GroveDawn_SROffset": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 3,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 3
+   }
+  },
+  "L_GroveDawn_ST": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 3
+   }
+  },
+  "L_GroveDawn_STOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 3
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_GroveUp_SR": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 3,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 3
+   }
+  },
+  "L_GroveUp_SROffset": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 3,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 3
+   }
+  },
+  "L_GroveUp_ST": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 3
+   }
+  },
+  "L_GroveUp_STOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 3
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IndexF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_IndexF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IndexF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 565,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "index_01_L"
+   }
+  },
+  "L_Hand_IndexF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_IndexF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IndexF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_IndexF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IndexF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 544,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "index_02_L"
+   }
+  },
+  "L_Hand_IndexF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_IndexF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IndexF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_IndexF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_IndexF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 546,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "index_03_L"
+   }
+  },
+  "L_Hand_IndexF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_IndexF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_MiddleF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_MiddleF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_MiddleF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 568,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "middle_01_L"
+   }
+  },
+  "L_Hand_MiddleF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_MiddleF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_MiddleF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_MiddleF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_MiddleF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 535,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "middle_02_L"
+   }
+  },
+  "L_Hand_MiddleF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_MiddleF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_MiddleF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_MiddleF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_MiddleF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 540,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "middle_03_L"
+   }
+  },
+  "L_Hand_MiddleF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_MiddleF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_Palm": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 149,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 994,
+    "spec_part": "aux:palm_L"
+   }
+  },
+  "L_Hand_Palm_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_Palm_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_PinkyF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_PinkyF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_PinkyF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 565,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "pinky_01_L"
+   }
+  },
+  "L_Hand_PinkyF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_PinkyF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_PinkyF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_PinkyF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_PinkyF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 559,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "pinky_02_L"
+   }
+  },
+  "L_Hand_PinkyF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_PinkyF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_PinkyF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_PinkyF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_PinkyF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 562,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "pinky_03_L"
+   }
+  },
+  "L_Hand_PinkyF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_PinkyF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_RingF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_RingF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_RingF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 562,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "ring_01_L"
+   }
+  },
+  "L_Hand_RingF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_RingF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_RingF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_RingF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_RingF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 562,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "ring_02_L"
+   }
+  },
+  "L_Hand_RingF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_RingF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_RingF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_RingF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_RingF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 566,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "ring_03_L"
+   }
+  },
+  "L_Hand_RingF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_RingF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_ThumbF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 564,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 994,
+    "spec_part": "thumb_01_L"
+   }
+  },
+  "L_Hand_ThumbF_1_SA_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Hand_ThumbF_1_SA_1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_ThumbF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_ThumbF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_ThumbF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 530,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 980,
+    "spec_part": "thumb_02_L"
+   }
+  },
+  "L_Hand_ThumbF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_ThumbF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_ThumbF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_ThumbF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hand_ThumbF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 523,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "thumb_03_L"
+   }
+  },
+  "L_Hand_ThumbF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Hand_ThumbF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hip_Front_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "L_Hip_Front_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hip_Rear_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "L_Hip_Rear_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Hip_Side_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "L_Hip_Side_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_JawBulge": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_JawLine_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_JawLine_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_JawLine_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Knee_Back": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "L_Knee_BackOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Knee_Front": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "L_Knee_FrontOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Knee_SR": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "spec_part": "aux:knee_L"
+   }
+  },
+  "L_Knee_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Lat_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "L_Lat_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Lat_A_Sec": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Lat_A_SecOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_Leg_Ankle": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 954,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1117,
+    "spec_part": "foot_L"
+   }
+  },
+  "L_Leg_Foot": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 732,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1117
+   }
+  },
+  "L_Leg_Lower": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 950,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 1117,
+    "spec_part": "shin_L"
+   }
+  },
+  "L_Leg_Lower_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2
+   }
+  },
+  "L_Leg_Lower_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Leg_Lower_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Lower_Twist_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Lower_Twist_2": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Lower_Twist_3": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Toes": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 848,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1033,
+    "spec_part": "toe_L"
+   }
+  },
+  "L_Leg_Upper": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 954,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1117,
+    "spec_part": "thigh_L"
+   }
+  },
+  "L_Leg_Upper_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2
+   }
+  },
+  "L_Leg_Upper_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Leg_Upper_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Upper_Twist_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Upper_Twist_2": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_Leg_Upper_Twist_3": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "L_LipCorner_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LipCorner_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LipCorner_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LowerArm_S": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_LowerArm_SOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_LwrLdCornerIn_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLdCornerIn_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLdCornerOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLdEdge_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLdEdge_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLdEdge_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLd_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLd_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLd_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLd_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpCorner_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpCorner_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpCorner_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpOut_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpOut_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpSide_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpSide_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLpSide_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLp_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLp_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_LwrLp_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Masseter": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_MouthCornerOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Muscle_Interosseous_In": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Muscle_Interosseous_InOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Muscle_Interosseous_Out": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Muscle_Interosseous_OutOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_Muscles_Shoulder_Sec": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Muscles_Shoulder_SecOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_NasoBulge_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_NasoBulge_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_NasoBulge_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_NasoFold": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_NeckA_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "L_NeckA_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "L_NeckA_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 184,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "L_NeckB_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 177,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "L_NeckB_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "L_NeckB_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 167,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "L_NeckLine": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_NoseBridgeSide": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_NoseSide": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 185,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Nostril_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_PantsBelt2_00": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_PantsBelt2_00Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_PantsBelt2_01": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_PantsBelt2_01Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_PantsBelt2_02": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_PantsBelt2_02Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_PantsBelt2_03": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_PantsBelt2_03Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "L_Pec_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Pec_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Pec_B": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Pec_BOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Pol_A": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "L_Pol_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Scapula_0": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 109,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 174
+   }
+  },
+  "L_Scapula_0Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Scapula_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   }
+  },
+  "L_Scapula_1Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Scapula_2": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   }
+  },
+  "L_Scapula_2Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Serratus_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "L_Serratus_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Temple_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 175,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_Thigh_Middle": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "L_Thigh_MiddleOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Trap_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "L_Trap_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_UnderChin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UpperArm_S": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_UpperArm_SOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_UprLdCornerIn_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLdCornerIn_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLdCornerOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLdEdge_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLdEdge_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLdEdge_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLd_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLd_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLd_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpCorner_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpCorner_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpCorner_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpOut_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpOut_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpSide_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpSide_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLpSide_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLp_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLp_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_UprLp_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "L_interdigital_A_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_interdigital_A_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_interdigital_A_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_interdigital_A_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_interdigital_Up_A": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_interdigital_Up_AOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_tendinis_A": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_tendinis_AOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "L_triceps": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "L_tricepsOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "Neck_0": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1196,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 1363
+   }
+  },
+  "Neck_1": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1162,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "fbxskel": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 1330,
+    "spec_part": "neck"
+   }
+  },
+  "PantsBelt2_SR": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "PantsBelt2_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Clavicle": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1111,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "jcns_out": 3,
+    "jcns_read": 4,
+    "jcns_ref": 4,
+    "motion": 1166,
+    "spec_part": "clavicle_R"
+   }
+  },
+  "R_Arm_Gloves_pushDown": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Arm_Gloves_pushDownOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Gloves_pushUp": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Arm_Gloves_pushUpOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Hand": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1018,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 1069,
+    "spec_part": "hand_R"
+   }
+  },
+  "R_Arm_HandDriver": {
+   "because": [
+    "jcns_read",
+    "jcns_ref",
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Arm_HandIn_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandIn_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandIn_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandIn_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandOut_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandOut_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandOut_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_HandOut_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_Hand_PushBack": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Arm_Hand_PushBackOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Hand_PushFront": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Arm_Hand_PushFrontOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Hand_SR": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Arm_Hand_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1112,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 1166,
+    "spec_part": "forearm_R"
+   }
+  },
+  "R_Arm_Lower_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 103,
+    "spec_part": "aux:forearm_twist_01_R"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_Lower_Twist_1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 103,
+    "spec_part": "aux:forearm_twist_02_R"
+   }
+  },
+  "R_Arm_Lower_Twist_2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 103,
+    "spec_part": "aux:forearm_twist_03_R"
+   }
+  },
+  "R_Arm_Lower_Twist_3": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 38,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 103,
+    "spec_part": "aux:forearm_twist_04_R"
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_2": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_2Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_3": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Arm_Lower_Twist_Ext_3Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Arm_PushDown_ST": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_PushDown_STOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_PushUp_ST": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_PushUp_STOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Arm_Upper": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1112,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1166,
+    "spec_part": "upperarm_R"
+   }
+  },
+  "R_Arm_Upper_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_01_R"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_Upper_Twist_1": {
+   "because": [
+    "jcns_read",
+    "jcns_ref",
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_02_R"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_Upper_Twist_2": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_03_R"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Arm_Upper_Twist_3": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65,
+    "spec_part": "aux:upperarm_twist_04_R"
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Armpit_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "R_Armpit_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Back_protrusion_Sec_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Back_protrusion_Sec_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Back_protrusion_Sec_1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Back_protrusion_Sec_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Bic_A_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Bic_A_0Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Bic_A_1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Bic_A_1Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Biceps": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_BicepsOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Brachioradialis": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_BrachioradialisOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Breast": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_BreastOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_BrowSack_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_BrowSack_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_BrowSack_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 188,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Brow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Brow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Brow_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Brow_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 183,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekBoneOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 183,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekBone_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekBone_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekIn_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekIn_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekIn_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CheekIn_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Cheek_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Cheek_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Cheek_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Cheek_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_ChinSide": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Chin_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Chin_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CrowFeet_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 183,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_CrowFeet_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 185,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Delt_Front_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Delt_Front_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Delt_Rear_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Delt_Rear_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Delt_Side_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Delt_Side_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Ear_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 7,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_ElbowHalf": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_ElbowHalfOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Elbow_Down": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Elbow_DownOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Elbow_Point": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Elbow_PointOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Elbow_Up": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Elbow_UpOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Eye": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeBag_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeBag_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeBag_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 187,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeFold_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeFold_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeFold_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_EyeFold_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 188,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Forehead_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Forehead_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Forehead_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 184,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Hand_IndexF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_IndexF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_IndexF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 605,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "index_01_R"
+   }
+  },
+  "R_Hand_IndexF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_IndexF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_IndexF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_IndexF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_IndexF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 576,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "index_02_R"
+   }
+  },
+  "R_Hand_IndexF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_IndexF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_IndexF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_IndexF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_IndexF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 561,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "index_03_R"
+   }
+  },
+  "R_Hand_IndexF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_IndexF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_MiddleF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_MiddleF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_MiddleF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 593,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "middle_01_R"
+   }
+  },
+  "R_Hand_MiddleF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_MiddleF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_MiddleF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_MiddleF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_MiddleF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 537,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "middle_02_R"
+   }
+  },
+  "R_Hand_MiddleF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_MiddleF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_MiddleF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_MiddleF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_MiddleF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 548,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "middle_03_R"
+   }
+  },
+  "R_Hand_MiddleF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_MiddleF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_Palm": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 184,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 994,
+    "spec_part": "aux:palm_R"
+   }
+  },
+  "R_Hand_Palm_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_Palm_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_PinkyF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_PinkyF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_PinkyF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 583,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "pinky_01_R"
+   }
+  },
+  "R_Hand_PinkyF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_PinkyF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_PinkyF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_PinkyF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_PinkyF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 558,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "pinky_02_R"
+   }
+  },
+  "R_Hand_PinkyF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_PinkyF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_PinkyF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_PinkyF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_PinkyF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 556,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "pinky_03_R"
+   }
+  },
+  "R_Hand_PinkyF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_PinkyF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_RingF_0_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_RingF_0_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_RingF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 576,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "ring_01_R"
+   }
+  },
+  "R_Hand_RingF_1_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_RingF_1_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_RingF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_RingF_1_SSOffset": {
+   "because": [
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 1,
+    "exe_name_table": 1
+   }
+  },
+  "R_Hand_RingF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 544,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "ring_02_R"
+   }
+  },
+  "R_Hand_RingF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_RingF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_RingF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_RingF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_RingF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 554,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "ring_03_R"
+   }
+  },
+  "R_Hand_RingF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_RingF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_ThumbF_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 599,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 994,
+    "spec_part": "thumb_01_R"
+   }
+  },
+  "R_Hand_ThumbF_1_SA_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Hand_ThumbF_1_SA_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Hand_ThumbF_1_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_ThumbF_1_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_ThumbF_2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 546,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "thumb_02_R"
+   }
+  },
+  "R_Hand_ThumbF_2_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_ThumbF_2_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_ThumbF_2_SS": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_ThumbF_2_SSOffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hand_ThumbF_3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 554,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 980,
+    "spec_part": "thumb_03_R"
+   }
+  },
+  "R_Hand_ThumbF_3_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Hand_ThumbF_3_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hip_Front_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "R_Hip_Front_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hip_Rear_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "R_Hip_Rear_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Hip_Side_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "R_Hip_Side_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_JawBulge": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_JawLine_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_JawLine_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_JawLine_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Knee_Back": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "R_Knee_BackOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Knee_Front": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "R_Knee_FrontOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Knee_SR": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "spec_part": "aux:knee_R"
+   }
+  },
+  "R_Knee_SROffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Lat_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "R_Lat_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Lat_A_Sec": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Lat_A_SecOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_Leg_Ankle": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 954,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1117,
+    "spec_part": "foot_R"
+   }
+  },
+  "R_Leg_Foot": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 752,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1117
+   }
+  },
+  "R_Leg_Lower": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 950,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 1117,
+    "spec_part": "shin_R"
+   }
+  },
+  "R_Leg_Lower_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2
+   }
+  },
+  "R_Leg_Lower_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Leg_Lower_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Lower_Twist_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Lower_Twist_2": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Lower_Twist_3": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Toes": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 847,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1033,
+    "spec_part": "toe_R"
+   }
+  },
+  "R_Leg_Upper": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 954,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 3,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1117,
+    "spec_part": "thigh_R"
+   }
+  },
+  "R_Leg_Upper_SR": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2
+   }
+  },
+  "R_Leg_Upper_SROffset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Leg_Upper_Twist_0": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Upper_Twist_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Upper_Twist_2": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_Leg_Upper_Twist_3": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ]
+   },
+   "hint": [
+    "twist"
+   ]
+  },
+  "R_LipCorner_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LipCorner_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LipCorner_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LowerArm_S": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_LowerArm_SOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_LwrLdCornerIn_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLdCornerIn_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLdCornerOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLdEdge_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLdEdge_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 190,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLdEdge_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLd_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLd_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLd_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLd_04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 188,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpCorner_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpCorner_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpCorner_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpOut_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpOut_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpSide_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpSide_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLpSide_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLp_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLp_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_LwrLp_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Masseter": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_MouthCornerOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Muscle_Interosseous_In": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Muscle_Interosseous_InOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Muscle_Interosseous_Out": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Muscle_Interosseous_OutOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_Muscles_Shoulder_Sec": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Muscles_Shoulder_SecOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_NasoBulge_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_NasoBulge_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_NasoBulge_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_NasoFold": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_NeckA_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "R_NeckA_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 183,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "R_NeckA_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 184,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "R_NeckB_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 176,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "R_NeckB_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 172,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "R_NeckB_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 167,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "motion": 272
+   }
+  },
+  "R_NeckLine": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_NoseBridgeSide": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_NoseSide": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 181,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Nostril_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 191,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_PantsBelt2_00": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_PantsBelt2_00Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_PantsBelt2_01": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_PantsBelt2_01Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_PantsBelt2_02": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_PantsBelt2_02Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_PantsBelt2_03": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_PantsBelt2_03Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "R_Pec_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Pec_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Pec_B": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Pec_BOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Pol_A": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Pol_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Prop_HipAttach_A": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name": 1
+   }
+  },
+  "R_Prop_Hip_A": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 7,
+    "chars": [
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 487
+   }
+  },
+  "R_Scapula_0": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 109,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 174
+   }
+  },
+  "R_Scapula_0Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Scapula_1": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   }
+  },
+  "R_Scapula_1Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Scapula_2": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   }
+  },
+  "R_Scapula_2Offset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 174
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Serratus_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "R_Serratus_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Temple_P": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 180,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_Thigh_Middle": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 1
+   }
+  },
+  "R_Thigh_MiddleOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Trap_A": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 65
+   }
+  },
+  "R_Trap_AOffset": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 65
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_UnderChin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UpperArm_S": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_UpperArm_SOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_UprLdCornerIn_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLdCornerIn_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 189,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLdCornerOut": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLdEdge_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLdEdge_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLdEdge_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLd_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLd_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLd_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpCorner_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpCorner_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpCorner_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpOut_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpOut_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 193,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpSide_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpSide_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLpSide_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 194,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLp_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLp_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_UprLp_03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 192,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 272
+   }
+  },
+  "R_interdigital_A_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_interdigital_A_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_interdigital_A_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_interdigital_A_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_interdigital_Up_A": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_interdigital_Up_AOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_tendinis_A": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_tendinis_AOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ]
+   }
+  },
+  "R_triceps": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "R_tricepsOffset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "grace.fbx"
+    ],
+    "exe_name_table": 1
+   }
+  },
+  "Rectus_A_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "Rectus_A_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Rectus_A_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Rectus_A_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Rectus_B_0": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "Rectus_B_0Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Rectus_B_1": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Rectus_B_1Offset": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Spine0_RX_0": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ]
+   }
+  },
+  "Spine0_RX_1": {
+   "because": [
+    "jcns_read",
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_read": 1,
+    "jcns_ref": 1
+   }
+  },
+  "Spine_0": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 1150,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1314
+   }
+  },
+  "Spine_1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1150,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_out": 2,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 1314,
+    "spec_part": "spine_01"
+   }
+  },
+  "Spine_2": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1204,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "fbxskel": 1,
+    "gpuc": 1,
+    "jcns_out": 2,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1378,
+    "spec_part": "spine_02"
+   }
+  },
+  "root": {
+   "because": [
+    "exe_name",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 794,
+    "chars": [
+     "grace.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 3,
+    "fbxskel": 1,
+    "motion": 1310,
+    "pfb": 6
+   }
+  }
+ },
+ "counts": {
+  "character_specific": 187,
+  "regenerable": 97,
+  "required": 300,
+  "unknown": 147
+ },
+ "format": 1,
+ "game": "RE9",
+ "note": "generated by scripts/bone_census.py; see its docstring",
+ "sources": {
+  "exe": {
+   "control_hashes_hit": 0,
+   "control_of": 731,
+   "exe_hash": {
+    "bones": 1,
+    "isolated_bones": 1,
+    "table_bones": 0
+   },
+   "exe_name": {
+    "bones": 552,
+    "isolated_bones": 13,
+    "table_bones": 539
+   },
+   "path": "re9.exe",
+   "size": 587657120
+  },
+  "files": {
+   "chain2": 6,
+   "clsp": 6,
+   "fbxskel": 1,
+   "gpuc": 3,
+   "jcns": 8,
+   "motlist": 114,
+   "pfb": 277
+  },
+  "motions": 1585,
+  "parse_errors": {}
+ }
+}

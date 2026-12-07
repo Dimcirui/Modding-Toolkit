@@ -1,0 +1,9076 @@
+{
+ "bones": {
+  "BootsCloth00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth00_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth02_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth02_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth02_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth02_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth03_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth03_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth03_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth03_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth04_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth04_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth04_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth04_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth05_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth05_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth05_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth05_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth06_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth06_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth06_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth06_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth07_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth07_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth07_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "BootsCloth07_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "C_Back_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "C_Back_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_02": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_03": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_04_const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_04_const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_00_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_02": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_03_const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_03_const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "ChainCloth_01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "Chest": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "spine_02"
+   }
+  },
+  "ChestWeaponConst": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "ChestWeaponConst_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_06": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_07": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_08": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_00_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_00_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_00_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_01_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_01_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_01_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_06": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CoatCloth_02_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_02_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_02_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_03_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_03_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_03_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_06": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CoatCloth_04_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_04_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_04_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_05": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_05_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_05_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_05_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_06": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CoatCloth_06_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_06_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_06_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_05": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_06": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_07": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCloth_07_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_07_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_07_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_02": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_03": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_04": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_05": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_06": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_07": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_08": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCloth_08_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_08_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CoatCloth_08_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_00_col": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_00_col_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_02_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_02_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_03_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_03_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_03_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_04_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_04_col": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_04_col_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollarCloth_04_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "CoatCollorCloth00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCollorCloth00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCollorCloth00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCollorCloth01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCollorCloth01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCollorCloth01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_00_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_02_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_02_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_02_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_02_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_03_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_03_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_03_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CoatCoverCloth_03_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CollarCloth_00_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_00_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CollarCloth_00_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CollarCloth_01_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_01_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CollarCloth_01_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_02_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_02_00_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "CollarCloth_03_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_03_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_03_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CollarCloth_03_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "CollarCloth_04_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_04_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_04_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_04_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_04_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_05_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_05_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "CollarCloth_05_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "Head": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "head"
+   }
+  },
+  "Head_Direction": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "Head_Direction_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "Head_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "Hip": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pelvis"
+   }
+  },
+  "HoodCloth_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "HoodCloth_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "HoodCloth_02": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "HoodCloth_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "HoodCloth_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "HoodCloth_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_BA_UpperArmRoot": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_BA_UpperArmRoot_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_B_UpperArmRoot": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_B_UpperArmRoot_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_Back_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "L_Back_Thigh_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Back_Thigh_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Breast_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Breast_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Elbow_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Elbow_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Elbow_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Foot": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "foot_L"
+   }
+  },
+  "L_Foot_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Foot_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Foot_twist": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Forearm": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "forearm_L"
+   }
+  },
+  "L_Forearm_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Forearm_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Forearm_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Front_Thigh_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Front_Thigh_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Hand": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "hand_L"
+   }
+  },
+  "L_Hand_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX1_Const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX1_Const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Hand_twistX2_Const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX2_Const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Hand_twistX3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_twistX3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Hand_under_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_under_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Hand_upper_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Hand_upper_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "index_01_L"
+   }
+  },
+  "L_IndexF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "index_02_L"
+   }
+  },
+  "L_IndexF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "index_03_L"
+   }
+  },
+  "L_IndexF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_IndexF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_IndexF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Knee_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Knee_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Knee_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Knee_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "middle_01_L"
+   }
+  },
+  "L_MiddleF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "middle_02_L"
+   }
+  },
+  "L_MiddleF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "middle_03_L"
+   }
+  },
+  "L_MiddleF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_MiddleF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_MiddleF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Neck_Middle_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Neck_Middle_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Neck_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Palm": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pinky_01_L"
+   }
+  },
+  "L_PinkyF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pinky_02_L"
+   }
+  },
+  "L_PinkyF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pinky_03_L"
+   }
+  },
+  "L_PinkyF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_PinkyF_base_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_PinkyF_base_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "ring_01_L"
+   }
+  },
+  "L_RingF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "ring_02_L"
+   }
+  },
+  "L_RingF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "ring_03_L"
+   }
+  },
+  "L_RingF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_RingF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_RingF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Shin": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "shin_L"
+   }
+  },
+  "L_Shin_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Shin_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_Shin_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Shin_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Shin_twist_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Shin_twist_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Shoulder": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "clavicle_L"
+   }
+  },
+  "L_ShoulderPad_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_ShoulderPad_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_ShoulderPad_forward_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_ShoulderPad_forward_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_ShoulderPad_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_ShoulderPad_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Shoulder_Back_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "L_Shoulder_Back_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "L_Shoulder_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Shoulder_upper_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Side_Thigh_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Side_Thigh_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_SleeveCloth00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth00_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_SleeveCloth01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_Sleeve_Const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Sleeve_Const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Sleeve_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Sleeve_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Sleeve_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "L_Sleeve_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thigh": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thigh_L"
+   }
+  },
+  "L_Thigh_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thigh_pull_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thigh_pull_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thigh_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thigh_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thigh_twist1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thigh_twist1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thigh_twist2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thigh_twist_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_Thumb1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thumb_01_L"
+   }
+  },
+  "L_Thumb1_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "L_Thumb1_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "L_Thumb1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb1_front_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb1_front_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb1_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb1_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thumb_02_L"
+   }
+  },
+  "L_Thumb2_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb2_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thumb_03_L"
+   }
+  },
+  "L_Thumb3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Thumb3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_Thumb3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_Toe": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "toe_L"
+   }
+  },
+  "L_Toe_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_UpperArm": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "upperarm_L"
+   }
+  },
+  "L_UpperArm_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_UpperArm_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_UpperArm_twistX1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_UpperArm_twistX1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_UpperArm_twistX2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_UpperArm_twistX2_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_UpperArm_twistX2_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_UpperArm_twistX2_armpit_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "L_UpperArm_twistX2_armpit_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "L_UpperArm_twist_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_UpperArm_twist_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_WeaponHand": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_WeaponHand_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name",
+    "helper"
+   ]
+  },
+  "L_Wing00Root": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "L_Wing00Root_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "Neck": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "neck"
+   }
+  },
+  "NeckCloth_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "NeckCloth_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "NeckCloth_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "NeckCloth_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "NeckCloth_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "nero.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "NeckGameCloth_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "NeckGameCloth_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "NeckGameCloth_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "NeckGameCloth_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "NeckGameCloth_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "NeckOffset_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "NeckOffset_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "NeckOffset_01": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "NeckOffset_02": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "NeckOffset_02_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "Neck_Middle": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "Neck_Middle_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "Neck_Middle_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "Neck_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "Null_Offset": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "Null_Offset_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name",
+    "helper"
+   ]
+  },
+  "R_BA_UpperArmRoot": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_BA_UpperArmRoot_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_B_UpperArmRoot": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_B_UpperArmRoot_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_Back_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "R_Back_Thigh_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Back_Thigh_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Breast_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Breast_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Elbow_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Elbow_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Elbow_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Foot": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "foot_R"
+   }
+  },
+  "R_Foot_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Foot_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Foot_twist": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Forearm": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "forearm_R"
+   }
+  },
+  "R_Forearm_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Forearm_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Forearm_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Front_Thigh_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Front_Thigh_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Hand": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "hand_R"
+   }
+  },
+  "R_Hand_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX1_Const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX1_Const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Hand_twistX2_Const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX2_Const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Hand_twistX3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_twistX3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Hand_under_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_under_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Hand_upper_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Hand_upper_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "index_01_R"
+   }
+  },
+  "R_IndexF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "index_02_R"
+   }
+  },
+  "R_IndexF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "index_03_R"
+   }
+  },
+  "R_IndexF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_IndexF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_IndexF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Knee_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Knee_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Knee_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Knee_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "middle_01_R"
+   }
+  },
+  "R_MiddleF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "middle_02_R"
+   }
+  },
+  "R_MiddleF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "middle_03_R"
+   }
+  },
+  "R_MiddleF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_MiddleF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_MiddleF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Neck_Middle_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Neck_Middle_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Neck_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Palm": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pinky_01_R"
+   }
+  },
+  "R_PinkyF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pinky_02_R"
+   }
+  },
+  "R_PinkyF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "pinky_03_R"
+   }
+  },
+  "R_PinkyF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_PinkyF_base_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_PinkyF_base_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF0_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF0_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "ring_01_R"
+   }
+  },
+  "R_RingF1_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF1_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF1_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF1_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF1_rev_top": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "ring_02_R"
+   }
+  },
+  "R_RingF2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "ring_03_R"
+   }
+  },
+  "R_RingF3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_RingF3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_RingF3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Shin": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "shin_R"
+   }
+  },
+  "R_Shin_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Shin_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_Shin_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Shin_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Shin_twist_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Shin_twist_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Shoulder": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "clavicle_R"
+   }
+  },
+  "R_ShoulderPad_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_ShoulderPad_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_ShoulderPad_forward_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_ShoulderPad_forward_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_ShoulderPad_rev_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_ShoulderPad_rev_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Shoulder_Back_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "R_Shoulder_Back_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "R_Shoulder_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Shoulder_upper_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Side_Thigh_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Side_Thigh_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_SleeveCloth_00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_00_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_SleeveCloth_01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_Sleeve_Const": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Sleeve_Const_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Sleeve_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Sleeve_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Sleeve_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   }
+  },
+  "R_Sleeve_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thigh": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thigh_R"
+   }
+  },
+  "R_Thigh_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thigh_pull_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thigh_pull_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thigh_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thigh_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thigh_twist1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thigh_twist1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thigh_twist2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thigh_twist_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_Thumb1": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thumb_01_R"
+   }
+  },
+  "R_Thumb1_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "R_Thumb1_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "v.fbx"
+    ]
+   }
+  },
+  "R_Thumb1_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb1_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb1_front_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb1_front_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb1_push_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb1_push_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb2": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thumb_02_R"
+   }
+  },
+  "R_Thumb2_Glove_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb2_Glove_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb2_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb2_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb2_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb3": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "thumb_03_R"
+   }
+  },
+  "R_Thumb3_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb3_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Thumb3_SS": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_Thumb3_SS_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_Toe": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "toe_R"
+   }
+  },
+  "R_Toe_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_UpperArm": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "upperarm_R"
+   }
+  },
+  "R_UpperArm_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_UpperArm_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_UpperArm_twistX1_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_UpperArm_twistX1_SR_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_UpperArm_twistX2_SR": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_UpperArm_twistX2_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_UpperArm_twistX2_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_UpperArm_twistX2_armpit_ST": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "R_UpperArm_twistX2_armpit_ST_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "R_UpperArm_twist_SR": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_UpperArm_twist_SR_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_WeaponHand": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_WeaponHand_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name",
+    "helper"
+   ]
+  },
+  "R_Wing00Root": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "R_Wing00Root_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth00_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth00_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth00_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth00_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth01_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth01_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth01_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "ShirtCollarCloth01_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "Stomach": {
+   "because": [
+    "spec_part (no motion data)"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ],
+    "spec_part": "spine_01"
+   }
+  },
+  "StomachCloth_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "StomachCloth_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "StomachCloth_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "StomachCloth_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "nero.fbx"
+    ]
+   }
+  },
+  "StomatchCloth_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "StomatchCloth_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "StomatchCloth_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "StomatchCloth_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "Waist": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  },
+  "WaistCloth_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx"
+    ]
+   }
+  },
+  "WaistCloth_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "WaistCloth_end_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name"
+   ]
+  },
+  "WaistCloth_start": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx"
+    ]
+   }
+  },
+  "WaistWeaponConst": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "WaistWeaponConst_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "dante.fbx"
+    ]
+   }
+  },
+  "WeaponConst": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "WeaponConst_end": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "vergil.fbx"
+    ]
+   },
+   "hint": [
+    "physics-like name",
+    "helper"
+   ]
+  },
+  "ZipperCloth_00": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "ZipperCloth_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "ZipperCloth_end_end": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "ZipperCloth_start": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "vergil.fbx"
+    ]
+   }
+  },
+  "root": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "dante.fbx",
+     "nero.fbx",
+     "v.fbx",
+     "vergil.fbx"
+    ]
+   }
+  }
+ },
+ "counts": {
+  "character_specific": 214,
+  "required": 51,
+  "unknown": 444
+ },
+ "format": 1,
+ "game": "DMC5",
+ "note": "generated by scripts/bone_census.py; see its docstring",
+ "sources": {
+  "exe": "no exe on the census machine",
+  "files": {},
+  "motions": 0,
+  "parse_errors": {}
+ }
+}

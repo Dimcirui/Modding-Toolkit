@@ -1,0 +1,3780 @@
+{
+ "bones": {
+  "Attach": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 51,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name": 1,
+    "fbxskel": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 1571
+   }
+  },
+  "Attach_02": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 2,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name": 1,
+    "fbxskel": 1,
+    "motion": 1431
+   }
+  },
+  "BS_KimonoDriver": {
+   "because": [
+    "jcns_read",
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "BS_UdeDriver": {
+   "because": [
+    "jcns_read",
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_name_table": 1,
+    "jcns_read": 4,
+    "jcns_ref": 4
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "COG": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1643,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name": 4,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "motion": 1798
+   }
+  },
+  "Control": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1772,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name": 1,
+    "fbxskel": 1,
+    "motion": 1798
+   }
+  },
+  "Ground_Angle": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "motion": 124
+   }
+  },
+  "Head": {
+   "because": [
+    "exe_name",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1772,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 14,
+    "exe_hash_table": 6,
+    "exe_name": 2,
+    "fbxskel": 1,
+    "jcns_read": 7,
+    "jcns_ref": 7,
+    "motion": 1798,
+    "pfb": 2,
+    "spec_part": "head"
+   }
+  },
+  "HeadRX_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3
+   }
+  },
+  "Hip": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1703,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 10,
+    "exe_hash_table": 6,
+    "exe_name": 2,
+    "fbxskel": 2,
+    "gpuc": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 1798,
+    "spec_part": "pelvis"
+   }
+  },
+  "Hip_Cloth_HJ": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ]
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "Hip_HJ_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "Katana_Yure_root": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 3,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 142
+   }
+  },
+  "Katana_root": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 232,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 3,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 298
+   }
+  },
+  "L_Attach_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 491,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1477
+   }
+  },
+  "L_Biceps_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_Biceps_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_Calf_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8
+   }
+  },
+  "L_Deltoid_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 13,
+    "jcns_ref": 13
+   }
+  },
+  "L_Deltoid_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 13,
+    "jcns_read": 1,
+    "jcns_ref": 14
+   }
+  },
+  "L_Elbow_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:elbow_L"
+   }
+  },
+  "L_Eye": {
+   "because": [
+    "jcns_read",
+    "jcns_ref",
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 124
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "L_Foot": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 3,
+    "exe_hash_table": 6,
+    "exe_name": 1,
+    "fbxskel": 1,
+    "gpuc": 1,
+    "jcns_read": 8,
+    "jcns_ref": 8,
+    "motion": 1798,
+    "spec_part": "foot_L"
+   }
+  },
+  "L_Foot_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8
+   }
+  },
+  "L_Forearm": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 10,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 8,
+    "jcns_ref": 8,
+    "motion": 1798,
+    "spec_part": "forearm_L"
+   }
+  },
+  "L_ForearmRY_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_ForearmRY_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_ForearmTwist_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:forearm_twist_01_L"
+   }
+  },
+  "L_ForearmTwist_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:forearm_twist_02_L"
+   }
+  },
+  "L_ForearmTwist_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:forearm_twist_03_L"
+   }
+  },
+  "L_Hand": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1775,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 2,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 8,
+    "jcns_ref": 8,
+    "motion": 1798,
+    "spec_part": "hand_L"
+   }
+  },
+  "L_HandRZ_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_Hip_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 1,
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_IndexF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1469,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "index_01_L"
+   }
+  },
+  "L_IndexF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1479,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "index_02_L"
+   }
+  },
+  "L_IndexF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1445,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "index_03_L"
+   }
+  },
+  "L_IndexF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_IndexF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_IndexF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_IndexF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_Instep": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 26,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1798,
+    "spec_part": "aux:instep_L"
+   }
+  },
+  "L_Knee": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 10,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 11,
+    "jcns_ref": 11,
+    "motion": 1798,
+    "spec_part": "aux:knee_L"
+   }
+  },
+  "L_KneeRX_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_Knee_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8
+   }
+  },
+  "L_Lats_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_Lats_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_MiddleF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1479,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "middle_01_L"
+   }
+  },
+  "L_MiddleF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1488,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "middle_02_L"
+   }
+  },
+  "L_MiddleF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1446,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "middle_03_L"
+   }
+  },
+  "L_MiddleF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_MiddleF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_MiddleF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_MiddleF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_Palm": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 925,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1798,
+    "spec_part": "aux:palm_L"
+   }
+  },
+  "L_PinkyF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1505,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "pinky_01_L"
+   }
+  },
+  "L_PinkyF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1485,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "pinky_02_L"
+   }
+  },
+  "L_PinkyF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1466,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "pinky_03_L"
+   }
+  },
+  "L_PinkyF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_PinkyF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_PinkyF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_PinkyF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_RingF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1487,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "ring_01_L"
+   }
+  },
+  "L_RingF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1484,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "ring_02_L"
+   }
+  },
+  "L_RingF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1443,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "ring_03_L"
+   }
+  },
+  "L_RingF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_RingF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_RingF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_RingF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_Shin": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 2,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 11,
+    "jcns_ref": 11,
+    "motion": 1798,
+    "spec_part": "shin_L"
+   }
+  },
+  "L_Shin_HJ_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Shin_HJ_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "L_Shoulder": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1775,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 5,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 1,
+    "jcns_out": 2,
+    "jcns_read": 15,
+    "jcns_ref": 15,
+    "motion": 1798,
+    "spec_part": "clavicle_L"
+   }
+  },
+  "L_Shoulder_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 12,
+    "jcns_read": 1,
+    "jcns_ref": 13
+   }
+  },
+  "L_Shoulder_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_Shoulder_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 9,
+    "jcns_ref": 9
+   }
+  },
+  "L_Shoulder_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 9,
+    "jcns_read": 2,
+    "jcns_ref": 11
+   }
+  },
+  "L_SubWep": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 590,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1491
+   }
+  },
+  "L_Thigh": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 13,
+    "exe_hash_table": 6,
+    "exe_name": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_out": 2,
+    "jcns_read": 12,
+    "jcns_ref": 12,
+    "motion": 1798,
+    "spec_part": "thigh_L"
+   }
+  },
+  "L_ThighRX_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_ThighRX_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_ThighRZ_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_ThighRZ_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "L_ThighTwist_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:thigh_twist_01_L"
+   }
+  },
+  "L_ThighTwist_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
+    "spec_part": "aux:thigh_twist_02_L"
+   }
+  },
+  "L_ThighTwist_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
+    "spec_part": "aux:thigh_twist_03_L"
+   }
+  },
+  "L_Thigh_HJ": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3
+   }
+  },
+  "L_Thumb1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1469,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 5,
+    "jcns_ref": 5,
+    "motion": 1798,
+    "spec_part": "thumb_01_L"
+   }
+  },
+  "L_Thumb2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1422,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 5,
+    "jcns_ref": 5,
+    "motion": 1798,
+    "spec_part": "thumb_02_L"
+   }
+  },
+  "L_Thumb3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1418,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "thumb_03_L"
+   }
+  },
+  "L_Thumb_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5
+   }
+  },
+  "L_Thumb_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_Thumb_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "L_Toe": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1707,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name": 2,
+    "fbxskel": 1,
+    "motion": 1798,
+    "spec_part": "toe_L"
+   }
+  },
+  "L_Traps_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 10,
+    "jcns_ref": 10
+   }
+  },
+  "L_Traps_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 10,
+    "jcns_ref": 10
+   }
+  },
+  "L_Triceps_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5
+   }
+  },
+  "L_UpperArm": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 10,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_out": 2,
+    "jcns_read": 15,
+    "jcns_ref": 15,
+    "motion": 1798,
+    "spec_part": "upperarm_L"
+   }
+  },
+  "L_UpperArmTwist_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_read": 1,
+    "jcns_ref": 9,
+    "spec_part": "aux:upperarm_twist_02_L"
+   }
+  },
+  "L_UpperArmTwist_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
+    "spec_part": "aux:upperarm_twist_03_L"
+   }
+  },
+  "L_Wep": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1144,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1798
+   }
+  },
+  "L_Wep_Mark": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 33,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1571
+   }
+  },
+  "L_Wep_Mark_02": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1431
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "Lookat": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1772,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1798
+   }
+  },
+  "Neck_0": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1768,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 2,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 12,
+    "jcns_ref": 12,
+    "motion": 1798,
+    "spec_part": "neck"
+   }
+  },
+  "Neck_0_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_read": 1,
+    "jcns_ref": 3
+   }
+  },
+  "Neck_1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1768,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 1,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 12,
+    "jcns_ref": 12,
+    "motion": 1798
+   }
+  },
+  "Neck_1_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 2,
+    "jcns_ref": 2
+   }
+  },
+  "Obi_Control_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 94,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 177
+   }
+  },
+  "Obi_Control_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 108,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 177
+   }
+  },
+  "R_Attach_01": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 477,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name": 1,
+    "fbxskel": 1,
+    "motion": 1477
+   }
+  },
+  "R_Biceps_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_Biceps_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_Calf_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8
+   }
+  },
+  "R_Deltoid_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 11,
+    "jcns_ref": 11
+   }
+  },
+  "R_Deltoid_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 10,
+    "jcns_read": 1,
+    "jcns_ref": 11
+   }
+  },
+  "R_Elbow_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:elbow_R"
+   }
+  },
+  "R_Eye": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 8,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 124
+   }
+  },
+  "R_Foot": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 3,
+    "exe_hash_table": 6,
+    "exe_name": 1,
+    "fbxskel": 1,
+    "gpuc": 1,
+    "jcns_read": 8,
+    "jcns_ref": 8,
+    "motion": 1798,
+    "spec_part": "foot_R"
+   }
+  },
+  "R_Foot_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8
+   }
+  },
+  "R_Forearm": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1773,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 11,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_read": 9,
+    "jcns_ref": 9,
+    "motion": 1798,
+    "spec_part": "forearm_R"
+   }
+  },
+  "R_ForearmRY_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_ForearmRY_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_ForearmTwist_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:forearm_twist_01_R"
+   }
+  },
+  "R_ForearmTwist_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:forearm_twist_02_R"
+   }
+  },
+  "R_ForearmTwist_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
+    "spec_part": "aux:forearm_twist_03_R"
+   }
+  },
+  "R_Hand": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1772,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 7,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_read": 11,
+    "jcns_ref": 11,
+    "motion": 1798,
+    "spec_part": "hand_R"
+   }
+  },
+  "R_HandRZ_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Hip_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 1,
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_IndexF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 882,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "index_01_R"
+   }
+  },
+  "R_IndexF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 855,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "index_02_R"
+   }
+  },
+  "R_IndexF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 813,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "index_03_R"
+   }
+  },
+  "R_IndexF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_IndexF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_IndexF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_IndexF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Instep": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 47,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1798,
+    "spec_part": "aux:instep_R"
+   }
+  },
+  "R_Kimono_ShoulderA_HJ": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Kimono_ShoulderB_HJ": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Knee": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1731,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 17,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 11,
+    "jcns_ref": 11,
+    "motion": 1798,
+    "spec_part": "aux:knee_R"
+   }
+  },
+  "R_KneeRX_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_Knee_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8
+   }
+  },
+  "R_Lats_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_Lats_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_MiddleF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 888,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "middle_01_R"
+   }
+  },
+  "R_MiddleF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 845,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "middle_02_R"
+   }
+  },
+  "R_MiddleF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 825,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "middle_03_R"
+   }
+  },
+  "R_MiddleF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_MiddleF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_MiddleF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_MiddleF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Palm": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 572,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "motion": 1798,
+    "spec_part": "aux:palm_R"
+   }
+  },
+  "R_PinkyF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1080,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "pinky_01_R"
+   }
+  },
+  "R_PinkyF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 830,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 7,
+    "jcns_ref": 7,
+    "motion": 1798,
+    "spec_part": "pinky_02_R"
+   }
+  },
+  "R_PinkyF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 811,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "pinky_03_R"
+   }
+  },
+  "R_PinkyF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_PinkyF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_PinkyF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_PinkyF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_RingF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 868,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "ring_01_R"
+   }
+  },
+  "R_RingF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 842,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "ring_02_R"
+   }
+  },
+  "R_RingF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 812,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "ring_03_R"
+   }
+  },
+  "R_RingF_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_RingF_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_RingF_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_RingF_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Shin": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1731,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 2,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_read": 11,
+    "jcns_ref": 11,
+    "motion": 1798,
+    "spec_part": "shin_R"
+   }
+  },
+  "R_Shin_HJ_00": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Shin_HJ_01": {
+   "because": [],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "R_Shoulder": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1768,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 5,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_out": 2,
+    "jcns_read": 16,
+    "jcns_ref": 16,
+    "motion": 1798,
+    "spec_part": "clavicle_R"
+   }
+  },
+  "R_Shoulder_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 10,
+    "jcns_read": 2,
+    "jcns_ref": 12
+   }
+  },
+  "R_Shoulder_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_Shoulder_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 9,
+    "jcns_ref": 9
+   }
+  },
+  "R_Shoulder_HJ_03": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 7,
+    "jcns_read": 1,
+    "jcns_ref": 8
+   }
+  },
+  "R_SubWep": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 593,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1491
+   }
+  },
+  "R_Thigh": {
+   "because": [
+    "exe_name",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1776,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 18,
+    "exe_hash_table": 6,
+    "exe_name": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "gpuc": 2,
+    "jcns_out": 2,
+    "jcns_read": 12,
+    "jcns_ref": 12,
+    "motion": 1798,
+    "spec_part": "thigh_R"
+   }
+  },
+  "R_ThighRX_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_ThighRX_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_ThighRZ_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_ThighRZ_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7
+   }
+  },
+  "R_ThighTwist_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
+    "spec_part": "aux:thigh_twist_01_R"
+   }
+  },
+  "R_ThighTwist_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
+    "spec_part": "aux:thigh_twist_02_R"
+   }
+  },
+  "R_ThighTwist_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "jcns_out": 7,
+    "jcns_ref": 7,
+    "spec_part": "aux:thigh_twist_03_R"
+   }
+  },
+  "R_Thigh_HJ": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3
+   }
+  },
+  "R_Thumb1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 844,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "thumb_01_R"
+   }
+  },
+  "R_Thumb2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 786,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 5,
+    "jcns_ref": 5,
+    "motion": 1798,
+    "spec_part": "thumb_02_R"
+   }
+  },
+  "R_Thumb3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 780,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "thumb_03_R"
+   }
+  },
+  "R_Thumb_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Thumb_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Thumb_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 6,
+    "jcns_ref": 6
+   }
+  },
+  "R_Toe": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1715,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name": 2,
+    "fbxskel": 1,
+    "motion": 1798,
+    "spec_part": "toe_R"
+   }
+  },
+  "R_Traps_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 10,
+    "jcns_ref": 10
+   }
+  },
+  "R_Traps_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 10,
+    "jcns_read": 1,
+    "jcns_ref": 11
+   }
+  },
+  "R_Triceps_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 5,
+    "jcns_ref": 5
+   }
+  },
+  "R_UpperArm": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1775,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 9,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_out": 2,
+    "jcns_read": 14,
+    "jcns_ref": 14,
+    "motion": 1798,
+    "spec_part": "upperarm_R"
+   }
+  },
+  "R_UpperArmTwist_HJ_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 9,
+    "jcns_ref": 9,
+    "spec_part": "aux:upperarm_twist_02_R"
+   }
+  },
+  "R_UpperArmTwist_HJ_02": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 8,
+    "jcns_ref": 8,
+    "spec_part": "aux:upperarm_twist_03_R"
+   }
+  },
+  "R_Wep": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 848,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1798
+   }
+  },
+  "R_Wep_Mark": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 229,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1571
+   }
+  },
+  "R_Wep_Mark_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 2,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1431
+   }
+  },
+  "R_eyeOffset_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_eyeOffset_HJ_00_SCH": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "SageoWakizashi_const": {
+   "because": [
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash": 1,
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "Saya_root": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 4,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 3,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 74
+   }
+  },
+  "Spine_0": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1777,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 1,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_read": 4,
+    "jcns_ref": 4,
+    "motion": 1798,
+    "spec_part": "spine_01"
+   }
+  },
+  "Spine_0_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "Spine_1": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1775,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 4,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_read": 2,
+    "jcns_ref": 2,
+    "motion": 1798
+   }
+  },
+  "Spine_1_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2
+   }
+  },
+  "Spine_2": {
+   "because": [
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1778,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "collider": 13,
+    "exe_hash_table": 6,
+    "exe_name_table": 1,
+    "fbxskel": 2,
+    "gpuc": 2,
+    "jcns_read": 6,
+    "jcns_ref": 6,
+    "motion": 1798,
+    "spec_part": "spine_02"
+   }
+  },
+  "Spine_2_HJ_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "jcns_out": 1,
+    "jcns_read": 1,
+    "jcns_ref": 2
+   }
+  },
+  "Wakizashi_Saya_root": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1331
+   }
+  },
+  "Wakizashi_Yure_root": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 83,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1331
+   }
+  },
+  "Wakizashi_root": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 7,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "fbxskel": 1,
+    "motion": 1330
+   }
+  },
+  "kote_eye_00": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "kote_eye_00_SCH": {
+   "because": [
+    "jcns_read",
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "fbxskel": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "kote_eye_01": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "kote_eye_01_SCH": {
+   "because": [
+    "jcns_read",
+    "jcns_ref"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "musashi.fbx"
+    ],
+    "fbxskel": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1
+   },
+   "hint": [
+    "helper"
+   ]
+  },
+  "root": {
+   "because": [
+    "exe_name",
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1461,
+    "chars": [
+     "musashi.fbx"
+    ],
+    "exe_hash": 9,
+    "exe_hash_table": 8,
+    "exe_name": 3,
+    "fbxskel": 2,
+    "motion": 1797
+   }
+  }
+ },
+ "counts": {
+  "regenerable": 121,
+  "required": 83,
+  "unknown": 13
+ },
+ "format": 1,
+ "game": "ONI",
+ "note": "generated by scripts/bone_census.py; see its docstring",
+ "sources": {
+  "exe": {
+   "control_hashes_hit": 1,
+   "control_of": 217,
+   "exe_hash": {
+    "bones": 197,
+    "isolated_bones": 2,
+    "table_bones": 197
+   },
+   "exe_name": {
+    "bones": 199,
+    "isolated_bones": 14,
+    "table_bones": 187
+   },
+   "path": "OnimushaWotS.exe",
+   "size": 603245984
+  },
+  "files": {
+   "chain2": 24,
+   "clsp": 1,
+   "fbxskel": 2,
+   "gpuc": 3,
+   "jcns": 39,
+   "motlist": 36,
+   "pfb": 120
+  },
+  "motions": 2704,
+  "parse_errors": {}
+ }
+}

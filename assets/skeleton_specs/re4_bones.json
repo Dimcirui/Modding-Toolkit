@@ -1,0 +1,6211 @@
+{
+ "bones": {
+  "AdamsApple": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 217,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "B_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "C_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_D_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 238,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_D_Forehead": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_D_Jaw": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_Depressor": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 247,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_Jaw": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_LowerLip": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_LowerLipThickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_LowerLip_A": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 258,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_Mouth": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 236
+   }
+  },
+  "C_Nose": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 254,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_NoseTip": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 205,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_U_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 221,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_U_Forehead": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 254,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_U_Nose": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 159,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_UpperLip": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_UpperLipThickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 237,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "C_UpperLip_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "F_Cloth_s": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 1
+   }
+  },
+  "F_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "FacialDef_Face": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 236
+   }
+  },
+  "FacialDef_Neck": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 236
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "Head": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 746,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 91,
+    "exe_hash_table": 11,
+    "exe_name": 3,
+    "motion": 775,
+    "pfb": 23,
+    "spec_part": "head"
+   }
+  },
+  "Hip": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 432,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 2,
+    "exe_hash": 47,
+    "exe_hash_table": 3,
+    "exe_name": 7,
+    "gpuc": 1,
+    "motion": 448,
+    "spec_part": "pelvis"
+   }
+  },
+  "HolsterBack_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 97
+   }
+  },
+  "HolsterRing_End": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "HolsterRing_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "KnifeSheath_offset": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 4,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 96
+   }
+  },
+  "KnifeSheath_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 67,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 97
+   }
+  },
+  "L_Axillary_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_B_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_B_Strap_Adjust": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ]
+   }
+  },
+  "L_B_Strap_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Boots_Help_00": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 18,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 58
+   }
+  },
+  "L_Boots_Help_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 18,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 58
+   }
+  },
+  "L_Boots_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 2,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 10
+   }
+  },
+  "L_Cheek": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 239,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Cheek01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 212,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Cheek02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 231,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Cheek03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 226,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Cheek04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 251,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Chest2_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_Chest_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_DI_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 251,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DI_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 247,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DI_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DO_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 252,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DO_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DO_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 219,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Ear": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 64,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Eyelid01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Eyelid02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Eyelid03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Eyelid04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_Eyelid1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_D_Eyelid2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_D_Eyelid3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_D_Eyelid4": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_D_Jaw": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_D_MouthCornerInner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DepressorAnguliOris": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 253,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_DepressorSupercilii": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 263,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Eye": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 269,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 274
+   }
+  },
+  "L_EyeIris": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "L_EyelidFurrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_F_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_F_Shoulder_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 65,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_F_Strap_Adjust": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ]
+   }
+  },
+  "L_F_Strap_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Foot": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 429,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 5,
+    "exe_hash_table": 3,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "foot_L"
+   }
+  },
+  "L_Foot_Twist_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 56,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "L_Forearm": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 425,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 2,
+    "exe_hash": 4,
+    "exe_hash_table": 9,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "forearm_L"
+   }
+  },
+  "L_Forearm_Twist_s1": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 168,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:forearm_twist_01_L"
+   }
+  },
+  "L_Forearm_Twist_s2": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 169,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 178,
+    "spec_part": "aux:forearm_twist_02_L"
+   }
+  },
+  "L_Hand": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 428,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 13,
+    "exe_hash_table": 2,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 10,
+    "spec_part": "hand_L"
+   }
+  },
+  "L_Help_CubitalFossa_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Help_CubitalFossa_s1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Help_Elbow_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177
+   }
+  },
+  "L_Help_Knee_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 169,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:knee_L"
+   }
+  },
+  "L_Help_UpperArm_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 2,
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 2
+   }
+  },
+  "L_Help_UpperArm_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 56,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "L_Help_UpperArm_s1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 50,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "L_Hip_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_HolsterBase_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 5,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 97
+   }
+  },
+  "L_HolsterUp_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 97
+   }
+  },
+  "L_Holster_Belt": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 15,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 110
+   }
+  },
+  "L_Holster_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 107,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 112
+   }
+  },
+  "L_I_EyeCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 243,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_I_Eyebrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_I_EyelidFurrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_IndexF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 341,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "index_01_L"
+   }
+  },
+  "L_IndexF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 342,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "index_02_L"
+   }
+  },
+  "L_IndexF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 334,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "index_03_L"
+   }
+  },
+  "L_Knit_s": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 1
+   }
+  },
+  "L_LLSAN": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 241,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LevatorAnguliOris01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 216,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LevatorAnguliOris02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 208,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LevatorAnguliOris03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 145,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip01Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip02Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip03Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip_A2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_LowerLip_A3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_MiddleF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 344,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "middle_01_L"
+   }
+  },
+  "L_MiddleF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 343,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "middle_02_L"
+   }
+  },
+  "L_MiddleF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 340,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "middle_03_L"
+   }
+  },
+  "L_MouthCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_MouthCornerInner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_MouthCornerThickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 229,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_MouthCorner_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasalis": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_NasalisThickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 212,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasalis_corner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 247,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasolabial01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 252,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasolabial02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 244,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasolabial03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 243,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasolabial03_base": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Nasolabial04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 246,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_NasolabialLine01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_NasolabialLine02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_NoseCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 250,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_O_EyeCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 246,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_O_Eyebrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 254,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_O_EyelidFurrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Palm": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 74,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "aux:palm_L"
+   }
+  },
+  "L_Pec_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_PinkyF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 337,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "pinky_01_L"
+   }
+  },
+  "L_PinkyF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 337,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "pinky_02_L"
+   }
+  },
+  "L_PinkyF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 334,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "pinky_03_L"
+   }
+  },
+  "L_Platysma01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 168,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Platysma02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 210,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Platysma03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 195,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Platysma04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 77,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_RingF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 342,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "ring_01_L"
+   }
+  },
+  "L_RingF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 342,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "ring_02_L"
+   }
+  },
+  "L_RingF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 332,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "ring_03_L"
+   }
+  },
+  "L_Risorius": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 255,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_S_Knit_Adjust": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_S_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Scapula": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Scapula_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_Shin": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 423,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 4,
+    "exe_hash_table": 7,
+    "exe_name": 1,
+    "gpuc": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "shin_L"
+   }
+  },
+  "L_Shin_Twist_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 113,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_Shoulder": {
+   "because": [
+    "exe_name",
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 713,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 3,
+    "exe_hash_table": 5,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 742,
+    "spec_part": "clavicle_L"
+   }
+  },
+  "L_Shoulder_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 7,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 15
+   }
+  },
+  "L_T_Strap_Adjust": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ]
+   }
+  },
+  "L_T_Strap_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Temporalis": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 131,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Thigh": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 428,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 2,
+    "exe_hash_table": 6,
+    "exe_name": 2,
+    "gpuc": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "thigh_L"
+   }
+  },
+  "L_Thigh_Twist_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 111,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "L_Thigh_Twist_s1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 58,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 60,
+    "spec_part": "aux:thigh_twist_01_L"
+   }
+  },
+  "L_Thumb1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 335,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "thumb_01_L"
+   }
+  },
+  "L_Thumb2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 332,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "thumb_02_L"
+   }
+  },
+  "L_Thumb3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 333,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "thumb_03_L"
+   }
+  },
+  "L_Toe": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 423,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 2,
+    "exe_name": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "toe_L"
+   }
+  },
+  "L_ToeEnd": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 30,
+    "spec_part": "aux:toe_end_L"
+   }
+  },
+  "L_Toe_End": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "motion": 2
+   }
+  },
+  "L_Toe_Twist_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "L_Trap_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 462
+   }
+  },
+  "L_UI_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UI_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 236,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UI_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UO_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 230,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UO_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 228,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UO_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 243,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 232,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Ear": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 4,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Eyelid01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 239,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Eyelid02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 248,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Eyelid03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 246,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Eyelid04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 244,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Eyelid1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_U_Eyelid2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_U_Eyelid3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_U_Eyelid4": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "L_U_MouthCornerInner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_U_Nose": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 184,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperArm": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 431,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 6,
+    "exe_hash_table": 6,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "upperarm_L"
+   }
+  },
+  "L_UpperArm_Twist_s1": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 171,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:upperarm_twist_01_L"
+   }
+  },
+  "L_UpperArm_Twist_s2": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:upperarm_twist_02_L"
+   }
+  },
+  "L_UpperLip01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 266,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip01Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 240,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 264,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip02Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 248,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 264,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip03Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 250,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip_A2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_UpperLip_A3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_Wep": {
+   "because": [
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 105,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 22,
+    "exe_hash_table": 3,
+    "exe_name_table": 1,
+    "motion": 447
+   }
+  },
+  "L_Wrist_Twist_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 168,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177
+   }
+  },
+  "L_cheek05": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 234,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "L_side_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 55,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 103
+   }
+  },
+  "Neck_0": {
+   "because": [
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 713,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 28,
+    "exe_hash_table": 3,
+    "exe_name_table": 1,
+    "gpuc": 1,
+    "motion": 742,
+    "pfb": 7
+   }
+  },
+  "Neck_1": {
+   "because": [
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 745,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 1,
+    "exe_name_table": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 775,
+    "pfb": 6,
+    "spec_part": "neck"
+   }
+  },
+  "Neck_Knit": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "Null_Offset": {
+   "because": [
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 10,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 44,
+    "exe_hash_table": 2,
+    "exe_name_table": 1,
+    "motion": 447
+   }
+  },
+  "Parietal": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Axillary_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_B_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_B_Strap_Adjust": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ]
+   }
+  },
+  "R_B_Strap_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Boots_Help_00": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 17,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 58
+   }
+  },
+  "R_Boots_Help_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 17,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 58
+   }
+  },
+  "R_Boots_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 4,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 10
+   }
+  },
+  "R_Cheek": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 243,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Cheek01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 214,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Cheek02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 235,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Cheek03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 221,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Cheek04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 255,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Chest2_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_Chest_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_DI_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 254,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DI_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 246,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DI_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 247,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DO_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DO_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DO_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 235,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Ear": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 69,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Eyelid01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Eyelid02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Eyelid03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Eyelid04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_Eyelid1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_D_Eyelid2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_D_Eyelid3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_D_Eyelid4": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_D_Jaw": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 248,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_D_MouthCornerInner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DepressorAnguliOris": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 253,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_DepressorSupercilii": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 264,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Eye": {
+   "because": [
+    "exe_name"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 269,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name": 1,
+    "motion": 274
+   }
+  },
+  "R_EyeIris": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   },
+   "hint": [
+    "face"
+   ]
+  },
+  "R_EyelidFurrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_F_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_F_Shoulder_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 67,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_F_Strap_Adjust": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ]
+   }
+  },
+  "R_F_Strap_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Foot": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 429,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 5,
+    "exe_hash_table": 3,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "foot_R"
+   }
+  },
+  "R_Foot_Twist_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 56,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "R_Forearm": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 425,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 2,
+    "exe_hash": 6,
+    "exe_hash_table": 9,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "forearm_R"
+   }
+  },
+  "R_Forearm_Twist_s1": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:forearm_twist_01_R"
+   }
+  },
+  "R_Forearm_Twist_s2": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 171,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 178,
+    "spec_part": "aux:forearm_twist_02_R"
+   }
+  },
+  "R_Hand": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 428,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 25,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 10,
+    "spec_part": "hand_R"
+   }
+  },
+  "R_Help_CubitalFossa_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Help_CubitalFossa_s1": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Help_Elbow_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177
+   }
+  },
+  "R_Help_Knee_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 169,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:knee_R"
+   }
+  },
+  "R_Help_UpperArm_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 2,
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 2
+   }
+  },
+  "R_Help_UpperArm_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 56,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "R_Help_UpperArm_s1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 53,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "R_Hip_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_HolsterBase_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 4,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 97
+   }
+  },
+  "R_HolsterUp_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 1,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 97
+   }
+  },
+  "R_Holster_Belt": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 5,
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 110
+   }
+  },
+  "R_Holster_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 107,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 112
+   }
+  },
+  "R_I_EyeCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 236,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_I_Eyebrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 263,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_I_EyelidFurrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_IndexF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 350,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "index_01_R"
+   }
+  },
+  "R_IndexF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 352,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "index_02_R"
+   }
+  },
+  "R_IndexF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 345,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "index_03_R"
+   }
+  },
+  "R_Knit_s": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ashley.fbx"
+    ],
+    "motion": 1
+   }
+  },
+  "R_LLSAN": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LevatorAnguliOris01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 224,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LevatorAnguliOris02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 212,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LevatorAnguliOris03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 139,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip01Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 263,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip02Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 261,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip03Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip_A2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_LowerLip_A3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_MiddleF1": {
+   "because": [
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 350,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "middle_01_R"
+   }
+  },
+  "R_MiddleF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 347,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "middle_02_R"
+   }
+  },
+  "R_MiddleF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 340,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "middle_03_R"
+   }
+  },
+  "R_MouthCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_MouthCornerInner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 258,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_MouthCornerThickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 228,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_MouthCorner_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasalis": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 251,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_NasalisThickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 212,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasalis_corner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 248,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasolabial01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasolabial02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 252,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasolabial03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 253,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasolabial03_base": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Nasolabial04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_NasolabialLine01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 252,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_NasolabialLine02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_NoseCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 251,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_O_EyeCorner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_O_Eyebrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 256,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_O_EyelidFurrow": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 259,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Palm": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 73,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "aux:palm_R"
+   }
+  },
+  "R_Pec_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 111,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_PinkyF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 330,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "pinky_01_R"
+   }
+  },
+  "R_PinkyF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 331,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "pinky_02_R"
+   }
+  },
+  "R_PinkyF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 322,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "pinky_03_R"
+   }
+  },
+  "R_Platysma01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 163,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Platysma02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 214,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Platysma03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 210,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Platysma04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 104,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_RingF1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 346,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "ring_01_R"
+   }
+  },
+  "R_RingF2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 347,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "ring_02_R"
+   }
+  },
+  "R_RingF3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 340,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "ring_03_R"
+   }
+  },
+  "R_Risorius": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 251,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_S_Knit_Adjust": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_S_Knit_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Scapula": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Scapula_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 112,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_Shin": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 428,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 4,
+    "exe_hash_table": 7,
+    "exe_name": 1,
+    "gpuc": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "shin_R"
+   }
+  },
+  "R_Shin_Twist_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 113,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_Shoulder": {
+   "because": [
+    "exe_name",
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 713,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 3,
+    "exe_hash_table": 5,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 742,
+    "spec_part": "clavicle_R"
+   }
+  },
+  "R_Shoulder_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 47,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "R_T_Strap_Adjust": {
+   "because": [
+    "no_refs",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ]
+   }
+  },
+  "R_T_Strap_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Temporalis": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 165,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Thigh": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 429,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 2,
+    "exe_hash_table": 6,
+    "exe_name": 2,
+    "gpuc": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "thigh_R"
+   }
+  },
+  "R_Thigh_Twist_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 111,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 117
+   }
+  },
+  "R_Thigh_Twist_s1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 58,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx"
+    ],
+    "jcns_out": 2,
+    "jcns_ref": 2,
+    "motion": 60,
+    "spec_part": "aux:thigh_twist_01_R"
+   }
+  },
+  "R_Thigh_s0": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 56,
+    "chars": [
+     "ashley.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 58
+   }
+  },
+  "R_Thumb1": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 334,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "thumb_01_R"
+   }
+  },
+  "R_Thumb2": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 333,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "thumb_02_R"
+   }
+  },
+  "R_Thumb3": {
+   "because": [
+    "animated",
+    "spec_part"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 342,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 447,
+    "spec_part": "thumb_03_R"
+   }
+  },
+  "R_Toe": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 427,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 2,
+    "exe_name": 1,
+    "exe_name_table": 1,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "toe_R"
+   }
+  },
+  "R_ToeEnd": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_name_table": 1,
+    "motion": 30,
+    "spec_part": "aux:toe_end_R"
+   }
+  },
+  "R_Toe_End": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "motion": 2
+   }
+  },
+  "R_Toe_Twist_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "ada.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1
+   }
+  },
+  "R_Trap_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 263,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 462
+   }
+  },
+  "R_UI_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 258,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UI_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 241,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UI_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 249,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UO_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 243,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UO_Eyebrow_01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 222,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UO_Eyebrow_02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 240,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Chin": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 239,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Ear": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 3,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Eyebag": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 262,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Eyelid01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 98,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Eyelid02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Eyelid03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Eyelid04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 245,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Eyelid1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_U_Eyelid2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_U_Eyelid3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_U_Eyelid4": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 173,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 264
+   }
+  },
+  "R_U_MouthCornerInner": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_U_Nose": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 182,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperArm": {
+   "because": [
+    "exe_name",
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 430,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 10,
+    "exe_hash_table": 6,
+    "exe_name": 1,
+    "jcns_read": 3,
+    "jcns_ref": 3,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "upperarm_R"
+   }
+  },
+  "R_UpperArm_Twist_s1": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:upperarm_twist_01_R"
+   }
+  },
+  "R_UpperArm_Twist_s2": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177,
+    "spec_part": "aux:upperarm_twist_02_R"
+   }
+  },
+  "R_UpperLip01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 265,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip01Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 253,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 264,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip02Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 258,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 264,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip03Thickness": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 248,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip_A1": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 257,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip_A2": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_UpperLip_A3": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 260,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_Wep": {
+   "because": [
+    "exe_hash",
+    "pfb"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 86,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 20,
+    "exe_hash_table": 4,
+    "exe_name_table": 1,
+    "motion": 447,
+    "pfb": 2
+   }
+  },
+  "R_Wrist_Twist_s": {
+   "because": [
+    "jcns_out",
+    "all_chars"
+   ],
+   "category": "regenerable",
+   "evidence": {
+    "animated": 170,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "jcns_out": 3,
+    "jcns_ref": 3,
+    "motion": 177
+   }
+  },
+  "R_cheek05": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 237,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "R_side_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 54,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 103
+   }
+  },
+  "Spine_0": {
+   "because": [
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 428,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 9,
+    "exe_name_table": 1,
+    "gpuc": 1,
+    "jcns_read": 1,
+    "jcns_ref": 1,
+    "motion": 447,
+    "pfb": 6
+   }
+  },
+  "Spine_1": {
+   "because": [
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 428,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 1,
+    "exe_hash": 5,
+    "exe_hash_table": 1,
+    "exe_name_table": 1,
+    "gpuc": 1,
+    "motion": 447,
+    "pfb": 6,
+    "spec_part": "spine_01"
+   }
+  },
+  "Spine_2": {
+   "because": [
+    "exe_hash",
+    "pfb",
+    "gpuc"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 713,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "collider": 2,
+    "exe_hash": 44,
+    "exe_hash_table": 5,
+    "exe_name_table": 1,
+    "gpuc": 1,
+    "motion": 742,
+    "pfb": 6,
+    "spec_part": "spine_02"
+   }
+  },
+  "Tongue01": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 76,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "Tongue02": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 85,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "Tongue03": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 85,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "Tongue04": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 85,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "Tongue05": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 85,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "motion": 274
+   }
+  },
+  "UniversalToolCase_s": {
+   "because": [
+    "animated"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 88,
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 102
+   }
+  },
+  "Wep_Hip_s": {
+   "because": [
+    "jcns_out",
+    "one_char"
+   ],
+   "category": "character_specific",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "jcns_out": 1,
+    "jcns_ref": 1,
+    "motion": 1
+   }
+  },
+  "Wep_chain_00": {
+   "because": [
+    "motion"
+   ],
+   "category": "unknown",
+   "evidence": {
+    "chars": [
+     "leon.fbx"
+    ],
+    "motion": 6
+   },
+   "hint": [
+    "physics-like name",
+    "helper"
+   ]
+  },
+  "root": {
+   "because": [
+    "exe_name",
+    "exe_hash"
+   ],
+   "category": "required",
+   "evidence": {
+    "animated": 425,
+    "chars": [
+     "ada.fbx",
+     "ashley.fbx",
+     "leon.fbx"
+    ],
+    "exe_hash": 55,
+    "exe_hash_table": 3,
+    "exe_name": 3,
+    "motion": 448
+   }
+  }
+ },
+ "counts": {
+  "character_specific": 38,
+  "regenerable": 16,
+  "required": 326,
+  "unknown": 11
+ },
+ "format": 1,
+ "game": "RE4",
+ "note": "generated by scripts/bone_census.py; see its docstring",
+ "sources": {
+  "exe": {
+   "control_hashes_hit": 0,
+   "control_of": 391,
+   "exe_hash": {
+    "bones": 28,
+    "isolated_bones": 28,
+    "table_bones": 22
+   },
+   "exe_name": {
+    "bones": 65,
+    "isolated_bones": 23,
+    "table_bones": 44
+   },
+   "path": "re4.exe",
+   "size": 233689576
+  },
+  "files": {
+   "chain": 7,
+   "gpuc": 1,
+   "jcns": 3,
+   "motlist": 100,
+   "pfb": 68
+  },
+  "motions": 776,
+  "parse_errors": {}
+ }
+}
