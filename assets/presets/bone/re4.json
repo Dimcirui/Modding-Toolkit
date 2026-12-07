@@ -330,7 +330,7 @@
         },
         "elbow_L": {
             "main": [
-                "L_Elbow"
+                "L_Help_Elbow_s"
             ],
             "aux": []
         },
@@ -372,7 +372,7 @@
         },
         "elbow_R": {
             "main": [
-                "R_Elbow"
+                "R_Help_Elbow_s"
             ],
             "aux": []
         },
