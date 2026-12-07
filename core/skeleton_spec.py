@@ -11,6 +11,9 @@ The spec also holds what is measured rather than derived: each bundled reference
 skeleton's body-bone frames (:func:`reference_frames`), which the cross-game port
 gives a ported rig (core/port_frames.py).
 
+And the structure generating a skeleton needs (:func:`structure`, step 3a): so far
+the parent of every bone a part names.
+
 The part names are the standard keys the presets already use (decision 1), so a
 user's own preset needs no change:
 
@@ -155,9 +158,10 @@ def get(code):
 
 
 def clear_cache():
-    """Forget derived specs and loaded frame tables, e.g. after a preset was edited."""
+    """Forget derived specs and loaded tables, e.g. after a preset was edited."""
     _CACHE.clear()
     _FRAMES_CACHE.clear()
+    _STRUCTURE_CACHE.clear()
 
 
 # ── reference frames (phase 5 step 2) ──────────────────────────────────────────
@@ -194,3 +198,32 @@ def reference_frames(code, ref_file):
     """The stored frames of *code*'s reference skeleton *ref_file* (core.port_frames
     ``measure_reference``'s data), or None when there are none."""
     return reference_frames_table(code).get(ref_file)
+
+
+# ── structure (phase 5 step 3a) ────────────────────────────────────────────────
+#
+# What generating a game's skeleton needs beyond part -> bone name, measured from
+# the reference skeletons by scripts/gen_skeleton_structure.py into
+# assets/skeleton_specs/<code lower>_structure.json.  So far: the hierarchy of
+# every bone a part names, closed under ancestors.
+
+_STRUCTURE_CACHE = {}
+
+
+def structure(code):
+    """*code*'s structure file as a dict, ``{}`` when the game has none."""
+    if code not in _STRUCTURE_CACHE:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "assets", "skeleton_specs", code.lower() + "_structure.json")
+        data = {}
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+        _STRUCTURE_CACHE[code] = data
+    return _STRUCTURE_CACHE[code]
+
+
+def parents(code):
+    """bone -> parent bone ('' for the root) of every bone *code*'s parts name and
+    their ancestors; ``{}`` when the game has no structure file."""
+    return structure(code).get("parents", {})
