@@ -53,6 +53,20 @@ def main():
         # spec -- with the same content, which the asserts above pin.
         assert ss.target_mappings(prof.bone_preset) == (preset["preset_info"], preset["mappings"])
     assert sorted(codes) == ["DMC5", "MHRS", "MHWS", "ONI", "RE4", "RE9"], codes
+    # A game's import (source) preset files its torso the way its spec does
+    # (decision 3): standardizing a MHWS model then names Spine_0 spine_01, and
+    # retargeting it to MHWS gives Spine_0 back instead of shifting a vertebra.
+    import_dir = os.path.join(ROOT, "assets", "presets", "import")
+    for code in codes:
+        path = os.path.join(import_dir, gp.get(code).bone_preset)
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            src = json.load(f)["mappings"]
+        spec = ss.mapping_file(code)["mappings"]
+        for part in ("pelvis", "spine_01", "spine_02", "spine_03", "neck", "head"):
+            assert ((src.get(part) or {}).get("main") or [None])[0] ==                 ((spec.get(part) or {}).get("main") or [None])[0], (code, part)
+    print("  import torso = spec torso    OK -> pelvis..head main bones agree")
     for name in ("mhwi_world.json", "RE6.json", "hd2.json", "sf6.json"):
         assert ss.spec_code_for_preset(name) is None and ss.target_mappings(name) is None, name
     print("  spec = shipped preset        OK -> 6 REE games; non-REE targets not specs")

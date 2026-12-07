@@ -49,19 +49,17 @@
                 "Hip"
             ],
             "aux": [
-                "Spine_0",
                 "Hip_HJ_00",
-                "Spine_0_HJ_00",
                 "Obi_Control_01",
                 "Obi_Control_02"
             ]
         },
         "spine_01": {
             "main": [
-                "Spine_1"
+                "Spine_0"
             ],
             "aux": [
-                "Spine_1_HJ_00"
+                "Spine_0_HJ_00"
             ]
         },
         "spine_02": {
@@ -69,7 +67,9 @@
                 "Spine_2"
             ],
             "aux": [
-                "Spine_2_HJ_00"
+                "Spine_2_HJ_00",
+                "Spine_1",
+                "Spine_1_HJ_00"
             ]
         },
         "neck": {

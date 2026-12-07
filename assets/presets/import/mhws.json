@@ -18,19 +18,16 @@
                 "Hip"
             ],
             "aux": [
-                "Spine_0",
                 "Hip_HJ_00",
-                "Spine_0_HJ_00",
                 "Hip_WpConst"
             ]
         },
         "spine_01": {
             "main": [
-                "Spine_1"
+                "Spine_0"
             ],
             "aux": [
-                "Spine_1_HJ_00",
-                "Spine_1_WpConst"
+                "Spine_0_HJ_00"
             ]
         },
         "spine_02": {
@@ -39,6 +36,9 @@
             ],
             "aux": [
                 "Spine_2_HJ_00",
+                "Spine_1",
+                "Spine_1_HJ_00",
+                "Spine_1_WpConst",
                 "L_Bust_HJ_00",
                 "L_Bust_HJ_01",
                 "R_Bust_HJ_00",

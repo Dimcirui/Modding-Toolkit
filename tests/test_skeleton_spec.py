@@ -44,7 +44,15 @@ def main():
             continue
         keys = set(json.load(open(os.path.join(bone_dir, f), encoding="utf-8"))["mappings"])
         assert keys <= set(ss.PARTS), (f, sorted(keys - set(ss.PARTS)))
-    print("  bone presets                 OK -> every key is in the vocabulary")
+    # Source presets too (step 4): a key outside the vocabulary is never read --
+    # sf6's calf_L/R left SF6's shins unmapped until it became shin_L/R.
+    import_dir = os.path.join(ROOT, "assets", "presets", "import")
+    for f in sorted(os.listdir(import_dir)):
+        if not f.endswith(".json"):
+            continue
+        keys = set(json.load(open(os.path.join(import_dir, f), encoding="utf-8"))["mappings"])
+        assert keys <= set(ss.PARTS), (f, sorted(keys - set(ss.PARTS)))
+    print("  bone + import presets        OK -> every key is in the vocabulary")
 
     # ── derived specs: preset main[0], key for key ──────────────────────────
     with_spec = []

@@ -136,7 +136,7 @@
             ],
             "aux": []
         },
-        "calf_L": {
+        "shin_L": {
             "main": [
                 "L_Calf"
             ],
@@ -160,7 +160,7 @@
             ],
             "aux": []
         },
-        "calf_R": {
+        "shin_R": {
             "main": [
                 "R_Calf"
             ],
