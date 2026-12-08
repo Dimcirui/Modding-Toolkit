@@ -506,14 +506,16 @@ def final_names(plan):
     return mapping, splits
 
 
-def port_losses(plan, weight_data, limit, palette_limit=None):
+def port_losses(plan, weight_data, limit, palette_limit=None, mesh_label=""):
     """``[(key, kind, detail)]`` for every lossy step *plan* takes on this model.
 
     kind ``merge``: several weighted bones end on one bone (detail: sources, target,
     vertices).  ``drop``: a weighted bone removed.  ``influences``: vertices over the
-    target's per-vertex limit (detail: count, worst).  ``palette``: a mesh with more
-    weighted bones than the target can index -- not something the port does, but
-    the export will fail on it, so it is listed with the rest.  *key* identifies a
+    target's per-vertex limit (detail: count, worst).  ``palette``: more weighted
+    bones than the target's .mesh can index (detail: *mesh_label*, count) -- not
+    something the port does, but the export will fail on it, so it is listed with
+    the rest.  Counted over all the meshes together: the exporter builds one bone
+    table per .mesh file from every object in the collection.  *key* identifies a
     step independently of the counts, so the dialog's list and the run's can be
     compared.
     """
@@ -539,17 +541,17 @@ def port_losses(plan, weight_data, limit, palette_limit=None):
     if over:
         out.append((("influences", limit), "influences", (over, worst)))
     if palette_limit:
-        for mesh, used in sorted(per_mesh.items()):
-            targets = set()
+        targets = set()
+        for used in per_mesh.values():
             for name in used:
                 if name in splits:
                     targets.update(splits[name])
                 elif final.get(name, name) is not None:
                     targets.add(final.get(name, name))
-            if len(targets) > palette_limit:
-                # Keyed by the count, not the object: the run works on a copy whose
-                # objects are named differently, and the two lists are compared.
-                out.append((("palette", len(targets)), "palette", (mesh, len(targets))))
+        if len(targets) > palette_limit:
+            # Keyed by the count, not the name: the run works on a copy whose
+            # collection is named differently, and the two lists are compared.
+            out.append((("palette", len(targets)), "palette", (mesh_label, len(targets))))
     return out
 
 

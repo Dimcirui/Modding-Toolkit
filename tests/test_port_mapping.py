@@ -281,8 +281,15 @@ def run():
                    ("merge", (("Spine_1", "Spine_2"), "Spine_00", 6)),
                    ("drop", (("Prop",), "", 1)),
                    ("influences", (1, 3)),
-                   ("palette", ("body", 4))}, got
-    print("  port losses                  OK (merge into unweighted = none; split, drop, palette)")
+                   ("palette", ("", 4))}, got
+    # The palette is per .mesh file: two objects under the limit each, over it together.
+    two = ({"A": 1, "B": 1, "C": 1}, [{"A": 1.0}, {"B": 1.0}, {"C": 1.0}],
+           {"hair": {"A", "B"}, "body": {"B", "C"}})
+    none = SimpleNamespace(renames=[], merges=[], drops=[], splits=[])
+    got = [d for _k, kind, d in pm.port_losses(none, two, 8, 2, mesh_label="x.mesh")
+           if kind == "palette"]
+    assert got == [("x.mesh", 3)], got
+    print("  port losses                  OK (merge into unweighted = none; split, drop, palette per file)")
 
     # ── a non-RE source: Endfield (3ds Max Biped) onto MHWS and RE4 ──
     biped = _biped_rig(pm)

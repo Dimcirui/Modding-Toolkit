@@ -1167,8 +1167,10 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
         """port_losses for *arm* against the target's limits."""
         prof = _target_profile(self.target_game)
         weights = ({}, [], {}) if self.skeleton_only else _weight_data(arm)
+        label = next((c.name for c in arm.users_collection if is_mesh_collection(c)),
+                     arm.name)
         return port_mapping.port_losses(plan, weights, prof.max_weights_per_vertex,
-                           prof.max_deform_bones)
+                           prof.max_deform_bones, mesh_label=label)
 
     def _unlisted_key(self, arm):
         return (arm.name, self.target_game, self.reference_skeleton)
