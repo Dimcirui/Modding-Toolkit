@@ -220,6 +220,39 @@ def merge_vgroups_multi(obj, source_names, target_name):
         obj.vertex_groups.remove(src_vg)
 
 
+def redistribute_vgroups(obj, rows):
+    """Move each source group's weights onto its targets by fraction, then delete
+    the sources.  *rows*: ``[(source group, [(target group, fraction), ...]), ...]``.
+
+    Every source is read before anything is written, so a target that is also a
+    source (VRChat ``Chest`` onto DMC5's ``Chest``) is not counted twice.  A
+    target that already holds weights keeps them and gains the moved ones.
+    Returns whether anything was moved."""
+    vgs = obj.vertex_groups
+    rows = [(vgs[s], parts) for s, parts in rows if vgs.get(s) is not None]
+    if not rows:
+        return False
+    by_index = {vg.index: parts for vg, parts in rows}
+    moved = {}
+    for vert in obj.data.vertices:
+        for g in vert.groups:
+            parts = by_index.get(g.group)
+            if parts is None or not g.weight:
+                continue
+            for dst, f in parts:
+                cell = moved.setdefault(dst, {})
+                cell[vert.index] = cell.get(vert.index, 0.0) + g.weight * f
+    for vg, _parts in rows:
+        vgs.remove(vg)
+    for dst, cells in moved.items():
+        vg = vgs.get(dst) or vgs.new(name=dst)
+        idx = vg.index
+        for vid, w in cells.items():
+            old = next((g.weight for g in obj.data.vertices[vid].groups if g.group == idx), 0.0)
+            vg.add([vid], min(1.0, old + w), 'REPLACE')
+    return True
+
+
 def rename_or_merge_vgroup(obj, old_name, new_name):
     """
     将顶点组重命名（目标不存在时）或合并权重（目标已存在时），合并后删除旧组。

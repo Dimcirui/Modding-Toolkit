@@ -194,6 +194,9 @@ STRINGS = {
         "ZH": "标准化完成: 重命名 {rename} 根, 清理 {clean} 根辅助骨"},
     "core.standard_ops.direct_convert_done": {
         "EN": "Done: updated vertex groups in {n} mesh(es)", "ZH": "处理完成: 已更新 {n} 个网格的顶点组"},
+    "core.standard_ops.trunk_by_position": {
+        "EN": "Torso weights were assigned by position along the spine and neck: {rows}",
+        "ZH": "躯干权重按在脊椎与颈上的位置分配: {rows}"},
     "core.standard_ops.twist_resampled": {
         "EN": "{n} twist bone(s) the target cannot name were distributed over the surviving chain by position",
         "ZH": "{n} 根目标叫不出名字的扭转骨已按位置分配给同段留下的骨骼"},

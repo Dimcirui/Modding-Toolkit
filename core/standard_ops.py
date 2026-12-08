@@ -7,7 +7,7 @@ from .bone_mapper import (BoneMapManager, STANDARD_BONE_NAMES, _normalize_bone_n
                           auto_detect_preset, resolve_preset, standard_keys, is_aux_key,
                           AUX_PARENT)
 from . import (weight_utils, bone_utils, chain_classifier, twist_chain, fork_resolver,
-               physics_simplify, mhwi_physics_budget)
+               physics_simplify, mhwi_physics_budget, skeleton_spec, trunk_chain)
 
 #: 用户手动指定、刷新角色时不能被拓扑检测覆盖的角色。no_chain 是分叉判定把超过层数
 #: 的子树标成"不生成链"用的。
@@ -424,6 +424,41 @@ def _plan_twist_splits(arm_obj, mapper_x, mapper_y):
     return splits, reports, handled
 
 
+def _plan_trunk(arm_obj, mapper_x, mapper_y, y_preset):
+    """The torso's ``[(source bone, [(target bone, fraction), ...]), ...]`` by
+    position along the chain (core/trunk_chain.py), or None to keep renaming the
+    spine and neck slot by slot: a target that is not a REE game's spec, or a
+    source rig missing its spine, neck or head."""
+    code = skeleton_spec.spec_code_for_preset(y_preset)
+    if arm_obj is None or code is None:
+        return None
+    head_dst, _ = mapper_y.entry_for("head")
+    dst = trunk_chain.target_chain(code, head_dst[0]) if head_dst else None
+    if dst is None:
+        return None
+    bones = arm_obj.data.bones
+    norm = {_normalize_bone_name(b.name): b for b in bones}
+
+    def find(names):
+        for n in names:
+            b = bones.get(n) or norm.get(_normalize_bone_name(n))
+            if b is not None:
+                return b
+        return None
+
+    src, seen = {}, set()
+    for key, slots in (("spine", trunk_chain.SPINE_SLOTS), ("neck", trunk_chain.NECK_SLOTS)):
+        src[key] = []
+        for slot in slots:
+            b = find(mapper_x.entry_for(slot)[0])
+            if b is not None and b.name not in seen:
+                seen.add(b.name)
+                src[key].append((b.name, tuple(b.head_local)))
+    head = find(mapper_x.entry_for("head")[0])
+    src["head"] = tuple(head.head_local) if head is not None else None
+    return trunk_chain.plan(src, dst)
+
+
 class MODDER_OT_DirectConvert(bpy.types.Operator):
     bl_idname = "modder.direct_convert"
     bl_label = "One-Click Convert (X -> Y)"
@@ -483,10 +518,22 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
             twist_splits, twist_reports, twist_handled = _plan_twist_splits(
                 arm_for_detect, mapper_x, mapper_y)
 
+        # 躯干（脊椎与颈）按在链上的位置分给目标，不按槽位名改名（第五阶段 6a）：
+        # 各游戏的 spine_01 不是同一节椎骨，逐槽改名会让同一个模型在荒野和 RE4 上
+        # 差一节。trunk_rules 只把各槽的辅助骨并进它的源主骨，分配在改名之后统一做。
+        trunk = _plan_trunk(arm_for_detect, mapper_x, mapper_y, y_preset)
+        trunk_slots = (set(trunk_chain.SPINE_SLOTS) | set(trunk_chain.NECK_SLOTS)
+                       if trunk else set())
+        trunk_rules = []
+
         for std_key in standard_keys(use_aux):
             # A. 从 X 表获取源信息
             src_mains, src_auxs = mapper_x.entry_for(std_key, fold_aux=not use_aux)
             if not src_mains and not src_auxs: continue
+
+            if std_key in trunk_slots:
+                trunk_rules.append((src_mains, src_auxs))
+                continue
 
             # B. 从 Y 表获取目标信息
             tgt_mains, _tgt_auxs = mapper_y.entry_for(std_key)
@@ -518,7 +565,7 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
                 # 取第一个目标主名作为最终名字
                 conversion_rules.append((src_mains, src_auxs, tgt_mains[0]))
 
-        if not conversion_rules:
+        if not conversion_rules and not trunk:
             self.report({'WARNING'}, T("core.standard_ops.no_common_mapping"))
             return {'CANCELLED'}
 
@@ -589,10 +636,30 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
                         vgs[real_src_main].name = tgt_name
                     mesh_updated = True
             
+            if trunk:
+                for src_mains, src_auxs in trunk_rules:
+                    main = next((find_vg(c) for c in src_mains if find_vg(c)), None)
+                    real_auxs = [find_vg(a) for a in src_auxs if find_vg(a)]
+                    if real_auxs:
+                        # 没有主组时并进计划里的源骨名，好让下面一起分掉
+                        target = main or next(
+                            (b for b, _p in trunk if _normalize_bone_name(b) in
+                             {_normalize_bone_name(c) for c in src_mains}), None)
+                        if target:
+                            weight_utils.merge_vgroups_multi(mesh_obj, real_auxs, target)
+                            mesh_updated = True
+                rows = [(find_vg(b) or b, parts) for b, parts in trunk]
+                if weight_utils.redistribute_vgroups(mesh_obj, rows):
+                    mesh_updated = True
+
             if mesh_updated:
                 processed_count += 1
 
         msg = T("core.standard_ops.direct_convert_done").format(n=processed_count)
+        if trunk:
+            rows = "; ".join(f"{src} -> " + " + ".join(f"{dst} {w:.0%}" for dst, w in parts)
+                             for src, parts in trunk)
+            msg += " " + T("core.standard_ops.trunk_by_position").format(rows=rows)
         clamped = [c for r in twist_reports.values() for c in r.get("clamped", ())]
         if twist_splits:
             msg += " " + T("core.standard_ops.twist_resampled").format(
