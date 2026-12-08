@@ -425,8 +425,8 @@ def _plan_twist_splits(arm_obj, mapper_x, mapper_y):
 
 
 def _plan_trunk(arm_obj, mapper_x, mapper_y, y_preset):
-    """The torso's ``[(source bone, [(target bone, fraction), ...]), ...]`` by
-    position along the chain (core/trunk_chain.py), or None to keep renaming the
+    """The torso's ``[(source bone, Chain, (t0, t1)), ...]`` by position along the
+    chain (core/trunk_chain.py), or None to keep renaming the
     spine and neck slot by slot: a target that is not a REE game's spec, or a
     source rig missing its spine, neck or head."""
     code = skeleton_spec.spec_code_for_preset(y_preset)
@@ -643,12 +643,16 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
                     if real_auxs:
                         # 没有主组时并进计划里的源骨名，好让下面一起分掉
                         target = main or next(
-                            (b for b, _p in trunk if _normalize_bone_name(b) in
+                            (b for b, _c, _t in trunk if _normalize_bone_name(b) in
                              {_normalize_bone_name(c) for c in src_mains}), None)
                         if target:
                             weight_utils.merge_vgroups_multi(mesh_obj, real_auxs, target)
                             mesh_updated = True
-                rows = [(find_vg(b) or b, parts) for b, parts in trunk]
+                # 顶点位置换到源骨架空间，与骨头的 head_local 同一个坐标系
+                to_rig = arm_for_detect.matrix_world.inverted() @ mesh_obj.matrix_world
+                rows = [(find_vg(b) or b,
+                         lambda v, c=chain, m=to_rig: c.rows_at(tuple(m @ v.co)))
+                        for b, chain, _t in trunk]
                 if weight_utils.redistribute_vgroups(mesh_obj, rows):
                     mesh_updated = True
 
@@ -657,8 +661,8 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
 
         msg = T("core.standard_ops.direct_convert_done").format(n=processed_count)
         if trunk:
-            rows = "; ".join(f"{src} -> " + " + ".join(f"{dst} {w:.0%}" for dst, w in parts)
-                             for src, parts in trunk)
+            rows = "; ".join(f"{src} -> " + ", ".join(chain.targets_between(*span))
+                             for src, chain, span in trunk)
             msg += " " + T("core.standard_ops.trunk_by_position").format(rows=rows)
         clamped = [c for r in twist_reports.values() for c in r.get("clamped", ())]
         if twist_splits:

@@ -222,7 +222,9 @@ def merge_vgroups_multi(obj, source_names, target_name):
 
 def redistribute_vgroups(obj, rows):
     """Move each source group's weights onto its targets by fraction, then delete
-    the sources.  *rows*: ``[(source group, [(target group, fraction), ...]), ...]``.
+    the sources.  *rows*: ``[(source group, parts), ...]`` where *parts* is
+    ``[(target group, fraction), ...]`` or a callable taking the mesh vertex and
+    returning that list (a split that depends on where the vertex is).
 
     Every source is read before anything is written, so a target that is also a
     source (VRChat ``Chest`` onto DMC5's ``Chest``) is not counted twice.  A
@@ -239,6 +241,8 @@ def redistribute_vgroups(obj, rows):
             parts = by_index.get(g.group)
             if parts is None or not g.weight:
                 continue
+            if callable(parts):
+                parts = parts(vert)
             for dst, f in parts:
                 cell = moved.setdefault(dst, {})
                 cell[vert.index] = cell.get(vert.index, 0.0) + g.weight * f
