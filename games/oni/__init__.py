@@ -1,4 +1,4 @@
-from . import (operators, tex_config, batch_export, mdf_tex_processor, mdf_tex_processor_ui,
+from . import (operators, tex_config, batch_export, batch_import, mdf_tex_processor, mdf_tex_processor_ui,
                mdf_generator, mdf_generator_ui, mdf_material_convert)
 
 
@@ -6,6 +6,7 @@ def register():
     operators.register()
     tex_config.register()
     batch_export.register()
+    batch_import.register()
     mdf_tex_processor.register()
     mdf_tex_processor_ui.register()
     mdf_generator.register()
@@ -19,6 +20,7 @@ def unregister():
     mdf_generator.unregister()
     mdf_tex_processor_ui.unregister()
     mdf_tex_processor.unregister()
+    batch_import.unregister()
     batch_export.unregister()
     tex_config.unregister()
     operators.unregister()

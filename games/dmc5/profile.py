@@ -28,5 +28,5 @@ PROFILE = register(GameProfile(
     null_table_key="DMC5",
     autofix_items="portable",
     # No generator or packed shader yet: no bundled presets.
-    ui_tools=frozenset({"pre_export_check", "auto_chain", "port_source"}),
+    ui_tools=frozenset({"batch_import", "pre_export_check", "auto_chain", "port_source"}),
 ))

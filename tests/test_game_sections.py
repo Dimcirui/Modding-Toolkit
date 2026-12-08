@@ -36,8 +36,12 @@ ADDED_SINCE = {
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
     "mhrs": {"mhrs.batch_import_dialog"},
-    "re4": {"re4.mdf_convert_material_dialog"},
-    "re9": {"re9.mdf_convert_material_dialog"},
+    "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog"},
+    "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog"},
+    # The scheme batch import (core/scheme_batch_import.py), for the games whose
+    # export is scheme-driven.
+    "oni": {"oni.batch_import_dialog"},
+    "dmc5": {"dmc5.batch_import_dialog"},
 }
 
 #: The cross-game chain port, offered under every RE Engine game but **not** MHWI,
@@ -99,8 +103,8 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     're4': {
-        'io': ["modder.import_reference_model", "modder.pre_export_check",
-               "re4.batch_export_dialog"],
+        'io': ["modder.import_reference_model", "re4.batch_import_dialog",
+               "modder.pre_export_check", "re4.batch_export_dialog"],
         'rig': ["mhw.mmd_face_weights", "re4.add_facial_bones", "mt.sks_configure_shape_keys",
                 "re4.fakebone_one_click"],
         'material': ["mtk.convert_to_packed_shader", "re4.mdf_tex_processor_dialog",
@@ -120,8 +124,8 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     're9': {
-        'io': ["modder.import_reference_model", "modder.pre_export_check",
-               "re9.batch_export_dialog"],
+        'io': ["modder.import_reference_model", "re9.batch_import_dialog",
+               "modder.pre_export_check", "re9.batch_export_dialog"],
         # Shape-key configuration: added after COMMON.
         'rig': ["mhw.mmd_face_weights", "re9.add_facial_bones", "mt.sks_configure_shape_keys",
                 "re9.sync_child_orientation"],
@@ -132,8 +136,8 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     'dmc5': {
-        'io': ["modder.import_reference_model", "modder.pre_export_check",
-               "dmc5.batch_export_dialog"],
+        'io': ["modder.import_reference_model", "dmc5.batch_import_dialog",
+               "modder.pre_export_check", "dmc5.batch_export_dialog"],
         'rig': [],
         'material': ["dmc5.mdf_tex_processor_dialog", "dmc5.mdf_bulk_generate"],
         # Auto-create chains: added after COMMON.
@@ -143,8 +147,8 @@ EXPECTED_REE = {
     },
     'oni': {
         # The pre-export check: added in its own commit after COMMON.
-        'io': ["modder.import_reference_model", "modder.pre_export_check",
-               "oni.batch_export_dialog"],
+        'io': ["modder.import_reference_model", "oni.batch_import_dialog",
+               "modder.pre_export_check", "oni.batch_export_dialog"],
         # MMD face weights: added with its ONI column, after COMMON.
         'rig': ["mhw.mmd_face_weights", "oni.add_facial_bones", "mt.sks_configure_shape_keys"],
         'material': ["mtk.convert_to_packed_shader", "oni.mdf_tex_processor_dialog",

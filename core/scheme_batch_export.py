@@ -1751,9 +1751,12 @@ def build_classes(exp):
                         ct = bpy.data.collections[cur].color_tag
                         if ct != "NONE":
                             ic = f"COLLECTION_{ct}"
-                    if spec.entry_toggles:
+                    en = exp.get_enabled(scene, character_id, entry_id, slot, en_default)
+                    # A game without toggles still draws one on a slot that is off --
+                    # the batch import disables the parts a mod does not ship, and a
+                    # slot switched off with no checkbox could never be turned back on.
+                    if spec.entry_toggles or not en:
                         head = entry_box.row(align=True)
-                        en = exp.get_enabled(scene, character_id, entry_id, slot, en_default)
                         op_t = head.operator(OPS.toggle_entry, text="",
                                              icon='CHECKBOX_HLT' if en else 'CHECKBOX_DEHLT', emboss=False)
                         op_t.character_id = character_id; op_t.entry_id = entry_id; op_t.suffix = slot

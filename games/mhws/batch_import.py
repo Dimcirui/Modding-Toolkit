@@ -8,6 +8,7 @@ from ...core.i18n import T
 from ...core import mod_root
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core import optional_editors
+from ...core import mesh_blank
 from .batch_export import (
     MHWS_PARTS,
     _load_scheme, _make_filepath, set_binding, part_slots, ignore_slot_limits,
@@ -30,6 +31,7 @@ class MHWS_ImportItem(bpy.types.PropertyGroup):
     part:              bpy.props.StringProperty()   # "1".."5"
     filetype:          bpy.props.StringProperty()   # slot: "mesh"/"mdf2"/"chain2"/"clsp"/"gpuc"/"jcns[:suffix]"
     enabled:           bpy.props.BoolProperty(default=True)
+    is_blank:          bpy.props.BoolProperty(default=False)   # 该部位的 mesh 是空模
 
 
 class MHWS_ImportGroup(bpy.types.PropertyGroup):
@@ -98,6 +100,9 @@ def scan_mhws_catalog(natives_root, scheme_filename, scene):
                     item.filetype         = slot
                     # chain2/clsp 导入瓶颈已修复，默认全部勾选
                     item.enabled          = True
+
+    # 空模部位整部位不勾：只读文件头判断，见 core/mesh_blank.py
+    mesh_blank.mark_blank_parts(items, lambda it: (it.armor_id, it.variant, it.part), "mhws")
 
     if len(groups) == 1:
         groups[0].expanded = True

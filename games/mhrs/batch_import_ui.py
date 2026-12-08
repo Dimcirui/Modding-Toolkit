@@ -160,7 +160,10 @@ class MHRS_OT_BatchImportDialog(bpy.types.Operator):
             for (gender, part), part_items in sorted(gp_items.items(),
                                                      key=lambda x: _gp_sort_key(x[0])):
                 row = box.row(align=True)
-                row.label(text=f"{T(MHRS_PART_LABEL_KEYS.get(part, part))}  ({_gender_label(gender)})")
+                part_label = f"{T(MHRS_PART_LABEL_KEYS.get(part, part))}  ({_gender_label(gender)})"
+                if any(it.is_blank for it in part_items):
+                    part_label += f"  [{T('core.mesh_blank.blank_tag')}]"
+                row.label(text=part_label)
                 for it in part_items:
                     row.prop(it, "enabled", text=it.filetype.upper(),
                              icon=_FILETYPE_ICONS.get(optional_editors.slot_type(it.filetype),

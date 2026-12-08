@@ -81,6 +81,10 @@ EXTERNAL = {
 PRIVATE_MODULES = [
     ("RE-Mesh-Editor",        "modules/mdf/re_mdf_presets.py",  "readPresetJSON"),
     ("RE-Mesh-Editor",        "modules/mdf/blender_re_mdf.py",  "createMDFCollection"),
+    # core/mesh_blank.py reads a mesh header with these two classes (blank detection
+    # before batch import); without them every mesh reads as UNKNOWN = real.
+    ("RE-Mesh-Editor",        "modules/mesh/file_re_mesh.py",   "FileHeader"),
+    ("RE-Mesh-Editor",        "modules/mesh/file_re_mesh.py",   "MainMeshHeader"),
     ("MHW_Model_Editor-main", "modules/mrl3/mrl3_presets.py",   "readPresetJSON"),
 ]
 
@@ -323,8 +327,8 @@ def run():
             bad.append(f"{owner}/{relpath} does not exist")
             continue
         src = open(hits[0], encoding="utf-8", errors="replace").read()
-        if not re.search(rf"^\s*def\s+{re.escape(symbol)}\s*\(", src, re.M):
-            bad.append(f"{owner}/{relpath} exists but defines no {symbol}()")
+        if not re.search(rf"^\s*(def|class)\s+{re.escape(symbol)}\s*[(:]", src, re.M):
+            bad.append(f"{owner}/{relpath} exists but defines no {symbol}")
     assert not bad, (
         "private module path(s) this addon imports with importlib have moved "
         "or been renamed:\n  " + "\n  ".join(bad) +

@@ -157,6 +157,8 @@ class MHWS_OT_BatchImportDialog(bpy.types.Operator):
             for (variant, part), part_items in sorted(vp_items.items(), key=lambda x: _vp_sort_key(x[0])):
                 row = box.row(align=True)
                 part_label = f"{T(_PART_LABEL_KEYS.get(part, part))}  ({_variant_label(variant)})"
+                if any(it.is_blank for it in part_items):
+                    part_label += f"  [{T('core.mesh_blank.blank_tag')}]"
                 row.label(text=part_label)
                 for it in part_items:
                     ft_icon = _FILETYPE_ICONS.get(optional_editors.slot_type(it.filetype), 'FILE')

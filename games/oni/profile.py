@@ -43,6 +43,6 @@ PROFILE = register(GameProfile(
     # Upstream's table has an "ONI2" key, not confirmed to be this game: generic only.
     null_table_key=None,
     autofix_items=None,
-    ui_tools=frozenset({"pre_export_check", "facial", "shape_keys", "packed_shader",
+    ui_tools=frozenset({"batch_import", "pre_export_check", "facial", "shape_keys", "packed_shader",
                         "mdf_generator", "mdf_convert", "auto_chain", "port_source"}),
 ))

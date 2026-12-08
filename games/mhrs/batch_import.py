@@ -34,6 +34,7 @@ from ...core.i18n import T
 from ...core import mod_root
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core import optional_editors
+from ...core import mesh_blank
 from .batch_export import (
     MHRS_PARTS,
     _load_scheme, _resolve_part_file_types, _canonical_order_file_types,
@@ -55,6 +56,7 @@ class MHRS_ImportItem(bpy.types.PropertyGroup):
     part:     bpy.props.StringProperty()   # "body"/"helm"/"arm"/"wst"/"leg"
     filetype: bpy.props.StringProperty()   # "mesh"/"mdf2"/"chain"/"jcns[:suffix]"
     enabled:  bpy.props.BoolProperty(default=True)
+    is_blank: bpy.props.BoolProperty(default=False)   # 该部位的 mesh 是空模
 
 
 class MHRS_ImportGroup(bpy.types.PropertyGroup):
@@ -121,6 +123,9 @@ def scan_mhrs_catalog(natives_root, scheme_filename, scene):
                     item.part     = part_id
                     item.filetype = slot
                     item.enabled  = True
+
+    # 空模部位整部位不勾：只读文件头判断，见 core/mesh_blank.py
+    mesh_blank.mark_blank_parts(items, lambda it: (it.armor_id, it.gender, it.part), "mhrs")
 
     if len(groups) == 1:
         groups[0].expanded = True

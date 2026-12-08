@@ -3047,5 +3047,41 @@ STRINGS = {
     "core.shapekey_export.configure_done": {
         "EN": "Ticked / unlocked {on} keys, unticked {off}",
         "ZH": "已勾选/解锁 {on} 个形态键，取消勾选 {off} 个"},
+    "core.mesh_blank.blank_tag": {"EN": "Blank", "ZH": "空模"},
+    "core.scheme_batch_import.dialog_desc": {
+        "EN": "Read a character mod back in through its export schemes: blank parts are listed unticked, files shared between parts or skins are imported once, and the export dialog is set up to write the mod back",
+        "ZH": "按导出方案读回人物 mod：空模部位列出但不勾，部位或皮肤之间相同的文件只导入一次，导入后批量导出已按原 mod 设置好"},
+    "core.scheme_batch_import.scan_desc": {
+        "EN": "Look up every part of every scheme in the Mod Root and tell blank meshes from real ones",
+        "ZH": "在 Mod Root 中查找各方案的全部部位，并区分空模与实模"},
+    "core.scheme_batch_import.import_desc": {
+        "EN": "Import the ticked files and bind them for batch export",
+        "ZH": "导入勾选的文件，并绑定到批量导出"},
+    "core.scheme_batch_import.select_desc": {
+        "EN": "Tick or untick files (blank parts and shared files keep their state)",
+        "ZH": "勾选或取消勾选（空模部位与共用文件不受影响）"},
+    "core.scheme_batch_import.scan_btn": {"EN": "Scan Mod Root", "ZH": "扫描 Mod Root"},
+    "core.scheme_batch_import.deselect_all": {"EN": "Deselect All", "ZH": "全不选"},
+    "core.scheme_batch_import.set_mod_root_first": {
+        "EN": "Set the Mod Root first", "ZH": "请先设置 Mod Root"},
+    "core.scheme_batch_import.set_mod_root_hint": {
+        "EN": "Set the Mod Root to the mod to import", "ZH": "将 Mod Root 设为要导入的 mod"},
+    "core.scheme_batch_import.click_scan_hint": {
+        "EN": "Click Scan to list the mod's files", "ZH": "点击扫描以列出 mod 中的文件"},
+    "core.scheme_batch_import.no_files_found": {
+        "EN": "No file of any scheme was found in the Mod Root",
+        "ZH": "Mod Root 中没有找到任何方案的文件"},
+    "core.scheme_batch_import.scan_done": {
+        "EN": "Found {n} files ({blank} blank parts)", "ZH": "找到 {n} 个文件（空模部位 {blank} 个）"},
+    "core.scheme_batch_import.summary": {
+        "EN": "To import {sel}/{own} · shared {dup} · blank parts {blank} · not in mod {absent}",
+        "ZH": "导入 {sel}/{own} · 共用 {dup} · 空模部位 {blank} · mod 中没有 {absent}"},
+    "core.scheme_batch_import.mesh_editor_missing": {
+        "EN": "RE Mesh Editor's mesh importer was not found", "ZH": "未找到 RE Mesh Editor 的网格导入"},
+    "core.scheme_batch_import.no_items_selected": {
+        "EN": "Nothing to import: scan first", "ZH": "没有可导入的文件，请先扫描"},
+    "core.scheme_batch_import.done": {
+        "EN": "Imported {ok}, skipped {skip}, failed {fail}; batch export is set up",
+        "ZH": "已导入 {ok} 个，跳过 {skip} 个，失败 {fail} 个；批量导出已设置好"},
 }
 
