@@ -151,7 +151,9 @@ EXPECTED_REE = {
                      "oni.mdf_generator_dialog", "oni.mdf_convert_material_dialog"],
         # Auto-create chains: added after COMMON.
         'physics': ["oni.auto_create_chains"],
-        'port': [],
+        # Port source since phase 5 step 7 (item 5).
+        'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
+                 "modder.port_mdf_material_cross_game"],
     },
 }
 

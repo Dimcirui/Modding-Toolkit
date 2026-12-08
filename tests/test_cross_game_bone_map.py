@@ -199,7 +199,8 @@ def run():
 
     # 9. Every game pair must compose without blowing up, and every mapped name
     #    must land on a bone the target preset actually knows.
-    games = ["mhws.json", "re4.json", "re9.json", "sf6.json", "dmc5.json", "mhwr.json"]
+    games = ["mhws.json", "re4.json", "re9.json", "sf6.json", "dmc5.json", "mhwr.json",
+             "oni.json"]
     pairs = 0
     for a in games:
         for b in games:
