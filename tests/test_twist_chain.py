@@ -286,7 +286,9 @@ def integration():
     # 落点是 RE9 的大腿骨：辅助骨槽位落地后，thigh_twist_01_L 在 RE9 侧没有对应槽，
     # 于是退回父段 thigh_L。跟从前经"未映射原生骨 -> 最近已映射祖先"到达 L_Thigh
     # 是同一根骨，只是这次它一步就带上了目标游戏的名字。
-    assert ("L_Thigh_Twist_s1", "L_Leg_Upper") in plan_before.merges, plan_before.merges
+    # Named by the survivor's source name (merges run before renames).
+    assert ("L_Thigh_Twist_s1", "L_Thigh") in plan_before.merges, plan_before.merges
+    assert ("L_Thigh", "L_Leg_Upper") in plan_before.renames, plan_before.renames
     assert not plan_before.splits
 
     plan_after = mp.build_port_plan(src_bones, twist_transfer=transfer, **common)

@@ -545,9 +545,15 @@ def build_port_plan(src_bones, cross_map, dst_game=None, src_main_names=(),
         produced.add(dst)
         if primary != dst:
             plan.renames.append((primary, dst))
+        # Into the survivor's *source* name: merges run before renames, so a merge
+        # into *dst* would make a vertex group called *dst* before the survivor's
+        # rename reaches it, Blender would then leave the survivor's own group
+        # under the rename's temporary name, and its weights would be on no bone.
+        # Measured: MHWS / ONI reference bodies -> RE4 (L_Thigh_Twist_s1), RE9
+        # (L_Leg_Toes), MHRS (8 groups).
         for name in sorted(srcs):
             if name != primary:
-                plan.merges.append((name, dst))
+                plan.merges.append((name, primary))
         if len(srcs) > 1:
             plan.collisions[dst] = sorted(srcs)
 

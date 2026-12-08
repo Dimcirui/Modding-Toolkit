@@ -277,7 +277,17 @@ def run():
                                src_main_names=mhws_mains, dst_bones=re9_bones)
     r9 = dict(plan9.renames)
     assert r9.get("L_Thigh") == "L_Leg_Upper", r9.get("L_Thigh")
-    assert dict(plan9.merges).get("L_ThighTwist_HJ_00") == "L_Leg_Upper"
+    # Into the survivor under its source name (merges run before renames); the
+    # survivor then becomes L_Leg_Upper.
+    assert dict(plan9.merges).get("L_ThighTwist_HJ_00") == "L_Thigh"
+    # Every merge lands on a bone the source rig has: a merge into a target-game
+    # name made a vertex group of that name before the rename got there, and the
+    # renamed bone's own weights were left on a temporary group (2026-12-08).
+    for p_, src_list in ((plan, set(mhws_bones) | set(CUSTOM) | {"L_Knee", "R_Knee"}),
+                         (plan_b, set(re4_bones) | set(CUSTOM)),
+                         (plan9, set(mhws_bones) | set(CUSTOM))):
+        bad = [(a, b) for a, b in p_.merges if b not in src_list]
+        assert not bad, bad[:5]
     ins9 = {n: (r, a) for n, r, a in plan9.inserts}
     # Not colocated with the ankle: measured on three native RE9 rigs, L_Leg_Foot
     # hangs directly below it at the toe joint's height (X/Y within 0.5 mm of the
