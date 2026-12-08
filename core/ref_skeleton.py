@@ -30,7 +30,10 @@ def get_reference_skeleton_items(game_code, labels=None):
     names = set()
     if os.path.isdir(d):
         names |= {f for f in os.listdir(d) if f.lower().endswith(".fbx")}
-    # a reference whose FBX is gone is still offered when it can be generated
+        # a reference whose FBX is gone is still offered when its rest table rebuilds it
+        names |= {f[:-len(".rest.json")] + ".fbx" for f in os.listdir(d)
+                  if f.endswith(".rest.json")}
+    # ... or when it can be generated
     names |= set(_generated_references(game_code))
     for fname in sorted(names):
         stem = os.path.splitext(fname)[0]
@@ -47,12 +50,14 @@ def import_reference_armature(game_code, filename):
     重新挂到场景根集合，所在的导入集合若因此变空也会一并清理。不依赖任何外部插件。
     返回骨架物体；导入结果中没有骨架时返回 None。
 
-    文件不存在时退回由规格生成的骨架（:func:`build_reference_armature`，第五阶段
-    3e），生成不了才返回 None。
+    文件不存在时先按静止表重建（:func:`build_from_rest`，第五阶段 6b，与导入 FBX
+    的结果相同），没有静止表再退回由规格生成的骨架（:func:`build_reference_armature`，
+    3e），都不行才返回 None。
     """
     filepath = os.path.join(get_reference_skeleton_dir(game_code), filename)
     if not os.path.isfile(filepath):
-        return build_reference_armature(game_code, filename)
+        arm = build_from_rest(game_code, filename)
+        return arm if arm is not None else build_reference_armature(game_code, filename)
 
     before_objs = set(bpy.data.objects)
     before_cols = set(bpy.data.collections)
@@ -90,6 +95,86 @@ def import_reference_armature(game_code, filename):
             bpy.data.collections.remove(col)
 
     return arm_obj
+
+
+# ── rest table (phase 5 step 6b) ──────────────────────────────────────────────
+#
+# <stem>.rest.json beside the .fbx: the armature exactly as import_scene.fbx leaves it
+# -- object transform, every bone's edit head / tail / roll and flags, any pose that is
+# not the rest -- written by tests/blender_dump_reference_bones.py, which also checks
+# that build_from_rest gives back what the import gave.  Unlike the spec-built stand-in
+# it holds every bone the FBX has (face, physics, character-specific, every twist) in
+# the FBX's own rest, so a port reads the same reference either way.
+
+REST_FORMAT = "mtk-reference-rest"
+
+#: edit-bone flags the rest table records, beside head / tail / roll
+REST_BONE_FLAGS = ("use_connect", "use_deform", "inherit_scale", "use_inherit_rotation",
+                   "use_local_location", "use_relative_parent")
+
+
+#: pose-bone channels recorded for a bone whose pose is not the default
+REST_POSE_CHANNELS = ("rotation_mode", "location", "rotation_quaternion", "rotation_euler",
+                      "rotation_axis_angle", "scale")
+
+
+def rest_path(game_code, filename):
+    return os.path.join(get_reference_skeleton_dir(game_code),
+                        os.path.splitext(filename)[0] + ".rest.json")
+
+
+def load_rest(game_code, filename):
+    """The rest table of *filename* as a dict, or None."""
+    import json
+    try:
+        with open(rest_path(game_code, filename), encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return data if data.get("format") == REST_FORMAT else None
+
+
+def build_from_rest(game_code, filename, data=None):
+    """The reference's armature rebuilt from its rest table, linked to the scene
+    and made active; None without a table."""
+    data = data if data is not None else load_rest(game_code, filename)
+    if data is None:
+        return None
+    if bpy.context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    ob = data["object"]
+    arm = bpy.data.armatures.new(ob["data_name"])
+    obj = bpy.data.objects.new(ob["name"], arm)
+    obj.rotation_mode = ob["rotation_mode"]
+    obj.location = ob["location"]
+    obj.rotation_euler = ob["rotation_euler"]
+    obj.rotation_quaternion = ob["rotation_quaternion"]
+    obj.rotation_axis_angle = ob["rotation_axis_angle"]
+    obj.scale = ob["scale"]
+    bpy.context.scene.collection.objects.link(obj)
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.mode_set(mode='EDIT')
+    try:
+        made = {}
+        for b in data["bones"]:
+            eb = arm.edit_bones.new(b["name"])
+            eb.head = b["head"]
+            eb.tail = b["tail"]
+            eb.roll = b["roll"]
+            if b["parent"]:
+                eb.parent = made[b["parent"]]
+            for k in REST_BONE_FLAGS:
+                setattr(eb, k, b[k])
+            made[b["name"]] = eb
+    finally:
+        bpy.ops.object.mode_set(mode='OBJECT')
+    for name, pose in data.get("pose", {}).items():
+        pb = obj.pose.bones[name]
+        for k in REST_POSE_CHANNELS:
+            setattr(pb, k, pose[k])
+    return obj
 
 
 # ── generated fallback (phase 5 step 3e) ───────────────────────────────────────
