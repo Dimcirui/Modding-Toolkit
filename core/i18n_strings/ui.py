@@ -12,6 +12,7 @@ STRINGS = {
     # bilingual label shown at the actual layout.prop() call site)
     "ui.main_panel.normalize_weights_first":      {"EN": "Normalize Weights First",
                                                     "ZH": "先归一化权重"},
+    "ui.main_panel.source_tools_header": {"EN": "Source Tools", "ZH": "来源专用工具"},
     "ui.personal_tools.blurb": {
         "EN": "Author's own tools. Hide again in Addon Preferences.",
         "ZH": "作者自用工具，可在插件偏好设置里收起"},

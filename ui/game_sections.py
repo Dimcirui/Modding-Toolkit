@@ -495,7 +495,7 @@ def set_engine(prefs, value):
 
 def preferences(context):
     """The addon preferences, or None when they cannot be found (a module-name
-    mismatch between installs, see ui/personal_tools_panel.py)."""
+    mismatch between installs, see ui/main_panel._personal_tools_on)."""
     try:
         from ..core.console_export import get_preferences
         return get_preferences(context)

@@ -1,5 +1,6 @@
 {
   "type": "pose_relative_transform",
+  "import_preset": "MMD.json",
   "version": "2.0",
   "source_a": "妮露",
   "source_b": "妮露.002",

@@ -2,7 +2,7 @@ import bpy
 import os
 import re
 from ..core.i18n import T, draw_language_toggle, get_lang
-from ..core import bone_utils, ui_config, export_autofix
+from ..core import bone_utils, ui_config, export_autofix, source_tools
 from ..core.shapekey_export import MT_ShapeKeyExportSettings
 from . import game_sections
 from . import name_cleanup
@@ -891,13 +891,76 @@ class MTK_PT_ConvertMapping(_PresetPipelinePanel, bpy.types.Panel):
                         m_row.label(text=T("ui.main_panel.label_missing"), icon='CANCEL')
 
 
+# ── Source tools ──────────────────────────────────────────────────────────────
+
+def _personal_tools_on(context):
+    """The "Show Personal Tools" preference; off when it cannot be read.
+
+    AddonPreferences are keyed by module name, and this addon installs as
+    ``Modding-Toolkit`` under 4.3 and ``Modding-Toolkit-dev`` under 5.1, so the
+    switch is ticked once per install (and again after a reinstall)."""
+    try:
+        from ..core.console_export import get_preferences
+        return bool(getattr(get_preferences(context), "show_personal_tools", False))
+    except Exception:
+        return False
+
+
+def _source_tools(context):
+    settings = context.scene.mhw_suite_settings
+    return source_tools.tools_for(settings.import_preset_enum,
+                                  source_tools.target_game(settings.target_preset_enum),
+                                  _personal_tools_on(context))
+
+
+class MTK_PT_SourceTools(_SidebarPanel, bpy.types.Panel):
+    """Tools written for one source (and often one target), filtered by the
+    skeleton converter's two presets -- core/source_tools.py.  Drawn only when
+    there is something to show, so it costs no row otherwise.
+
+    Took over ui/personal_tools_panel.py's buttons (Endfield's face rename and
+    weight simplify), which stay behind the same preference."""
+    bl_label = ""
+    bl_idname = "MTK_PT_source_tools"
+    bl_order = 3
+
+    @classmethod
+    def poll(cls, context):
+        settings = getattr(context.scene, "mhw_suite_settings", None)
+        return settings is not None and bool(_source_tools(context))
+
+    def draw_header(self, context):
+        self.layout.label(text=T("ui.main_panel.source_tools_header"), icon='TOOL_SETTINGS')
+
+    def draw(self, context):
+        tools = _source_tools(context)
+        col = self.layout.column(align=True)
+        groups = []                      # [(label_key, [tool, ...])], table order
+        for tool in tools:
+            if tool.label_key and groups and groups[-1][0] == tool.label_key:
+                groups[-1][1].append(tool)
+            else:
+                groups.append((tool.label_key, [tool]))
+        for label_key, members in groups:
+            if label_key:
+                col.label(text=T(label_key), icon=members[0].icon)
+                row = col.row(align=True)
+                for tool in members:
+                    row.operator(tool.op, text=T(tool.text_key))
+            else:
+                for tool in members:
+                    col.operator(tool.op, text=T(tool.text_key), icon=tool.icon)
+        if any(tool.personal for tool in tools):
+            self.layout.label(text=T("ui.personal_tools.blurb"), icon='INFO')
+
+
 # ── Pose convert ──────────────────────────────────────────────────────────────
 
 class MTK_PT_PoseConvert(_SidebarPanel, bpy.types.Panel):
     bl_label = ""
     bl_idname = "MTK_PT_pose_convert"
     bl_options = {'DEFAULT_CLOSED'}
-    bl_order = 3
+    bl_order = 4
 
     def draw_header(self, context):
         self.layout.label(text=T("ui.main_panel.pose_convert_header"), icon='OUTLINER_OB_ARMATURE')
@@ -906,23 +969,21 @@ class MTK_PT_PoseConvert(_SidebarPanel, bpy.types.Panel):
         settings = context.scene.mhw_suite_settings
         col = self.layout.column(align=True)
 
-        # Both fixed-purpose tools below are self-contained: MMD A->T always matches
-        # against the MMD preset internally, REE->T auto-detects the game from its own
-        # private bone list. Neither needs the generic preset selector any more; that
-        # selector now only feeds the Pose Recorder's optional name bridge below
-        # (same-name matching is still the fallback there).
-        col.label(text=T("ui.main_panel.label_simple_tools"))
-        col.operator("modder.mmd_a_to_tpose", text=T("ui.main_panel.btn_mmd_a_to_tpose"), icon='EMPTY_SINGLE_ARROW')
-        col.operator("modder.ree_to_tpose", text=T("ui.main_panel.btn_ree_to_tpose"), icon='MESH_GRID')
+        # The source is the skeleton converter's (core.pose_ops.pose_source_preset):
+        # picked once, there.  The two fixed tools show for a source they serve, or
+        # for Auto; the record list leaves out records made on another source.
+        source = settings.import_preset_enum
+        show_mmd = source_tools.show_mmd_a_to_t(source)
+        show_ree = source_tools.show_ree_to_t(source)
+        if show_mmd or show_ree:
+            col.label(text=T("ui.main_panel.label_simple_tools"))
+            if show_mmd:
+                col.operator("modder.mmd_a_to_tpose", text=T("ui.main_panel.btn_mmd_a_to_tpose"), icon='EMPTY_SINGLE_ARROW')
+            if show_ree:
+                col.operator("modder.ree_to_tpose", text=T("ui.main_panel.btn_ree_to_tpose"), icon='MESH_GRID')
+            col.separator()
 
-        col.separator()
         col.label(text=T("ui.main_panel.label_pose_recorder"))
-
-        row = _split_row(col)
-        row.prop(settings, "pose_import_preset_enum", text=T("ui.main_panel.pose_preset_field_label"), icon='IMPORT')
-        op = row.operator("modder.auto_detect_preset", text="", icon='VIEWZOOM')
-        op.attr_name = 'pose_import_preset_enum'
-        op.is_import_x = True
 
         row = col.row(align=True)
         row.prop(settings, "pose_preset_enum", text="")
@@ -967,6 +1028,7 @@ classes = [
     MTK_PT_ConvertNonPhysics,
     MTK_PT_ConvertPhysics,
     MTK_PT_ConvertMapping,
+    MTK_PT_SourceTools,
     MTK_PT_PoseConvert,
 ]
 

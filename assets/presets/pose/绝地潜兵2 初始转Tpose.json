@@ -1,5 +1,6 @@
 {
   "type": "pose_relative_transform",
+  "import_preset": "hd2.json",
   "version": "2.0",
   "source_a": "5556372446766824087_skeleton.002",
   "source_b": "5556372446766824087_skeleton.004",

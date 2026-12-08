@@ -36,27 +36,48 @@ def _get_pose_presets_dir():
 #: string-lifetime trap and because core/stable_enum.py calls this from get().
 _pose_preset_cache = (None, [])
 
-def _read_pose_preset_name(filepath, fallback):
+def _read_pose_preset_meta(filepath, fallback):
+    """(display name, the import preset it was recorded on or None)."""
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
-            return json.load(f).get('preset_info', {}).get('name') or fallback
+            data = json.load(f)
+        return (data.get('preset_info', {}).get('name') or fallback,
+                data.get('import_preset') or None)
     except Exception:
-        return fallback
+        return fallback, None
+
+def pose_source_preset(settings):
+    """The source preset the pose tools read: the skeleton converter's, so a
+    source is picked once (phase 5 step 5).  ``pose_import_preset_enum`` is kept
+    as a property for old .blend files and callers that still set it, but no
+    longer read."""
+    return settings.import_preset_enum
 
 def get_pose_presets_callback(self, context):
+    """Pose records, those recorded on another source left out
+    (core/source_tools.pose_preset_visible).  *self* is the suite settings."""
     global _pose_preset_cache
+    from . import source_tools
     d = _get_pose_presets_dir()
     try:
         files = tuple(sorted((e.name, e.stat().st_mtime_ns) for e in os.scandir(d)
                              if e.is_file() and e.name.endswith('.json')))
     except OSError:
         files = ()
-    # The empty-folder label goes through T(), so the language is part of the key.
-    stamp = (files, get_lang())
+    try:
+        source = pose_source_preset(self)
+    except Exception:
+        source = None
+    # The empty-folder label goes through T(), so the language is part of the key;
+    # the list is filtered by source, so the source is too.
+    stamp = (files, get_lang(), source)
     if _pose_preset_cache[0] == stamp:
         return _pose_preset_cache[1]
-    items = [(f, _read_pose_preset_name(os.path.join(d, f), f[:-5]), "")
-             for f, _mtime in files]
+    items = []
+    for f, _mtime in files:
+        name, recorded_on = _read_pose_preset_meta(os.path.join(d, f), f[:-5])
+        if source_tools.pose_preset_visible(recorded_on, source):
+            items.append((f, name, ""))
     if not items:
         items = [('NONE', T("core.pose_ops.no_record"), "")]
     _pose_preset_cache = (stamp, items)
@@ -668,7 +689,10 @@ class MODDER_OT_RecordTransform(bpy.types.Operator):
         for ch in '<>:"/\\|?*':
             filename = filename.replace(ch, '')
 
-        # 5. 保存 JSON
+        # 5. 保存 JSON。记下录制时的来源预设，列表才能按来源过滤
+        #    （core/source_tools.pose_preset_visible）；认不出来源时不写，照旧全列。
+        recorded_on, _err = resolve_preset(
+            pose_source_preset(context.scene.mhw_suite_settings), arm_a, True)
         data = {
             "preset_info": {
                 "name": filename,
@@ -681,6 +705,8 @@ class MODDER_OT_RecordTransform(bpy.types.Operator):
             "bone_count": significant_count,
             "transforms": transforms
         }
+        if recorded_on and recorded_on not in ("AUTO", "NONE"):
+            data["import_preset"] = os.path.basename(recorded_on)
         filepath = os.path.join(_get_pose_presets_dir(), filename + ".json")
         
         try:
@@ -768,7 +794,7 @@ def _apply_level_arms(operator, context, arm_obj, data, inverse):
         return {'CANCELLED'}
     settings = context.scene.mhw_suite_settings
     mapper = BoneMapManager()
-    preset, _err = resolve_preset(settings.pose_import_preset_enum, arm_obj, True)
+    preset, _err = resolve_preset(pose_source_preset(settings), arm_obj, True)
     if not (preset and mapper.load_preset(preset, is_import_x=True)):
         fallback = data.get("import_preset")
         if not (fallback and mapper.load_preset(fallback, is_import_x=True)):
@@ -826,7 +852,7 @@ def _apply_transform(operator, context, inverse=False):
     mapper = BoneMapManager()
     bone_mapping = {}  # {target_bone_name: transform_bone_name}
     
-    _pose_preset, _resolve_err = resolve_preset(settings.pose_import_preset_enum, arm_obj, True)
+    _pose_preset, _resolve_err = resolve_preset(pose_source_preset(settings), arm_obj, True)
     if _pose_preset and mapper.load_preset(_pose_preset, is_import_x=True):
         # 通过预设的标准键做桥接
         # 先建立: transform_bone_name -> std_key 的映射

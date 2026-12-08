@@ -3,6 +3,7 @@
     "name": "T-RE6"
   },
   "type": "pose_relative_transform",
+  "import_preset": "mhwi_world.json",
   "version": "2.0",
   "source_a": "f_body085_0020 Armature.001",
   "source_b": "f_body085_0020 Armature",

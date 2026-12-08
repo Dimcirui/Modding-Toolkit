@@ -1,5 +1,6 @@
 {
   "type": "pose_relative_transform",
+  "import_preset": "re9.json",
   "version": "2.0",
   "source_a": "Armature Grace.005",
   "source_b": "Armature Grace.004",
