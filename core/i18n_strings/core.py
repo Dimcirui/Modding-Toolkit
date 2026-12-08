@@ -309,11 +309,11 @@ STRINGS = {
     "core.pose_ops.no_record": {"EN": "No records", "ZH": "无记录"},
 
     "core.pose_ops.mmd_a_to_tpose_desc": {
-        "EN": "MMD only: rotate upper arms to horizontal, converting an MMD A-Pose armature to T-Pose. Always "
-              "matches against the MMD bone-name preset internally, no preset selection needed. If it does not "
-              "work correctly, use the more general Pose Transform Recorder",
-        "ZH": "仅限 MMD: 将上臂旋转到水平方向，把 MMD 的 A-Pose 骨架转为 T-Pose。内部固定按 MMD 骨骼名匹配，"
-              "不需要选择预设。如果无法正确运作，请使用更通用的姿态变换记录器"},
+        "EN": "Non-RE sources (MMD, VRChat, Endfield ...): turn the upper arm, forearm and hand "
+              "each onto horizontal, measured on this armature. Bones are found with the Skeleton "
+              "Converter's source preset (on Auto: detected, else MMD)",
+        "ZH": "非 RE 来源（MMD、VRChat、终末地等）：按当前骨架实测，把上臂、前臂、手逐段转到水平。"
+              "按骨架转换的来源预设找骨（自动时先识别，识别不出按 MMD）"},
     "core.pose_ops.ree_to_tpose_desc": {
         "EN": "RE Engine only: reset limb bone rotation matrices to T-Pose. Auto-detects the game from a private, "
               "built-in bone list (Wilds / RE4R / RE9 / SF6 / MHRS / DMC5) -- no preset selection needed",
@@ -375,8 +375,11 @@ STRINGS = {
     "core.pose_ops.delete_failed": {"EN": "Delete failed: {err}", "ZH": "删除失败: {err}"},
 
     "core.pose_ops.mmd_a_to_tpose_done": {
-        "EN": "MMD A to T-Pose complete: {bones} upper arm bone(s), {meshes} mesh(es)",
-        "ZH": "MMD A转Tpose完成: {bones} 根上臂骨骼, {meshes} 个网格"},
+        "EN": "A to T-Pose complete ({preset}): {bones} arm segment(s), {meshes} mesh(es)",
+        "ZH": "A转Tpose完成（{preset}）：{bones} 段手臂，{meshes} 个网格"},
+    "core.pose_ops.a_to_t_ree_source": {
+        "EN": "The source is an RE Engine skeleton: use REE to T-Pose",
+        "ZH": "来源是 RE Engine 骨架，请用 REE转Tpose"},
     "core.pose_ops.ree_to_tpose_done": {
         "EN": "REE to T-Pose complete ({game}): {bones} bone(s), {meshes} mesh(es)",
         "ZH": "REE转Tpose完成 ({game}): {bones} 根骨骼, {meshes} 个网格"},

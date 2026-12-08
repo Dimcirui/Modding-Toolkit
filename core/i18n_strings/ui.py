@@ -182,7 +182,7 @@ STRINGS = {
     "ui.main_panel.btn_mark_main_continue":       {"EN": "Mark as Main Chain Continuation", "ZH": "标记为主链延伸"},
     "ui.main_panel.btn_clear_chain_role":         {"EN": "Clear Mark", "ZH": "清除标记"},
     "ui.main_panel.btn_refresh_bone_colors":      {"EN": "Refresh Bone Colors", "ZH": "刷新骨骼颜色"},
-    "ui.main_panel.btn_mmd_a_to_tpose":           {"EN": "MMD A to T-Pose", "ZH": "MMD A转Tpose"},
+    "ui.main_panel.btn_mmd_a_to_tpose":           {"EN": "A to T-Pose", "ZH": "A转Tpose"},
     "ui.main_panel.btn_ree_to_tpose":             {"EN": "REE to T-Pose", "ZH": "REE转Tpose"},
     "ui.main_panel.btn_import_reference_model": {
         "EN": "Import Reference Model", "ZH": "导入参考模型"},

@@ -971,13 +971,14 @@ class MTK_PT_PoseConvert(_SidebarPanel, bpy.types.Panel):
 
         # The source is the skeleton converter's (core.pose_ops.pose_source_preset):
         # picked once, there.  The two fixed tools show for a source they serve, or
-        # for Auto; the record list leaves out records made on another source.
+        # for Auto (A转Tpose: every non-RE source); the record list leaves out
+        # records made on another source.
         source = settings.import_preset_enum
-        show_mmd = source_tools.show_mmd_a_to_t(source)
+        show_a_to_t = source_tools.show_a_to_t(source)
         show_ree = source_tools.show_ree_to_t(source)
-        if show_mmd or show_ree:
+        if show_a_to_t or show_ree:
             col.label(text=T("ui.main_panel.label_simple_tools"))
-            if show_mmd:
+            if show_a_to_t:
                 col.operator("modder.mmd_a_to_tpose", text=T("ui.main_panel.btn_mmd_a_to_tpose"), icon='EMPTY_SINGLE_ARROW')
             if show_ree:
                 col.operator("modder.ree_to_tpose", text=T("ui.main_panel.btn_ree_to_tpose"), icon='MESH_GRID')

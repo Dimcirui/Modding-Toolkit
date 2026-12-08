@@ -55,7 +55,7 @@ def main():
         for key in (tool.text_key, tool.label_key):
             assert key is None or key in strings, key
     assert "ui.main_panel.source_tools_header" in strings
-    for src in st.REE_TPOSE_SOURCES | st.MMD_SOURCES:
+    for src in st.REE_TPOSE_SOURCES:
         assert os.path.isfile(os.path.join(import_dir, src)), src
     print("  table                        OK -> %d tools, operators / presets / keys exist"
           % len(st.TOOLS))
@@ -77,8 +77,11 @@ def main():
     print("  filters                      OK -> Auto hides nothing, source and target filter")
 
     # ── fixed T-pose tools ──────────────────────────────────────────────────
-    assert st.show_mmd_a_to_t("AUTO") and st.show_mmd_a_to_t("MMD.json")
-    assert not st.show_mmd_a_to_t("VRChat.json")
+    # A转Tpose: every non-RE source (MMD, VRChat, Endfield ...), never an RE one
+    for src in ("AUTO", "MMD.json", "VRChat.json", "arknights.json", "hd2.json"):
+        assert st.show_a_to_t(src), src
+    for src in st.REE_TPOSE_SOURCES:
+        assert not st.show_a_to_t(src), src
     assert st.show_ree_to_t("AUTO") and st.show_ree_to_t("re9.json")
     assert not st.show_ree_to_t("MMD.json")
     print("  T-pose tools                 OK -> shown for their sources and for Auto")

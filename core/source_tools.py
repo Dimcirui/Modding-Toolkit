@@ -33,8 +33,6 @@ REE_TPOSE_SOURCES = frozenset({"mhws.json", "oni.json", "re4.json", "re9.json",
                                "sf6.json", "mhwr.json", "dmc5.json"})
 
 #: The fixed MMD A -> T tool matches against MMD.json internally.
-MMD_SOURCES = frozenset({"MMD.json"})
-
 #: One source-specific button.
 #:   sources   import preset files it is for
 #:   target    target game code it is for, or None for any
@@ -106,9 +104,10 @@ def tools_for(source_file, target_code, personal):
     return out
 
 
-def show_mmd_a_to_t(source_file):
+def show_a_to_t(source_file):
+    """A转Tpose (``level_arms`` on the source's arms) serves every non-RE source."""
     src = chosen(source_file)
-    return src is None or src in MMD_SOURCES
+    return src is None or src not in REE_TPOSE_SOURCES
 
 
 def show_ree_to_t(source_file):

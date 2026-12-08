@@ -2,7 +2,7 @@
 姿态转换模块 (Pose Convert)
 
 三层架构：
-1. 方向计算: 简易工具，仅旋转上臂到水平
+1. A转Tpose: 非 RE 来源按骨架实测把两臂逐段转平（level_arms）
 2. RE Engine 矩阵归零: RE Engine 专用的绝对矩阵覆盖
 3. 姿态变换记录器: 通用相对变换系统
    - 录制: 从 A 姿态和 B 姿态骨架计算每根骨骼的相对旋转变换
@@ -89,8 +89,18 @@ def get_pose_presets_callback(self, context):
 # ============================================================
 
 class MODDER_OT_MmdAToTPose(bpy.types.Operator):
+    """A-pose -> T-pose for every non-RE source (phase 5 step 7, item 3).
+
+    The idname keeps its old ``mmd`` name: the MHWS / MHWI preprocess pipelines
+    and old keymaps call it.  It used to turn only the MMD upper arms, which left
+    the forearm 1.4-4.4 deg and the hand 1.7-8.2 deg below level on the MMD models
+    measured; ``level_arms`` turns upper arm, forearm and hand each, as the
+    Endfield preset did.  The source is the skeleton converter's preset; on Auto
+    it is detected, and MMD.json is the last resort, since detection misses many
+    MMD rigs.
+    """
     bl_idname = "modder.mmd_a_to_tpose"
-    bl_label = "MMD A-Pose to T-Pose"
+    bl_label = "A-Pose to T-Pose"
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
@@ -98,55 +108,36 @@ class MODDER_OT_MmdAToTPose(bpy.types.Operator):
         return T("core.pose_ops.mmd_a_to_tpose_desc")
 
     def execute(self, context):
+        from . import source_tools
+        from .bone_mapper import auto_detect_preset
         arm_obj = context.active_object
 
         if not arm_obj or arm_obj.type != 'ARMATURE':
             self.report({'ERROR'}, T("core.pose_ops.select_armature_first"))
             return {'CANCELLED'}
 
-        # 固定使用 MMD 骨骼预设做模糊匹配，不再暴露通用预设下拉框——这个工具天生
-        # 只服务 MMD 骨架（旋转上臂到水平方向，为 MMD 的 A-Pose 模型服务）。
+        preset = source_tools.chosen(pose_source_preset(context.scene.mhw_suite_settings))
+        if preset is None:
+            preset = auto_detect_preset(arm_obj, True) or "MMD.json"
+        if preset in source_tools.REE_TPOSE_SOURCES:
+            self.report({'ERROR'}, T("core.pose_ops.a_to_t_ree_source"))
+            return {'CANCELLED'}
         mapper = BoneMapManager()
-        if not mapper.load_preset("MMD.json", is_import_x=True):
+        if not mapper.load_preset(preset, is_import_x=True):
             self.report({'ERROR'}, T("core.pose_ops.cannot_load_armature_preset"))
             return {'CANCELLED'}
 
-        arm_mw = arm_obj.matrix_world
-        targets = [("upperarm_L", 1.0), ("upperarm_R", -1.0)]
-        
         bpy.ops.object.mode_set(mode='POSE')
         bpy.ops.pose.select_all(action='DESELECT')
-        pose_bones = arm_obj.pose.bones
-        count = 0
-        
-        for std_key, sign in targets:
-            main_name, __ = mapper.get_matches_for_standard(arm_obj, std_key)
-            if not main_name or main_name not in pose_bones:
-                continue
-            
-            pb = pose_bones[main_name]
-            bone = arm_obj.data.bones[main_name]
-            bone_vec = (arm_mw.to_3x3() @ (bone.tail_local - bone.head_local)).normalized()
-            target_dir = mathutils.Vector((sign, 0.0, 0.0))
-            rotation = bone_vec.rotation_difference(target_dir)
-            
-            current_mat = pb.matrix.copy()
-            rot_mat = rotation.to_matrix().to_4x4()
-            new_mat = rot_mat @ current_mat
-            new_mat[0][3] = current_mat[0][3]
-            new_mat[1][3] = current_mat[1][3]
-            new_mat[2][3] = current_mat[2][3]
-            pb.matrix = new_mat
-            bpy.context.view_layer.update()
-            count += 1
-        
+        count = level_arms(arm_obj, mapper)
         if count == 0:
             bpy.ops.object.mode_set(mode='OBJECT')
             self.report({'WARNING'}, T("core.pose_ops.upperarm_not_found"))
             return {'CANCELLED'}
 
         mesh_count = _apply_and_rebind(arm_obj)
-        self.report({'INFO'}, T("core.pose_ops.mmd_a_to_tpose_done").format(bones=count, meshes=mesh_count))
+        self.report({'INFO'}, T("core.pose_ops.mmd_a_to_tpose_done").format(
+            bones=count, meshes=mesh_count, preset=preset))
         return {'FINISHED'}
 
 
