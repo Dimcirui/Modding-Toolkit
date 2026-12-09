@@ -137,9 +137,7 @@ for side in "LR":
         d = (after[f"{side}_{n}"][0] - before[f"{side}_{n}"][0]).length
         check(d < 1e-4, f"ref {side}_{n} unchanged ({d*1000:.3f} mm)")
 d = (after["Spine_2"][0] - before["Spine_2"][0]).length
-check(d < 1e-5, f"ref Spine_2 unchanged ({d*1000:.3f} mm; the midpoint rule moved it 39 mm)")
-d = (after["Spine_2_HJ_00"][0] - after["Spine_2"][0]).length
-check(d < 1e-6, f"ref Spine_2_HJ_00 on Spine_2 ({d*1000:.3f} mm; vanilla has it 1 mm off)")
+check(d < 1e-6, f"ref Spine_2 not moved ({d*1000:.3f} mm)")
 
 # ── ref_bare ──
 print("== ref_bare (meshes deleted)")

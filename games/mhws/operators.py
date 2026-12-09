@@ -799,13 +799,6 @@ _OPT_NECK_BONES = ['Neck_1', 'HeadRX_HJ_01', 'Neck_1_HJ_00']
 _OPT_SPINE1_REST_HEAD = (0.0, 0.000001, 1.141)
 # Spine_1 相关骨骼（还原到原位）
 _OPT_SPINE1_BONES = ['Spine_1', 'Spine_1_HJ_00']
-# 按原版比例放在 Spine_1 与 Neck_0 之间的骨骼。
-# MBT 放在两者中点，比原版高 39 mm：原版 Spine_2 在 Spine_1→Neck_0 的 0.379 处，
-# 并在连线后方 5 mm (脊柱的弧度)。
-_OPT_SPINE2_BONES = ['Spine_2', 'Spine_2_HJ_00']
-# 原版 Spine_2、Neck_0 头部 (assets/reference_skeletons/mhws/MHWilds_Female.bones.json)
-_OPT_SPINE2_REST_HEAD = (0.0, 0.019087, 1.261497)
-_OPT_NECK0_REST_HEAD = (0.0, 0.036519, 1.460737)
 # 需要与 Hip 同点的骨骼
 _OPT_SPINE0_BONES = ['Spine_0', 'Spine_0_HJ_00']
 # Instep / Toe 的高度 (原版 0.028)。
@@ -851,31 +844,6 @@ def _opt_move_with_descendants(edit_bones, bone_name, new_head):
     for b in [bone] + list(bone.children_recursive):
         b.head = b.head + delta
         b.tail = b.tail + delta
-
-
-def _opt_spine2_head(spine1_head, neck0_head):
-    """Spine_2 头部：原版在 Spine_1→Neck_0 上的比例与相对连线的偏移，按连线长度缩放。
-
-    偏移分解在连线方向和侧轴 (X) 与连线的叉积方向上，所以原版骨架上结果等于原位。
-    连线退化时返回 None。
-    """
-    def frame(a, b):
-        d = Vector(b) - Vector(a)
-        w = Vector((1.0, 0.0, 0.0)).cross(d)
-        if d.length < 1e-6 or w.length < 1e-6:
-            return None
-        return d, w.normalized()
-
-    rest = frame(_OPT_SPINE1_REST_HEAD, _OPT_NECK0_REST_HEAD)
-    cur = frame(spine1_head, neck0_head)
-    if cur is None:
-        return None
-    d0, w0 = rest
-    rel = Vector(_OPT_SPINE2_REST_HEAD) - Vector(_OPT_SPINE1_REST_HEAD)
-    t = rel.dot(d0) / d0.dot(d0)
-    s = rel.dot(w0) / d0.length
-    d, w = cur
-    return Vector(spine1_head) + d * t + w * (s * d.length)
 
 
 def _opt_leg_lateral_axis(edit_bones, side):
@@ -997,16 +965,10 @@ class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
             for name in _OPT_NECK_BONES:
                 _opt_move_head_keep_direction(edit_bones, name, center)
 
-        # 先把 Spine_1 还原到荒野原始位置（universal_snap 的随动会把它平移走），
-        # 再按原版比例放 Spine_2
+        # 把 Spine_1 还原到荒野原始位置（universal_snap 的随动会把它平移走）。
+        # Spine_2 不动：保持对齐后的位置，与模型自己的权重一致。
         for name in _OPT_SPINE1_BONES:
             _opt_move_head_keep_direction(edit_bones, name, _OPT_SPINE1_REST_HEAD)
-        spine1_bone = edit_bones.get('Spine_1')
-        if spine1_bone and neck0_bone:
-            spine2_head = _opt_spine2_head(spine1_bone.head, neck0_bone.head)
-            if spine2_head is not None:
-                for name in _OPT_SPINE2_BONES:
-                    _opt_move_head_keep_direction(edit_bones, name, spine2_head)
 
         _opt_place_feet(edit_bones)
         clamped = _opt_place_knees(edit_bones)

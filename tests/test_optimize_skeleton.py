@@ -230,33 +230,6 @@ def test_foot_height_fixed():
     print("  Instep/Toe at 0.028, descendants follow")
 
 
-def test_spine2_native_ratio():
-    """Spine_2 keeps the vanilla ratio along Spine_1 -> Neck_0, not the midpoint."""
-    ref = {b[0]: Vector(b[2]) for b in json.load(open(REF, encoding="utf-8"))["bones"]}
-    for name, const in (("Spine_1", "_OPT_SPINE1_REST_HEAD"), ("Spine_2", "_OPT_SPINE2_REST_HEAD"),
-                        ("Neck_0", "_OPT_NECK0_REST_HEAD")):
-        assert (Vector(H[const]) - ref[name]).length < 2e-6, name
-    f = H["_opt_spine2_head"]
-    s1, n0, s2 = ref["Spine_1"], ref["Neck_0"], ref["Spine_2"]
-    d = (f(s1, n0) - s2).length
-    assert d < 2e-6, d                   # constants are rounded to the micrometre
-    mid = ((s1 + n0) / 2 - s2).length
-    assert 0.039 < mid < 0.040, mid          # what the MBT midpoint rule did
-    # A longer, forward-leaning chain: same ratio along it, offset scaled with it.
-    n0b = s1 + Vector((0.0, -0.03, 0.40))
-    p = f(s1, n0b)
-    line = n0b - s1
-    t = (p - s1).dot(line) / line.dot(line)
-    t0 = (s2 - s1).dot(n0 - s1) / (n0 - s1).dot(n0 - s1)
-    assert abs(t - t0) < 1e-5 and 0.37 < t < 0.39, t
-    perp = (p - s1 - line * t).length / line.length
-    perp0 = (s2 - s1 - (n0 - s1) * t0).length / (n0 - s1).length
-    assert abs(perp - perp0) < 1e-5, (perp, perp0)
-    assert abs(p.x) < 1e-12
-    assert f(s1, s1) is None
-    print(f"  Spine_2: reference unchanged (midpoint was {mid * 1000:.1f} mm off), t = {t0:.3f}")
-
-
 def test_strings():
     src = open(os.path.join(ROOT, "core", "i18n_strings", "mhws.py"), encoding="utf-8").read()
     assert '"mhws.operators.optimize_skeleton_knee_clamped"' in src
@@ -271,7 +244,6 @@ def run():
     test_reference_skeleton_unchanged()
     test_knee_forward_clamped()
     test_foot_height_fixed()
-    test_spine2_native_ratio()
     test_strings()
     print("PASS")
 
