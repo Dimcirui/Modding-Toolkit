@@ -793,12 +793,6 @@ class MHWS_OT_AddFacialBones(bpy.types.Operator):
 
 # 需要移动到 Head/Neck_0 中点的骨骼
 _OPT_NECK_BONES = ['Neck_1', 'HeadRX_HJ_01', 'Neck_1_HJ_00']
-# Spine_1 头部在荒野骨架 rest 空间的原始局部坐标。
-# MBT 里 2 段来源下 Spine_1 不被吸附、停在原位；但我们的 universal_snap 会随动把它平移走，
-# 所以这里用死数据还原（编辑骨骼坐标为骨架局部空间，不受物体缩放/位移影响，对标准荒野骨架恒定）。
-_OPT_SPINE1_REST_HEAD = (0.0, 0.000001, 1.141)
-# Spine_1 相关骨骼（还原到原位）
-_OPT_SPINE1_BONES = ['Spine_1', 'Spine_1_HJ_00']
 # 需要与 Hip 同点的骨骼
 _OPT_SPINE0_BONES = ['Spine_0', 'Spine_0_HJ_00']
 # Instep / Toe 的高度 (原版 0.028)。
@@ -965,10 +959,7 @@ class MHWS_OT_OptimizeSkeleton(bpy.types.Operator):
             for name in _OPT_NECK_BONES:
                 _opt_move_head_keep_direction(edit_bones, name, center)
 
-        # 把 Spine_1 还原到荒野原始位置（universal_snap 的随动会把它平移走）。
-        # Spine_2 不动：保持对齐后的位置，与模型自己的权重一致。
-        for name in _OPT_SPINE1_BONES:
-            _opt_move_head_keep_direction(edit_bones, name, _OPT_SPINE1_REST_HEAD)
+        # Spine_1、Spine_2 不动：保持对齐后的位置，与模型自己的权重一致。
 
         _opt_place_feet(edit_bones)
         clamped = _opt_place_knees(edit_bones)
