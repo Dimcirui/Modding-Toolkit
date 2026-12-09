@@ -1504,23 +1504,25 @@ class MODDER_OT_PortMeshCrossGame(bpy.types.Operator):
                                         for l in new[:4])))
                     return {'CANCELLED'}
 
+            # The rig was T-posed before the port; the reference has to be too, before
+            # the inserted bones copy its directions and ref_offset offsets.  Read as
+            # imported (MHWilds' reference is in A-pose), the inserted arm helpers came
+            # out 42-47 deg off on a T-posed rig.  Already done when the convention
+            # changed (the C derivation needs it).
+            if ref_arm is not None and not cross_convention:
+                _tpose(context, ref_arm)
+
             base_names = set(cross.mapping.values()) | {n for n, _r, _a in plan.inserts}
             reframe = None
             if ref_arm is not None:
-                tposed = [cross_convention]
 
                 def reframe(rig):
                     # The target frames come from the skeleton spec.  A reference
-                    # it has no entry for (one the user added) is measured here
-                    # instead: T-posed now, after the insert rules have read it as
-                    # imported -- or already, when the convention changed (the C
-                    # derivation needs it).
+                    # it has no entry for (one the user added) is measured on the
+                    # reference, T-posed above.
                     frames = port_frames.spec_reference_frames(self.target_game,
                                                                self.reference_skeleton)
                     if frames is None:
-                        if not tposed[0]:
-                            _tpose(context, ref_arm)
-                            tposed[0] = True
                         frames = port_frames.ReferenceFrames(
                             port_frames.measure_reference(ref_arm, ref_rest))
                     return port_frames.match_reference_frames(context, rig, frames, _tpose)
