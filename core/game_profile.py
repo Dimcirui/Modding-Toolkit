@@ -334,3 +334,13 @@ def codes():
     """Every game with a profile."""
     _load_all()
     return tuple(sorted(_REGISTRY))
+
+
+def bone_presets():
+    """``{code: bone preset file name}`` for every game whose profile names one.
+
+    The cross-game ports pick their games and their bone tables from here, not by
+    scanning ``assets/presets/bone/``: for an RE Engine game the file is only the
+    user's override layer over ``assets/skeleton_specs/<game>_mapping.json``.
+    """
+    return {code: get(code).bone_preset for code in codes() if get(code).bone_preset}

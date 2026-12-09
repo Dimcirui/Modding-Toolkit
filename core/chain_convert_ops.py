@@ -10,8 +10,6 @@ All the work lives in ``core.chain_convert`` and ``core.bone_mapper``; this file
 only the dialog.
 """
 
-import json
-import os
 
 import bpy
 
@@ -26,9 +24,8 @@ from . import poll_msg
 from .mesh_port_ops import collection_armatures, is_mesh_collection, mesh_collections
 from .port_consent import gate
 
-#: Games this is offered for, keyed by the ``game_code`` in the bone preset -- which
-#: is **not** always the section key, though it now agrees for every game here.
-#: Keying off the preset is what makes ``_preset_by_game()`` resolve.
+#: Games this is offered for, keyed by the game profile's code; ``_preset_by_game()``
+#: resolves each to the profile's bone preset.
 #:
 #: Left out:
 #: * **MHWI** is not RE Engine at all -- its physics goes through mhw_ctc, and its
@@ -86,25 +83,19 @@ def _cached(key, items):
 
 
 def _preset_by_game():
-    """``{game_code: (filename, display_name)}`` from assets/presets/bone/*.json."""
+    """``{game_code: (bone preset file name, display name)}``, from the game profiles.
+
+    The bone table itself comes from the skeleton spec (part -> bone name); the file
+    is only the user's override layer, see ``game_profile.bone_presets``.
+    """
+    from . import game_profile
     out = {}
-    mgr = BoneMapManager()
-    root = os.path.dirname(mgr.get_preset_path("x.json"))
-    if not os.path.isdir(root):
-        return out
-    for fname in sorted(os.listdir(root)):
-        if not fname.endswith(".json"):
-            continue
-        try:
-            with open(os.path.join(root, fname), "r", encoding="utf-8") as f:
-                info = json.load(f).get("preset_info", {})
-        except Exception:
-            continue
-        code = info.get("game_code")
-        # first preset wins: several files can share a game_code (mhwi_world and
-        # mhwi_world_legacy), and the alternates are not what we want here
-        if code and code not in out:
-            out[code] = (fname, info.get("name") or code)
+    for code, fname in game_profile.bone_presets().items():
+        mgr = BoneMapManager()
+        name = code
+        if mgr.load_preset(fname):
+            name = mgr.preset_info.get("name") or code
+        out[code] = (fname, name)
     return out
 
 

@@ -110,26 +110,9 @@ def mhws_insert_rules():
 
 
 def _preset_by_game():
-    """``{game_code: filename}`` for the shipped bone presets."""
-    import json
-    import os
-    out = {}
-    mgr = BoneMapManager()
-    root = os.path.dirname(mgr.get_preset_path("x.json"))
-    if not os.path.isdir(root):
-        return out
-    for fname in sorted(os.listdir(root)):
-        if not fname.endswith(".json"):
-            continue
-        try:
-            with open(os.path.join(root, fname), "r", encoding="utf-8") as f:
-                info = json.load(f).get("preset_info", {})
-        except Exception:
-            continue
-        code = info.get("game_code")
-        if code and code not in out:
-            out[code] = fname
-    return out
+    """``{game_code: bone preset file name}``, from the game profiles."""
+    from . import game_profile
+    return game_profile.bone_presets()
 
 
 # ── bone mapping inputs (core.port_mapping) ──────────────────────────────────────
@@ -410,7 +393,7 @@ def _fallback_table(source_game, target_game, cross):
     them up by target game alone therefore only worked in one direction: porting *out*
     of RE9 found nothing and left the derivation to fend for itself, which is how
     ``R_Arm_Clavicle`` came out 179.8 degrees off and the thumbs 89-106 -- the very
-    numbers ``_build_re9_c_supplement`` was written to eliminate.
+    numbers the "port" C of assets/skeleton_specs/re9_axes.json were written to eliminate.
 
     So: use the target's table when there is one, otherwise invert the source's.  The
     supplement carries the bones that must not be in the T-pose zeroing list --
