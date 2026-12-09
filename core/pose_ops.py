@@ -151,95 +151,26 @@ _REE_ZERO_BASIS = mathutils.Matrix(((1.0, 0.0, 0.0),
                                     (0.0, 1.0, 0.0)))
 
 # RE9 的骨骼轴向约定逐骨骼不同（原生骨骼距上面这个基平均 118.8°，且左右不一致），没法用
-# 同一个"朝上"目标——这正是它以前没法归零的原因。所以每根骨骼额外带一个修正矩阵 C，目标
-# 变成 _REE_ZERO_BASIS @ C。整张表只有 6 个不同的值，按部位 + 左右分组：左臂/左手与
-# family A 完全一致，右侧整体绕 X 翻 180°，腿绕 Z 转 90°，脚趾自成一套。
-# 数值取自实测并已吸附成精确整数（原始值距 0/±1 最大只差 1.45e-3，det 均为 +1）。
-_C_IDENTITY = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
-_C_FLIP_X = ((1, 0, 0), (0, -1, 0), (0, 0, -1))
-_C_LEG_L = ((0, 1, 0), (-1, 0, 0), (0, 0, 1))
-_C_LEG_R = ((0, 1, 0), (1, 0, 0), (0, 0, -1))
-_C_TOE_L = ((0, 1, 0), (0, 0, 1), (1, 0, 0))
-_C_TOE_R = ((0, 1, 0), (0, 0, -1), (-1, 0, 0))
-# 中轴骨（髋/脊/颈/头）绕 Z 转 +90°，正好是 _C_LEG_L 的转置。只给跨游戏 C 用，见
-# _build_re9_c_supplement。
-_C_TORSO = ((0, -1, 0), (1, 0, 0), (0, 0, 1))
+# 同一个"朝上"目标。所以每根骨骼额外带一个修正矩阵 C，目标变成 _REE_ZERO_BASIS @ C。
+# C 是带符号置换阵，存在规格数据 assets/skeleton_specs/<game>_axes.json（第五阶段），
+# 由 core.skeleton_spec.axes 读取，分两张表：
+#
+# * "tpose"：REE转Tpose 归零的骨（手臂、手指、腿、脚趾）。左臂/左手与 family A 一致，
+#   右侧整体绕 X 翻 180°，腿绕 Z 转 90°，脚趾自成一套。
+# * "port"：只给跨游戏移植用的补充 C，**刻意不进归零名单**：`_REE_TPOSE_BONES["RE9"]`
+#   直接取 tpose 表的键，往里加骨等于让 ree_to_tpose 真的掰动这些骨。锁骨与手臂链同规律；
+#   中轴骨（髋/脊/颈/头）绕 Z 转 +90°（反解只量到「约定 + 脊椎曲度差」，曲度差随参考
+#   骨架变，所以写死而不反解）；`L/R_Leg_Foot` 与脚趾同一约定（原先没有条目，乘基后差
+#   120°）；拇指绕 X 转 90°、右侧镜像，只表示轴约定，不含拇指本身的斜置，斜置由移植的
+#   「参考骨架坐标系」一步取目标原版的值（core/port_frames.py）。
 
-# 拇指：轴约定是绕 X 转 90°（左）及其镜像（右）。C 只表示轴约定，不含拇指本身的斜置；
-# 斜置由移植的「参考骨架坐标系」一步取目标原版的值（core/port_frames.py）。
-# 2026-08-19 到 2026-12 之间这里用过 RE4_to_RE9_Convert 的实测矩阵，它把 RE4 拇指的
-# 斜置也算进了 C，乘后与 _REE_ZERO_BASIS 仍差 24～55°，并且随参考角色变。
-# 选这个置换阵的依据（rest_dump.json，T-pose 后逐骨比较，置换后与 family A 拇指的夹角）：
-# 第 2、3 节在 RE4 Leon / Ada、MHWS 对 RE9 Leon / Grace 的 12 组比较中都是这个置换阵
-# 最近（16～32°，次近的在 59° 以上）；第 1 节各角色不一致，取同一置换阵。动作统计中
-# family A 拇指的屈伸轴是局部 Y，RE9 是局部 Z，这个置换阵正好把 Y 换成 Z。
-_C_THUMB_L = ((1, 0, 0), (0, 0, -1), (0, 1, 0))
-_C_THUMB_R = ((1, 0, 0), (0, 0, 1), (0, -1, 0))
-_C_THUMB = {f"{s}_Hand_ThumbF_{i}": (_C_THUMB_L if s == "L" else _C_THUMB_R)
-            for s in "LR" for i in (1, 2, 3)}
-
-
-def _build_re9_correction():
-    fingers = tuple(f"Hand_{finger}_{i}"
-                    for finger in ("IndexF", "MiddleF", "RingF", "PinkyF")
-                    for i in (1, 2, 3))
-    out = {}
-    for suffix in ("Arm_Upper", "Arm_Lower", "Arm_Hand", "Hand_Palm") + fingers:
-        out["L_" + suffix] = _C_IDENTITY
-        out["R_" + suffix] = _C_FLIP_X
-
-    for suffix in ("Leg_Upper", "Leg_Lower", "Leg_Ankle"):
-        out["L_" + suffix] = _C_LEG_L
-        out["R_" + suffix] = _C_LEG_R
-    out["L_Leg_Toes"] = _C_TOE_L
-    out["R_Leg_Toes"] = _C_TOE_R
-    return out
-
+from . import skeleton_spec as _skeleton_spec
 
 # 只有需要逐骨骼修正的游戏在这里出现；没有条目就等于全部用 _REE_ZERO_BASIS。
-_REE_BONE_CORRECTION = {"RE9": _build_re9_correction()}
-
-
-def _build_re9_c_supplement():
-    """跨游戏轴向修正专用的补充条目 —— **刻意不进 T-Pose 归零名单**。
-
-    这两组骨原先两张表里都没有，于是跨游戏移植时没有可信的 C 可用，被原样留在源游戏
-    约定里 —— 右锁骨因此整根差 180°（实测对照手作 RE9 骨架 179.8°，拇指 89–106°）。
-
-    数值是实测反解的，不是猜的：素材是同一个模型由作者手工分别做成 MHWS / RE4R / RE9
-    三版（三版都在游戏里可用），把 MHWS 与 RE9 两具骨架归一化姿态后逐骨反解，取最近的
-    带符号置换阵 —— 锁骨与手臂链同规律（左单位阵、右绕 X 翻 180°），拇指绕 X 转 90°、
-    右侧镜像。
-
-    ⚠ **为什么单独放一张表**：`_REE_TPOSE_BONES["RE9"]` 是直接取 `_REE_BONE_CORRECTION`
-    的键构造的，所以往那张表里加骨等于让 `ree_to_tpose` 去**真的掰动**这些骨。拇指被
-    刻意排除在归零名单之外是有理由的 —— 归零会改变它的实际朝向，而拇指的朝向要尽量
-    保持原样。这里只补 C，不动归零名单。
-
-    **中轴骨（髋/脊/颈/头）2026-08-19 补入，理由同上。** 它们同样不在归零名单里，于是
-    C 只能靠反解，而反解量到的是"约定 + 两具骨架的脊椎曲度差"——曲度差随参考骨架换人而
-    变，1.3° 的置换阵闸门有时放行有时拦下。实测 RE4R Leon 对 RE9 Leon：Hip 0.00°、
-    Spine_1 0.90°（过闸）、Head 2.36°、Neck_1 3.29°、Spine_0 4.03°、Spine_2 4.95°
-    （全被拦），**六根量到的都是同一个置换阵**，残差是曲度不是约定。被拦下的那几根于是
-    保留源约定，同一条脊椎上一节转了一节没转 —— 就是用户报的"spine1 朝右、spine2 朝左"。
-    换参考骨架（leon.fbx → grace.fbx）症状会变，这本身就说明它不该由反解来定。
-
-    拇指：带符号置换阵，见 _C_THUMB。
-
-    ``L/R_Leg_Foot``（RE9 的脚跟支点骨）与脚趾同一约定：参考骨架 Leon 残差 0.7°、
-    Grace 0.0°。原先没有条目，乘基后差 120°。
-    """
-    out = {"L_Arm_Clavicle": _C_IDENTITY, "R_Arm_Clavicle": _C_FLIP_X,
-           "L_Leg_Foot": _C_TOE_L, "R_Leg_Foot": _C_TOE_R}
-    out.update(_C_THUMB)
-    for name in ("Hip", "Spine_0", "Spine_1", "Spine_2",
-                 "Neck_0", "Neck_1", "Head_0"):
-        out[name] = _C_TORSO
-    return out
-
+_REE_BONE_CORRECTION = {g: _skeleton_spec.axes(g)[0] for g in _skeleton_spec.axes_games()}
 
 #: 只供跨游戏移植使用的 C；合并方式见 core/mesh_port_ops.py。
-_REE_C_SUPPLEMENT = {"RE9": _build_re9_c_supplement()}
+_REE_C_SUPPLEMENT = {g: _skeleton_spec.axes(g)[1] for g in _skeleton_spec.axes_games()}
 
 # RE4R 与 MHWS 同属一个骨骼约定族——56 根基础骨名字完全相同，且在同一物理姿势下轴向
 # 也一致（143 根里 115 根在 1° 内），所以 RE4R 不需要修正矩阵。但辅助骨命名两边不同
@@ -430,8 +361,8 @@ def _has_reme_re9_axes(arm_obj):
 
     REME（Dimcirui fork, 1c30d7a 起）导入 RE9 时默认这么做，导出时再换回去，并在骨架
     数据上留 ``REMeshBoneAxes = "RE9"``，每根骨骼上留 ``reAxisCorrection``（行主序 3×3
-    的 C，文件旋转 = Blender 旋转 @ C）。身体骨的 C 与 _build_re9_correction /
-    _build_re9_c_supplement 完全一致，所以对这种骨架再乘一次自己的 C 就是重复修正。
+    的 C，文件旋转 = Blender 旋转 @ C）。身体骨的 C 与 re9_axes.json 的 tpose /
+    port 两表完全一致，所以对这种骨架再乘一次自己的 C 就是重复修正。
     只看数据上的标记，不看 REME 当前是否启用：标记随 .blend 保存，跟插件在不在无关。
     没有标记的 RE9 骨架（旧导入、或关掉了导入选项）仍是文件轴向，照旧走修正表。
     """

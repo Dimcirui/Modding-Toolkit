@@ -270,6 +270,7 @@ def clear_cache():
     _FRAMES_CACHE.clear()
     _STRUCTURE_CACHE.clear()
     _GENERIC.clear()
+    _AXES_CACHE.clear()
 
 
 # ── reference frames (phase 5 step 2) ──────────────────────────────────────────
@@ -306,6 +307,50 @@ def reference_frames(code, ref_file):
     """The stored frames of *code*'s reference skeleton *ref_file* (core.port_frames
     ``measure_reference``'s data), or None when there are none."""
     return reference_frames_table(code).get(ref_file)
+
+
+# ── bone axes (phase 5, the RE9 C table) ─────────────────────────────────────────
+#
+# A game whose bone axis convention differs per bone carries a correction C for each:
+# the standard T-pose of a bone is ``_REE_ZERO_BASIS @ C``.  Only RE9 has one.  File:
+# assets/skeleton_specs/<code lower>_axes.json, ``{"tpose": {bone: C}, "port": {bone: C}}``
+# -- ``tpose`` is the bones REE->T-Pose zeroes, ``port`` the extra C the cross-game
+# port alone uses (core/pose_ops.py says why they are kept apart).  Each C is a signed
+# permutation, rows as nested lists.
+
+_AXES_CACHE = {}
+
+
+def axes(code):
+    """``(tpose, port)`` for *code*: two ``{bone: C}`` dicts of 3x3 row tuples, both
+    empty when the game has no per-bone axis convention."""
+    if code not in _AXES_CACHE:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "assets", "skeleton_specs", code.lower() + "_axes.json")
+        tpose, port = {}, {}
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            def rows(table):
+                out = {}
+                for bone, m in table.items():
+                    c = tuple(tuple(int(v) for v in row) for row in m)
+                    if len(c) != 3 or any(len(r) != 3 for r in c) or any(
+                            sorted(abs(v) for v in r) != [0, 0, 1] for r in c):
+                        raise ValueError(f"{path}: {bone}: not a signed permutation")
+                    out[bone] = c
+                return out
+            tpose, port = rows(data.get("tpose", {})), rows(data.get("port", {}))
+        _AXES_CACHE[code] = (tpose, port)
+    return _AXES_CACHE[code]
+
+
+def axes_games():
+    """Codes of the games with an axes file."""
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "assets", "skeleton_specs")
+    return tuple(sorted(f[:-len("_axes.json")].upper() for f in os.listdir(root)
+                        if f.endswith("_axes.json")))
 
 
 # ── structure (phase 5 step 3a) ────────────────────────────────────────────────

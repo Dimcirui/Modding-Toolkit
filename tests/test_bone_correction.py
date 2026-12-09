@@ -14,7 +14,7 @@ import math
 
 import _harness
 
-# RE9's real corrections, from core/pose_ops.py's _build_re9_correction().
+# RE9's real corrections, as assets/skeleton_specs/re9_axes.json stores them.
 C_LEG_L = ((0, 1, 0), (-1, 0, 0), (0, 0, 1))
 C_FLIP_X = ((1, 0, 0), (0, -1, 0), (0, 0, -1))
 

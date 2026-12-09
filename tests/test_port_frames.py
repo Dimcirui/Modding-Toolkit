@@ -55,27 +55,28 @@ def run():
     print(f"  RE9 C are signed perms     OK -> {len(table)} bones, thumbs included")
 
     # 2. Thumbs: rotate X 90 left, mirrored right; the foot pivot takes the toes' C.
-    assert po._C_THUMB["L_Hand_ThumbF_2"] == ((1, 0, 0), (0, 0, -1), (0, 1, 0))
-    assert po._C_THUMB["R_Hand_ThumbF_2"] == ((1, 0, 0), (0, 0, 1), (0, -1, 0))
     sup = po._REE_C_SUPPLEMENT["RE9"]
-    assert sup["L_Leg_Foot"] == po._C_TOE_L and sup["R_Leg_Foot"] == po._C_TOE_R
+    tpose = po._REE_BONE_CORRECTION["RE9"]
+    assert sup["L_Hand_ThumbF_2"] == ((1, 0, 0), (0, 0, -1), (0, 1, 0))
+    assert sup["R_Hand_ThumbF_2"] == ((1, 0, 0), (0, 0, 1), (0, -1, 0))
+    assert sup["L_Leg_Foot"] == tpose["L_Leg_Toes"] and sup["R_Leg_Foot"] == tpose["R_Leg_Toes"]
     # ... and stays out of the T-pose zeroing list, which is built from the T-pose table.
     assert "L_Leg_Foot" not in po._REE_TPOSE_BONES["RE9"]
     assert not any("ThumbF" in n for n in po._REE_TPOSE_BONES["RE9"])
     print("  thumb / foot pivot C       OK -> Rx(90) / mirrored, Leg_Foot = toes, not zeroed")
 
     # 3. Inversion: first entry wins on a shared target.
-    ordered = {"L_Leg_Ankle": po._C_LEG_L, "L_Leg_Foot": po._C_TOE_L}
+    ordered = {"L_Leg_Ankle": tpose["L_Leg_Ankle"], "L_Leg_Foot": tpose["L_Leg_Toes"]}
     inv = bc.invert_correction_table(ordered, {"L_Leg_Ankle": "L_Foot",
                                                "L_Leg_Foot": "L_Foot"})
-    assert inv == {"L_Foot": bc.mat3_transpose(po._C_LEG_L)}, inv
+    assert inv == {"L_Foot": bc.mat3_transpose(tpose["L_Leg_Ankle"])}, inv
     # The order _fallback_table builds it in: T-pose table first, supplement second.
     backward = {**po._REE_BONE_CORRECTION["RE9"], **po._REE_C_SUPPLEMENT["RE9"]}
     keys = list(backward)
     assert keys.index("L_Leg_Ankle") < keys.index("L_Leg_Foot")
     inv = bc.invert_correction_table(backward, {"L_Leg_Ankle": "L_Foot",
                                                 "L_Leg_Foot": "L_Foot"})
-    assert inv["L_Foot"] == bc.mat3_transpose(po._C_LEG_L), inv["L_Foot"]
+    assert inv["L_Foot"] == bc.mat3_transpose(tpose["L_Leg_Ankle"]), inv["L_Foot"]
     print("  inversion, shared target   OK -> L_Foot keeps the ankle's C")
     print("PASS")
 
