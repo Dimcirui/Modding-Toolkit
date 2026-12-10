@@ -2087,8 +2087,8 @@ STRINGS = {
     "core.ref_model_ops.file_missing": {
         "EN": "The bundled model file is missing", "ZH": "内置模型文件缺失"},
     "core.ref_model_ops.shared_mesh": {
-        "EN": "Reference model pack not installed: Wilds female mesh on this character's own skeleton",
-        "ZH": "未装参考模型包：用荒野女体网格，骨架为该角色原版"},
+        "EN": "Full reference model pack not installed, using the generic model instead",
+        "ZH": "未安装完整参考模型包，使用通用模型替代"},
     "core.reference_pack.desc": {
         "EN": "Install the reference model pack (the vanilla body FBX of every character), "
               "downloaded separately from the release page. Without it, reference models "
