@@ -36,6 +36,7 @@
    "59c24e17be03ad4e4e40dc58fd2d4103f471ec79"
   ],
   "assets/presets/bone/re4.json": [
+   "5d38abcdc655df8e87dd9f72b65afd7b97c8401f",
    "6b706dd2dd3687fae1a73828da7d93295d497c02",
    "6fd8919ea03ccb33d7d2432ac958953874c1b91f",
    "dac83cb9d655b3c69e45244798082fa5bf7e68d8"
@@ -92,19 +93,23 @@
   ],
   "assets/presets/import/mhwr.json": [
    "4a7ac0a543d15b38277eba9d6df2a1596ef9e699",
-   "d4a1a80e07b1e80e7a36b3bf4891e498b2ebce84"
+   "d4a1a80e07b1e80e7a36b3bf4891e498b2ebce84",
+   "d58359115bc70e96c21ee8cd08274a729dfb87ea"
   ],
   "assets/presets/import/mhws.json": [
+   "11f4310ec9c86229420f33417dfe12fdeb3c0438",
    "4c79bba909a7530095017b0cc90bf109146c581a",
    "759b40fc6176aa711943e0541acfe1c6315e9446"
   ],
   "assets/presets/import/oni.json": [
-   "40526bc50a00cced2aea4e0b8394f49226869996"
+   "40526bc50a00cced2aea4e0b8394f49226869996",
+   "b3eda328bbf10f7df772e105d8198331d7af16b8"
   ],
   "assets/presets/import/re4.json": [
    "19d1ff9922210dac5e64ac9fa0c38a840b59d9e2",
    "734314680d5c0d547f8934199b34b00260e858ac",
-   "91063405e97eb26042b72fad25221c357cdd55b7"
+   "91063405e97eb26042b72fad25221c357cdd55b7",
+   "d6f84c43f282ff3bc751f83b14f4bde8fffc5d37"
   ],
   "assets/presets/import/re9.json": [
    "48cd3d9f98d00a0e602841f507626b46816cef5a",
@@ -114,7 +119,8 @@
   "assets/presets/import/sf6.json": [
    "07ff7620fb77f7d6b6ffcd1729dfcc88aab538e0",
    "5e256c93c967cdb04fcb3a694b1aad0660ea0b8f",
-   "7c3965548b85df39d7b4ea680b2f3e02b42a1210"
+   "7c3965548b85df39d7b4ea680b2f3e02b42a1210",
+   "e5bc99391c2f10e2099d9b444f9ab1a4fa9c828e"
   ],
   "assets/presets/import/uma.json": [
    "0e278afda6acd12ba3e6061113dae3ce41e3b934",
@@ -132,30 +138,37 @@
    "fa43ccf3c437d548613c60e157e3399b5872f036"
   ],
   "assets/presets/pose/MHWI-T-To-RE6.json": [
+   "1ab0aea3d22601917e3ed0a86b038da961cf57f8",
    "3e57f877095afa06f7347a7153455795b4940d5e"
   ],
   "assets/presets/pose/MMD A转Tpose.json": [
-   "e467d88675b0389e450e38c383feb8b292097e25"
+   "e467d88675b0389e450e38c383feb8b292097e25",
+   "fa1bf479b82a537fa26e573a10011bf8f36374d1"
   ],
   "assets/presets/pose/RE9 格蕾丝 A转T.json": [
    "924a57123c337a537be49356d2a2040b59f9d73b",
    "a70b56ec823b09727068f1caac8fdec2ee6eda3d",
-   "c98d0b77999665d158d15c47a9bf92d861e8ec22"
+   "c98d0b77999665d158d15c47a9bf92d861e8ec22",
+   "decf7c10aefbbc6dca4869fb6c1cdb8ca8dbbc3e"
   ],
   "assets/presets/pose/RE9 里昂 A转T.json": [
-   "3dc2e6d0482a62b2eb70b37e59baed0d17b4825c"
+   "3dc2e6d0482a62b2eb70b37e59baed0d17b4825c",
+   "7323e4ddc1ee9be21e039e0d5be35cc1f2e23f33"
   ],
   "assets/presets/pose/终末地 A转Tpose.json": [
    "58437f3082db91bdf0dcfade613958a596b0a53f",
    "bbdd56f92f4af9e53372c4857b816c4e39d387fa"
   ],
   "assets/presets/pose/终末地 A转冰原Tpose.json": [
-   "b2c9ac58dda9a0eea31f643ee6d81f6c436b89a1"
+   "b2c9ac58dda9a0eea31f643ee6d81f6c436b89a1",
+   "b5b0b905a4cc194c017ad04e0478c2624eefe3c2"
   ],
   "assets/presets/pose/绝地潜兵2 初始转Tpose.json": [
+   "17e35b630ef3bf4488c2cf716e50b7d5f252cfba",
    "85173699f183793cab2ad3d2937817ec522070ba"
   ],
   "assets/presets/pose/绝地潜兵2 初始转立正姿态.json": [
+   "c068376e1b5a3cd299a91a2524b7bcafce00b86e",
    "dd160285e6ee47ece530f831a4d79d1afcb0201c"
   ]
  }
