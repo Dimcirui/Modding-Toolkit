@@ -31,3 +31,6 @@ CLAUDE.md
 # does not exist while leaving the real build output untracked (which is what
 # made build_release.py refuse to run on a dirty tree).
 /dist/
+
+# Status file written by the addon updater at runtime.
+/modding-toolkit_updater/
