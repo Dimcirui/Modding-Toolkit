@@ -2086,6 +2086,28 @@ STRINGS = {
         "ZH": "本游戏未登记参考模型"},
     "core.ref_model_ops.file_missing": {
         "EN": "The bundled model file is missing", "ZH": "内置模型文件缺失"},
+    "core.ref_model_ops.shared_mesh": {
+        "EN": "Reference model pack not installed: Wilds female mesh on this character's own skeleton",
+        "ZH": "未装参考模型包：用荒野女体网格，骨架为该角色原版"},
+    "core.reference_pack.desc": {
+        "EN": "Install the reference model pack (the vanilla body FBX of every character), "
+              "downloaded separately from the release page. Without it, reference models "
+              "use the Wilds female mesh on each character's own skeleton",
+        "ZH": "安装参考模型包（各角色原版身体 FBX），在发布页单独下载。不装时，参考模型用荒野女体网格配各角色原版骨架"},
+    "core.reference_pack.button": {
+        "EN": "Install Reference Model Pack", "ZH": "安装参考模型包"},
+    "core.reference_pack.status": {
+        "EN": "Reference model pack: {n} models installed",
+        "ZH": "参考模型包：已装 {n} 个模型"},
+    "core.reference_pack.none": {
+        "EN": "Reference model pack not installed (optional)",
+        "ZH": "未装参考模型包（可选）"},
+    "core.reference_pack.done": {
+        "EN": "Installed {n} reference models", "ZH": "已装入 {n} 个参考模型"},
+    "core.reference_pack.empty": {
+        "EN": "No reference model found in this zip", "ZH": "这个 zip 里没有参考模型"},
+    "core.reference_pack.failed": {
+        "EN": "Could not install the pack: {err}", "ZH": "安装失败：{err}"},
     "core.ref_model_ops.need_mbt": {
         "EN": "Needs Modder Batch Tool (and MHW Model Editor) installed and enabled",
         "ZH": "需要安装并启用 Modder Batch Tool（以及 MHW Model Editor）"},

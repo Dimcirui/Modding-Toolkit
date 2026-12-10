@@ -21,7 +21,7 @@ import os
 
 import bpy
 
-from . import ref_model, ref_skeleton, weight_utils
+from . import ref_model, ref_skeleton, shared_ref_mesh, weight_utils
 from .i18n import T
 from .re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 
@@ -75,6 +75,26 @@ def _op_available(op_id):
 _MOD3_IMPORT_OP = "mhw_mod3.import_mhw_mod3"
 
 
+def _shared_available(game, subdir, filename):
+    """原版 FBX 缺失时能否由共享网格代替：要有该角色的静止表、共享网格与两边的映射。"""
+    shared = os.path.join(ref_skeleton.get_reference_skeleton_dir(shared_ref_mesh.SHARED_SUBDIR),
+                          shared_ref_mesh.SHARED_FILE)
+    return (os.path.isfile(shared)
+            and os.path.isfile(ref_skeleton.rest_path(subdir, filename))
+            and bool(shared_ref_mesh.mapping(game))
+            and bool(shared_ref_mesh.mapping(shared_ref_mesh.SHARED_CODE)))
+
+
+def _uses_shared_mesh(game, ident):
+    """导入会走共享网格：原版 FBX 不在、可以由共享网格代替。"""
+    entry = _entry(game, ident)
+    if entry is None or entry[2] != "fbx":
+        return False
+    subdir, filename = entry[3]
+    path = os.path.join(ref_skeleton.get_reference_skeleton_dir(subdir), filename)
+    return not os.path.isfile(path) and _shared_available(game, subdir, filename)
+
+
 def model_available(game, ident):
     """(ok, i18n reason key) -- can this model be imported right now?"""
     entry = _entry(game, ident)
@@ -84,7 +104,9 @@ def model_available(game, ident):
     if kind == "fbx":
         subdir, filename = payload
         path = os.path.join(ref_skeleton.get_reference_skeleton_dir(subdir), filename)
-        return (True, None) if os.path.isfile(path) else (False, "core.ref_model_ops.file_missing")
+        if os.path.isfile(path) or _shared_available(game, subdir, filename):
+            return True, None
+        return False, "core.ref_model_ops.file_missing"
     if kind == "remesh":
         if not os.path.isfile(_repo_path(payload)):
             return False, "core.ref_model_ops.file_missing"
@@ -122,7 +144,8 @@ def import_model(game, ident):
         subdir, filename = payload
         path = os.path.join(ref_skeleton.get_reference_skeleton_dir(subdir), filename)
         if not os.path.isfile(path):
-            return None
+            # 原版 FBX 不在（参考模型包没装）：荒野女体网格配该角色的静止表骨架
+            return shared_ref_mesh.build_model(game, filename, subdir)
         if bpy.context.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
         bpy.ops.import_scene.fbx(filepath=path, use_custom_props=True,
@@ -318,6 +341,8 @@ class MODDER_OT_ImportReferenceModel(bpy.types.Operator):
         ok, reason = model_available(game, self._valid_model())
         if not ok:
             layout.label(text=T(reason), icon='ERROR')
+        elif _uses_shared_mesh(game, self._valid_model()):
+            layout.label(text=T("core.ref_model_ops.shared_mesh"), icon='INFO')
 
     def execute(self, context):
         game = self.source_game

@@ -37,6 +37,7 @@ from .core import pre_export_check_ops
 from .core import pre_export_fix_ops
 from .core import ref_model_ops
 from .core import stale_cleanup_ops
+from .core import reference_pack_ops
 from .core import shapekey_export
 from . import ui, games
 from .ui import game_sections
@@ -140,6 +141,7 @@ class MT_Preferences(AddonPreferences):
         # behaviour that creates the leftovers -- see core/stale_cleanup.py.
         stale_cleanup_ops.draw_preferences_row(layout)
         stale_cleanup_ops.draw_kept_presets(layout)
+        reference_pack_ops.draw_preferences_row(layout)
 
 
 modules = [
@@ -181,6 +183,7 @@ modules = [
     pre_export_fix_ops,
     ref_model_ops,
     stale_cleanup_ops,
+    reference_pack_ops,
     # The SKS profile picker in the batch export dialogs.
     shapekey_export,
     games,

@@ -194,6 +194,36 @@ def _verify(zip_path, version_str):
     return len(names)
 
 
+def _pack_files():
+    """HEAD 中属于参考模型包的 FBX：参考目录下被 export-ignore 的 .fbx。"""
+    listed = _git("ls-tree", "-r", "--name-only", "HEAD", "assets/reference_skeletons").split()
+    fbx = [p for p in listed if p.lower().endswith(".fbx")]
+    if not fbx:
+        return []
+    out = _git("check-attr", "--source", "HEAD", "export-ignore", "--", *fbx)
+    return [line.split(": ")[0] for line in out.splitlines() if line.endswith(": set")]
+
+
+def _build_reference_pack(out_dir, tag, main_zip):
+    """参考模型包：各角色原版 FBX，路径与插件目录相同，由偏好里的按钮安装
+    （core/reference_pack.py）。同时确认主 zip 里没有它们。"""
+    files = _pack_files()
+    if not files:
+        sys.exit("no reference FBX is marked export-ignore -- check .gitattributes")
+    with zipfile.ZipFile(main_zip) as z:
+        names = set(z.namelist())
+    leaked = [f for f in files if f"{ADDON_DIR}/{f}" in names]
+    if leaked:
+        sys.exit(f"reference pack files leaked into the addon zip: {leaked}")
+    pack = os.path.join(out_dir, f"{ADDON_DIR}-reference-models-{tag}.zip")
+    with zipfile.ZipFile(pack, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:
+            data = subprocess.run(["git", "show", f"HEAD:{f}"], cwd=ROOT, check=True,
+                                  capture_output=True).stdout
+            z.writestr(f"{ADDON_DIR}/{f}", data)
+    return pack, len(files)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=os.path.join(ROOT, "dist"))
@@ -232,12 +262,17 @@ def main():
     listed = _add_manifest(zip_path, version_str)
     count = _verify(zip_path, version_str)
 
+    pack_path, pack_count = _build_reference_pack(args.out, tag, zip_path)
+
     size_mb = os.path.getsize(zip_path) / 1048576.0
     print(f"built {zip_path}")
     print(f"  bl_info version : {version_str}")
     print(f"  entries         : {count} ({listed} in {MANIFEST_NAME})")
     print(f"  guarded presets : {preset_count}")
     print(f"  size            : {size_mb:.1f} MB")
+    print(f"built {pack_path}")
+    print(f"  reference FBX   : {pack_count} "
+          f"({os.path.getsize(pack_path) / 1048576.0:.1f} MB)")
     print(f"  from commit     : {_git('rev-parse', '--short', 'HEAD')}")
 
     existing = _git("tag", "-l", tag)
@@ -253,7 +288,8 @@ def main():
         print(f"\n  tag {tag} does not exist yet.")
 
     print("\nNot published. To publish deliberately:")
-    print(f'  gh release create {tag} "{zip_path}" --title "{tag}" --notes-file <notes.md>')
+    print(f'  gh release create {tag} "{zip_path}" "{pack_path}" --title "{tag}" '
+          f'--notes-file <notes.md>')
     return 0
 
 

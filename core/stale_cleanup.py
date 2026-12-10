@@ -21,6 +21,8 @@ Two things are exempt from deletion, for the same reason: the addon does not own
   a leftover by the rule above and must not be treated as one -- and likewise the other
   folders in ``KEEP_PREFIXES``, which users extend by dropping in a JSON.  These are
   *reported* separately instead.
+* the reference model pack (``core/reference_pack.py``) -- the vanilla reference FBX,
+  installed separately, never in a release manifest.
 * anything under a top-level ``*updater*`` directory -- the updater's own state and its
   backup of the previous version.  Deleting the backup would remove the only way back.
 
@@ -36,6 +38,8 @@ import ast
 import os
 import re
 import shutil
+
+from . import reference_pack
 
 MANIFEST_NAME = "MANIFEST.txt"
 
@@ -159,6 +163,8 @@ def find_stale(root=None, manifest=None):
         for name in filenames:
             rel = rel_dir + name
             if rel == MANIFEST_NAME or rel in manifest or _is_updater(rel):
+                continue
+            if reference_pack.is_pack_file(rel, manifest):   # 参考模型包，单独安装
                 continue
             if rel.startswith(KEEP_PREFIXES):
                 kept.append(rel)

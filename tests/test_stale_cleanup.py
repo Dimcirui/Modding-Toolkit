@@ -30,7 +30,9 @@ def run():
         leftovers = ["translations.py", "core/math_utils.py",
                      "assets/reference_skeletons/re4/ada_face.fbx",
                      "tests/run_all.py"]
+        shipped.append("assets/reference_skeletons/re4/leon.rest.json")
         exempt = ["assets/presets/bone/my_own_rig.json",
+                  "assets/reference_skeletons/re4/leon.fbx",      # 参考模型包
                   "modding-toolkit_updater/update.json",
                   "modding-toolkit_updater/backup/core/mesh_ops.py"]
         for rel in shipped + leftovers + exempt:

@@ -3,3 +3,7 @@
 .gitattributes export-ignore
 tests/ export-ignore
 scripts/ export-ignore
+# Reference model pack: every reference FBX but the shared Wilds body ships as a
+# separate download (core/reference_pack.py), not in the addon zip or the zipball.
+assets/reference_skeletons/**/*.fbx export-ignore
+assets/reference_skeletons/mhws/MHWilds_Female.fbx -export-ignore
