@@ -2234,27 +2234,41 @@ class MODDER_OT_MergeIntoParent(bpy.types.Operator):
             self.report({'ERROR'}, T("core.standard_ops.select_armature_first"))
             return {'CANCELLED'}
 
-        if context.mode == 'POSE':
-            selected_names = [pb.name for pb in context.selected_pose_bones]
-        elif context.mode == 'EDIT_ARMATURE':
-            selected_names = [b.name for b in context.selected_editable_bones]
-        else:
+        # context.mode says EDIT_ARMATURE, but Object.mode / mode_set() use EDIT.
+        restore = {'EDIT_ARMATURE': 'EDIT', 'POSE': 'POSE'}.get(context.mode)
+        if restore is None:
             self.report({'ERROR'}, T("core.standard_ops.pose_or_edit_mode_required"))
             return {'CANCELLED'}
 
-        bpy.ops.object.mode_set(mode='OBJECT')
-        bones_data = obj.data.bones
-        pairs = []
-        for name in selected_names:
-            bone = bones_data.get(name)
-            if bone and bone.parent:
-                pairs.append((bone.parent.name, name))
+        if context.mode == 'POSE':
+            selected_names = [pb.name for pb in context.selected_pose_bones]
+        else:
+            selected_names = [b.name for b in context.selected_editable_bones]
 
-        if not pairs:
-            self.report({'WARNING'}, T("core.standard_ops.no_valid_parent_bone"))
-            return {'CANCELLED'}
-        self._merge(context, obj, pairs)
-        return {'FINISHED'}
+        try:
+            bpy.ops.object.mode_set(mode='OBJECT')
+            bones_data = obj.data.bones
+            pairs = []
+            for name in selected_names:
+                bone = bones_data.get(name)
+                if bone and bone.parent:
+                    pairs.append((bone.parent.name, name))
+
+            if not pairs:
+                self.report({'WARNING'}, T("core.standard_ops.no_valid_parent_bone"))
+                return {'CANCELLED'}
+            self._merge(context, obj, pairs)
+            return {'FINISHED'}
+        finally:
+            # 合并完回到用户原来的模式，好接着点下一根骨；_merge 自己的中间步骤会
+            # 把活动物体和模式改掉，所以这里无条件再设一次。
+            try:
+                if context.view_layer.objects.active is not obj:
+                    context.view_layer.objects.active = obj
+                if obj.mode != restore:
+                    bpy.ops.object.mode_set(mode=restore)
+            except (RuntimeError, TypeError):
+                pass
 
     def _from_vertex_group(self, context, mesh_obj):
         """选中的是网格：取它的活动顶点组，找到同名骨骼，连骨带权重一起并进父骨。
