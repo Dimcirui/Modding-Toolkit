@@ -49,16 +49,25 @@ def get_physics_params(type_key):
 
 _RULES = [
     # —— 配饰（最高优先，避免被 hair/tail 吞掉）——
+    # 长短飘带在 infer_physics_type 里按链深度再分（accessory_ribbon_long）。
     ("accessory_ribbon",
-     ["ribbon", "ribon", "bow", "bowtie", "hairband", "headband",
-      "necktie", "cravat", "chou", "choucho", "bunny", "sidai", "hudiejie"],
-     ["丝带", "緞带", "缎带", "蝴蝶结", "蝴蝶", "发带", "髮带", "领带", "領带", "领巾", "兔耳"]),
+     ["ribbon", "ribon", "bow", "bowtie", "hairband", "headband", "streamer",
+      "necktie", "cravat", "chou", "choucho", "sidai", "hudiejie", "piaodai"],
+     ["丝带", "緞带", "缎带", "蝴蝶结", "蝴蝶", "发带", "髮带", "领带", "領带", "领巾",
+      "飘带", "飄帶"]),
     ("accessory_bouncy",
      ["earring", "necklace", "pendant", "charm", "bead", "jewel", "ornament",
       "iyaringu", "kazari", "nekkuresu", "erhuan"],
      ["耳饰", "耳環", "耳环", "项链", "項鍊", "项鍊", "吊坠", "吊墜", "饰品", "飾品", "珠"]),
+    # 耳朵在耳饰之后：earring / 耳环 先被上一条拿走
+    ("ear",
+     ["ear", "ears", "mimi", "kemomimi", "nekomimi", "usamimi", "bunny", "erduo"],
+     ["耳朵", "兽耳", "獸耳", "猫耳", "貓耳", "兔耳", "狐耳", "犬耳"]),
 
-    # —— 发型中的特例（必须在 fur_tail 之前，因含 "tail"）——
+    # —— 发型中的特例（呆毛在 fur_dense 之前，因含「毛」；马尾辫子在 fur_tail 之前，因含 "tail"）——
+    ("hair_ahoge",
+     ["ahoge", "antenna"],
+     ["呆毛", "阿呆"]),
     ("hair_twintail",
      ["twintail", "twin", "twinteru", "tsuinteru", "ponytail", "pony", "mawei"],
      ["双马尾", "雙馬尾", "马尾", "馬尾", "双尾", "雙尾"]),
@@ -74,21 +83,70 @@ _RULES = [
      ["fur", "mane", "fluff", "tategami", "maomao"],
      ["鬃毛", "鬃", "体毛", "體毛", "绒毛", "絨毛", "毛发", "毛髮", "毛"]),
 
-    # —— 布料 ——
+    # —— 头部的其他物理 ——
+    ("eyelid",
+     ["eyelid", "mabuta", "yanpi"],
+     ["眼睑", "眼瞼", "眼皮"]),
+    ("flesh_jiggle",
+     ["flesh", "jowl", "cheek", "lianjia"],
+     ["脸颊", "臉頰", "赘肉", "贅肉", "下颌肉"]),
+    ("tentacle",
+     ["tentacle", "shokushu", "chushou"],
+     ["触手", "觸手"]),
+    ("floating",
+     ["float", "floating", "fuyuu", "piaofu", "xuanfu"],
+     ["漂浮", "浮游", "悬浮", "懸浮"]),
+
+    # —— 布料（具体部位在泛称之前：长裙在「裙」前，袖口在「袖」前）——
+    ("cloth_hood",
+     ["hood", "hoodie", "fudo", "doumao"],
+     ["兜帽", "帽兜", "风帽", "風帽"]),
+    ("cloth_brim",
+     ["brim", "maoyan"],
+     ["帽檐", "帽簷"]),
+    ("cloth_cape",
+     ["cape", "cloak", "mantle", "manto", "pifeng", "doupeng"],
+     ["斗篷", "披风", "披風", "披肩"]),
+    ("cloth_skirt_long",
+     ["longskirt", "longdress", "dress", "gown", "changqun"],
+     ["长裙", "長裙", "连衣裙", "連衣裙", "礼服", "禮服"]),
     ("cloth_skirt",
-     ["skirt", "dress", "frill", "ruffle", "sukato", "qunzi", "qun"],
+     ["skirt", "frill", "ruffle", "sukato", "qunzi", "qun"],
      ["裙摆", "裙襬", "裙子", "裙", "百褶"]),
     ("cloth_coat",
-     ["coat", "mantle", "manto", "cape", "cloak", "robe", "jacket", "kooto",
-      "hanten", "pifeng", "dayi"],
-     ["外套", "斗篷", "披风", "披風", "大衣", "长袍", "長袍", "夹克", "夾克", "披肩"]),
+     ["coat", "robe", "jacket", "kooto", "hanten", "dayi"],
+     ["外套", "大衣", "长袍", "長袍", "夹克", "夾克"]),
+    ("cloth_cuff",
+     ["cuff", "collar", "eri", "lingkou", "xiukou"],
+     ["袖口", "领口", "領口", "衣领", "衣領", "领子", "領子"]),
     ("cloth_sleeves",
-     ["sleeve", "sleeves", "cuff", "sode", "xiuzi"],
-     ["袖口", "宽袖", "寬袖", "袖"]),
+     ["sleeve", "sleeves", "sode", "xiuzi"],
+     ["宽袖", "寬袖", "袖"]),
     ("cloth_hanging",
      ["drape", "sash", "strap", "loincloth", "apron", "flap", "tassle", "tassel",
       "suibu", "maedare", "yaobu"],
-     ["垂布", "腰布", "飘带", "飄帶", "围裙", "圍裙", "缨穗", "纓穗", "穗"]),
+     ["垂布", "腰布", "围裙", "圍裙", "缨穗", "纓穗", "穗"]),
+
+    # —— 甲片与硬质小件 ——
+    ("armor_plate",
+     ["armor", "armour", "plate", "tasset", "yoroi", "kusazuri", "hujia"],
+     ["护甲", "護甲", "甲片", "草摺", "铠", "鎧"]),
+    ("kneepad",
+     ["kneepad", "kneeguard", "huxi"],
+     ["护膝", "護膝"]),
+    ("mask",
+     ["mask", "veil", "mianzhao", "miansha"],
+     ["面罩", "面纱", "面紗", "面具"]),
+    ("chain_metal",
+     ["metalchain", "kusari", "tielian", "suolian"],
+     ["锁链", "鎖鏈", "铁链", "鐵鏈", "金属链", "金屬鏈", "链条", "鏈條"]),
+    ("rigid_hanger",
+     ["knife", "dagger", "sheath", "scabbard", "buckle", "tanto", "katana", "sword",
+      "xiaodao", "bishou"],
+     ["小刀", "匕首", "刀鞘", "剑鞘", "劍鞘", "佩刀", "带扣", "帶扣"]),
+    ("bag_belt",
+     ["bag", "pouch", "belt", "rope", "cord", "kaban", "himo", "beruto", "yaodai", "shengzi"],
+     ["挂包", "掛包", "腰包", "背包", "包", "腰带", "腰帶", "绳", "繩"]),
 
     # —— 身体物理 ——
     ("body_jiggle",
@@ -117,6 +175,9 @@ _RULES = [
      ["侧发", "側髮", "中发", "中髮"]),
 ]
 
+#: 飘带达到这个节数按长飘带设定（chain-skill 08：长飘带与蝴蝶结、短飘带的设定与角度不同）。
+LONG_RIBBON_DEPTH = 5
+
 # 通用发型关键字（无长度描述时按深度回退）
 _GENERIC_HAIR_LATIN = ["hair", "kami", "toufa"]
 _GENERIC_HAIR_CJK = ["头发", "頭髮", "头髮", "髪", "发", "髮"]
@@ -125,7 +186,11 @@ _GENERIC_HAIR_CJK = ["头发", "頭髮", "头髮", "髪", "发", "髮"]
 _HAIR_TYPES = {
     "hair_short", "hair_medium", "hair_long_wavy", "hair_long_straight",
     "hair_long_curly", "hair_braided", "hair_twintail", "hair_front_bangs",
+    "hair_ahoge",
 }
+
+# 只长在头上的其他类型
+_HEAD_ONLY = {"ear", "eyelid"}
 
 # 身体父级 → 区域（关键字子串匹配，中英/拼音/罗马音混排）
 _REGION_KEYWORDS = {
@@ -140,11 +205,11 @@ _REGION_KEYWORDS = {
 
 # 各区域「解剖上不可能」的类型（保守，仅列明显冲突）。命中则丢弃该猜测
 _REGION_IMPLAUSIBLE = {
-    "head":  {"fur_tail", "cloth_skirt"},
-    "chest": {"fur_tail", "cloth_skirt"} | _HAIR_TYPES,
-    "waist": set(_HAIR_TYPES),
-    "arm":   {"fur_tail", "cloth_skirt"} | _HAIR_TYPES,
-    "leg":   set(_HAIR_TYPES),
+    "head":  {"fur_tail", "cloth_skirt", "cloth_skirt_long", "kneepad"},
+    "chest": {"fur_tail", "cloth_skirt", "cloth_skirt_long", "kneepad"} | _HAIR_TYPES | _HEAD_ONLY,
+    "waist": set(_HAIR_TYPES) | _HEAD_ONLY,
+    "arm":   {"fur_tail", "cloth_skirt", "cloth_skirt_long", "kneepad"} | _HAIR_TYPES | _HEAD_ONLY,
+    "leg":   set(_HAIR_TYPES) | _HEAD_ONLY,
 }
 
 # 各区域在「无名字匹配」时的兜底类型（'hair' 表示按深度选发型；None 表示不猜）
@@ -213,12 +278,14 @@ def _match_cjk(keywords, name):
 
 
 def infer_physics_type(bone_name, depth):
-    """根据骨骼名推测类型键，无匹配返回 None。（depth 当前未用于发型细分，保留参数以备扩展）"""
+    """根据骨骼名推测类型键，无匹配返回 None。depth 只用来分长短飘带。"""
     norm = bone_name.lower()
     tokens = _tokenize(bone_name)
 
     for type_key, latin_kw, cjk_kw in _RULES:
         if _match_latin(latin_kw, norm, tokens) or _match_cjk(cjk_kw, bone_name):
+            if type_key == "accessory_ribbon" and depth >= LONG_RIBBON_DEPTH:
+                return "accessory_ribbon_long"
             return type_key
 
     # 通用发型（只有 hair/髪/发，无风格词）→ 通用兜底，不按 depth 切分
