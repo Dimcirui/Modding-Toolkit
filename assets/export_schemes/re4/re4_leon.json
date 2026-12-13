@@ -23,6 +23,7 @@
           ],
           "chain": "cha000_00.chain.53",
           "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
           "note": "cha000 身体"
         },
         {
@@ -38,6 +39,7 @@
             "cha001/00/cha001_00f.mdf2.32"
           ],
           "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
           "note": "cha001 身体（无 chain）"
         },
         {
@@ -48,6 +50,7 @@
           ],
           "chain": "cha002_00.chain.53",
           "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
           "note": "cha002 身体"
         },
         {
@@ -58,6 +61,7 @@
           ],
           "chain": "cha003/cha003_00.chain.53",
           "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
           "note": "cha003 身体"
         },
         {
@@ -91,6 +95,7 @@
             "cha000/10/cha000_10e.mdf2.32",
             "cha000/10/cha000_10f.mdf2.32",
             "cha000/10/cha000_10g.mdf2.32",
+            "cha000/10/cha000_10_sweat.mdf2.32",
             "cha000/13/cha000_13_B_FaceBlend.mdf2.32",
             "cha000/13/cha000_13_faceblend.mdf2.32"
           ],
@@ -133,6 +138,7 @@
           ],
           "chain": "cha000_20.chain.53",
           "simplified": "user",
+          "blank_mesh": "special_empty_1.mesh.221108797",
           "note": "cha000 头发"
         },
         {
@@ -143,6 +149,7 @@
           ],
           "chain": "cha003/cha003_20.chain.53",
           "simplified": "user",
+          "blank_mesh": "special_empty_1.mesh.221108797",
           "note": "cha003 头发"
         },
         {
