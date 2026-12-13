@@ -1481,8 +1481,11 @@ class MODDER_OT_SmartGraftBones(bpy.types.Operator):
             # 暂时随便给个 Tail，稍后会被竖直化覆盖
             eb.tail = eb.head + mathutils.Vector((0, 0, 0.1))
             
-            # 加入待处理列表
-            bones_to_verticalize.append((eb, src_bone.length))
+            # 长度换到目标骨架空间：src_bone.length 是来源骨架的本地长度，
+            # 来源物体带缩放（如 FBX 的 0.01）时直接用会长出几十上百倍
+            src_world_tail = source_arm.matrix_world @ src_pb.tail
+            length = (tgt_mat_inv @ src_world_tail - eb.head).length
+            bones_to_verticalize.append((eb, length))
 
         # 5.2 第二轮：检测末端并创建 _End 骨骼
         # (此时所有基础物理骨已创建，位置对应 Source Head)
