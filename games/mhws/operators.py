@@ -645,6 +645,15 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
                 if child.type == 'MESH':
                     child.select_set(True)
             context.view_layer.objects.active = source_arm_obj
+            # transform_apply refuses data with more than one user, and an mmd_tools
+            # import leaves the body mesh with several -- not other objects, but
+            # references from mmd_tools' own data (Anon.pmx: one object, 7 users).
+            # Its isolate_users option only splits data shared between objects, so it
+            # refuses these too; preprocess stopped here until the mesh was made
+            # single-user by hand.  The object gets its own copy, as that did.
+            for child in context.selected_objects:
+                if child.type == 'MESH' and child.data.users > 1:
+                    child.data = child.data.copy()
             bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 
         # Step 5: skeleton alignment (source selected, ref as active)
