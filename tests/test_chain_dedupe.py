@@ -19,6 +19,7 @@ class _Bone:
     def __init__(self, name):
         self.name = name
         self.children = []
+        self.parent = None
 
 
 class _PoseBone(dict):
@@ -39,6 +40,8 @@ class _Armature:
                 bones.setdefault(n, _Bone(n))
         for parent, kids in tree.items():
             bones[parent].children = [bones[k] for k in kids]
+            for k in kids:
+                bones[k].parent = bones[parent]
         self.data = types.SimpleNamespace(bones=bones)
         self.pose = types.SimpleNamespace(bones={n: _PoseBone(n) for n in bones})
 
@@ -111,6 +114,24 @@ def run():
     assert sorted(tuple(e[2]) for e in entries2) == sorted(
         want - {("A0", "A1", "A2"), ("H0", "H1")})
     print("  集合里已有的链跳过               OK -> 重复点生成只补缺的 %d 条" % len(entries2))
+
+    # 过期的链首标记：嫁接后 H1 原来的另一根子骨 X0（辅助骨）被删掉，A0 仍标着
+    # branch_head，但它已在 H0-H1-A0-A1-A2 这条线性链中间。从它分解出 (A0, A1, A2)，
+    # 是主链的尾巴，整条比较认不出，以前就多建一条叠在主链上。
+    stale = _Armature({"A0": ["A1"], "A1": ["A2"], "H1": ["A0"], "H0": ["H1"]})
+    st_phys = set(stale.data.bones)
+    _mark_roles(stale, st_phys)
+    stale.pose.bones["A0"]["chain_role"] = "branch_head"
+    e5, d5 = rcu._collect_chain_entries(_heads(stale), stale, st_phys)
+    assert [tuple(e[2]) for e in e5] == [("H0", "H1", "A0", "A1", "A2")] and d5 == 1, (e5, d5)
+    # 过期的 head 排在骨骼顺序最前也一样：深度小的先收
+    stale.pose.bones["A0"]["chain_role"] = "head"
+    e6, d6 = rcu._collect_chain_entries(_heads(stale), stale, st_phys)
+    assert [tuple(e[2]) for e in e6] == [("H0", "H1", "A0", "A1", "A2")] and d6 == 1, (e6, d6)
+    # 集合里已有一条链用了 A1：和它共用骨的新路径不再叠
+    e7, d7 = rcu._collect_chain_entries(_heads(stale), stale, st_phys, existing={("A1", "A2")})
+    assert e7 == [] and d7 >= 1, (e7, d7)
+    print("  过期标记造成的半截重复           OK -> 只留整条主链")
 
     # 没有分叉时行为不变
     lin = _Armature({"X0": ["X1"], "X1": ["X2"]})

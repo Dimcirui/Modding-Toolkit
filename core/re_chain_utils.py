@@ -402,11 +402,25 @@ def _collect_chain_entries(chain_heads, armature, physics_bones, existing=()):
     每条分支生成两遍，嵌套分叉里的生成三遍。head 排在 branch_head 前面，重复的
     路径就留主链首那份（GUESS 模式按链首分类，结果因此是确定的）。
 
+    不只比整条序列：分解把物理骨分成互不相交的路径，所以和已收的路径**共用任何一根骨**
+    的路径都是重复。链首标记是存下来的属性，拓扑变了不会自己更新——智能嫁接原样抄来源
+    骨架的标记，来源分叉处的一根子骨被当辅助骨删掉后，剩下那根仍标着 branch_head，
+    实际已在线性链中间；从它分解出的是主链的一截尾巴，整条比较认不出，链就叠了一份。
+    链首按到链根的深度排（外层先收），这截尾巴总是后到、被跳过。
+
     existing 是目标集合里已有链的骨骼序列，重复点生成时不再叠一份。
     返回 (entries, 跳过的重复条数)。
     """
-    ordered = sorted(chain_heads, key=lambda pb: pb.get("chain_role") != "head")
-    seen = set(existing)
+    def depth(pb):
+        d = 0
+        b = armature.data.bones.get(pb.name)
+        while b is not None and b.parent is not None and b.parent.name in physics_bones:
+            d += 1
+            b = b.parent
+        return d
+
+    ordered = sorted(chain_heads, key=lambda pb: (depth(pb), pb.get("chain_role") != "head"))
+    used = {b for p in existing for b in p}
     entries = []
     dup = 0
     for head_pb in ordered:
@@ -416,11 +430,10 @@ def _collect_chain_entries(chain_heads, armature, physics_bones, existing=()):
                 print(f"[ChainGen] skip single-bone path: {path[0] if path else '?'} "
                       f"(RE Chain requires at least head + tail)", file=sys.stderr)
                 continue
-            key = tuple(path)
-            if key in seen:
+            if used.intersection(path):
                 dup += 1
                 continue
-            seen.add(key)
+            used.update(path)
             entries.append((head_pb, paths, path))
     return entries, dup
 
