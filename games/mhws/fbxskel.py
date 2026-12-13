@@ -7,6 +7,7 @@ import bpy
 import struct
 import math
 import os
+from contextlib import contextmanager
 from mathutils import Euler, Matrix, Vector, Quaternion
 
 
@@ -167,39 +168,69 @@ def load_reference_skeleton(filepath):
 
     arm_data = bpy.data.armatures.new(arm_name)
     arm_obj  = bpy.data.objects.new(arm_name, arm_data)
-    arm_obj.rotation_mode = "XYZ"
-    arm_obj.rotation_euler.rotate(Euler([math.radians(90), 0, 0]))
     bpy.context.scene.collection.objects.link(arm_obj)
-    bpy.context.view_layer.objects.active = arm_obj
 
-    bpy.ops.object.mode_set(mode='EDIT')
-    for bi in bone_infos:
-        bone = arm_data.edit_bones.new(bi["name"])
-        bone.head = (0.0, 0.0, 0.0)
-        bone.tail = (0.0, 0.1, 0.0)
-        loc = Vector(bi["loc"])
-        rot = Quaternion([bi["rot_quat"][3], bi["rot_quat"][0],
-                          bi["rot_quat"][1], bi["rot_quat"][2]])
-        scl = Vector(bi["scl"])
-        mat = Matrix.LocRotScale(loc, rot, scl)
-        new_tfr = bone.matrix @ mat
-        if bi["parent"] != -1:
-            bone.parent = arm_data.edit_bones[bi["parent"]]
-            bone.matrix = bone.parent.matrix @ new_tfr
-        else:
-            bone.matrix = new_tfr
-        bone.length = 0.1
-        bone["mhws_skel_id"] = bi["id"]
-    bpy.ops.object.mode_set(mode='OBJECT')
-
-    # Deselect everything, select only the new armature, apply transforms
-    for ob in bpy.context.selected_objects:
-        ob.select_set(False)
-    arm_obj.select_set(True)
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    arm_obj.select_set(False)
+    # The file is Y-up: its roots go through a 90 deg X rotation, baked into the
+    # bones here.  It used to be an object rotation applied with
+    # transform_apply, whose poll needs the armature selected -- under
+    # temp_override or in a background export it failed and the bone-system
+    # step wrote nothing.
+    y_up = Euler((math.radians(90), 0.0, 0.0)).to_matrix().to_4x4()
+    with editing_bones(arm_obj) as edit_bones:
+        for bi in bone_infos:
+            bone = edit_bones.new(bi["name"])
+            bone.head = (0.0, 0.0, 0.0)
+            bone.tail = (0.0, 0.1, 0.0)
+            loc = Vector(bi["loc"])
+            rot = Quaternion([bi["rot_quat"][3], bi["rot_quat"][0],
+                              bi["rot_quat"][1], bi["rot_quat"][2]])
+            scl = Vector(bi["scl"])
+            mat = Matrix.LocRotScale(loc, rot, scl)
+            new_tfr = bone.matrix @ mat
+            if bi["parent"] != -1:
+                bone.parent = edit_bones[bi["parent"]]
+                bone.matrix = bone.parent.matrix @ new_tfr
+            else:
+                bone.matrix = y_up @ new_tfr
+            bone.length = 0.1
+            bone["mhws_skel_id"] = bi["id"]
 
     return arm_obj
+
+
+@contextmanager
+def editing_bones(arm_obj):
+    """Edit mode on *arm_obj* alone, yielding its edit bones.
+
+    Independent of the caller's selection and active object, so it also works
+    from a script, under temp_override, or in a background Blender.  Whatever
+    else is selected is deselected for the duration: entering edit mode takes
+    every selected armature along, and edits made through one of them would
+    land in the wrong rig.
+    """
+    view_layer = bpy.context.view_layer
+    was_selected = [o for o in view_layer.objects if o.select_get()]
+    prev_active = view_layer.objects.active
+    for o in was_selected:
+        o.select_set(False)
+    view_layer.objects.active = arm_obj
+    arm_obj.select_set(True)
+    override = dict(active_object=arm_obj, object=arm_obj,
+                    selected_objects=[arm_obj], selected_editable_objects=[arm_obj])
+    try:
+        with bpy.context.temp_override(**override):
+            bpy.ops.object.mode_set(mode='EDIT')
+        try:
+            yield arm_obj.data.edit_bones
+        finally:
+            with bpy.context.temp_override(**override):
+                bpy.ops.object.mode_set(mode='OBJECT')
+    finally:
+        arm_obj.select_set(False)
+        view_layer.objects.active = prev_active
+        for o in was_selected:
+            if o.name in bpy.data.objects:
+                o.select_set(True)
 
 
 # ── Writer ─────────────────────────────────────────────────────────────────────

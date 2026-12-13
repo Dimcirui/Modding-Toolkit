@@ -309,29 +309,35 @@ _BONESYSTEM_SNAP_LIST = [
 ]
 
 
-def _copy_bone_matrices(context, src_arm, dst_arm):
-    """
-    Copy pose-bone world matrices from src_arm to dst_arm,
-    then apply the result as the new rest pose on dst_arm.
-    """
-    # Read source pose matrices
-    context.view_layer.objects.active = src_arm
-    bpy.ops.object.mode_set(mode='POSE')
-    bone_matrices = {b.name: copy.deepcopy(b.matrix) for b in src_arm.pose.bones}
-    bpy.ops.object.mode_set(mode='OBJECT')
+def _fit_rest_to(edit_bones, src_arm):
+    """Give each of *edit_bones* the rest matrix of the same-named bone of
+    *src_arm* (armature space); a bone *src_arm* lacks keeps its place on its
+    parent.
 
-    # Apply to destination
-    context.view_layer.objects.active = dst_arm
-    bpy.ops.object.mode_set(mode='POSE')
-    for bone in dst_arm.pose.bones:
-        if bone.name in bone_matrices:
-            bone.matrix = bone_matrices[bone.name]
-            context.view_layer.update()
+    The rest pose, not the pose showing: the fbxskel must match the bind pose
+    the meshes are exported in.  This read ``pose.bones[].matrix`` before, so an
+    armature left posed or carrying an action wrote a posed skeleton.
+    """
+    src = {b.name: b.matrix_local.copy() for b in src_arm.data.bones}
+    old = {eb.name: eb.matrix.copy() for eb in edit_bones}
+    new = {}
 
-    bpy.ops.pose.select_all(action='SELECT')
-    bpy.ops.pose.armature_apply(selected=False)
-    bpy.ops.pose.select_all(action='DESELECT')
-    bpy.ops.object.mode_set(mode='OBJECT')
+    def place(eb):
+        if eb.name in src:
+            new[eb.name] = src[eb.name]
+        elif eb.parent is not None:
+            p = eb.parent.name
+            new[eb.name] = new[p] @ old[p].inverted() @ old[eb.name]
+        else:
+            new[eb.name] = old[eb.name]
+        for child in eb.children:
+            place(child)
+
+    for eb in edit_bones:
+        if eb.parent is None:
+            place(eb)
+    for eb in edit_bones:
+        eb.matrix = new[eb.name]
 
 
 def preset_default_name(settings, variant_armor_id):
@@ -352,7 +358,7 @@ def _do_bonesystem_export(context, settings, variant_armor_id):
 
     Returns (ok: bool, message: str).
     """
-    from .fbxskel import load_reference_skeleton, export_fbxskel, write_fbxskel
+    from .fbxskel import load_reference_skeleton, export_fbxskel, write_fbxskel, editing_bones
 
     # Through mod_root like the mesh export: an old .blend holding ".../natives"
     # otherwise sent the fbxskel/JSON to natives/natives/stm while the meshes
@@ -368,32 +374,29 @@ def _do_bonesystem_export(context, settings, variant_armor_id):
     if not os.path.isfile(_REFERENCE_FBXSKEL):
         return False, T("mhws.batch_export.bonesystem_ref_not_found").format(path=_REFERENCE_FBXSKEL)
 
-    # Save context state
-    prev_active   = context.view_layer.objects.active
-    prev_selected = [o for o in context.selected_objects]
-    for o in prev_selected:
-        o.select_set(False)
+    if context.mode != 'OBJECT':
+        try:
+            bpy.ops.object.mode_set(mode='OBJECT')
+        except RuntimeError:
+            pass
 
     ref_arm = None
     try:
         # 1. Load reference skeleton
         ref_arm = load_reference_skeleton(_REFERENCE_FBXSKEL)
 
-        # 2. Copy user's bone matrices → reference, apply as rest pose
-        _copy_bone_matrices(context, user_arm, ref_arm)
+        with editing_bones(ref_arm) as eb:
+            # 2. The user's rest pose onto the reference skeleton
+            _fit_rest_to(eb, user_arm)
 
-        # 3. Snap helper bones (replaces bpy.ops.view3d.snap_selected_to_active)
-        context.view_layer.objects.active = ref_arm
-        bpy.ops.object.mode_set(mode='EDIT')
-        eb = ref_arm.data.edit_bones
-        for parent_name, snap_name in _BONESYSTEM_SNAP_LIST:
-            if parent_name in eb and snap_name in eb:
-                target_head = eb[parent_name].head.copy()
-                snap_bone   = eb[snap_name]
-                delta       = target_head - snap_bone.head
-                snap_bone.head  = target_head
-                snap_bone.tail += delta
-        bpy.ops.object.mode_set(mode='OBJECT')
+            # 3. Snap helper bones (replaces bpy.ops.view3d.snap_selected_to_active)
+            for parent_name, snap_name in _BONESYSTEM_SNAP_LIST:
+                if parent_name in eb and snap_name in eb:
+                    target_head = eb[parent_name].head.copy()
+                    snap_bone   = eb[snap_name]
+                    delta       = target_head - snap_bone.head
+                    snap_bone.head  = target_head
+                    snap_bone.tail += delta
 
         # 4. Export fbxskel binary
         bone_infos = export_fbxskel(ref_arm)
@@ -431,13 +434,11 @@ def _do_bonesystem_export(context, settings, variant_armor_id):
         return False, T("mhws.batch_export.bonesystem_failed").format(err=e)
 
     finally:
-        # Clean up reference armature and restore context
         if ref_arm is not None and ref_arm.name in bpy.data.objects:
+            arm_data = ref_arm.data
             bpy.data.objects.remove(ref_arm, do_unlink=True)
-        context.view_layer.objects.active = prev_active
-        for o in prev_selected:
-            if o.name in bpy.data.objects:
-                o.select_set(True)
+            if arm_data.users == 0:
+                bpy.data.armatures.remove(arm_data)
 
 
 # ── Lua Bone System (Wilds community script, distinct from MHRS's LuaBoneSystem) ──
