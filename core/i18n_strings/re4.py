@@ -243,6 +243,13 @@ STRINGS = {
         "EN": "Fakehead Method: duplicate failed, could not get the copied object",
         "ZH": "假头法: duplicate 失败，无法获取副本对象",
     },
+    "re4.batch_export.skeleton_extra_bones": {
+        "EN": "FBXSKEL not written: the bound armature has {n} bones the native skeleton lacks ({bones}). "
+              "Bones listed in the skeleton file are animation-driven, so physics bones there stop every "
+              "chain. Turn on Use Body Armature",
+        "ZH": "未写出 FBXSKEL：绑定的骨架有 {n} 根原生骨架没有的骨（{bones}）。骨架文件里的骨由动画驱动，"
+              "物理骨列进去会让全部物理链不动。请开启「使用身体骨架」",
+    },
     "re4.batch_export.label_fakebone": {
         "EN": "FBXSKEL (Fakehead Method)",
         "ZH": "FBXSKEL (假头法)",

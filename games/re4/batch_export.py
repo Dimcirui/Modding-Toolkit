@@ -14,6 +14,7 @@ simplified mode is in it, as before (``simplified_default``).
 """
 
 import os
+import re
 
 import bpy
 
@@ -22,6 +23,17 @@ from ...core.i18n import T
 from ...core import mod_root
 from ...core import shapekey_export
 from ...core.scheme_batch_export import SchemeExportSpec, SchemeExporter, do_export_fbxskel
+
+#: A bone name in a skeleton file: UTF-16LE, identifier-like, 3+ characters.
+_SKELETON_NAME = re.compile(rb"(?:[A-Za-z_]\x00)(?:[A-Za-z0-9_.]\x00){2,}")
+
+
+def skeleton_bone_names(path):
+    """The bone names a ``.skeleton.5`` / ``.fbxskel.5`` file stores."""
+    with open(path, "rb") as f:
+        data = f.read()
+    return {m.group().decode("utf-16le") for m in _SKELETON_NAME.finditer(data)}
+
 
 #: What "Ignore Slot Limits" can add to an entry (core/scheme_batch_export.unlocked_slots).
 UNLOCK_EXTS = {"chain": "chain.53", "jcns": "jcns.22", "gpuc": "gpuc.221108868"}
@@ -148,12 +160,46 @@ class RE4Exporter(SchemeExporter):
         if settings.re4_use_body_arm:
             self._export_body_arm(op, context, scene, settings, scheme, fbxskel_paths, full_path, run)
         elif fbx_arm:
+            extra = self._bones_not_in_native(scheme, fbxskel_paths, fbx_arm)
+            if extra:
+                shown = ", ".join(extra[:8]) + (" ..." if len(extra) > 8 else "")
+                op.report({'WARNING'}, T("re4.batch_export.skeleton_extra_bones").format(
+                    n=len(extra), bones=shown))
+                print(f"[RE4] FBXSKEL skipped, bones not in the native skeleton: {', '.join(extra)}")
+                run.count("fail")
+                return
             if settings.re4_use_fakebone:
                 self._export_fakebone(op, context, scheme, fbx_arm, fbxskel_paths, full_path, run)
             else:
                 for p in fbxskel_paths:
                     run.try_export(do_export_fbxskel, full_path(p), fbx_arm,
                                    f"FBXSKEL {os.path.basename(p)}")
+
+    @staticmethod
+    def _bones_not_in_native(scheme, fbxskel_paths, arm_name):
+        """Bones of *arm_name* that the scheme's native ``.skeleton.5`` lacks,
+        ``<bone>_end`` fake bones aside; empty when the check does not apply.
+
+        Every bone a ``.skeleton.5`` names is driven by animation, so a physics
+        bone listed there stops every chain of the character from moving.  Only
+        the ``.skeleton.5`` kind is checked (Leon); Ada's ``.fbxskel.5`` is a
+        different file and nothing is known to break there.
+        """
+        if not any(p.endswith(".skeleton.5") for p in fbxskel_paths):
+            return []
+        from .operators import _get_native_skeletons_dir
+        native_file = scheme.get("native_skeleton", "")
+        arm = bpy.data.objects.get(arm_name)
+        if not native_file or arm is None or arm.type != 'ARMATURE':
+            return []
+        try:
+            native = skeleton_bone_names(os.path.join(_get_native_skeletons_dir(), native_file))
+        except OSError:
+            return []
+        if not native:
+            return []
+        return sorted(b.name for b in arm.data.bones
+                      if b.name not in native and not b.name.endswith("_end"))
 
     def _export_body_arm(self, op, context, scene, settings, scheme, fbxskel_paths, full_path, run):
         """The vanilla skeleton aligned to the body's armature (with fake bones
