@@ -100,12 +100,15 @@ def mhws_insert_rules():
     because ``core`` is otherwise below ``games`` and only this one borrow crosses.
     """
     try:
-        from ..games.mhws.operators import _HJ_MOVE_DIRECT, _HJ_MOVE_MIDPOINT
+        from ..games.mhws.operators import (_HJ_MOVE_DIRECT, _HJ_MOVE_MIDPOINT,
+                                            _HJ_MOVE_FRACTION)
     except Exception:
         return {}
     rules = {hj: ("colocate", base) for hj, base in _HJ_MOVE_DIRECT.items()}
     rules.update({hj: ("midpoint", tuple(pair))
                   for hj, pair in _HJ_MOVE_MIDPOINT.items()})
+    rules.update({hj: ("fraction", tuple(spec))
+                  for hj, spec in _HJ_MOVE_FRACTION.items()})
     return rules
 
 
@@ -537,11 +540,13 @@ def _insert_bones(arm_obj, inserts, ref_arm):
                 head = (a.head + b.head) / 2.0
                 parent = eb.get(ref.parent.name) if (ref and ref.parent) else a
             elif rule == "fraction":
-                a_name, b_name, t = anchor
+                a_name, b_name, t, *offset = anchor
                 a, b = eb.get(a_name), eb.get(b_name)
                 if a is None or b is None:
                     continue
                 head = a.head + (b.head - a.head) * t
+                if offset:
+                    head = head + Vector(offset[0])
                 parent = eb.get(ref.parent.name) if (ref and ref.parent) else a
             elif rule == "drop":
                 a, b = (eb.get(n) for n in anchor)

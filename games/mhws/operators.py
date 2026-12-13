@@ -1037,16 +1037,9 @@ _HJ_TO_BASE_SIDED = {
     "{s}_ThighRZ_HJ_01":   "{s}_Thigh",
     "{s}_ThighRX_HJ_00":   "{s}_Thigh",
     "{s}_ThighRX_HJ_01":   "{s}_Thigh",
-    "{s}_ThighTwist_HJ_00": "{s}_Thigh",
-    "{s}_ThighTwist_HJ_01": "{s}_Thigh",
-    # 膝 / 小腿（膝关节位置由 {s}_Shin 头部代表）
-    "{s}_ThighTwist_HJ_02": "{s}_Shin",
-    "{s}_Calf_HJ_00":       "{s}_Shin",
-    "{s}_Shin_HJ_00":       "{s}_Shin",
-    "{s}_Shin_HJ_01":       "{s}_Shin",
-    "{s}_Knee_HJ_00":       "{s}_Shin",
-    "{s}_KneeDouble_HJ_00": "{s}_Shin",
-    "{s}_KneeRX_HJ_00":     "{s}_Shin",
+    # 膝：KneeDouble 与 Bonesystem 吸附表（batch_export._BONESYSTEM_SNAP_LIST）一致，
+    # 落在 Knee 头部。其余膝 / 小腿 / 大腿扭转骨见下面的 _HJ_TO_FRACTION_SIDED。
+    "{s}_KneeDouble_HJ_00": "{s}_Knee",
     # 脚
     "{s}_Foot_HJ_00": "{s}_Foot",
 }
@@ -1064,19 +1057,39 @@ _HJ_TO_MIDPOINT_SIDED = {
 }
 
 
+# 腿部 HJ 骨 -> 关节连线上的固定比例处，加骨架空间里的固定偏移（+Y 向后）：
+# (关节A, 关节B, t, (dx, dy, dz))，头部 = A + t*(B - A) + 偏移。
+# 读自原版 MHWilds_Female 骨架，拟合残差为 0：比例随腿长缩放，偏移是原版的绝对值。
+# 以前全部吸附到 Shin 头部，膝部几根堆在一点上（mesh-skill/05 第四节）。
+_HJ_TO_FRACTION_SIDED = {
+    "{s}_ThighTwist_HJ_00": ("{s}_Thigh", "{s}_Knee", 0.0488, (0.0, 0.0, 0.0)),
+    "{s}_ThighTwist_HJ_01": ("{s}_Thigh", "{s}_Knee", 0.4390, (0.0, 0.0, 0.0)),
+    "{s}_ThighTwist_HJ_02": ("{s}_Thigh", "{s}_Knee", 0.8049, (0.0, 0.0, 0.0)),
+    "{s}_Knee_HJ_00":       ("{s}_Knee",  "{s}_Shin", 0.0,    (0.0, -0.001, 0.0)),
+    "{s}_KneeRX_HJ_00":     ("{s}_Knee",  "{s}_Shin", 0.0,    (0.0, 0.030, 0.0)),
+    "{s}_Shin_HJ_00":       ("{s}_Shin",  "{s}_Foot", 0.0,    (0.0, -0.001, 0.0)),
+    "{s}_Shin_HJ_01":       ("{s}_Shin",  "{s}_Foot", 0.6410, (0.0, 0.0, 0.0)),
+    "{s}_Calf_HJ_00":       ("{s}_Shin",  "{s}_Foot", 0.2821, (0.0, 0.090, 0.0)),
+}
+
+
 def _build_hj_move_tables():
-    """展开侧别模板，返回 (direct, midpoint)。
-    direct: {hj_name: base_name}；midpoint: {hj_name: (jointA, jointB)}"""
+    """展开侧别模板，返回 (direct, midpoint, fraction)。
+    direct: {hj_name: base_name}；midpoint: {hj_name: (jointA, jointB)}；
+    fraction: {hj_name: (jointA, jointB, t, offset)}"""
     direct = dict(_HJ_TO_BASE_CENTER)
     midpoint = {}
+    fraction = {}
     for s in ("L", "R"):
         for hj_t, base_t in _HJ_TO_BASE_SIDED.items():
             direct[hj_t.format(s=s)] = base_t.format(s=s)
         for hj_t, (a_t, b_t) in _HJ_TO_MIDPOINT_SIDED.items():
             midpoint[hj_t.format(s=s)] = (a_t.format(s=s), b_t.format(s=s))
-    return direct, midpoint
+        for hj_t, (a_t, b_t, t, off) in _HJ_TO_FRACTION_SIDED.items():
+            fraction[hj_t.format(s=s)] = (a_t.format(s=s), b_t.format(s=s), t, off)
+    return direct, midpoint, fraction
 
-_HJ_MOVE_DIRECT, _HJ_MOVE_MIDPOINT = _build_hj_move_tables()
+_HJ_MOVE_DIRECT, _HJ_MOVE_MIDPOINT, _HJ_MOVE_FRACTION = _build_hj_move_tables()
 
 # 权重转移仍只针对原本这几对 (base_bone, hj_bone)：把基础骨顶点组改名/合并到 HJ 骨
 _HJ_WEIGHT_PAIRS = [
@@ -1138,6 +1151,16 @@ class MHWS_OT_OptimizeAuxBones(bpy.types.Operator):
             if hj_bone is None or a_bone is None or b_bone is None:
                 continue
             rigid_move(hj_bone, (a_bone.head + b_bone.head) / 2)
+            moved += 1
+
+        # 腿部：关节连线上的比例处加原版偏移
+        for hj_name, (a_name, b_name, t, off) in _HJ_MOVE_FRACTION.items():
+            hj_bone = edit_bones.get(hj_name)
+            a_bone = edit_bones.get(a_name)
+            b_bone = edit_bones.get(b_name)
+            if hj_bone is None or a_bone is None or b_bone is None:
+                continue
+            rigid_move(hj_bone, a_bone.head + (b_bone.head - a_bone.head) * t + Vector(off))
             moved += 1
 
         bpy.ops.object.mode_set(mode='OBJECT')

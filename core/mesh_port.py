@@ -128,7 +128,10 @@ def origin_shift(source_game, target_game):
 #:                               so it scales with the model.  RE9's twist helpers sit
 #:                               on exact thirds of the bone they ride (measured on two
 #:                               native rigs: t = 0, 1/3, 2/3, 1, perpendicular offset
-#:                               0.0 mm on all sixteen).
+#:                               0.0 mm on all sixteen).  An optional fourth item
+#:                               ``(dx, dy, dz)`` is added in armature space, unscaled:
+#:                               MHWilds' knee and calf helpers sit a fixed distance
+#:                               behind or ahead of the leg line.
 #: ``("drop", (a, b))``       -- head takes X/Y from joint *a* and Z from joint *b*:
 #:                               straight down from *a* to *b*'s height.  For a joint
 #:                               that sits under another one at ground level, this is
