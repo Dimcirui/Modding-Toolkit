@@ -121,6 +121,11 @@ def _re_chain(prefix):
               'LINKED', needs='re_chain')
 
 
+def _fit_colliders():
+    return op("modder.fit_colliders", "ui.game_sections.btn_fit_colliders",
+              'MESH_CAPSULE', needs='re_chain')
+
+
 def _face_weights(game):
     return op("mhw.mmd_face_weights", "ui.main_panel.btn_mmd_face_weights",
               'SHAPEKEY_DATA', props={'target_game': game})
@@ -333,6 +338,8 @@ COMMON = {
         ('mdf_convert',      lambda c, t: _mdf_convert(c)),
     ),
     'physics': (
+        # Before the chains: one-click checks the new nodes against the colliders.
+        ('fit_colliders',    lambda c, t: _fit_colliders()),
         ('auto_chain',       lambda c, t: _re_chain(c.lower())),
     ),
     'port': (

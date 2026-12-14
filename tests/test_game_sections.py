@@ -31,13 +31,16 @@ ADDED_SINCE = {
     # pointed at a commit that had left the history, so the test could not run.
     "mhwi": {"mhwi.set_mesh_display_condition", "mhwi.add_facial_bones",
              "mhwi.preprocess_model"},
-    "mhws": {"mhws.batch_import_dialog", "mhws.mdf_convert_material_dialog"},
+    # Fit Colliders to Skin: the chain2 games, the ones with a CLSP.
+    "mhws": {"mhws.batch_import_dialog", "mhws.mdf_convert_material_dialog",
+             "modder.fit_colliders"},
     # MHRS got the same batch importer MHWS already had -- same engine, same
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
     "mhrs": {"mhrs.batch_import_dialog"},
     "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog"},
-    "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog"},
+    "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog",
+            "modder.fit_colliders"},
     # The scheme batch import (core/scheme_batch_import.py), for the games whose
     # export is scheme-driven.
     "oni": {"oni.batch_import_dialog"},
@@ -98,7 +101,7 @@ EXPECTED_REE = {
                 "mhws.preprocess_model", "mhws.optimize_skeleton", "mhws.optimize_aux_bones"],
         'material': ["mtk.convert_to_packed_shader", "mhws.mdf_tex_processor_dialog",
                      "mhws.mdf_generator_dialog", "mhws.mdf_convert_material_dialog"],
-        'physics': ["mhws.auto_create_chains"],
+        'physics': ["modder.fit_colliders", "mhws.auto_create_chains"],
         'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
                  "modder.port_mdf_material_cross_game"],
     },
@@ -131,7 +134,7 @@ EXPECTED_REE = {
                 "re9.sync_child_orientation"],
         'material': ["mtk.convert_to_packed_shader", "re9.mdf_tex_processor_dialog",
                      "re9.mdf_generator_dialog", "re9.mdf_convert_material_dialog"],
-        'physics': ["re9.auto_create_chains"],
+        'physics': ["modder.fit_colliders", "re9.auto_create_chains"],
         'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
                  "modder.port_mdf_material_cross_game"],
     },

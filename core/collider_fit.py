@@ -1,0 +1,671 @@
+"""Fit a CLSP's colliders to the skin (chain-skill 04, "按蒙皮拟合碰撞体").
+
+Every collider keeps its bones and its slot bit; only where it sits and how
+thick it is change.  Starting from the colliders already there -- the bundled
+full body CLSP, or the user's own -- is what makes this generic: each skin
+point goes to the collider nearest to it, so a collider that exists gets the
+body around it, whatever the clsp's layout.
+
+The rules, all from chain-skill 04:
+
+* skin points are vertices weighted to base bones; a vertex whose chain-bone
+  weights sum to 0.3 or more (sleeves, coats, ribbons) is left out, and so are
+  the meshes the user unticks (loose outer layers);
+* a collider between two bones is fitted along its segment: five slices, the
+  slice centroids regressed to a straight axis, the radius the 99th percentile
+  of the slices' distances to it plus 5 mm;
+* thigh, shin, foot, upper arm and forearm become tapered capsules: one
+  straight line covers every slice's 99th percentile, its two ends are the
+  radii.  The thigh starts at 12 % of its segment (the hip capsule covers the
+  hip, and a start at the joint pushes the radius out to ~0.13);
+* a collider on one bone (the torso's horizontal capsules, the head) keeps its
+  axis direction and is re-centred on its points, the radius including the
+  slice's own height, as the skill notes;
+* a left / right pair takes the smaller radius on both sides.
+
+The pure functions take numpy arrays and know nothing of Blender; the scene
+side is at the bottom.
+"""
+
+import re
+
+import numpy as np
+
+#: Added to every radius (chain-skill 04: 99th percentile + 5 mm).
+MARGIN = 0.005
+PERCENTILE = 99.0
+SLICES = 5
+#: Where the thigh capsule starts along Thigh -> Knee.
+THIGH_START = 0.12
+#: A vertex with at least this much chain-bone weight is cloth, not skin.
+CHAIN_WEIGHT_MAX = 0.3
+#: A mesh whose chain-dominated vertices exceed this share is ticked off by
+#: default (cloth, hair).  A body with breast jiggle bones stays ticked.
+MESH_CHAIN_SHARE = 0.2
+#: Fewer points than this and a collider is left as it was.
+MIN_POINTS = 12
+#: A point further than this outside every collider is not skin of any of them.
+MAX_GAP = 0.15
+MIN_RADIUS = 0.01
+#: How far past its ends (as a share of its length) a two-bone collider claims points.
+SEGMENT_SLACK = 0.05
+#: The head capsule's radius: this percentile of the outward-facing face skin.
+INSCRIBED_PERCENTILE = 2.0
+#: Head skin starts this far past the head bone's head (below it is neck).
+HEAD_BASE_GAP = 0.02
+
+#: (start bone, end bone) patterns fitted as tapered capsules; ``{s}`` is L or R.
+TAPERED_PAIRS = (
+    ("{s}_Thigh", "{s}_Knee"),
+    ("{s}_Shin", "{s}_Foot"),
+    ("{s}_Foot", "{s}_Toe"),
+    ("{s}_UpperArm", "{s}_Forearm"),
+    ("{s}_Forearm", "{s}_Hand"),
+)
+
+_SIDE = re.compile(r"(^|_)([LR])(_|$)")
+
+
+#: Words in a mesh name that mark a loose outer layer, unticked by default
+#: (chain-skill 04: shoes, loose sleeves, coats and hoods make the colliders
+#: push the chains and cloth away from the body).  Lower-cased substrings.
+OUTER_LAYER_WORDS = ("shoe", "boot", "sleeve", "coat", "jacket", "cape", "cloak", "hood",
+                     "skirt", "hair", "靴", "鞋", "袖", "外套", "披风", "斗篷", "兜帽",
+                     "裙", "发", "髪")
+
+
+def default_ticked(name, chain_share):
+    """Whether a mesh starts ticked in the Fit Colliders dialog."""
+    low = name.lower()
+    return chain_share < MESH_CHAIN_SHARE and not any(w in low for w in OUTER_LAYER_WORDS)
+
+
+def is_tapered_pair(start, end):
+    for s in ("L", "R"):
+        for a, b in TAPERED_PAIRS:
+            if start == a.format(s=s) and end == b.format(s=s):
+                return True
+    return False
+
+
+def start_fraction(start, end):
+    """Where along the segment the capsule starts (the thigh's 12 %)."""
+    if re.fullmatch(r"[LR]_Thigh", start) and re.fullmatch(r"[LR]_Knee", end):
+        return THIGH_START
+    return 0.0
+
+
+def mirror_name(name):
+    """``L_x`` <-> ``R_x`` (any ``_L_`` / ``_R`` token); None when unsided."""
+    m = _SIDE.search(name)
+    if not m:
+        return None
+    other = "R" if m.group(2) == "L" else "L"
+    return name[:m.start(2)] + other + name[m.end(2):]
+
+
+# ── geometry ────────────────────────────────────────────────────────────────
+
+def _unit(v):
+    n = float(np.linalg.norm(v))
+    return v / n if n > 1e-12 else None
+
+
+def segment_distance(points, a, b):
+    """Distance of each point to segment a-b, and the clamped parameter t."""
+    d = b - a
+    dd = float(d @ d)
+    if dd < 1e-18:
+        return np.linalg.norm(points - a, axis=1), np.zeros(len(points))
+    t = np.clip((points - a) @ d / dd, 0.0, 1.0)
+    return np.linalg.norm(points - (a + t[:, None] * d), axis=1), t
+
+
+def surface_distance(points, shape, strict=False):
+    """Signed distance of each point outside *shape* (negative inside).
+
+    *shape* is ``(start, end, r_start, r_end)`` in world space; a sphere is a
+    capsule with start == end.  The radius varies linearly along a tapered one.
+    *strict*: a point that projects off the segment (past SEGMENT_SLACK) is at
+    infinity -- a two-bone collider owns its segment, not what lies round its
+    ends (the neck is not the shoulder capsule's, though it starts at Neck_0).
+    """
+    a, b, ra, rb = shape
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    dist, t = segment_distance(points, a, b)
+    out = dist - (ra + (rb - ra) * t)
+    if strict:
+        d = b - a
+        dd = float(d @ d)
+        if dd > 1e-18:
+            raw = (points - a) @ d / dd
+            out = np.where((raw < -SEGMENT_SLACK) | (raw > 1 + SEGMENT_SLACK), np.inf, out)
+    return out
+
+
+def assign(points, shapes, strict=None, eligible=None):
+    """Index of the nearest shape for each point, -1 when none is within MAX_GAP.
+
+    *strict* is a parallel list of flags (see surface_distance); *eligible*, a
+    points x shapes bool matrix (see eligibility), the shapes each point may go to."""
+    if not shapes:
+        return np.full(len(points), -1)
+    strict = strict or [False] * len(shapes)
+    d = np.stack([surface_distance(points, s, k) for s, k in zip(shapes, strict)], axis=1)
+    if eligible is not None:
+        d = np.where(eligible, d, np.inf)
+    idx = np.argmin(d, axis=1)
+    idx[d[np.arange(len(points)), idx] > MAX_GAP] = -1
+    return idx
+
+
+def eligibility(dominant, parent_of, colliders):
+    """points x colliders bool matrix: which colliders each skin point may go to.
+
+    A point's *dominant* bone (its largest base weight) is walked up to the
+    nearest bone some collider starts or ends on.  When one collider starts on
+    it (or sits on it alone), those that only end on it are ruled out: the
+    chin, weighted to Head, is the head capsule's and not the neck's, which
+    ends at Head; the top of the foot is the foot capsule's, not the shin's.
+    Everything else is left to geometry: a ported body often has no neck or
+    shoulder weights at all (Head and Spine_2 carry them), so weights alone
+    cannot hand those colliders their skin.
+    """
+    starts, ends = {}, {}
+    for i, c in enumerate(colliders):
+        starts.setdefault(c["start_bone"], set()).add(i)
+        if c["end_bone"] != c["start_bone"]:
+            ends.setdefault(c["end_bone"], set()).add(i)
+    n = len(colliders)
+    rows = {}
+    for name in set(dominant):
+        x = name
+        while x is not None and x not in starts and x not in ends:
+            x = parent_of.get(x)
+        row = np.ones(n, dtype=bool)
+        if x in starts:
+            for i in ends.get(x, ()):
+                if i not in starts[x]:
+                    row[i] = False
+        rows[name] = row
+    if not len(dominant):
+        return np.ones((0, n), dtype=bool)
+    return np.stack([rows[name] for name in dominant])
+
+
+def _slice_stats(t, dist, lo, hi):
+    """(slice centre t, 99th percentile distance) for each non-empty slice."""
+    edges = np.linspace(lo, hi, SLICES + 1)
+    out = []
+    for i in range(SLICES):
+        last = i == SLICES - 1
+        sel = (t >= edges[i]) & ((t <= edges[i + 1]) if last else (t < edges[i + 1]))
+        if sel.sum() >= 3:
+            out.append(((edges[i] + edges[i + 1]) / 2, float(np.percentile(dist[sel], PERCENTILE))))
+    return out
+
+
+def _covering_line(stats):
+    """``r(t) = r0 + r1 t`` through the slices' percentiles, raised to cover all."""
+    ts = np.array([s[0] for s in stats])
+    rs = np.array([s[1] for s in stats])
+    if len(ts) < 2:
+        return float(rs.max()), 0.0
+    r1, r0 = np.polyfit(ts, rs, 1)
+    r0 += float(np.max(rs - (r0 + r1 * ts)))
+    return float(r0), float(r1)
+
+
+def fit_segment(points, a, b, tapered=False, start_t=0.0):
+    """A capsule for the skin between bone heads *a* and *b*.
+
+    Returns ``(start, end, r_start, r_end)`` or None with too few points.  The
+    axis is the straight line through the slices' centroids; the capsule runs
+    from *start_t* to 1 along it.  Untapered, both radii are the largest
+    slice's.
+    """
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    d = b - a
+    length = float(np.linalg.norm(d))
+    if length < 1e-6:
+        return None
+    u = d / length
+    t = (points - a) @ u / length
+    sel = (t >= start_t) & (t <= 1.0)
+    p, t = points[sel], t[sel]
+    if len(p) < MIN_POINTS:
+        return None
+
+    edges = np.linspace(start_t, 1.0, SLICES + 1)
+    tc, cc = [], []
+    for i in range(SLICES):
+        last = i == SLICES - 1
+        s = (t >= edges[i]) & ((t <= edges[i + 1]) if last else (t < edges[i + 1]))
+        if s.sum() >= 3:
+            tc.append((edges[i] + edges[i + 1]) / 2)
+            cc.append(p[s].mean(axis=0))
+    if len(tc) < 3:
+        # The rest of the segment is a neighbour's skin (a ported neck weighted to
+        # Head and Spine_2): two slices regress no line worth trusting.
+        return None
+    coef = np.polyfit(np.array(tc), np.array(cc), 1)     # (2, 3): slope, intercept
+    slope, icpt = coef[0], coef[1]
+    start = icpt + slope * start_t
+    end = icpt + slope * 1.0
+    axis = _unit(end - start)
+    if axis is None:
+        return None
+    rel = p - start
+    along = rel @ axis
+    dist = np.linalg.norm(rel - along[:, None] * axis, axis=1)
+    span = float(np.linalg.norm(end - start))
+    stats = _slice_stats(along / span, dist, 0.0, 1.0)
+    if not stats:
+        return None
+    if tapered:
+        r0, r1 = _covering_line(stats)
+        ra, rb = r0, r0 + r1
+    else:
+        ra = rb = max(r for _t, r in stats)
+    ra = max(ra + MARGIN, MIN_RADIUS)
+    rb = max(rb + MARGIN, MIN_RADIUS)
+    return start, end, ra, rb
+
+
+def fit_along(points, direction):
+    """A capsule along a fixed *direction* (one-bone colliders), or None.
+
+    Centred on the points; the radius is their 99th percentile distance to the
+    axis plus the margin; the ends are pulled in by the radius from the 1st /
+    99th percentile extents along the axis, and meet in the middle when the
+    points are no wider than the capsule is thick.
+    """
+    v = _unit(np.asarray(direction, float))
+    if v is None or len(points) < MIN_POINTS:
+        return None
+    c = points.mean(axis=0)
+    rel = points - c
+    s = rel @ v
+    dist = np.linalg.norm(rel - s[:, None] * v, axis=1)
+    r = max(float(np.percentile(dist, PERCENTILE)) + MARGIN, MIN_RADIUS)
+    lo = float(np.percentile(s, 100 - PERCENTILE)) + r
+    hi = float(np.percentile(s, PERCENTILE)) - r
+    if lo > hi:
+        lo = hi = (lo + hi) / 2
+    return c + lo * v, c + hi * v, r, r
+
+
+def fit_inscribed(points, normals, origin, direction, base):
+    """The head: a capsule inside the face, not around it (chain-skill 04: an
+    enclosing head sphere swallows the bangs' nodes).
+
+    The axis stays where the collider already is (*origin*, *direction*): the
+    back of the head is under the hair, so there is no skin to centre it
+    between.  Only skin above the head bone's head (*base*) and facing away
+    from the axis counts -- not the neck, the inside of the mouth or the eye
+    sockets -- and the radius is the 2nd percentile of its distance to the
+    axis, so the capsule touches the face from inside.
+    """
+    v = _unit(np.asarray(direction, float))
+    if v is None or len(points) < MIN_POINTS or normals is None:
+        return None
+    h = (points - np.asarray(base, float)) @ v
+    side = 1.0 if np.median(h) >= 0 else -1.0
+    keep = h * side > HEAD_BASE_GAP
+    points, normals = points[keep], normals[keep]
+    o = np.asarray(origin, float)
+    rel = points - o
+    s = rel @ v
+    radial = rel - s[:, None] * v
+    dist = np.linalg.norm(radial, axis=1)
+    facing = np.einsum("ij,ij->i", normals, radial) / np.maximum(dist, 1e-12)
+    out = (facing > 0.5) & (dist > 0)
+    if out.sum() < MIN_POINTS:
+        return None
+    r = max(float(np.percentile(dist[out], INSCRIBED_PERCENTILE)), MIN_RADIUS)
+    lo = float(np.percentile(s[out], 100 - PERCENTILE)) + r
+    hi = float(np.percentile(s[out], PERCENTILE)) - r
+    if lo > hi:
+        lo = hi = (lo + hi) / 2
+    return o + lo * v, o + hi * v, r, r
+
+
+def is_head(start, end):
+    return start == end and start == "Head"
+
+
+def fit_sphere(points):
+    if len(points) < MIN_POINTS:
+        return None
+    c = points.mean(axis=0)
+    r = max(float(np.percentile(np.linalg.norm(points - c, axis=1), PERCENTILE)) + MARGIN,
+            MIN_RADIUS)
+    return c, c.copy(), r, r
+
+
+def fit_all(points, colliders, rounds=2, normals=None, mirror=None, eligible=None):
+    """Fit every collider in *colliders* to *points*.
+
+    *colliders* is ``[dict]`` with ``start_bone``, ``end_bone``, ``kind``
+    (``'sphere'`` / ``'capsule'`` / ``'tapered'``), ``shape`` (the current
+    ``(start, end, r_start, r_end)``), ``a`` / ``b`` (the two bones' heads) and
+    ``direction`` (the current axis, for one-bone colliders).  Returns
+    ``{index: (start, end, r_start, r_end, kind)}`` for those fitted; the rest
+    had too few points.  Points are reassigned to the refitted shapes
+    *rounds* times.  *mirror* maps a world point to its left / right mirror
+    image (default: x -> -x).  *eligible*: see eligibility.
+    """
+    shapes = [c["shape"] for c in colliders]
+    strict = [c["start_bone"] != c["end_bone"] for c in colliders]
+    result = {}
+    for _ in range(rounds):
+        owner = assign(points, shapes, strict, eligible)
+        result = {}
+        for i, c in enumerate(colliders):
+            p = points[owner == i]
+            kind = c["kind"]
+            if c["start_bone"] != c["end_bone"]:
+                if is_tapered_pair(c["start_bone"], c["end_bone"]):
+                    kind = "tapered"
+                fit = fit_segment(p, c["a"], c["b"], tapered=kind == "tapered",
+                                  start_t=start_fraction(c["start_bone"], c["end_bone"]))
+            elif is_head(c["start_bone"], c["end_bone"]):
+                fit = fit_inscribed(p, None if normals is None else normals[owner == i],
+                                    c["shape"][0], c["direction"], c["a"])
+            elif kind == "sphere":
+                fit = fit_sphere(p)
+            else:
+                fit = fit_along(p, c["direction"])
+            if fit is not None:
+                result[i] = (*fit, kind)
+                shapes[i] = fit
+    _symmetrize(colliders, result, mirror)
+    return result
+
+
+def _pair_key(c):
+    return (c["start_bone"], c["end_bone"])
+
+
+def _flip_x(p):
+    q = np.array(p, float)
+    q[0] = -q[0]
+    return q
+
+
+def _symmetrize(colliders, result, mirror=None):
+    """A left / right pair takes the smaller radius on each end, and the mean
+    of its own axis and the mirror image of the other's."""
+    mirror = mirror or _flip_x
+    by_key = {}
+    for i, c in enumerate(colliders):
+        by_key.setdefault(_pair_key(c), []).append(i)
+    done = set()
+    for i, c in enumerate(colliders):
+        if i in done or i not in result:
+            continue
+        ms, me = mirror_name(c["start_bone"]), mirror_name(c["end_bone"])
+        if ms is None and me is None:
+            continue
+        key = (ms or c["start_bone"], me or c["end_bone"])
+        if key == _pair_key(c):
+            continue
+        j = next((k for k in by_key.get(key, ()) if k in result and k not in done), None)
+        if j is None:
+            continue
+        a, b = result[i], result[j]
+        ra, rb = min(a[2], b[2]), min(a[3], b[3])
+        sa = (np.asarray(a[0], float) + mirror(b[0])) / 2
+        ea = (np.asarray(a[1], float) + mirror(b[1])) / 2
+        result[i] = (sa, ea, ra, rb, a[4])
+        result[j] = (mirror(sa), mirror(ea), ra, rb, b[4])
+        done.update((i, j))
+
+
+def skin_filter(weights, chain_cols):
+    """Which rows of *weights* (verts x bones, normalised or not) are skin.
+
+    A vertex is skin when it has some base-bone weight and its chain-bone
+    weights (the columns in *chain_cols*) sum to less than CHAIN_WEIGHT_MAX of
+    its total.
+    """
+    total = weights.sum(axis=1)
+    chain = weights[:, chain_cols].sum(axis=1) if len(chain_cols) else np.zeros(len(weights))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        share = np.where(total > 0, chain / total, 1.0)
+    return (total - chain > 0) & (share < CHAIN_WEIGHT_MAX)
+
+
+# ── Blender side ────────────────────────────────────────────────────────────
+
+CAP_ROOT = "RE_CHAIN_COLLISION_CAPSULE_ROOT"
+CAP_START = "RE_CHAIN_COLLISION_CAPSULE_START"
+CAP_END = "RE_CHAIN_COLLISION_CAPSULE_END"
+SINGLE = "RE_CHAIN_COLLISION_SINGLE"
+#: chainCollisionShape identifiers (RE Chain Editor's own list, not the file's).
+SHAPE_SPHERE, SHAPE_CAPSULE, SHAPE_TAPERED = "1", "2", "5"
+_KIND_OF = {SHAPE_SPHERE: "sphere", SHAPE_CAPSULE: "capsule", SHAPE_TAPERED: "tapered"}
+_SHAPE_OF = {v: k for k, v in _KIND_OF.items()}
+
+
+def _bone_of(obj):
+    con = obj.constraints.get("BoneName")
+    return getattr(con, "subtarget", "") or "" if con is not None else ""
+
+
+def _child(root, kind):
+    return next((c for c in root.children if c.get("TYPE") == kind), None)
+
+
+def arm_scale(arm):
+    return max(abs(v) for v in arm.matrix_world.to_scale())
+
+
+def bone_frame(arm, bone_name):
+    """World matrix of *bone_name*'s rest frame -- what a collider's offset is in."""
+    bone = arm.data.bones.get(bone_name)
+    if bone is None:
+        return None
+    return arm.matrix_world @ bone.matrix_local
+
+
+def clsp_collections(arm):
+    """CLSP collections with a collider bound to *arm*."""
+    out = []
+    for col in _bpy().data.collections:
+        if col.get("~TYPE") != "RE_CLSP_COLLECTION":
+            continue
+        if any(_collider_arm(o) is arm for o in col.all_objects):
+            out.append(col)
+    return out
+
+
+def _collider_arm(obj):
+    for o in ([obj] + list(obj.children)):
+        con = o.constraints.get("BoneName")
+        if con is not None and getattr(con, "target", None) is not None:
+            return con.target
+    return None
+
+
+def _bpy():
+    import bpy
+    return bpy
+
+
+def read_colliders(col, arm):
+    """``[dict]`` for every sphere / capsule / tapered capsule in *col* (see fit_all).
+
+    World positions come from the rest frames, so a posed rig reads the same.
+    Boxes and planes are not fitted.
+    """
+    from mathutils import Vector
+    s = arm_scale(arm)
+    out = []
+    for obj in col.all_objects:
+        kind = obj.get("TYPE")
+        pg = getattr(obj, "re_chain_chaincollision", None)
+        if pg is None or kind not in (CAP_ROOT, SINGLE):
+            continue
+        shape = _KIND_OF.get(pg.chainCollisionShape)
+        if shape is None:
+            continue
+        if kind == CAP_ROOT:
+            so, eo = _child(obj, CAP_START), _child(obj, CAP_END)
+            if so is None or eo is None:
+                continue
+            sb, eb = _bone_of(so), _bone_of(eo)
+            soff, eoff = Vector(pg.collisionOffset), Vector(pg.endCollisionOffset)
+        else:
+            sb = eb = _bone_of(obj)
+            soff = eoff = Vector(pg.collisionOffset)
+        fs, fe = bone_frame(arm, sb), bone_frame(arm, eb)
+        if fs is None or fe is None:
+            continue
+        p0 = np.array(fs @ soff)
+        p1 = np.array(fe @ eoff)
+        r0 = pg.radius * s
+        r1 = (pg.endRadius if shape == "tapered" else pg.radius) * s
+        direction = p1 - p0
+        if np.linalg.norm(direction) < 1e-6:
+            # A one-bone sphere-like capsule: keep the bone's X, the torso's axis.
+            direction = np.array(fs.to_3x3().col[0])
+        out.append({
+            "obj": obj, "start_bone": sb, "end_bone": eb, "kind": shape,
+            "shape": (p0, p1, r0, r1), "direction": direction,
+            "a": np.array(arm.matrix_world @ arm.data.bones[sb].head_local),
+            "b": np.array(arm.matrix_world @ arm.data.bones[eb].head_local),
+        })
+    return out
+
+
+def write_collider(c, fit, arm):
+    """Write one fitted shape back through the property group (its update
+    callbacks move the START / END empties, which is what export reads)."""
+    from mathutils import Vector
+    start, end, ra, rb, kind = fit
+    s = arm_scale(arm)
+    pg = c["obj"].re_chain_chaincollision
+    if c["obj"].get("TYPE") == CAP_ROOT and kind != c["kind"]:
+        pg.chainCollisionShape = _SHAPE_OF[kind]
+    fs, fe = bone_frame(arm, c["start_bone"]), bone_frame(arm, c["end_bone"])
+    pg.collisionOffset = fs.inverted() @ Vector(start)
+    if c["obj"].get("TYPE") == CAP_ROOT:
+        pg.endCollisionOffset = fe.inverted() @ Vector(end)
+    pg.radius = ra / s
+    if kind == "tapered":
+        pg.endRadius = rb / s
+
+
+def chain_bone_names(arm):
+    """Bones a vertex weighted to is cloth rather than skin: every bone a chain
+    node sits on, and the bones marked with a chain role plus everything below
+    them (before chains exist, the graft's marks are all there is).
+
+    Not the import presets' "not a base bone" set: that one also takes in the
+    face and the helper bones, and would leave the face out of the head fit."""
+    names = set()
+    stack = [b for b in arm.data.bones
+             if arm.pose.bones.get(b.name) is not None
+             and arm.pose.bones[b.name].get("chain_role")]
+    while stack:
+        b = stack.pop()
+        if b.name not in names:
+            names.add(b.name)
+            stack.extend(b.children)
+    for obj in _bpy().data.objects:
+        if obj.get("TYPE") == "RE_CHAIN_NODE":
+            con = obj.constraints.get("BoneName")
+            if con is not None and getattr(con, "target", None) is arm and con.subtarget:
+                names.add(con.subtarget)
+    return names
+
+
+def deformed_meshes(arm):
+    return [o for o in _bpy().data.objects if o.type == 'MESH' and any(
+        m.type == 'ARMATURE' and m.object is arm for m in o.modifiers)]
+
+
+def mesh_weights(obj, bone_names):
+    """(rest world positions, verts x bones weight matrix, column bone names,
+    world normals)."""
+    me = obj.data
+    n = len(me.vertices)
+    co = np.empty(n * 3, dtype=np.float64)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(n, 3)
+    mw = np.array(obj.matrix_world)
+    co = co @ mw[:3, :3].T + mw[:3, 3]
+    nrm = np.empty(n * 3, dtype=np.float64)
+    me.vertices.foreach_get("normal", nrm)
+    nrm = nrm.reshape(n, 3) @ np.linalg.inv(mw[:3, :3])     # normals: inverse transpose
+    nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
+    cols = [g for g in obj.vertex_groups if g.name in bone_names]
+    w = np.zeros((n, len(cols)), dtype=np.float32)
+    col_of = {g.index: j for j, g in enumerate(cols)}
+    for v in me.vertices:
+        for ge in v.groups:
+            j = col_of.get(ge.group)
+            if j is not None:
+                w[v.index, j] = ge.weight
+    return co, w, [g.name for g in cols], nrm
+
+
+def mesh_chain_share(obj, arm, chain_names=None):
+    """Share of *obj*'s weighted vertices that are cloth (chain weight >= 0.3)."""
+    chain_names = chain_bone_names(arm) if chain_names is None else chain_names
+    bones = {b.name for b in arm.data.bones}
+    _co, w, names, _n = mesh_weights(obj, bones)
+    weighted = w.sum(axis=1) > 0
+    if not weighted.any():
+        return 1.0
+    chain_cols = [j for j, n in enumerate(names) if n in chain_names]
+    skin = skin_filter(w, chain_cols)
+    return 1.0 - float(skin[weighted].mean())
+
+
+def skin_points(meshes, arm, chain_names=None):
+    """(points, normals, dominant base bone names) of *meshes*' skin vertices,
+    world space, rest pose."""
+    chain_names = chain_bone_names(arm) if chain_names is None else chain_names
+    bones = {b.name for b in arm.data.bones}
+    pts, nrms, dom = [], [], []
+    for obj in meshes:
+        co, w, names, nrm = mesh_weights(obj, bones)
+        chain_cols = [j for j, n in enumerate(names) if n in chain_names]
+        keep = skin_filter(w, chain_cols)
+        base = w.copy()
+        base[:, chain_cols] = 0
+        top = np.argmax(base, axis=1)
+        pts.append(co[keep])
+        nrms.append(nrm[keep])
+        dom += [names[j] for j in top[keep]]
+    if not pts:
+        return np.zeros((0, 3)), np.zeros((0, 3)), []
+    return np.concatenate(pts), np.concatenate(nrms), dom
+
+
+def fit_collection(col, arm, meshes):
+    """Fit *col*'s colliders to *meshes*' skin; ``(fitted names, skipped names)``."""
+    pts, nrm, dom = skin_points(meshes, arm)
+    cols = read_colliders(col, arm)
+    if not len(pts) or not cols:
+        return [], [c["obj"].name for c in cols]
+    m = arm.matrix_world
+    mi = m.inverted()
+    from mathutils import Vector
+
+    def mirror(p):
+        q = mi @ Vector(p)
+        q.x = -q.x
+        return np.array(m @ q)
+    parent_of = {b.name: (b.parent.name if b.parent else None) for b in arm.data.bones}
+    result = fit_all(pts, cols, normals=nrm, mirror=mirror,
+                     eligible=eligibility(dom, parent_of, cols))
+    for i, fit in result.items():
+        write_collider(cols[i], fit, arm)
+    fitted = [cols[i]["obj"].name for i in sorted(result)]
+    skipped = [c["obj"].name for i, c in enumerate(cols) if i not in result]
+    return fitted, skipped

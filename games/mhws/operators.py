@@ -269,6 +269,11 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
         description="Automatically run bone color refresh first, then attempt to create",
         default=False,
     )
+    fix_rest_clearance: bpy.props.BoolProperty(
+        name="Fix Rest Contact",
+        description="After creation, shrink the radius of new nodes that already touch a collider at rest",
+        default=True,
+    )
     apply_angle_ramp: bpy.props.BoolProperty(
         name="Auto-apply Angle Ramp",
         description="After chain creation, automatically call apply_angle_limit_ramp (max 60°, 4-step ramp)",
@@ -333,6 +338,7 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
         layout.prop(self, "settings_mode", expand=True, text=T("core.re_chain_utils.settings_mode"))
         layout.prop(self, "straighten_orientation", text=T("mhws.operators.straighten_orientation_name"))
         layout.prop(self, "apply_angle_ramp", text=T("mhws.operators.apply_angle_ramp_name"))
+        layout.prop(self, "fix_rest_clearance", text=T("core.re_chain_utils.fix_rest_clearance"))
 
     def execute(self, context):
         armature = context.active_object
@@ -358,6 +364,7 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
             straighten_orientation=self.straighten_orientation,
             collider_filter_path="System/Collision/Filter/Character/Character_Chain.cfil",
             apply_angle_ramp=self.apply_angle_ramp,
+            fix_rest_clearance=self.fix_rest_clearance,
         )
 
         armature = context.active_object

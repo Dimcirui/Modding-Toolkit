@@ -709,6 +709,60 @@ def _value_findings(part, col, header_values):
     return out
 
 
+def rest_contacts(physics):
+    """``[(part, contact)]``: nodes of every bound chain touching, at rest, a
+    collider they collide with (core/rest_clearance.py).  The colliders are
+    the parts' clsp plus every clsp on the same armature: the worn parts share
+    their colliders in game."""
+    from . import rest_clearance
+    out = []
+    done = set()
+    parts = [p for p in (physics or []) if p.chain is not None]
+    for p in parts:
+        if p.chain.name in done:
+            continue
+        done.add(p.chain.name)
+        arm = _part_armature(p)
+        if arm is None:
+            continue
+        clsp = {c.name: c for c in rest_clearance.clsp_for(arm)}
+        for q in physics or []:
+            if q.clsp is not None and q.clsp.name not in clsp and collection_armature(q.mesh) in (None, arm):
+                clsp[q.clsp.name] = q.clsp
+        try:
+            found = rest_clearance.check(p.chain, arm, list(clsp.values()))
+        except Exception as e:      # a check, not a reason to stop the dialog
+            print(f"[pre-export] rest clearance skipped for {p.chain.name}: {e!r}")
+            continue
+        out += [(p, c) for c in found]
+    return out
+
+
+def _rest_findings(physics):
+    by_part = {}
+    for p, c in rest_contacts(physics):
+        by_part.setdefault((p.label, p.chain.name), (p, []))[1].append(c)
+    out = []
+    for (_label, _col), (p, found) in by_part.items():
+        lines = []
+        for c in found:
+            key = "item_rest_contact" if c["new_radius"] is not None else "item_rest_inside"
+            f = pr.finding('phys', 'phys_rest_contact', "chain2 · " + T(_K + key).format(
+                node=c["node"].name, col=_joiner().join(c["colliders"])),
+                severity=pr.INFO, key=('rest', c["node"].name), part=p.label,
+                objects=[c["node"].name])
+            f['_name'] = c["node"].name
+            lines.append(f)
+        out += _collapse(lines, 'phys_rest_contact', 'chain2', p, _K + "item_many_rest")
+    return out
+
+
+def shrink_rest_contacts(physics):
+    """Shrink every node rest_contacts finds that shrinking clears; the count."""
+    from . import rest_clearance
+    return rest_clearance.apply([c for _p, c in rest_contacts(physics)])
+
+
 def colliders_in(col):
     return [o for o in _objs(col) if kind(o) in COLLIDERS]
 
@@ -747,6 +801,7 @@ def check(physics, armatures=(), extra_bones=(), game=None):
                                   T(_K + "item_clsp_unbound").format(n=n_col),
                                   severity=pr.INFO, key=('clsp', p.part_id), part=p.label,
                                   objects=[p.chain.name]))
+    out += _rest_findings(parts)
     for f in out:
         f.pop('_name', None)
     return out

@@ -95,7 +95,7 @@ _SUB_ORDER = (
     'xform_mirrored', 'xform_degenerate',
     'phys_structure', 'phys_parent', 'phys_bone_retarget', 'phys_bone_missing', 'phys_bone_path',
     'phys_collider_bone', 'phys_no_weight', 'phys_duplicate', 'phys_crossing',
-    'phys_clsp_unbound', 'phys_link_dangling', 'phys_single_node',
+    'phys_clsp_unbound', 'phys_link_dangling', 'phys_single_node', 'phys_rest_contact',
     'phys_value', 'phys_convention',
 )
 
@@ -148,6 +148,7 @@ _SUB_KEYS = {
     'phys_clsp_unbound': _K + "sub_phys_clsp_unbound",
     'phys_link_dangling': _K + "sub_phys_link_dangling",
     'phys_single_node': _K + "sub_phys_single_node",
+    'phys_rest_contact': _K + "sub_phys_rest_contact",
     'phys_value':       _K + "sub_phys_value",
     'phys_convention':  _K + "sub_phys_convention",
     **{'af_' + i: label for i, label in export_autofix.LABEL_KEYS.items()},
@@ -1497,6 +1498,7 @@ _ACTIONS = {
     'phys_crossing':      ("modder.pec_phys_select_crossing", "btn_phys_select_crossing", 'RESTRICT_SELECT_OFF'),
     'phys_clsp_unbound':  ("modder.pec_phys_bind_clsp",     "btn_phys_bind_clsp", 'LINKED'),
     'phys_single_node':   ("modder.pec_phys_remove_single", "btn_phys_remove_single", 'TRASH'),
+    'phys_rest_contact':  ("modder.pec_phys_shrink_nodes",  "btn_phys_shrink_nodes", 'MESH_CAPSULE'),
 }
 
 

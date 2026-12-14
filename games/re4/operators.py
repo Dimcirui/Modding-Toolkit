@@ -455,6 +455,11 @@ class RE4_OT_AutoCreateChains(bpy.types.Operator):
         description="Automatically run the bone color refresh first, then try to create",
         default=False,
     )
+    fix_rest_clearance: bpy.props.BoolProperty(
+        name="Fix Rest Contact",
+        description="After creation, shrink the radius of new nodes that already touch a collider at rest",
+        default=True,
+    )
     apply_angle_ramp: bpy.props.BoolProperty(
         name="Auto-Apply Angle Ramp",
         description="After chain creation, automatically call apply_angle_limit_ramp (max 60 degrees, 4-step ramp)",
@@ -517,6 +522,7 @@ class RE4_OT_AutoCreateChains(bpy.types.Operator):
         layout.prop(self, "settings_mode", text=T("core.re_chain_utils.settings_mode"), expand=True)
         layout.prop(self, "straighten_orientation", text=T("re4.operators.straighten_orientation_label"))
         layout.prop(self, "apply_angle_ramp", text=T("re4.operators.apply_angle_ramp_label"))
+        layout.prop(self, "fix_rest_clearance", text=T("core.re_chain_utils.fix_rest_clearance"))
 
     def execute(self, context):
         armature = context.active_object
@@ -539,6 +545,7 @@ class RE4_OT_AutoCreateChains(bpy.types.Operator):
             straighten_orientation=self.straighten_orientation,
             collider_filter_path="",
             apply_angle_ramp=self.apply_angle_ramp,
+            fix_rest_clearance=self.fix_rest_clearance,
         )
         status = auto_create_re_chains(context, armature, config, report=self.report)
         if status == {'CANCELLED'}:

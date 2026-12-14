@@ -781,6 +781,24 @@ class MODDER_OT_PecPhysSelectCrossing(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class MODDER_OT_PecPhysShrinkNodes(bpy.types.Operator):
+    """「缩小节点半径」: chain-skill 04's first fix for a node touching a collider
+    at rest.  Nodes sitting inside one stay listed: pulling the collider back
+    or dropping the slot is the user's call."""
+    bl_idname = "modder.pec_phys_shrink_nodes"
+    bl_label = "Shrink Node Radii"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(_K + "phys_shrink_desc")
+
+    def execute(self, context):
+        from . import pre_export_physics as pphys
+        _object_mode(context)
+        return _finish(self, context, "phys_shrunk", pphys.shrink_rest_contacts(_physics()))
+
+
 class MODDER_OT_PecPhysBindClsp(bpy.types.Operator):
     """「绑定 clsp」: bind the part's clsp slot to its chain2 collection.
     Upstream's clsp export only collects the colliders in whatever collection
@@ -819,7 +837,7 @@ classes = [MODDER_OT_PecAlignNames, MODDER_OT_PecSeparateRecheck,
            MODDER_OT_PecAsciiBones, MODDER_OT_PecSelectUnweighted,
            MODDER_OT_PecFixTextures,
            MODDER_OT_PecPhysReparent, MODDER_OT_PecPhysRetarget, MODDER_OT_PecPhysDedupe,
-           MODDER_OT_PecPhysRemoveSingle, MODDER_OT_PecPhysSelectCrossing,
+           MODDER_OT_PecPhysRemoveSingle, MODDER_OT_PecPhysSelectCrossing, MODDER_OT_PecPhysShrinkNodes,
            MODDER_OT_PecPhysBindClsp]
 
 

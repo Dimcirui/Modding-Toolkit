@@ -69,6 +69,11 @@ class MHRS_OT_AutoCreateChains(bpy.types.Operator):
         description="Automatically run bone color refresh first, then try creating",
         default=False,
     )
+    fix_rest_clearance: bpy.props.BoolProperty(
+        name="Fix Rest Contact",
+        description="After creation, shrink the radius of new nodes that already touch a collider at rest",
+        default=True,
+    )
     apply_angle_ramp: bpy.props.BoolProperty(
         name="Auto-apply Angle Ramp",
         description="Automatically call apply_angle_limit_ramp after chain creation (max 60°, 4-step gradient)",
@@ -127,6 +132,7 @@ class MHRS_OT_AutoCreateChains(bpy.types.Operator):
         layout.prop(self, "settings_mode", text=T("core.re_chain_utils.settings_mode"), expand=True)
         layout.prop(self, "straighten_orientation", text=T("mhrs.operators.straighten_orientation_label"))
         layout.prop(self, "apply_angle_ramp", text=T("mhrs.operators.apply_angle_ramp_label"))
+        layout.prop(self, "fix_rest_clearance", text=T("core.re_chain_utils.fix_rest_clearance"))
 
     def execute(self, context):
         armature = context.active_object
@@ -149,6 +155,7 @@ class MHRS_OT_AutoCreateChains(bpy.types.Operator):
             straighten_orientation=self.straighten_orientation,
             collider_filter_path="",
             apply_angle_ramp=self.apply_angle_ramp,
+            fix_rest_clearance=self.fix_rest_clearance,
         )
         status = auto_create_re_chains(context, armature, config, report=self.report)
         if status == {'CANCELLED'}:

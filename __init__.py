@@ -32,6 +32,7 @@ from .core import mhwi_port_ops
 from .core import mdf_port_ops
 from .core import mrl3_port_ops
 from .core import ctc_port_ops
+from .core import collider_fit_ops
 from .core import mhwi_batch_port_ops
 from .core import pre_export_check_ops
 from .core import pre_export_fix_ops
@@ -181,6 +182,7 @@ modules = [
     # "Mod Root" row rather than restating either.
     pre_export_check_ops,
     pre_export_fix_ops,
+    collider_fit_ops,
     ref_model_ops,
     stale_cleanup_ops,
     reference_pack_ops,

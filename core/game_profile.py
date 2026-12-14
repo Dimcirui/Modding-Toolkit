@@ -51,9 +51,11 @@ AUTOFIX_TIERS = ("all", "portable")
 #: (ui/game_sections.py COMMON).  The reference model, the batch export and the
 #: texture processor are every RE Engine game's, so they are not listed.
 #: "facial" is the MMD face weights and the facial-bone graft together.
+#: "fit_colliders" fits a CLSP's colliders to the skin: chain2 games, the ones
+#: with a CLSP.
 UI_TOOLS = ("batch_import", "pre_export_check", "facial", "shape_keys",
-            "packed_shader", "mdf_generator", "mdf_convert", "auto_chain",
-            "port_source")
+            "packed_shader", "mdf_generator", "mdf_convert", "fit_colliders",
+            "auto_chain", "port_source")
 
 #: Keys ``file_versions`` may hold: the extension, without the version number.
 FILE_TYPES = ("mesh", "mdf2", "tex", "chain", "chain2", "clsp")

@@ -59,6 +59,7 @@ def make_auto_create_chains(game_code):
         has_no_markers: bpy.props.BoolProperty(default=False, options={'HIDDEN'})
         auto_refresh: bpy.props.BoolProperty(name="Auto Refresh Bone Colors", default=False)
         apply_angle_ramp: bpy.props.BoolProperty(name="Auto Apply Angle Ramp", default=False)
+        fix_rest_clearance: bpy.props.BoolProperty(name="Fix Rest Contact", default=True)
 
         @classmethod
         def description(cls, context, properties):
@@ -116,6 +117,8 @@ def make_auto_create_chains(game_code):
                         expand=True)
             layout.prop(self, "straighten_orientation", text=T(_K + "straighten"))
             layout.prop(self, "apply_angle_ramp", text=T(_K + "apply_angle_ramp"))
+            layout.prop(self, "fix_rest_clearance",
+                        text=T("core.re_chain_utils.fix_rest_clearance"))
 
         def execute(self, context):
             armature = context.active_object
@@ -139,6 +142,7 @@ def make_auto_create_chains(game_code):
                 straighten_orientation=self.straighten_orientation,
                 collider_filter_path=chain_convert.collider_filter(game_code),
                 apply_angle_ramp=self.apply_angle_ramp,
+                fix_rest_clearance=self.fix_rest_clearance,
             )
             status = auto_create_re_chains(context, armature, config, report=self.report)
             if status == {'CANCELLED'}:

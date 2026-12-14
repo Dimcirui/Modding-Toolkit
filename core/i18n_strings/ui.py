@@ -253,6 +253,7 @@ STRINGS = {
     "ui.game_sections.btn_batch_export_dmc5": {"EN": "DMC5 Batch Exporter", "ZH": "DMC5 批量导出"},
     "ui.game_sections.btn_batch_export_oni":  {"EN": "Onimusha Batch Exporter", "ZH": "鬼武者 批量导出"},
     "ui.game_sections.btn_mdf_convert_material": {"EN": "Convert to Another MDF Material", "ZH": "转换为其他MDF材质"},
+    "ui.game_sections.btn_fit_colliders": {"EN": "Fit Colliders to Skin", "ZH": "按皮肤拟合碰撞体"},
     "ui.game_sections.btn_mdf_bulk_generate": {"EN": "Generate MDF Materials from Mesh", "ZH": "按网格批量生成 MDF 材质"},
 
     # ── games/dmc5/mdf_tex_processor_ui.py ────────────────────────────────

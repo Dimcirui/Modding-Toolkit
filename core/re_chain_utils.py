@@ -23,6 +23,8 @@ class REChainConfig:
     apply_angle_ramp: bool = False
     apply_angle_ramp_max: float = 1.047198   # ≈ 60°
     apply_angle_ramp_iter: int = 4
+    # 建完后检查新节点静止时与碰撞体的间距，能缩半径分开的就缩（chain-skill 04）
+    fix_rest_clearance: bool = False
     # 目标游戏代码：GUESS 写 groupDefaultAttr 时按它换位义（.chain 与 chain2 的位不同，
     # RE4 的 chain 自带碰撞体）。None = 不换。
     game: str | None = None
@@ -877,6 +879,32 @@ def _create_chains_guess(armature, toolpanel, col, all_entries, chain_heads, phy
     return created, skipped
 
 
+def _fix_rest_clearance(armature, col, before_names, report):
+    """Shrink the new nodes that touch a collider at rest; report what that
+    cannot clear.  Never fails the run: the chains are built either way."""
+    from .i18n import T
+    from . import rest_clearance
+    try:
+        groups = [o for o in col.all_objects
+                  if o.get("TYPE") == "RE_CHAIN_CHAINGROUP" and o.name not in before_names]
+        contacts = rest_clearance.check(col, armature, rest_clearance.clsp_for(armature),
+                                        groups=groups)
+        n = rest_clearance.apply(contacts)
+    except Exception as e:      # a broken collider must not cost the user their chains
+        print(f"[ChainGen] rest clearance skipped: {e!r}", file=sys.stderr)
+        return
+    stuck = [c["node"].name for c in contacts if c["new_radius"] is None]
+    print(f"[ChainGen] rest clearance: {n} shrunk, {len(stuck)} inside", file=sys.stderr)
+    if report is None:
+        return
+    if n:
+        report({'INFO'}, T("core.re_chain_utils.clearance_shrunk").format(n=n))
+    if stuck:
+        shown = ", ".join(stuck[:8]) + (" …" if len(stuck) > 8 else "")
+        report({'WARNING'}, T("core.re_chain_utils.clearance_stuck").format(
+            n=len(stuck), names=shown))
+
+
 def auto_create_re_chains(context, armature, config: REChainConfig, report=None):
     """核心 RE Chain 创建逻辑，按游戏参数化配置。"""
     col = None
@@ -1019,6 +1047,9 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
     t_loop = time.perf_counter() - t_loop
     print(f"[ChainGen] --- loop: {t_loop:.4f}s  created={created}  skipped={skipped} ---",
           file=sys.stderr)
+
+    if config.fix_rest_clearance and created > 0:
+        _fix_rest_clearance(armature, col, cs_before, report)
 
     # 所有链及 collider filter 设定完成后，对每个 ChainSettings 组应用角度限制坡度
     if config.apply_angle_ramp and created > 0:
