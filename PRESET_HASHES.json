@@ -52,6 +52,7 @@
   ],
   "assets/presets/import/MMD.json": [
    "0ea9c5792d2bfb036bc85a39de732151d252e74d",
+   "1ca68f49fe8a47f1fd25f18b7a4b0706b41675b2",
    "3302f577638ddecb7c3eb6d68f28a4031b36046d",
    "800db1160595db47c6375965dffcde21bb4e81b7",
    "ad00dc00c8c69c62cbee6e0d9b6ad6a4df1364e9",
@@ -132,9 +133,13 @@
   "assets/presets/import/vrm.json": [
    "1482122ab20d1b8873923d5335da113265c9d87b"
   ],
+  "assets/presets/physics/body_colliders.json": [
+   "39d32956cde0943194ea4f81805f4aedf68bbc19"
+  ],
   "assets/presets/physics/physics_presets.json": [
    "7a087c050206d41eb78658c434d14d75533794c3",
    "7f1aef8ad7f696bad2fee53e68580a74f0d9e3f6",
+   "98dce7bf22f9ea0c17c807b1ca58bfce0ba21864",
    "fa43ccf3c437d548613c60e157e3399b5872f036"
   ],
   "assets/presets/pose/MHWI-T-To-RE6.json": [
