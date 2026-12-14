@@ -23,5 +23,5 @@ PROFILE = register(GameProfile(
     null_table_key="RE4",
     autofix_items="portable",
     ui_tools=frozenset({"batch_import", "pre_export_check", "facial", "shape_keys", "pose_check", "packed_shader",
-                        "mdf_generator", "mdf_convert", "auto_chain", "port_source"}),
+                        "mdf_generator", "mdf_convert", "fit_colliders", "auto_chain", "port_source"}),
 ))

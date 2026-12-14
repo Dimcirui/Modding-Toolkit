@@ -438,6 +438,73 @@ def skin_filter(weights, chain_cols):
     return (total - chain > 0) & (share < CHAIN_WEIGHT_MAX)
 
 
+# ── body collider set ────────────────────────────────────────────────────────────
+
+#: The full body CLSP of RE Chain Editor (DimFork Presets/ClspPresets/full_body.clsp.3,
+#: MH Wilds player skeleton): (start bone, end bone, CLSP slot bit).  All capsules;
+#: a one-bone entry is a capsule on that bone.  The bits are what groups' CLSP
+#: Flags A tick boxes name (re_chain_names.FULL_BODY_CLSP_NAMES).
+BODY_TEMPLATE = (
+    ("Hip_HJ_00", "Hip_HJ_00", 0x1), ("Hip_HJ_00", "Hip_HJ_00", 0x800000),
+    ("Spine_0", "Spine_0", 0x2), ("Spine_1", "Spine_1", 0x4), ("Spine_2", "Spine_2", 0x8),
+    ("Neck_0", "L_UpperArm", 0x10), ("Neck_0", "R_UpperArm", 0x20),
+    ("L_UpperArm", "L_Forearm", 0x40), ("R_UpperArm", "R_Forearm", 0x80),
+    ("L_Forearm", "L_Hand", 0x100), ("R_Forearm", "R_Hand", 0x200),
+    ("L_Hand", "L_MiddleF1", 0x400), ("R_Hand", "R_MiddleF1", 0x800),
+    ("Neck_0", "Head", 0x1000), ("Head", "Head", 0x2000),
+    ("L_Thigh", "L_Knee", 0x4000), ("R_Thigh", "R_Knee", 0x8000),
+    ("L_Shin", "L_Foot", 0x10000), ("R_Shin", "R_Foot", 0x20000),
+    ("L_Foot", "L_Toe", 0x40000), ("R_Foot", "R_Toe", 0x80000),
+)
+
+#: Template bone -> the names it goes by, first match on the armature wins:
+#: MH Wilds, RE4 / Onimusha, DMC5, MH Rise, RE9.  The Wilds leg has four
+#: joints and its knee is ``L_Knee``; the others bend at the shin bone.  MH Rise
+#: has two spine bones, so the middle one of the three has no counterpart.
+_BODY_NAMES = {
+    "Hip_HJ_00": ("Hip_HJ_00", "Hip", "Waist_00"),
+    "Spine_0": ("Spine_0", "Waist", "Spine_00"),
+    "Spine_1": ("Spine_1", "Stomach"),
+    "Spine_2": ("Spine_2", "Chest", "Spine_01"),
+    "Neck_0": ("Neck_0", "Neck", "Neck_00"),
+    "Head": ("Head", "Head_00", "Head_0"),
+}
+for _s in "LR":
+    for _k, _v in {"UpperArm": ("UpperArm", "Arm_01", "Arm_Upper"),
+                   "Forearm": ("Forearm", "Arm_02", "Arm_Lower"),
+                   "Hand": ("Hand", "Arm_03", "Arm_Hand"),
+                   "MiddleF1": ("MiddleF1", "Finger_06", "Hand_MiddleF_1"),
+                   "Thigh": ("Thigh", "Leg_00", "Leg_Upper"),
+                   "Knee": ("Knee", "Shin", "Leg_01", "Leg_Lower"),
+                   "Shin": ("Shin", "Leg_01", "Leg_Lower"),
+                   "Foot": ("Foot", "Leg_02", "Leg_Ankle"),
+                   "Toe": ("Toe", "Leg_03", "Leg_Toes")}.items():
+        _BODY_NAMES[f"{_s}_{_k}"] = tuple(f"{_s}_{x}" for x in _v)
+
+
+def body_pairs(bone_names, bits=True):
+    """``[(start, end, bit)]`` of the body set on a rig with *bone_names*; an
+    entry whose bones the rig lacks is left out, and so is one that lands on
+    a pair another template entry already took (MH Rise's missing spine).
+    Without *bits* (a chain / chain2 target, no CLSP slots to fill) the second
+    shape on one pair goes too."""
+    names = set(bone_names)
+
+    def pick(b):
+        return next((n for n in _BODY_NAMES.get(b, (b,)) if n in names), None)
+    out, owner = [], {}
+    for start, end, bit in BODY_TEMPLATE:
+        s, e = pick(start), pick(end)
+        if s is None or e is None:
+            continue
+        if owner.setdefault((s, e), (start, end)) != (start, end):
+            continue
+        if not bits and any((s, e) == (x, y) for x, y, _ in out):
+            continue
+        out.append((s, e, bit))
+    return out
+
+
 # ── Blender side ────────────────────────────────────────────────────────────
 
 CAP_ROOT = "RE_CHAIN_COLLISION_CAPSULE_ROOT"
@@ -480,6 +547,34 @@ def clsp_collections(arm):
         if any(_collider_arm(o) is arm for o in col.all_objects):
             out.append(col)
     return out
+
+
+def collection_kind(col):
+    """"clsp", "chain2", "chain" or None: what RE Chain Editor writes *col* as
+    (a chain collection is chain2 when its name says so, as RE Chain Editor
+    decides it on creation)."""
+    t = col.get("~TYPE")
+    if t == "RE_CLSP_COLLECTION":
+        return "clsp"
+    if t == "RE_CHAIN_COLLECTION":
+        text = (col.name + " " + str(col.get("~ASSETPATH") or "")).lower()
+        return "chain2" if ".chain2" in text else "chain"
+    return None
+
+
+def collider_targets(arm, kinds):
+    """Collections of *kinds* that can take *arm*'s colliders: nothing in them
+    is bound to another armature.  Ones bound to *arm* come first."""
+    mine, free = [], []
+    for col in _bpy().data.collections:
+        if collection_kind(col) not in kinds:
+            continue
+        bound = {_collider_arm(o) for o in col.all_objects} - {None}
+        if arm in bound:
+            mine.append(col)
+        elif not bound:
+            free.append(col)
+    return mine + free
 
 
 def _collider_arm(obj):
@@ -647,12 +742,32 @@ def skin_points(meshes, arm, chain_names=None):
     return np.concatenate(pts), np.concatenate(nrms), dom
 
 
-def fit_collection(col, arm, meshes):
-    """Fit *col*'s colliders to *meshes*' skin; ``(fitted names, skipped names)``."""
+def initial_shape(c, points, dominant):
+    """A first guess for a body collider: fitted to the skin weighted mostly to
+    its own bones, so the nearest-shape assignment starts from a sensible size
+    whatever the collider held before (RE Chain Editor's defaults, a hand-made
+    shape, an earlier fit) -- and pressing again gives the same result."""
+    mask = np.isin(np.asarray(dominant), [c["start_bone"], c["end_bone"]])
+    p = points[mask]
+    if c["start_bone"] != c["end_bone"]:
+        return fit_segment(p, c["a"], c["b"])
+    return fit_along(p, c["direction"])
+
+
+def fit_collection(col, arm, meshes, only=None):
+    """Fit *col*'s colliders (those in *only*, when given) to *meshes*' skin;
+    ``(fitted names, skipped names)``.  With *only* (the body set) each starts
+    from initial_shape, and one left without skin copies a fitted collider on
+    the same bones (the full body set's second hip shape)."""
     pts, nrm, dom = skin_points(meshes, arm)
-    cols = read_colliders(col, arm)
+    cols = [c for c in read_colliders(col, arm) if only is None or c["obj"] in only]
     if not len(pts) or not cols:
         return [], [c["obj"].name for c in cols]
+    for c in cols:
+        if only is not None:
+            guess = initial_shape(c, pts, dom)
+            if guess is not None:
+                c["shape"] = guess
     m = arm.matrix_world
     mi = m.inverted()
     from mathutils import Vector
@@ -664,6 +779,13 @@ def fit_collection(col, arm, meshes):
     parent_of = {b.name: (b.parent.name if b.parent else None) for b in arm.data.bones}
     result = fit_all(pts, cols, normals=nrm, mirror=mirror,
                      eligible=eligibility(dom, parent_of, cols))
+    for i, c in enumerate(cols):
+        if i in result or only is None:
+            continue
+        twin = next((j for j in result if (cols[j]["start_bone"], cols[j]["end_bone"])
+                     == (c["start_bone"], c["end_bone"])), None)
+        if twin is not None:
+            result[i] = result[twin]
     for i, fit in result.items():
         write_collider(cols[i], fit, arm)
     fitted = [cols[i]["obj"].name for i in sorted(result)]

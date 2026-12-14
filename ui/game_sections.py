@@ -122,9 +122,11 @@ def _re_chain(prefix):
               'LINKED', needs='re_chain')
 
 
-def _fit_colliders():
+def _fit_colliders(game_code=None):
+    """No game: the chain2 + clsp targets (a new CLSP or an existing one)."""
     return op("modder.fit_colliders", "ui.game_sections.btn_fit_colliders",
-              'MESH_CAPSULE', needs='re_chain')
+              'MESH_CAPSULE', needs='re_chain',
+              props={'game': game_code} if game_code else None)
 
 
 def _pose_check(game_code):
@@ -352,7 +354,7 @@ COMMON = {
     ),
     'physics': (
         # Before the chains: one-click checks the new nodes against the colliders.
-        ('fit_colliders',    lambda c, t: _fit_colliders()),
+        ('fit_colliders',    lambda c, t: _fit_colliders(c)),
         ('auto_chain',       lambda c, t: _re_chain(c.lower())),
     ),
     'port': (

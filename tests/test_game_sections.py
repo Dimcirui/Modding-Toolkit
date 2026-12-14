@@ -37,15 +37,16 @@ ADDED_SINCE = {
     # MHRS got the same batch importer MHWS already had -- same engine, same
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
-    "mhrs": {"mhrs.batch_import_dialog"},
+    "mhrs": {"mhrs.batch_import_dialog", "modder.fit_colliders"},
     # Game Pose Check: the games with a frame in assets/validation_poses.
-    "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog", "modder.pose_check"},
+    "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog", "modder.pose_check",
+            "modder.fit_colliders"},
     "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog",
             "modder.fit_colliders", "modder.pose_check"},
     # The scheme batch import (core/scheme_batch_import.py), for the games whose
     # export is scheme-driven.
     "oni": {"oni.batch_import_dialog", "modder.pose_check"},
-    "dmc5": {"dmc5.batch_import_dialog"},
+    "dmc5": {"dmc5.batch_import_dialog", "modder.fit_colliders"},
 }
 
 #: The cross-game chain port, offered under every RE Engine game but **not** MHWI,
@@ -113,7 +114,7 @@ EXPECTED_REE = {
                 "modder.pose_check", "modder.pose_check", "re4.fakebone_one_click"],
         'material': ["mtk.convert_to_packed_shader", "re4.mdf_tex_processor_dialog",
                      "re4.mdf_generator_dialog", "re4.mdf_convert_material_dialog"],
-        'physics': ["re4.auto_create_chains"],
+        'physics': ["modder.fit_colliders", "re4.auto_create_chains"],
         'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
                  "modder.port_mdf_material_cross_game"],
     },
@@ -123,7 +124,7 @@ EXPECTED_REE = {
         'rig': ["mt.sks_configure_shape_keys"],
         'material': ["mtk.convert_to_packed_shader", "mhrs.mdf_tex_processor_dialog",
                      "mhrs.mdf_generator_dialog"],
-        'physics': ["mhrs.auto_create_chains"],
+        'physics': ["modder.fit_colliders", "mhrs.auto_create_chains"],
         'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
                  "modder.port_mdf_material_cross_game"],
     },
@@ -145,7 +146,7 @@ EXPECTED_REE = {
         'rig': [],
         'material': ["dmc5.mdf_tex_processor_dialog", "dmc5.mdf_bulk_generate"],
         # Auto-create chains: added after COMMON.
-        'physics': ["dmc5.auto_create_chains"],
+        'physics': ["modder.fit_colliders", "dmc5.auto_create_chains"],
         'port': ["modder.port_mesh_cross_game", "modder.convert_chain_cross_game",
                  "modder.port_mdf_material_cross_game"],
     },

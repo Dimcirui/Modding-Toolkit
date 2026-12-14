@@ -3193,27 +3193,39 @@ STRINGS = {
 
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
     "core.collider_fit_ops.desc": {
-        "EN": "Fit the CLSP's colliders to the ticked meshes' skin: each collider keeps its bones and slot, and gets a new position and radius (limbs become tapered capsules). With no CLSP yet, RE Chain Editor's full body CLSP is imported first",
-        "ZH": "按勾选网格的皮肤拟合 CLSP 的碰撞体：每个碰撞体保留骨骼和槽位，只重设位置和半径（四肢改为锥形胶囊）。还没有 CLSP 时先导入 RE Chain Editor 自带的全身 CLSP"},
+        "EN": "Fit a full body collider set (hip, spine, arms, hands, head, legs and feet) to the ticked meshes' skin, on the armature's own bones: each collider gets a position and radius (limbs become tapered capsules). It goes into a new CLSP or an existing CLSP / chain2 collection; in RE4, MH Rise and DMC5 into an existing chain collection. Colliders the target already has on the same bones are refitted, not doubled",
+        "ZH": "按勾选网格的皮肤拟合一套全身碰撞体（胯、脊椎、手臂、手、头、腿、脚），骨骼取骨架自己的：每个碰撞体重设位置和半径（四肢改为锥形胶囊）。放进新建的 CLSP，或已有的 CLSP / chain2 集合；RE4、崛起、DMC5 放进已有的 chain 集合。目标里已有同一对骨骼的碰撞体会重新拟合，不会重复添加"},
     "core.collider_fit_ops.poll_armature": {"EN": "Select the armature first", "ZH": "请先选中骨架"},
     "core.collider_fit_ops.poll_chain_editor": {
-        "EN": "Needs RE Chain Editor, or a CLSP on this armature",
-        "ZH": "需要 RE Chain Editor，或骨架上已有 CLSP"},
-    "core.collider_fit_ops.none": {"EN": "(none)", "ZH": "（无）"},
+        "EN": "Needs RE Chain Editor (Create Collision From Bone)",
+        "ZH": "需要 RE Chain Editor（Create Collision From Bone）"},
     "core.collider_fit_ops.no_meshes": {
         "EN": "No mesh is deformed by this armature", "ZH": "没有网格绑定在这个骨架上"},
-    "core.collider_fit_ops.clsp": {"EN": "CLSP", "ZH": "CLSP"},
-    "core.collider_fit_ops.will_create": {
-        "EN": "No CLSP on this armature: the full body CLSP will be imported first",
-        "ZH": "骨架上还没有 CLSP：将先导入自带的全身 CLSP"},
+    "core.collider_fit_ops.target": {"EN": "Put colliders in", "ZH": "碰撞体放入"},
+    "core.collider_fit_ops.new_clsp": {"EN": "New CLSP collection", "ZH": "新建 CLSP 集合"},
+    "core.collider_fit_ops.target_hint": {
+        "EN": "A new CLSP, or an existing CLSP / chain2 collection",
+        "ZH": "新建 CLSP，或放进已有的 CLSP / chain2 集合"},
+    "core.collider_fit_ops.target_hint_chain": {
+        "EN": "This game keeps colliders in the .chain: pick its chain collection",
+        "ZH": "这个游戏的碰撞体写在 .chain 里：请选它的 chain 集合"},
+    "core.collider_fit_ops.no_chain_collection": {
+        "EN": "No chain collection for this armature: import or create the .chain first",
+        "ZH": "这个骨架没有 chain 集合：请先导入或新建 .chain"},
+    "core.collider_fit_ops.no_body_bones": {
+        "EN": "None of the body bones (hip, spine, arms, legs) found on this armature",
+        "ZH": "骨架上找不到身体骨骼（胯、脊椎、手臂、腿）"},
+    "core.collider_fit_ops.dropped": {
+        "EN": "{n} not added, no skin of the ticked meshes around them: {names}",
+        "ZH": "{n} 个没有添加，勾选的网格在那里没有皮肤：{names}"},
+    "core.collider_fit_ops.create_failed": {
+        "EN": "RE Chain Editor could not create a collider", "ZH": "RE Chain Editor 未能创建碰撞体"},
     "core.collider_fit_ops.meshes": {"EN": "Fit to these meshes:", "ZH": "按这些网格拟合："},
     "core.collider_fit_ops.meshes_hint": {
         "EN": "Body and tight layers only; untick loose outer layers (open coats, loose sleeves, boots)",
         "ZH": "只选身体和贴身层；取消宽松的外层（敞开的外套、宽松的袖子、靴子）"},
     "core.collider_fit_ops.chain_share": {"EN": "chain {p}%", "ZH": "链骨 {p}%"},
     "core.collider_fit_ops.no_ticked": {"EN": "Tick at least one mesh", "ZH": "至少勾选一个网格"},
-    "core.collider_fit_ops.import_failed": {
-        "EN": "Could not import the full body CLSP", "ZH": "无法导入全身 CLSP"},
     "core.collider_fit_ops.nothing_fitted": {
         "EN": "No collider had enough skin around it; nothing changed",
         "ZH": "没有碰撞体周围有足够的皮肤顶点，未作改动"},

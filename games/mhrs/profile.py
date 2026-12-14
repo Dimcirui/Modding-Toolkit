@@ -27,5 +27,5 @@ PROFILE = register(GameProfile(
     null_table_key="MHRSB",
     autofix_items="portable",
     ui_tools=frozenset({"batch_import", "pre_export_check", "shape_keys", "packed_shader",
-                        "mdf_generator", "auto_chain", "port_source"}),
+                        "mdf_generator", "fit_colliders", "auto_chain", "port_source"}),
 ))

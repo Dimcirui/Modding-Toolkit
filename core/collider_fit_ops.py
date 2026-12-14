@@ -1,4 +1,4 @@
-"""The Fit Colliders button: fit a CLSP's colliders to the selected meshes' skin.
+"""The Fit Colliders button: fit a body collider set to the selected meshes' skin.
 
 The dialog lists the meshes the armature deforms.  Which of them are skin is
 the user's call (chain-skill 04: the body and the tight layers, not an open
@@ -7,18 +7,36 @@ the meshes whose vertices are mostly not weighted to chain bones (a body with
 breast jiggle bones stays ticked, hair and skirts do not), less those whose
 name says shoe, sleeve, coat and the like (collider_fit.default_ticked).
 
-With no CLSP on the armature yet, RE Chain Editor's bundled full body CLSP is
-imported first (MH Wilds player skeleton); each of its shapes keeps its slot
-bit, which is what the groups' CLSP Flags tick boxes name.
+The set is RE Chain Editor's full body CLSP, its bones renamed to the rig's
+(collider_fit.body_pairs).  Where it goes depends on the game's format: a
+chain2 + clsp game takes a new CLSP collection or an existing CLSP / chain2
+one; a chain game keeps its colliders in the .chain, so it takes an existing
+chain collection only.  Colliders the target already has on the same bones
+are refitted, not doubled; others in it are left alone.  In a CLSP each shape
+keeps its slot bit, which is what the groups' CLSP Flags tick boxes name.
 """
 
 import bpy
 
 from . import collider_fit as cf
+from . import game_profile
 from .compat import op_available
 from .i18n import T
 
 _K = "core.collider_fit_ops."
+NEW = "__NEW_CLSP__"
+
+
+def _kinds(game):
+    """Collection kinds the game's colliders can go into."""
+    prof = game_profile.get(game) if game else None
+    if prof is not None and prof.chain_format == "chain":
+        return ("chain",)
+    return ("clsp", "chain2")
+
+
+def _is_chain_game(game):
+    return _kinds(game) == ("chain",)
 
 
 class MODDER_FitColliderMesh(bpy.types.PropertyGroup):
@@ -27,12 +45,15 @@ class MODDER_FitColliderMesh(bpy.types.PropertyGroup):
     share: bpy.props.FloatProperty()
 
 
-def _clsp_items(self, context):
+def _target_items(self, context):
     arm = context.active_object
-    if arm is None or arm.type != 'ARMATURE':
-        return [('', '', '')]
-    items = [(c.name, c.name, "") for c in cf.clsp_collections(arm)]
-    return items or [('', T(_K + "none"), "")]
+    items = []
+    if not _is_chain_game(self.game):
+        items.append((NEW, T(_K + "new_clsp"), ""))
+    if arm is not None and arm.type == 'ARMATURE':
+        for c in cf.collider_targets(arm, _kinds(self.game)):
+            items.append((c.name, f"{c.name}  ({cf.collection_kind(c)})", ""))
+    return items or [('', T(_K + "no_chain_collection"), "")]
 
 
 class MODDER_OT_FitColliders(bpy.types.Operator):
@@ -41,7 +62,8 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     meshes: bpy.props.CollectionProperty(type=MODDER_FitColliderMesh)
-    clsp: bpy.props.EnumProperty(name="CLSP", items=_clsp_items)
+    game: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    target: bpy.props.EnumProperty(name="Target", items=_target_items)
 
     @classmethod
     def description(cls, context, properties):
@@ -53,7 +75,7 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         if arm is None or arm.type != 'ARMATURE':
             cls.poll_message_set(T(_K + "poll_armature"))
             return False
-        if not op_available('re_chain', 'create_full_body_clsp') and not cf.clsp_collections(arm):
+        if not op_available('re_chain', 'collision_from_bone'):
             cls.poll_message_set(T(_K + "poll_chain_editor"))
             return False
         return True
@@ -71,15 +93,16 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         if not self.meshes:
             self.report({'ERROR'}, T(_K + "no_meshes"))
             return {'CANCELLED'}
+        if _is_chain_game(self.game) and not cf.collider_targets(arm, ("chain",)):
+            self.report({'ERROR'}, T(_K + "no_chain_collection"))
+            return {'CANCELLED'}
         return context.window_manager.invoke_props_dialog(self, width=420)
 
     def draw(self, context):
         layout = self.layout
-        arm = context.active_object
-        if cf.clsp_collections(arm):
-            layout.prop(self, "clsp", text=T(_K + "clsp"))
-        else:
-            layout.label(text=T(_K + "will_create"), icon='INFO')
+        layout.prop(self, "target", text=T(_K + "target"))
+        layout.label(text=T(_K + ("target_hint_chain" if _is_chain_game(self.game)
+                                  else "target_hint")), icon='INFO')
         col = layout.column(align=True)
         col.label(text=T(_K + "meshes"))
         col.label(text=T(_K + "meshes_hint"))
@@ -98,16 +121,39 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         if not meshes:
             self.report({'ERROR'}, T(_K + "no_ticked"))
             return {'CANCELLED'}
-        col = bpy.data.collections.get(self.clsp) if self.clsp else None
+        if self.target == NEW:
+            col = _new_clsp(arm)
+        else:
+            col = bpy.data.collections.get(self.target) if self.target else None
         if col is None:
-            col = _import_full_body(context, arm)
-            if col is None:
-                self.report({'ERROR'}, T(_K + "import_failed"))
-                return {'CANCELLED'}
-        fitted, skipped = cf.fit_collection(col, arm, meshes)
+            self.report({'ERROR'}, T(_K + "no_chain_collection"))
+            return {'CANCELLED'}
+        body = cf.body_pairs([b.name for b in arm.data.bones], bits=cf.collection_kind(col) == "clsp")
+        if not body:
+            self.report({'ERROR'}, T(_K + "no_body_bones"))
+            return {'CANCELLED'}
+        made = _ensure_body(context, col, arm, body)
+        if made is None:
+            self.report({'ERROR'}, T(_K + "create_failed"))
+            return {'CANCELLED'}
+        roots, created = made
+        fitted, skipped = cf.fit_collection(col, arm, meshes, only=set(roots))
+        # A collider made just now with no skin to fit is a default-sized guess
+        # (a head in another part): leave it out.
+        dropped = [o for o in created if o.name in skipped]
+        names = [_bone_label(o) for o in dropped]
+        skipped = [n for n in skipped if n not in {o.name for o in dropped}]
+        for o in dropped:
+            for child in list(o.children):
+                bpy.data.objects.remove(child)
+            bpy.data.objects.remove(o)
         if not fitted:
+            if self.target == NEW and not col.all_objects:
+                bpy.data.collections.remove(col)
             self.report({'ERROR'}, T(_K + "nothing_fitted"))
             return {'CANCELLED'}
+        if names:
+            self.report({'INFO'}, T(_K + "dropped").format(n=len(names), names=", ".join(names)))
         if skipped:
             self.report({'WARNING'}, T(_K + "done_skipped").format(
                 n=len(fitted), m=len(skipped), names=", ".join(skipped)))
@@ -116,18 +162,73 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         return {'FINISHED'}
 
 
-def _import_full_body(context, arm):
-    """Import RE Chain Editor's full body CLSP onto *arm*; the new collection or None."""
-    if not op_available('re_chain', 'create_full_body_clsp'):
-        return None
-    before = {c.name for c in bpy.data.collections}
+def _bone_label(root):
+    """``start > end`` of a capsule root, the bones it sits on."""
+    ends = [cf._bone_of(cf._child(root, k)) if cf._child(root, k) else "?"
+            for k in (cf.CAP_START, cf.CAP_END)]
+    return ends[0] if ends[0] == ends[1] else " > ".join(ends)
+
+
+def _new_clsp(arm):
+    """An empty CLSP collection where RE Chain Editor's import would put one:
+    beside the armature's mesh collection."""
+    parent = None
+    if arm.users_collection and arm.users_collection[0].get("~TYPE") == "RE_MESH_COLLECTION":
+        parent = next((c for c in bpy.data.collections
+                       if arm.users_collection[0].name in c.children), None)
+    col = bpy.data.collections.new("body.clsp")
+    col.color_tag = "COLOR_02"
+    col["~TYPE"] = "RE_CLSP_COLLECTION"
+    (parent or bpy.context.scene.collection).children.link(col)
+    return col
+
+
+def _ensure_body(context, col, arm, body):
+    """``(roots, created)``: the capsule roots of the body set in *col*, made
+    with RE Chain Editor's Create Collision From Bone where the collection
+    lacks one, and which of them were made now; None on failure."""
+    have = {}
+    for c in cf.read_colliders(col, arm):
+        have.setdefault(frozenset((c["start_bone"], c["end_bone"])), []).append(c["obj"])
+    kind = cf.collection_kind(col)
+    tool = context.scene.re_chain_toolpanel
+    saved = (tool.chainCollection, tool.chainFileType, tool.collisionShape)
     if context.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
-    with context.temp_override(active_object=arm, object=arm):
-        if bpy.ops.re_chain.create_full_body_clsp() != {'FINISHED'}:
-            return None
-    return next((c for c in bpy.data.collections if c.name not in before
-                 and c.get("~TYPE") == "RE_CLSP_COLLECTION"), None)
+    roots, created = [], []
+    try:
+        tool.chainCollection = col
+        if kind != "clsp":
+            tool.chainFileType = kind
+        tool.collisionShape = "CAPSULE"
+        for start, end, bit in body:
+            pool = have.get(frozenset((start, end)))
+            if pool:
+                roots.append(pool.pop(0))
+                continue
+            before = set(col.all_objects)
+            pbs = [arm.pose.bones[start]] + ([arm.pose.bones[end]] if end != start else [])
+            with context.temp_override(active_object=arm, object=arm,
+                                       selected_pose_bones=pbs):
+                bpy.ops.re_chain.collision_from_bone()
+            root = next((o for o in col.all_objects if o not in before
+                         and o.get("TYPE") == cf.CAP_ROOT), None)
+            if root is None:
+                return None
+            for child, bone in ((cf._child(root, cf.CAP_START), start),
+                                (cf._child(root, cf.CAP_END), end)):
+                con = child.constraints.get("BoneName") if child else None
+                if con is not None:
+                    con.subtarget = bone
+            if kind == "clsp":
+                root.re_chain_chaincollision.clspBitFlag0 = bit
+            roots.append(root)
+            created.append(root)
+    finally:
+        tool.chainCollection, tool.chainFileType = saved[:2]
+        if saved[2]:
+            tool.collisionShape = saved[2]
+    return roots, created
 
 
 classes = (MODDER_FitColliderMesh, MODDER_OT_FitColliders)

@@ -154,6 +154,36 @@ def test_fit_all_two_limbs():
     assert res[0][2] > res[0][3]
 
 
+def _bones(path):
+    import json
+    import os
+    full = os.path.join(_harness.ROOT, "assets", *path.split("/"))
+    if full.endswith(".json"):
+        with open(full, encoding="utf-8") as f:
+            return [b[0] for b in json.load(f)["bones"]]
+    pc = _harness.load("mtk.core.pose_check", "core/pose_check.py", "mtk.core")
+    return [b["name"] for b in pc.read_skeleton(full)]
+
+
+def test_body_pairs_per_game():
+    """全身碰撞体模板在各游戏骨架上的骨骼对：荒野原样 21 个；RE4/DMC5/RE9 的
+    膝在小腿骨上；崛起只有两节脊椎，中间那节没有对应。"""
+    wilds = cf.body_pairs(_bones("reference_skeletons/mhws/MHWilds_Female.bones.json"))
+    assert wilds == list(cf.BODY_TEMPLATE)
+    leon = cf.body_pairs(_bones("native_skeletons/re4/leon.skeleton.5"))
+    assert len(leon) == 21
+    assert len(cf.body_pairs(_bones("native_skeletons/re4/leon.skeleton.5"), bits=False)) == 20
+    assert ("L_Thigh", "L_Shin", 0x4000) in leon and ("Hip", "Hip", 0x1) in leon
+    dante = cf.body_pairs(_bones("native_skeletons/dmc5/pl0000.fbxskel.3"))
+    assert len(dante) == 21 and ("Waist", "Waist", 0x2) in dante and ("Neck", "Head", 0x1000) in dante
+    rise = cf.body_pairs(_bones("reference_skeletons/mhrs/f_shadow.bones.json"))
+    assert len(rise) == 20 and not any(bit == 0x4 for _, _, bit in rise)
+    assert ("L_Leg_00", "L_Leg_01", 0x4000) in rise and ("Spine_01", "Spine_01", 0x8) in rise
+    re9 = cf.body_pairs(_bones("native_skeletons/re9/ch01.refskel.8"))
+    assert ("L_Arm_Upper", "L_Arm_Lower", 0x40) in re9 and ("L_Leg_Ankle", "L_Leg_Toes", 0x40000) in re9
+    assert cf.body_pairs(["root"]) == []
+
+
 def run():
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
