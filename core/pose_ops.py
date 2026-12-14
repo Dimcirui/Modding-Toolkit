@@ -674,6 +674,25 @@ class MODDER_OT_ApplyTransformInverse(bpy.types.Operator):
 #: ``level_arms`` 预设的各段：每段从这根骨的头部指向下一根骨的头部。
 LEVEL_ARM_SEGMENTS = ("upperarm", "forearm", "hand", "middle_01")
 
+#: 段终点缺骨时的替代：没有中指的骨架取食指根与无名指根的中点（只有一根就用那根），
+#: 它和中指根的方向只差几度；一根都没有，手这一段就不转。
+_SEGMENT_FALLBACKS = {"middle_01": ("index_01", "ring_01")}
+
+
+def _segment_head(arm_obj, mapper, pose_bones, key, side):
+    """*key* 段终点在骨架空间的位置，找不到返回 None。"""
+    name = mapper.get_matches_for_standard(arm_obj, "%s_%s" % (key, side))[0]
+    if name and name in pose_bones:
+        return pose_bones[name].head
+    heads = []
+    for alt in _SEGMENT_FALLBACKS.get(key, ()):
+        alt_name = mapper.get_matches_for_standard(arm_obj, "%s_%s" % (alt, side))[0]
+        if alt_name and alt_name in pose_bones:
+            heads.append(pose_bones[alt_name].head)
+    if not heads:
+        return None
+    return sum(heads, mathutils.Vector()) / len(heads)
+
 
 def level_arms(arm_obj, mapper, segments=LEVEL_ARM_SEGMENTS):
     """把两臂逐段转成水平：上臂 -> 前臂、前臂 -> 手、手 -> 中指根各沿世界 ±X。
@@ -681,6 +700,8 @@ def level_arms(arm_obj, mapper, segments=LEVEL_ARM_SEGMENTS):
     每段只做最小旋转（不改绕骨轴的扭转，掌心朝向不变），从根到梢依次做，子段跟着
     父段走完再量自己。按当前骨架实测，所以 A-pose 角度不同的模型都能转平；录制的
     固定旋转做不到这一点（终末地 A转Tpose 只转上臂和手指，部分模型转完手臂不水平）。
+    预设里没有的骨（比如没有中指）在那一段停下，不报错；中指另有替代，见
+    ``_SEGMENT_FALLBACKS``。
 
     *mapper* 是已载入来源骨架 import 预设的 ``BoneMapManager``。返回转动的骨数。
     """
@@ -689,13 +710,16 @@ def level_arms(arm_obj, mapper, segments=LEVEL_ARM_SEGMENTS):
     pose_bones = arm_obj.pose.bones
     count = 0
     for side, sign in (("L", 1.0), ("R", -1.0)):
-        names = [mapper.get_matches_for_standard(arm_obj, "%s_%s" % (k, side))[0]
-                 for k in segments]
-        for bone_name, child_name in zip(names, names[1:]):
-            if bone_name not in pose_bones or child_name not in pose_bones:
+        for key, child_key in zip(segments, segments[1:]):
+            bone_name = mapper.get_matches_for_standard(arm_obj, "%s_%s" % (key, side))[0]
+            if not bone_name or bone_name not in pose_bones:
                 break
             pb = pose_bones[bone_name]
-            vec = mw3 @ (pose_bones[child_name].head - pb.head)
+            # 每段重新取终点：父段转过之后子骨的位置已变。
+            child_head = _segment_head(arm_obj, mapper, pose_bones, child_key, side)
+            if child_head is None:
+                break
+            vec = mw3 @ (child_head - pb.head)
             if vec.length < 1e-8:
                 continue
             rot_world = vec.normalized().rotation_difference(
