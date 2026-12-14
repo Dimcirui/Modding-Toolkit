@@ -633,11 +633,13 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
         settings.ignore_aux_bones = not self.keep_twist
 
         # Step 2: MMD only — 方向计算
-        if detected == "MMD.json" and self.tpose:
+        # 快速制作的「转为 T-pose」做过就不再转（A 转 T 不能做两次）
+        if detected == "MMD.json" and self.tpose and not source_arm_obj.get(quick_make._KEY_TPOSED):
             bpy.ops.object.select_all(action='DESELECT')
             source_arm_obj.select_set(True)
             context.view_layer.objects.active = source_arm_obj
             bpy.ops.modder.mmd_a_to_tpose()
+            source_arm_obj[quick_make._KEY_TPOSED] = True
 
         # Step 3: import reference skeleton (bundled, default A-Pose) + merge its facial
         # bones + convert to T-Pose (照搬 MBT importMHWildsfmesh 的两个选项，都默认开启)

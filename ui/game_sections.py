@@ -381,14 +381,13 @@ OWN_ENTRIES = {
     'MHWS': {
         # 快速制作: MMD / VRChat -> Wilds in workflow order (games/mhws/quick_make.py),
         # then the one-click tools that follow it.  Those keep their place in their
-        # own groups too; only the import-and-align moved here.
+        # own groups too.  The old import-and-align is folded into the convert.
         'quick': [
             # First: fill in everything later steps would ask for, once.
             op("mhws.quick_workspace", "ui.game_sections.btn_quick_workspace",
                'FILE_FOLDER'),
-            op("mhws.preprocess_model", "ui.main_panel.btn_mhws_preprocess",
-               'IMPORT'),
-            op("mhws.quick_align", "ui.game_sections.btn_quick_align", 'SNAP_ON'),
+            # The one checkpoint a person makes: the T-pose, then everything else.
+            op("mhws.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
             op("mhws.quick_convert", "ui.game_sections.btn_quick_convert",
                'ARMATURE_DATA'),
             _pose_check('MHWS'),

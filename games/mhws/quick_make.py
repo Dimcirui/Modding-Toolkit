@@ -1,6 +1,7 @@
 """快速制作：MMD / VRChat 模型转荒野猎人网格并导出的分步流程。
 
-``mhws.preprocess_model``（一键导入并对齐）做到对齐骨骼为止；这里补上后半段，
+人要做的检查只有一处：「转为 T-pose」之后看手臂是否水平。「一键转换荒野模型」
+先跑 ``mhws.preprocess_model``（导入参考骨架、落地、缩放、对齐），再接上后半段，
 对应 REE-Modding-Skill ``mesh-skill/01-skeleton-port.md`` 第一节的第 8–13 步：
 刷新骨骼颜色、合并辅助骨与表情骨（表情走形态键 / SKS，不加表情骨）、移植物理骨、重命名顶点组、改绑到荒野骨架、
 根级骨检查、游戏站姿检查。每一步都是转换弹窗里的一个勾选项，默认值照 skill。
@@ -27,8 +28,13 @@ _KEY_REF = "mt_quick_ref"
 _KEY_SRC = "mt_quick_src"
 #: 导入对齐时选的扭转骨槽位；对齐与改名必须用同一个值
 _KEY_TWIST = "mt_quick_keep_twist"
-#: 转换完成的标记（在参考骨架上）；源骨架此时已隐藏，不能再转一次
+#: 转换完成的标记（在参考骨架上；源骨架上另记一份，配对丢了也认得出）
 _KEY_DONE = "mt_quick_converted"
+_KEY_DONE_SRC = "mt_quick_converted_src"
+#: 源骨架已转过 T-pose（MMD 的 A 转 T 不能做两次）
+_KEY_TPOSED = "mt_quick_tposed"
+#: 源骨架已与参考骨架对齐
+_KEY_ALIGNED = "mt_quick_aligned"
 
 _ROOT_BONE = "root"
 
@@ -132,6 +138,7 @@ def align_pair(context, src, ref, *, optimize=True):
     """荒野骨架的基础骨对齐到源骨架，再按 skill 摆膝、脚、Hip/Spine_0。"""
     _select_only(context, (src, ref), ref)
     bpy.ops.modder.universal_snap()
+    src[_KEY_ALIGNED] = True
     if optimize:
         _select_only(context, (ref,), ref)
         bpy.ops.mhws.optimize_skeleton()
@@ -294,46 +301,96 @@ def _pair_or_report(op, context):
     return src, ref
 
 
-class MHWS_OT_QuickAlign(bpy.types.Operator):
-    bl_idname = "mhws.quick_align"
-    bl_label = "Re-align Bones"
-    bl_options = {'REGISTER', 'UNDO'}
+def source_of(context):
+    """要转换的源骨架：已配对的那具，否则是活动骨架。"""
+    src, _ref = find_pair(context)
+    return src if src is not None else _armature(context.active_object)
 
-    optimize: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+
+#: 上臂→前臂、前臂→手 偏离水平的容差（度）
+_TPOSE_TOLERANCE = 2.0
+_ARM_SEGMENTS = (("upperarm_L", "forearm_L"), ("forearm_L", "hand_L"),
+                 ("upperarm_R", "forearm_R"), ("forearm_R", "hand_R"))
+
+
+def arm_tilt(src, preset):
+    """[(段, 偏离水平的度数)]：猎人参考骨架的上臂、前臂、手三段是水平的。"""
+    import math
+    from ...core.bone_mapper import BoneMapManager
+    mapper = BoneMapManager()
+    if not mapper.load_preset(preset, is_import_x=True):
+        return []
+    mw = src.matrix_world
+    out = []
+    for a, b in _ARM_SEGMENTS:
+        na, _ = mapper.get_matches_for_standard(src, a)
+        nb, _ = mapper.get_matches_for_standard(src, b)
+        pa, pb = src.pose.bones.get(na or ""), src.pose.bones.get(nb or "")
+        if pa is None or pb is None:
+            continue
+        d = (mw @ pb.head) - (mw @ pa.head)
+        if d.length < 1e-6:
+            continue
+        out.append((f"{na} → {nb}", math.degrees(math.asin(min(1.0, abs(d.z) / d.length)))))
+    return out
+
+
+class MHWS_OT_QuickTpose(bpy.types.Operator):
+    bl_idname = "mhws.quick_tpose"
+    bl_label = "Convert to T-Pose"
+    bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
     def description(cls, context, properties):
-        return T("mhws.quick.align_desc")
+        return T("mhws.quick.tpose_desc")
 
     @classmethod
     def poll(cls, context):
-        src, _ref = find_pair(context)
-        if src is None:
-            cls.poll_message_set(T("mhws.quick.no_pair"))
+        if source_of(context) is None:
+            cls.poll_message_set(T("mhws.quick.need_source"))
             return False
         return True
 
     def execute(self, context):
-        src, ref = _pair_or_report(self, context)
+        from .operators import _detect_source_preset
+        src = source_of(context)
         if src is None:
             return {'CANCELLED'}
-        if ref.get(_KEY_DONE):
+        preset = _detect_source_preset(src)
+        if preset is None:
+            self.report({'WARNING'}, T("mhws.operators.mmd_vrchat_only"))
+            return {'CANCELLED'}
+        if src.get(_KEY_DONE_SRC):
             self.report({'WARNING'}, T("mhws.quick.already_converted"))
             return {'CANCELLED'}
-        err = set_presets(context, src, ref)
-        if err:
-            self.report({'WARNING'}, T(err))
-            return {'CANCELLED'}
-        align_pair(context, src, ref, optimize=self.optimize)
-        self.report({'INFO'}, T("mhws.quick.align_done"))
+        # MMD 是 A-pose，要转；VRChat 本来就是 T-pose，只检查
+        if preset == "MMD.json" and not src.get(_KEY_TPOSED):
+            _select_only(context, (src,), src)
+            bpy.ops.modder.mmd_a_to_tpose()
+        src[_KEY_TPOSED] = True
+        if context.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        _select_only(context, (src,), src)
+
+        tilts = [(seg, deg) for seg, deg in arm_tilt(src, preset) if deg > _TPOSE_TOLERANCE]
+        if tilts:
+            self.report({'WARNING'}, T("mhws.quick.tpose_tilted").format(
+                segments=", ".join(f"{seg} {deg:.1f}°" for seg, deg in tilts)))
+        else:
+            self.report({'INFO'}, T("mhws.quick.tpose_ok"))
         return {'FINISHED'}
 
 
 class MHWS_OT_QuickConvert(bpy.types.Operator):
     bl_idname = "mhws.quick_convert"
-    bl_label = "Convert to Wilds Model"
+    bl_label = "One-Click Convert Wilds Model"
     bl_options = {'REGISTER', 'UNDO'}
 
+    # 导入参考骨架与对齐（原「一键导入并对齐」）
+    ground_to_mesh: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    keep_twist: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    optimize_skeleton: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    # 转换
     merge_selected: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
     graft: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
     drop_helpers: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
@@ -353,27 +410,43 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        src, _ref = find_pair(context)
-        if src is None:
-            cls.poll_message_set(T("mhws.quick.no_pair"))
+        if source_of(context) is None:
+            cls.poll_message_set(T("mhws.quick.need_source"))
             return False
         return True
 
     def invoke(self, context, event):
-        src, _ref = find_pair(context)
+        src = source_of(context)
         # 有选中的骨就默认勾上合并：选骨本身就是为了这一步
         self.merge_selected = bool(src is not None and selected_bone_names(src))
+        twist = src.get(_KEY_TWIST) if src is not None else None
+        self.keep_twist = (not context.scene.mhw_suite_settings.ignore_aux_bones
+                           if twist is None else bool(twist))
         return context.window_manager.invoke_props_dialog(
             self, width=440, title=T("mhws.quick.convert_title"))
 
     def draw(self, context):
         layout = self.layout
-        src, ref = find_pair(context)
+        src = source_of(context)
+        _s, ref = find_pair(context)
         if src is not None:
             row = layout.row()
             row.active = False
-            row.label(text=T("mhws.quick.pair_label").format(src=src.name, ref=ref.name),
-                      icon='ARMATURE_DATA')
+            row.label(text=T("mhws.quick.pair_label").format(
+                src=src.name, ref=ref.name if ref else T("mhws.quick.ref_pending")),
+                icon='ARMATURE_DATA')
+            if not src.get(_KEY_TPOSED):
+                row = layout.row()
+                row.active = False
+                row.label(text=T("mhws.quick.tpose_auto_note"), icon='INFO')
+
+        box = layout.box()
+        col = box.column(align=True)
+        # 已导入参考骨架时这几项已经做过了
+        col.enabled = src is not None and not src.get(_KEY_ALIGNED)
+        col.prop(self, "ground_to_mesh", text=T("mhws.quick.opt_ground"))
+        col.prop(self, "keep_twist", text=T("mhws.quick.opt_keep_twist"))
+        col.prop(self, "optimize_skeleton", text=T("mhws.quick.opt_optimize"))
 
         box = layout.box()
         col = box.column(align=True)
@@ -406,14 +479,36 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
         col.prop(self, "pose_check", text=T("mhws.quick.opt_pose_check"))
 
     def execute(self, context):
-        src, ref = _pair_or_report(self, context)
+        src = source_of(context)
         if src is None:
+            self.report({'WARNING'}, T("mhws.quick.need_source"))
             return {'CANCELLED'}
-        if ref.get(_KEY_DONE):
+        if src.get(_KEY_DONE_SRC):
             self.report({'WARNING'}, T("mhws.quick.already_converted"))
             return {'CANCELLED'}
         if not src.visible_get():
             src.hide_set(False)
+        # 要合并的骨先记下名字：导入对齐会换选择
+        merge_names = selected_bone_names(src) if self.merge_selected else []
+
+        # 0. 导入参考骨架、落地、缩放、对齐（还没转 T-pose 的 MMD 顺带转）
+        _s, ref = find_pair(context)
+        if ref is None:
+            _select_only(context, (src,), src)
+            r = bpy.ops.mhws.preprocess_model(
+                'EXEC_DEFAULT', tpose=True, ground_to_mesh=self.ground_to_mesh,
+                keep_twist=self.keep_twist, align_bones=True,
+                optimize=self.optimize_skeleton)
+            ref = _armature(_obj_prop(src, _KEY_REF))
+            if 'FINISHED' not in r or ref is None:
+                return {'CANCELLED'}
+        elif not src.get(_KEY_ALIGNED):
+            err = set_presets(context, src, ref)
+            if err:
+                self.report({'WARNING'}, T(err))
+                return {'CANCELLED'}
+            align_pair(context, src, ref, optimize=self.optimize_skeleton)
+            src[_KEY_ALIGNED] = True
         err = set_presets(context, src, ref)
         if err:
             self.report({'WARNING'}, T(err))
@@ -421,7 +516,6 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
 
         # 1. 选中的骨（辅助骨、表情骨）连权重并进父骨。表情走形态键（SKS），
         #    不留表情骨权重的备份
-        merge_names = selected_bone_names(src) if self.merge_selected else []
         if merge_names:
             merge_bones_into_parent(context, src, merge_names)
 
@@ -470,6 +564,7 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
             src.hide_set(True)
         if self.rebind:
             ref[_KEY_DONE] = True
+            src[_KEY_DONE_SRC] = True
 
         # 8. 核对
         problems = False
@@ -884,7 +979,7 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
             self.report({'INFO'}, T("mhws.quick.zip_done").format(path=make_zip(ws, natives_root)))
         return result
 
-classes = [MhwsQuickWorkspace, MHWS_OT_QuickWorkspace, MHWS_OT_QuickAlign,
+classes = [MhwsQuickWorkspace, MHWS_OT_QuickWorkspace, MHWS_OT_QuickTpose,
            MHWS_OT_QuickConvert, MHWS_OT_QuickExport]
 
 

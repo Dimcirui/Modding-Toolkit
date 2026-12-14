@@ -119,20 +119,16 @@ STRINGS = {
         "EN": "Reference skeleton imported and model scaled; bones not aligned yet",
         "ZH": "已导入参考骨架并缩放模型，骨骼尚未对齐"},
     "mhws.quick.no_pair": {
-        "EN": "Select the source or Wilds skeleton from One-Click Import & Align, or select both "
+        "EN": "Select the source or Wilds skeleton from One-Click Convert Wilds Model, or select both "
               "with the Wilds skeleton active",
-        "ZH": "选中「一键导入并对齐」得到的源骨架或荒野骨架，或同时选中两具骨架并以荒野骨架为活动物体"},
+        "ZH": "选中「一键转换荒野模型」用过的源骨架或荒野骨架，或同时选中两具骨架并以荒野骨架为活动物体"},
     "mhws.quick.already_converted": {
         "EN": "This pair has already been converted", "ZH": "这对骨架已经转换过"},
-    "mhws.quick.align_desc": {
-        "EN": "Align the Wilds skeleton's base bones to the source skeleton again, then optimize it",
-        "ZH": "重新把荒野骨架的基础骨对齐到源骨架，并优化骨架"},
-    "mhws.quick.align_done": {"EN": "Bones aligned", "ZH": "骨骼已对齐"},
     "mhws.quick.convert_desc": {
-        "EN": "Graft physics bones, rename vertex groups and bind the meshes to the Wilds skeleton, "
-              "with each step selectable",
-        "ZH": "移植物理骨、重命名顶点组并把网格绑定到荒野骨架，各步可勾选"},
-    "mhws.quick.convert_title": {"EN": "Convert to Wilds Model", "ZH": "转为荒野模型"},
+        "EN": "Import the Wilds reference skeleton, ground, scale and align the model, graft physics bones, "
+              "rename vertex groups and bind the meshes to the Wilds skeleton, with each step selectable",
+        "ZH": "导入荒野参考骨架，落地、缩放并对齐模型，移植物理骨、重命名顶点组并把网格绑定到荒野骨架，各步可勾选"},
+    "mhws.quick.convert_title": {"EN": "One-Click Convert Wilds Model", "ZH": "一键转换荒野模型"},
     "mhws.quick.pair_label": {"EN": "{src} → {ref}", "ZH": "{src} → {ref}"},
     "mhws.quick.opt_merge_selected": {
         "EN": "Merge selected source bones into their parents ({n})",
@@ -165,6 +161,22 @@ STRINGS = {
     "mhws.quick.extra_roots": {
         "EN": "Root bones other than root: {names}", "ZH": "root 以外的根级骨：{names}"},
     "mhws.quick.convert_done": {"EN": "Converted to a Wilds model", "ZH": "已转为荒野模型"},
+    "mhws.quick.tpose_desc": {
+        "EN": "MMD: convert the A-pose to a T-pose. VRChat: leave the pose. Then check that the upper arm, "
+              "forearm and hand lie level like the hunter's",
+        "ZH": "MMD：A-pose 转 T-pose；VRChat：不改姿态。之后检查上臂、前臂、手是否像猎人一样水平"},
+    "mhws.quick.need_source": {
+        "EN": "Select the skeleton of an MMD or VRChat model",
+        "ZH": "选中 MMD 或 VRChat 模型的骨架"},
+    "mhws.quick.tpose_ok": {
+        "EN": "T-pose OK: the arms lie level", "ZH": "T-pose 正常：手臂水平"},
+    "mhws.quick.tpose_tilted": {
+        "EN": "Arm segments not level, fix them in pose mode before converting: {segments}",
+        "ZH": "以下手臂段不水平，转换前请在姿态模式下调平：{segments}"},
+    "mhws.quick.ref_pending": {"EN": "(Wilds skeleton imported on run)", "ZH": "（运行时导入荒野骨架）"},
+    "mhws.quick.tpose_auto_note": {
+        "EN": "Not checked with Convert to T-Pose yet; an MMD model is converted automatically",
+        "ZH": "还没用「转为 T-pose」检查过；MMD 模型会自动转换"},
     "mhws.quick.export_desc": {
         "EN": "Generate mdf2 materials and textures from the bundled presets, bind the model to the chosen "
               "armor part and run batch export",
@@ -187,7 +199,7 @@ STRINGS = {
         "EN": "Bind the chain2 / clsp collection too (when there is exactly one)",
         "ZH": "同时绑定 chain2 / clsp 集合（场景里只有一个时）"},
     "mhws.quick.convert_first": {
-        "EN": "Run Convert to Wilds Model first", "ZH": "请先运行「转为荒野模型」"},
+        "EN": "Run One-Click Convert Wilds Model first", "ZH": "请先运行「一键转换荒野模型」"},
     "mhws.quick.materials_failed": {
         "EN": "{n} materials failed to generate (see the console)", "ZH": "{n} 个材质生成失败（见控制台）"},
     "mhws.quick.materials_unresolved": {
