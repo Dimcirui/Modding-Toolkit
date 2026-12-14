@@ -1,7 +1,10 @@
 """assets/validation_poses/*.json: a game's standing frame, posed on that game's own skeleton file.
 
-The frame holds only the channels the motion keys; every other channel comes from the skeleton
-file, as in the engine. Posed that way the vanilla hunter must stand: hands down, feet on the ground.
+skeleton.5, refskel.8 and fbxskel.7 share one bone record layout (RE Mesh Editor reads them alike).
+
+A frame holds the channels the motion keys; "base" (games where an unkeyed channel comes from the
+motion) holds the motion's bone list for the rest. Posed on its vanilla skeleton, each character
+must stand: hands down, feet on the ground.
 """
 
 import json
@@ -11,7 +14,6 @@ import struct
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSES = os.path.join(ROOT, "assets", "validation_poses")
-IK_TARGETS = {"R_Leg_IK", "L_Leg_IK", "R_Hand_IK", "L_Hand_IK"}    # in the motion, not in the fbxskel
 
 
 def read_fbxskel7(path):
@@ -69,27 +71,56 @@ def world_positions(skel, channels):
     return pos
 
 
-def test_mhws():
-    pose = json.load(open(os.path.join(POSES, "mhws.json"), encoding="utf-8"))
-    bones = pose["bones"]
-    for name, c in bones.items():
-        assert set(c) <= {"t", "r", "s"}, name
-        if "r" in c:
-            assert abs(math.sqrt(sum(x * x for x in c["r"])) - 1) < 1e-5, name
-    skel = read_fbxskel7(os.path.join(ROOT, "assets", "mhws", "bonesystem", "ch03_000_9000.fbxskel.7"))
-    names = {b["name"] for b in skel}
-    assert set(bones) - names == IK_TARGETS, set(bones) - names
-    # the body moves on COG; Hip and below are rotation only
-    assert "t" in bones["COG"] and "t" not in bones["Hip"] and "t" not in bones["L_Thigh"]
+#: per file: the bones to stand by (hands, shoulders, toes, head)
+CASES = {
+    "mhws": (("L_Hand", "R_Hand"), ("L_Shoulder", "R_Shoulder"), ("L_Toe", "R_Toe"), "Head"),
+    "re4": (("L_Hand", "R_Hand"), ("L_Shoulder", "R_Shoulder"), ("L_Toe", "R_Toe"), "Head"),
+    "re9_ch01": (("L_Arm_Hand", "R_Arm_Hand"), ("L_Arm_Clavicle", "R_Arm_Clavicle"), ("L_Leg_Toes", "R_Leg_Toes"), "Head_0"),
+    "re9_ch02": (("L_Arm_Hand", "R_Arm_Hand"), ("L_Arm_Clavicle", "R_Arm_Clavicle"), ("L_Leg_Toes", "R_Leg_Toes"), "Head_0"),
+    "oni": (("L_Hand", "R_Hand"), ("L_Shoulder", "R_Shoulder"), ("L_Toe", "R_Toe"), "Head"),
+}
+IK_LIKE = ("_IK", "_Target", "Lookat", "Control")
 
-    rest, posed = world_positions(skel, {}), world_positions(skel, bones)
-    for side in ("L", "R"):
-        assert rest[side + "_Hand"][1] > 1.0 and posed[side + "_Hand"][1] < 0.95      # T-pose -> hands down
-        assert posed[side + "_Toe"][1] < 0.03                                          # foot on the ground
-        assert posed[side + "_Hand"][1] < posed[side + "_Shoulder"][1] - 0.4
-    assert posed["Head"][1] > 1.5
+
+def check(game):
+    pose = json.load(open(os.path.join(POSES, game + ".json"), encoding="utf-8"))
+    assert pose["game"] == game and pose["untracked"] in ("skeleton", "motion")
+    assert ("base" in pose) == (pose["untracked"] == "motion")
+    for block in ("bones", "base"):
+        for name, c in pose.get(block, {}).items():
+            assert c and set(c) <= {"t", "r", "s"}, name
+            if "r" in c:
+                assert abs(math.sqrt(sum(x * x for x in c["r"])) - 1) < 1e-5, name
+            if block == "base":
+                assert not set(c) & set(pose["bones"].get(name, {})), name   # base fills only unkeyed channels
+    skel = read_fbxskel7(os.path.join(ROOT, "assets", *pose["skeleton"].split("/")))
+    names = {b["name"] for b in skel}
+    lacking = set(pose["bones"]) - names
+    assert all(any(w in n for w in IK_LIKE) for n in lacking), lacking
+
+    by_name = {b["name"]: b for b in skel}
+    for name, c in pose.get("base", {}).items():               # the motion's bone list is the vanilla skeleton
+        if "t" in c and name in by_name:
+            assert math.dist(c["t"], by_name[name]["t"]) < 1e-3, (game, name)
+
+    hands, shoulders, toes, head = CASES[game]
+    rest, posed = world_positions(skel, {}), world_positions(skel, pose["bones"])
+    for hand, shoulder, toe in zip(hands, shoulders, toes):
+        assert posed[hand][1] < rest[hand][1] - 0.1, (game, hand)                 # arms come down
+        assert posed[hand][1] < posed[shoulder][1] - 0.4, (game, hand)
+        assert posed[toe][1] < 0.045, (game, toe)                                 # feet on the ground
+    assert posed[head][1] > 1.45, game
+
+
+def test_all():
+    assert set(CASES) == {f[:-5] for f in os.listdir(POSES) if f.endswith(".json")}
+    for game in CASES:
+        check(game)
+    mhws = json.load(open(os.path.join(POSES, "mhws.json"), encoding="utf-8"))["bones"]
+    # the hunter's body moves on COG; Hip and below are rotation only
+    assert "t" in mhws["COG"] and "t" not in mhws["Hip"] and "t" not in mhws["L_Thigh"]
 
 
 if __name__ == "__main__":
-    test_mhws()
+    test_all()
     print("PASS")

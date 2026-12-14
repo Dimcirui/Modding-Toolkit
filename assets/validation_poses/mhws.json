@@ -1,9 +1,10 @@
 {
   "game": "mhws",
   "motion": "plc_BaseMove_000_Loop",
-  "frame": 0,
+  "frame": 0.0,
+  "skeleton": "mhws/bonesystem/ch03_000_9000.fbxskel.7",
+  "untracked": "skeleton",
   "space": "game: Y up, local to the parent bone; r is a quaternion x y z w",
-  "note": "Only the channels the motion keys. Every other channel comes from the character's skeleton file (fbxskel).",
   "bones": {
     "root": {"t": [0.0, 0.0, 0.0], "r": [0.0, 0.0, 0.0, 1.0]},
     "Ground_Angle": {"r": [0.0, 0.0, 0.0, 1.0]},
