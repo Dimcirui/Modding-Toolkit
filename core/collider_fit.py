@@ -482,6 +482,90 @@ for _s in "LR":
         _BODY_NAMES[f"{_s}_{_k}"] = tuple(f"{_s}_{x}" for x in _v)
 
 
+def body_name(template_bone, bone_names):
+    """The rig's name for a template bone, or None."""
+    return next((n for n in _BODY_NAMES.get(template_bone, (template_bone,)) if n in bone_names), None)
+
+
+_SHAPES = None
+
+
+def body_shapes():
+    """(torso length, {bit: shape}) of assets/presets/physics/body_colliders.json
+    (scripts/gen_body_colliders.py): the full body CLSP's capsules, rig-free."""
+    global _SHAPES
+    if _SHAPES is None:
+        import json
+        import os
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "assets", "presets", "physics", "body_colliders.json")
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        _SHAPES = (data["torso"], {s["bit"]: s for s in data["shapes"]})
+    return _SHAPES
+
+
+def preset_shape(bit, head, across, forward):
+    """``(start, end, r, r)`` of the full body CLSP's shape *bit* on a rig, or None.
+
+    *head(template bone)* gives the rig's bone head (world) or None; *across* and
+    *forward* are the rig's body axes (world): the game's X and +Z.  Sizes scale
+    with the rig's hip-to-neck length; a two-bone capsule's ends keep their
+    place along its bones."""
+    torso, shapes = body_shapes()
+    s = shapes.get(bit)
+    if s is None:
+        return None
+    ends = [head(n) for n in (s["start"], s["anchor"][0], s["anchor"][1], "Hip_HJ_00", "Neck_0")]
+    if any(e is None for e in ends):
+        return None
+    origin, a, b, hip, neck = (np.asarray(e, float) for e in ends)
+    scale = float(np.linalg.norm(neck - hip)) / torso
+    u = b - a
+    length = float(np.linalg.norm(u))
+    if length < 1e-6 or scale < 1e-6:
+        return None
+    u /= length
+    ref = np.asarray(across if s["ref"] == "x" else forward, float)
+    v = ref - (ref @ u) * u
+    if np.linalg.norm(v) < 1e-6:
+        return None
+    v /= np.linalg.norm(v)
+    w = np.cross(u, v)
+
+    def at(p):
+        along = p[0] * length if s["span"] else p[0] * scale
+        return origin + along * u + scale * (p[1] * v + p[2] * w)
+    r = s["r"] * scale
+    return at(s["p0"]), at(s["p1"]), r, r
+
+
+def place_preset(col, arm, roots, body):
+    """Give *roots* (one per *body* entry, as body_pairs lists them) the full body
+    CLSP's shapes, rebuilt on *arm*'s bones; ``(placed names, skipped names)``."""
+    from mathutils import Vector
+    names = {b.name for b in arm.data.bones}
+    mw = arm.matrix_world
+
+    def head(t):
+        n = body_name(t, names)
+        return None if n is None else np.array(mw @ arm.data.bones[n].head_local)
+    rot = mw.to_3x3()
+    across = np.array((rot @ Vector((1.0, 0.0, 0.0))).normalized())
+    forward = np.array((rot @ Vector((0.0, -1.0, 0.0))).normalized())   # game +Z
+    by_obj = {c["obj"]: c for c in read_colliders(col, arm)}
+    placed, skipped = [], []
+    for root, (_s, _e, bit) in zip(roots, body):
+        c = by_obj.get(root)
+        shape = preset_shape(bit, head, across, forward) if c is not None else None
+        if shape is None:
+            skipped.append(root.name)
+            continue
+        write_collider(c, (*shape, "capsule"), arm)
+        placed.append(root.name)
+    return placed, skipped
+
+
 def body_pairs(bone_names, bits=True):
     """``[(start, end, bit)]`` of the body set on a rig with *bone_names*; an
     entry whose bones the rig lacks is left out, and so is one that lands on
@@ -491,7 +575,7 @@ def body_pairs(bone_names, bits=True):
     names = set(bone_names)
 
     def pick(b):
-        return next((n for n in _BODY_NAMES.get(b, (b,)) if n in names), None)
+        return body_name(b, names)
     out, owner = [], {}
     for start, end, bit in BODY_TEMPLATE:
         s, e = pick(start), pick(end)

@@ -3196,8 +3196,8 @@ STRINGS = {
 
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
     "core.collider_fit_ops.desc": {
-        "EN": "Fit a full body collider set (hip, spine, arms, hands, head, legs and feet) to the ticked meshes' skin, on the armature's own bones: each collider gets a position and radius (limbs become tapered capsules). It goes into a new CLSP or an existing CLSP / chain2 collection; in RE4, MH Rise and DMC5 into an existing chain collection. Colliders the target already has on the same bones are refitted, not doubled",
-        "ZH": "按勾选网格的皮肤拟合一套全身碰撞体（胯、脊椎、手臂、手、头、腿、脚），骨骼取骨架自己的：每个碰撞体重设位置和半径（四肢改为锥形胶囊）。放进新建的 CLSP，或已有的 CLSP / chain2 集合；RE4、崛起、DMC5 放进已有的 chain 集合。目标里已有同一对骨骼的碰撞体会重新拟合，不会重复添加"},
+        "EN": "Create a full body collider set (hip, spine, arms, hands, head, legs and feet) on the armature's own bones: RE Chain Editor's full body CLSP rebuilt on this skeleton, or, with Fit to the model's shape, fitted to the ticked meshes' skin (limbs become tapered capsules). It goes into a new CLSP or an existing CLSP / chain2 collection; in RE4, MH Rise and DMC5 into an existing chain collection. Colliders the target already has on the same bones are reshaped, not doubled",
+        "ZH": "在骨架自己的骨骼上生成一套全身碰撞体（胯、脊椎、手臂、手、头、腿、脚）：默认是 RE Chain Editor 的全身 CLSP 按这具骨架重建；勾选「拟合模型形状」则按勾选网格的皮肤拟合（四肢改为锥形胶囊）。放进新建的 CLSP，或已有的 CLSP / chain2 集合；RE4、崛起、DMC5 放进已有的 chain 集合。目标里已有同一对骨骼的碰撞体会重设形状，不会重复添加"},
     "core.collider_fit_ops.poll_armature": {"EN": "Select the armature first", "ZH": "请先选中骨架"},
     "core.collider_fit_ops.poll_chain_editor": {
         "EN": "Needs RE Chain Editor (Create Collision From Bone)",
@@ -3223,6 +3223,14 @@ STRINGS = {
         "ZH": "{n} 个没有添加，勾选的网格在那里没有皮肤：{names}"},
     "core.collider_fit_ops.create_failed": {
         "EN": "RE Chain Editor could not create a collider", "ZH": "RE Chain Editor 未能创建碰撞体"},
+    "core.collider_fit_ops.fit": {"EN": "Fit to the model's shape", "ZH": "拟合模型形状"},
+    "core.collider_fit_ops.preset_hint": {
+        "EN": "RE Chain Editor's full body shapes, scaled to this skeleton's bones",
+        "ZH": "RE Chain Editor 的全身碰撞体形状，按这具骨架的骨骼缩放"},
+    "core.collider_fit_ops.placed": {"EN": "Created {n} colliders", "ZH": "已生成 {n} 个碰撞体"},
+    "core.collider_fit_ops.dropped_preset": {
+        "EN": "{n} not added, their bones are missing: {names}",
+        "ZH": "{n} 个没有添加，缺少对应的骨骼：{names}"},
     "core.collider_fit_ops.meshes": {"EN": "Fit to these meshes:", "ZH": "按这些网格拟合："},
     "core.collider_fit_ops.meshes_hint": {
         "EN": "Body and tight layers only; untick loose outer layers (open coats, loose sleeves, boots)",

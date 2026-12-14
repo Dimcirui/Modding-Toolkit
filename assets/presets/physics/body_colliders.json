@@ -1,0 +1,28 @@
+{
+  "source": "RE-Chain-Editor-DimFork Presets/ClspPresets/full_body.clsp.3 on mhws/bonesystem/ch03_000_9000.fbxskel.7",
+  "frame": "ends from the start bone: along the anchor segment (a share of it where span), then the reference axis made square to it, then their cross product; metres otherwise, as is r",
+  "torso": 0.44324,
+  "shapes": [
+    {"start": "Hip_HJ_00", "end": "Hip_HJ_00", "bit": 1, "anchor": ["Hip_HJ_00", "Neck_0"], "ref": "x", "span": false, "p0": [-0.0879, -0.0629, 0.00727], "p1": [-0.08787, 0.06293, 0.00726], "r": 0.12},
+    {"start": "Hip_HJ_00", "end": "Hip_HJ_00", "bit": 8388608, "anchor": ["Hip_HJ_00", "Neck_0"], "ref": "x", "span": false, "p0": [-0.10783, -0.0629, 0.00891], "p1": [-0.10783, 0.06293, 0.00891], "r": 0.2},
+    {"start": "Spine_0", "end": "Spine_0", "bit": 2, "anchor": ["Hip_HJ_00", "Neck_0"], "ref": "x", "span": false, "p0": [-0.02158, -0.045, -0.01828], "p1": [-0.02158, 0.045, -0.01828], "r": 0.12},
+    {"start": "Spine_1", "end": "Spine_1", "bit": 4, "anchor": ["Hip_HJ_00", "Neck_0"], "ref": "x", "span": false, "p0": [0.00873, 0.0288, -0.02952], "p1": [0.00884, -0.0288, -0.03046], "r": 0.1055},
+    {"start": "Spine_2", "end": "Spine_2", "bit": 8, "anchor": ["Hip_HJ_00", "Neck_0"], "ref": "x", "span": false, "p0": [0.02499, -0.04, -0.03488], "p1": [0.02147, 0.04125, -0.03456], "r": 0.13},
+    {"start": "Neck_0", "end": "L_UpperArm", "bit": 16, "anchor": ["Neck_0", "L_UpperArm"], "ref": "z", "span": true, "p0": [0.20937, 0.0022, 0.0526], "p1": [0.772, 0.00066, 0.02089], "r": 0.06},
+    {"start": "Neck_0", "end": "R_UpperArm", "bit": 32, "anchor": ["Neck_0", "R_UpperArm"], "ref": "z", "span": true, "p0": [0.20937, 0.0022, -0.0526], "p1": [0.772, 0.00066, -0.02089], "r": 0.06},
+    {"start": "L_UpperArm", "end": "L_Forearm", "bit": 64, "anchor": ["L_UpperArm", "L_Forearm"], "ref": "z", "span": true, "p0": [0.16498, -0.0, 0.0], "p1": [1.0, 0.0, 0.0], "r": 0.06},
+    {"start": "R_UpperArm", "end": "R_Forearm", "bit": 128, "anchor": ["R_UpperArm", "R_Forearm"], "ref": "z", "span": true, "p0": [0.16498, -0.0, -0.0], "p1": [1.0, 0.0, -0.0], "r": 0.06},
+    {"start": "L_Forearm", "end": "L_Hand", "bit": 256, "anchor": ["L_Forearm", "L_Hand"], "ref": "z", "span": true, "p0": [0.0, 0.0, 0.0], "p1": [1.0, -0.0, 0.0], "r": 0.05},
+    {"start": "R_Forearm", "end": "R_Hand", "bit": 512, "anchor": ["R_Forearm", "R_Hand"], "ref": "z", "span": true, "p0": [0.0, 0.0, 0.0], "p1": [1.0, 0.0, -0.0], "r": 0.05},
+    {"start": "L_Hand", "end": "L_MiddleF1", "bit": 1024, "anchor": ["L_Hand", "L_MiddleF1"], "ref": "z", "span": true, "p0": [-0.09311, 0.00385, 0.00857], "p1": [1.1441, 0.00789, 0.02209], "r": 0.08108},
+    {"start": "R_Hand", "end": "R_MiddleF1", "bit": 2048, "anchor": ["R_Hand", "R_MiddleF1"], "ref": "z", "span": true, "p0": [-0.09311, 0.00385, -0.00857], "p1": [1.1441, 0.00789, -0.02209], "r": 0.08108},
+    {"start": "Neck_0", "end": "Head", "bit": 4096, "anchor": ["Neck_0", "Head"], "ref": "z", "span": true, "p0": [-0.0, -0.00412, -0.00098], "p1": [0.99902, 0.00335, -0.00093], "r": 0.07},
+    {"start": "Head", "end": "Head", "bit": 8192, "anchor": ["Hip_HJ_00", "Neck_0"], "ref": "x", "span": false, "p0": [0.11819, 0.0, -0.03991], "p1": [0.08585, 0.0, -0.03533], "r": 0.1},
+    {"start": "L_Thigh", "end": "L_Knee", "bit": 16384, "anchor": ["L_Thigh", "L_Knee"], "ref": "x", "span": true, "p0": [0.04957, -0.00738, 0.00184], "p1": [1.0, -0.0, 0.0], "r": 0.12},
+    {"start": "R_Thigh", "end": "R_Knee", "bit": 32768, "anchor": ["R_Thigh", "R_Knee"], "ref": "x", "span": true, "p0": [0.04957, 0.00738, 0.00184], "p1": [1.0, 0.0, 0.0], "r": 0.12},
+    {"start": "L_Shin", "end": "L_Foot", "bit": 65536, "anchor": ["L_Shin", "L_Foot"], "ref": "x", "span": true, "p0": [0.0, 0.0, -0.03], "p1": [1.0, -0.0, -0.01], "r": 0.1},
+    {"start": "R_Shin", "end": "R_Foot", "bit": 131072, "anchor": ["R_Shin", "R_Foot"], "ref": "x", "span": true, "p0": [0.0, 0.0, -0.03], "p1": [1.0, 0.0, -0.01], "r": 0.1},
+    {"start": "L_Foot", "end": "L_Toe", "bit": 262144, "anchor": ["L_Foot", "L_Toe"], "ref": "x", "span": true, "p0": [0.0115, -0.01271, -0.03082], "p1": [1.13158, 0.00457, 0.03033], "r": 0.06944},
+    {"start": "R_Foot", "end": "R_Toe", "bit": 524288, "anchor": ["R_Foot", "R_Toe"], "ref": "x", "span": true, "p0": [0.0115, 0.01271, -0.03082], "p1": [1.13158, -0.00457, 0.03033], "r": 0.06944}
+  ]
+}

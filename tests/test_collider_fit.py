@@ -184,6 +184,36 @@ def test_body_pairs_per_game():
     assert cf.body_pairs(["root"]) == []
 
 
+def test_preset_shapes_on_other_skeletons():
+    """全身 CLSP 形状按锚定骨段重建：在 RE4 / 鬼武者的原版骨架上左右对称、半径合理，
+    且每个形状都能重建（只有崛起缺的那节脊椎例外）。"""
+    pc = _harness.load("mtk.core.pose_check", "core/pose_check.py", "mtk.core")
+    import os
+    for rel in ("native_skeletons/re4/leon.skeleton.5", "native_skeletons/oni/ch001_00_90.fbxskel.7"):
+        bones = pc.read_skeleton(os.path.join(_harness.ROOT, "assets", *rel.split("/")))
+        parents = {b["name"]: (bones[b["parent"]]["name"] if b["parent"] >= 0 else None) for b in bones}
+        world = {}
+        for b in bones:
+            m = pc.compose(np.array(b["t"]), np.array(b["r"]), (1, 1, 1))
+            world[b["name"]] = m if parents[b["name"]] is None else world[parents[b["name"]]] @ m
+        names = set(world)
+
+        def head(t):
+            n = cf.body_name(t, names)
+            return None if n is None else world[n][:3, 3]
+        across, forward = np.array([1.0, 0, 0]), np.array([0, 0, 1.0])
+        shapes = {bit: cf.preset_shape(bit, head, across, forward) for _s, _e, bit in cf.BODY_TEMPLATE}
+        assert all(v is not None for v in shapes.values()), rel
+        for _s, _e, bit in cf.BODY_TEMPLATE:
+            p0, p1, r, _ = shapes[bit]
+            assert 0.02 < r < 0.25, (rel, bit, r)
+        flip = np.array([-1.0, 1, 1])
+        for left, right in ((0x10, 0x20), (0x40, 0x80), (0x100, 0x200), (0x4000, 0x8000), (0x40000, 0x80000)):
+            a, b = shapes[left], shapes[right]
+            assert np.allclose(a[0] * flip, b[0], atol=0.01) and np.allclose(a[1] * flip, b[1], atol=0.01), (rel, left)
+            _close(a[2], b[2], 0.002)
+
+
 def run():
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

@@ -1,19 +1,22 @@
-"""The Fit Colliders button: fit a body collider set to the selected meshes' skin.
+"""The Create Body Colliders button: a full body collider set on the armature.
 
-The dialog lists the meshes the armature deforms.  Which of them are skin is
-the user's call (chain-skill 04: the body and the tight layers, not an open
-coat or loose sleeves -- geometry cannot tell those apart); the default ticks
-the meshes whose vertices are mostly not weighted to chain bones (a body with
+The set is RE Chain Editor's full body CLSP, its bones renamed to the rig's
+(collider_fit.body_pairs).  Unticked, "Fit to the model's shape" places the
+CLSP's own shapes, rebuilt on the rig's bones (collider_fit.place_preset), as
+RE Chain Editor's Create Full Body CLSP does on a Wilds rig.  Ticked, they are
+fitted to the skin of the meshes ticked below it.  Which meshes are skin is the
+user's call (chain-skill 04: the body and the tight layers, not an open coat or
+loose sleeves -- geometry cannot tell those apart); the default ticks the
+meshes whose vertices are mostly not weighted to chain bones (a body with
 breast jiggle bones stays ticked, hair and skirts do not), less those whose
 name says shoe, sleeve, coat and the like (collider_fit.default_ticked).
 
-The set is RE Chain Editor's full body CLSP, its bones renamed to the rig's
-(collider_fit.body_pairs).  Where it goes depends on the game's format: a
-chain2 + clsp game takes a new CLSP collection or an existing CLSP / chain2
-one; a chain game keeps its colliders in the .chain, so it takes an existing
-chain collection only.  Colliders the target already has on the same bones
-are refitted, not doubled; others in it are left alone.  In a CLSP each shape
-keeps its slot bit, which is what the groups' CLSP Flags tick boxes name.
+Where the set goes depends on the game's format: a chain2 + clsp game takes a
+new CLSP collection or an existing CLSP / chain2 one; a chain game keeps its
+colliders in the .chain, so it takes an existing chain collection only.
+Colliders the target already has on the same bones are reshaped, not doubled;
+others in it are left alone.  In a CLSP each shape keeps its slot bit, which
+is what the groups' CLSP Flags tick boxes name.
 """
 
 import bpy
@@ -58,12 +61,13 @@ def _target_items(self, context):
 
 class MODDER_OT_FitColliders(bpy.types.Operator):
     bl_idname = "modder.fit_colliders"
-    bl_label = "Fit Colliders to Skin"
+    bl_label = "Create Body Colliders"
     bl_options = {'REGISTER', 'UNDO'}
 
     meshes: bpy.props.CollectionProperty(type=MODDER_FitColliderMesh)
     game: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     target: bpy.props.EnumProperty(name="Target", items=_target_items)
+    fit: bpy.props.BoolProperty(name="Fit to the model's shape", default=False)
 
     @classmethod
     def description(cls, context, properties):
@@ -90,9 +94,6 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
             item.name = obj.name
             item.share = share
             item.use = cf.default_ticked(obj.name, share)
-        if not self.meshes:
-            self.report({'ERROR'}, T(_K + "no_meshes"))
-            return {'CANCELLED'}
         if _is_chain_game(self.game) and not cf.collider_targets(arm, ("chain",)):
             self.report({'ERROR'}, T(_K + "no_chain_collection"))
             return {'CANCELLED'}
@@ -103,6 +104,13 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         layout.prop(self, "target", text=T(_K + "target"))
         layout.label(text=T(_K + ("target_hint_chain" if _is_chain_game(self.game)
                                   else "target_hint")), icon='INFO')
+        layout.prop(self, "fit", text=T(_K + "fit"))
+        if not self.fit:
+            layout.label(text=T(_K + "preset_hint"))
+            return
+        if not self.meshes:
+            layout.label(text=T(_K + "no_meshes"), icon='ERROR')
+            return
         col = layout.column(align=True)
         col.label(text=T(_K + "meshes"))
         col.label(text=T(_K + "meshes_hint"))
@@ -118,8 +126,8 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         arm = context.active_object
         meshes = [bpy.data.objects[i.name] for i in self.meshes
                   if i.use and bpy.data.objects.get(i.name) is not None]
-        if not meshes:
-            self.report({'ERROR'}, T(_K + "no_ticked"))
+        if self.fit and not meshes:
+            self.report({'ERROR'}, T(_K + ("no_ticked" if self.meshes else "no_meshes")))
             return {'CANCELLED'}
         if self.target == NEW:
             col = _new_clsp(arm)
@@ -137,9 +145,12 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
             self.report({'ERROR'}, T(_K + "create_failed"))
             return {'CANCELLED'}
         roots, created = made
-        fitted, skipped = cf.fit_collection(col, arm, meshes, only=set(roots))
-        # A collider made just now with no skin to fit is a default-sized guess
-        # (a head in another part): leave it out.
+        if self.fit:
+            fitted, skipped = cf.fit_collection(col, arm, meshes, only=set(roots))
+        else:
+            fitted, skipped = cf.place_preset(col, arm, roots, body)
+        # A collider made just now with no skin to fit (a head in another part),
+        # or no bones to place it by, is a default-sized guess: leave it out.
         dropped = [o for o in created if o.name in skipped]
         names = [_bone_label(o) for o in dropped]
         skipped = [n for n in skipped if n not in {o.name for o in dropped}]
@@ -153,12 +164,13 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
             self.report({'ERROR'}, T(_K + "nothing_fitted"))
             return {'CANCELLED'}
         if names:
-            self.report({'INFO'}, T(_K + "dropped").format(n=len(names), names=", ".join(names)))
+            self.report({'INFO'}, T(_K + ("dropped" if self.fit else "dropped_preset")).format(
+                n=len(names), names=", ".join(names)))
         if skipped:
             self.report({'WARNING'}, T(_K + "done_skipped").format(
                 n=len(fitted), m=len(skipped), names=", ".join(skipped)))
         else:
-            self.report({'INFO'}, T(_K + "done").format(n=len(fitted)))
+            self.report({'INFO'}, T(_K + ("done" if self.fit else "placed")).format(n=len(fitted)))
         return {'FINISHED'}
 
 
