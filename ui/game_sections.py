@@ -383,6 +383,9 @@ OWN_ENTRIES = {
         # then the one-click tools that follow it.  Those keep their place in their
         # own groups too; only the import-and-align moved here.
         'quick': [
+            # First: fill in everything later steps would ask for, once.
+            op("mhws.quick_workspace", "ui.game_sections.btn_quick_workspace",
+               'FILE_FOLDER'),
             op("mhws.preprocess_model", "ui.main_panel.btn_mhws_preprocess",
                'IMPORT'),
             op("mhws.quick_align", "ui.game_sections.btn_quick_align", 'SNAP_ON'),

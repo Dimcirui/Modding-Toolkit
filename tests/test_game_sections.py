@@ -35,7 +35,8 @@ ADDED_SINCE = {
     # Quick Make: the second half of the MMD / VRChat -> Wilds flow.
     "mhws": {"mhws.batch_import_dialog", "mhws.mdf_convert_material_dialog",
              "modder.fit_colliders", "modder.pose_check",
-             "mhws.quick_align", "mhws.quick_convert", "mhws.quick_export"},
+             "mhws.quick_workspace", "mhws.quick_align", "mhws.quick_convert",
+             "mhws.quick_export"},
     # MHRS got the same batch importer MHWS already had -- same engine, same
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
@@ -101,7 +102,7 @@ EXPECTED_REE = {
     'mhws': {
         # Quick Make: import-and-align moved here from rig; the rest also stay in
         # their own groups.
-        'quick': ["mhws.preprocess_model", "mhws.quick_align", "mhws.quick_convert",
+        'quick': ["mhws.quick_workspace", "mhws.preprocess_model", "mhws.quick_align", "mhws.quick_convert",
                   "modder.pose_check", "mhws.add_facial_bones", "modder.fit_colliders",
                   "mhws.auto_create_chains", "mhws.quick_export"],
         'io': ["modder.import_reference_model", "mhws.batch_import_dialog",

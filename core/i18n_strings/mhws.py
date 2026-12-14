@@ -183,10 +183,8 @@ STRINGS = {
         "ZH": "名字含头发的用 hair，含皮肤/身体/脸的用 skin，其余用 standard"},
     "mhws.quick.opt_toon": {
         "EN": "Toon shading (emissive = base colour)", "ZH": "卡通着色（自发光取颜色贴图）"},
-    "mhws.quick.opt_texture_base": {"EN": "Texture path (under Art/)", "ZH": "贴图路径（Art/ 之下）"},
     "mhws.quick.section_export": {"EN": "Export", "ZH": "导出"},
     "mhws.quick.opt_part": {"EN": "Part", "ZH": "部位"},
-    "mhws.quick.opt_mod_root": {"EN": "Mod Root", "ZH": "Mod 根目录"},
     "mhws.quick.opt_bind_physics": {
         "EN": "Bind the chain2 / clsp collection too (when there is exactly one)",
         "ZH": "同时绑定 chain2 / clsp 集合（场景里只有一个时）"},
@@ -197,6 +195,29 @@ STRINGS = {
     "mhws.quick.materials_unresolved": {
         "EN": "{n} texture channels were not found and fell back to defaults",
         "ZH": "{n} 个贴图通道没找到来源，已用默认值"},
+    "mhws.quick.ws_desc": {
+        "EN": "Fill in the mod folder, name, armor slot and export choices once; the later steps and the "
+              "batch export and generator panels use them without asking again",
+        "ZH": "一次填好 mod 文件夹、名字、装备槽位和导出选项；后面的步骤以及批量导出、生成器面板都直接使用，不再询问"},
+    "mhws.quick.ws_title": {"EN": "Mod Workspace", "ZH": "Mod 工作区"},
+    "mhws.quick.ws_section_mod": {"EN": "Mod", "ZH": "Mod"},
+    "mhws.quick.ws_mods_dir": {"EN": "Mods folder", "ZH": "Mods 文件夹"},
+    "mhws.quick.ws_mod_name": {"EN": "Name", "ZH": "名字"},
+    "mhws.quick.ws_root_preview": {"EN": "Mod Root: {path}", "ZH": "Mod 根目录：{path}"},
+    "mhws.quick.ws_root_unset": {
+        "EN": "Pick the Mods folder (e.g. Fluffy's Games/MHWilds/Mods) and a name",
+        "ZH": "选择 Mods 文件夹（例如 Fluffy 的 Games/MHWilds/Mods）并填写名字"},
+    "mhws.quick.ws_author": {"EN": "Author", "ZH": "作者"},
+    "mhws.quick.ws_version": {"EN": "Version", "ZH": "版本"},
+    "mhws.quick.ws_description": {"EN": "Description", "ZH": "说明"},
+    "mhws.quick.ws_write_modinfo": {"EN": "Write modinfo.ini", "ZH": "写出 modinfo.ini"},
+    "mhws.quick.ws_make_zip": {"EN": "Pack a zip after export", "ZH": "导出后打包 zip"},
+    "mhws.quick.ws_derived": {
+        "EN": "Textures: Art/{tex}   Skeleton: {skel}", "ZH": "贴图：Art/{tex}    骨骼方案：{skel}"},
+    "mhws.quick.ws_need_mods_dir": {"EN": "Pick the Mods folder", "ZH": "请选择 Mods 文件夹"},
+    "mhws.quick.ws_need_name": {"EN": "Fill in the mod name", "ZH": "请填写 mod 名字"},
+    "mhws.quick.ws_done": {"EN": "Mod workspace: {path}", "ZH": "Mod 工作区：{path}"},
+    "mhws.quick.zip_done": {"EN": "Packed: {path}", "ZH": "已打包：{path}"},
     "mhws.quick.export_done": {
         "EN": "{materials} materials generated, exported to {root}",
         "ZH": "已生成 {materials} 个材质，导出到 {root}"},
