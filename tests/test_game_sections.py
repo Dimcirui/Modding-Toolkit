@@ -32,8 +32,10 @@ ADDED_SINCE = {
     "mhwi": {"mhwi.set_mesh_display_condition", "mhwi.add_facial_bones",
              "mhwi.preprocess_model"},
     # Fit Colliders to Skin: the chain2 games, the ones with a CLSP.
+    # Quick Make: the second half of the MMD / VRChat -> Wilds flow.
     "mhws": {"mhws.batch_import_dialog", "mhws.mdf_convert_material_dialog",
-             "modder.fit_colliders", "modder.pose_check"},
+             "modder.fit_colliders", "modder.pose_check",
+             "mhws.quick_align", "mhws.quick_convert"},
     # MHRS got the same batch importer MHWS already had -- same engine, same
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
@@ -97,10 +99,15 @@ MERGED_AWAY = {"mhwi.batch_rename_physics_bones"}
 #: button added since is listed with the commit that added it.
 EXPECTED_REE = {
     'mhws': {
+        # Quick Make: import-and-align moved here from rig; the rest also stay in
+        # their own groups.
+        'quick': ["mhws.preprocess_model", "mhws.quick_align", "mhws.quick_convert",
+                  "modder.pose_check", "mhws.add_facial_bones", "modder.fit_colliders",
+                  "mhws.auto_create_chains"],
         'io': ["modder.import_reference_model", "mhws.batch_import_dialog",
                "modder.pre_export_check", "mhws.batch_export_dialog"],
         'rig': ["mhw.mmd_face_weights", "mhws.add_facial_bones", "mt.sks_configure_shape_keys",
-                "modder.pose_check", "mhws.preprocess_model", "mhws.optimize_skeleton", "mhws.optimize_aux_bones"],
+                "modder.pose_check", "mhws.optimize_skeleton", "mhws.optimize_aux_bones"],
         'material': ["mtk.convert_to_packed_shader", "mhws.mdf_tex_processor_dialog",
                      "mhws.mdf_generator_dialog", "mhws.mdf_convert_material_dialog"],
         'physics': ["modder.fit_colliders", "mhws.auto_create_chains"],
@@ -185,7 +192,7 @@ def _ops_in_spec(sections):
     out = {}
     for game, spec in sections.items():
         found = set()
-        for group in ("io", "rig", "material", "physics"):
+        for group in ("quick", "io", "rig", "material", "physics"):
             for entry in spec.get(group) or []:
                 for e in (entry if isinstance(entry, list) else [entry]):
                     found.add(e['op'])
@@ -209,7 +216,7 @@ def run():
     print("  module loaded               OK ->", len(gs.SECTIONS), "games")
 
     # ── every game gets the same groups, in the same order ────────────────────
-    assert gs.GROUP_ORDER == ('io', 'rig', 'material', 'physics', 'port'), gs.GROUP_ORDER
+    assert gs.GROUP_ORDER == ('quick', 'io', 'rig', 'material', 'physics', 'port'), gs.GROUP_ORDER
     for game, spec in gs.SECTIONS.items():
         # No per-game box title any more: one game shows at a time, under the
         # picker, so the groups are the only headings.
@@ -253,13 +260,13 @@ def run():
     assert all(p.bl_parent_id == "MTK_PT_root" for p in panels)
     assert [p.bl_order for p in panels] == list(range(len(panels)))
     opened = [p.bl_idname for p in panels if 'DEFAULT_CLOSED' not in getattr(p, 'bl_options', set())]
-    assert opened == ["MTK_PT_game_io"], opened
+    assert opened == ["MTK_PT_game_quick", "MTK_PT_game_io"], opened
     # Each group panel shows exactly for the games that have that group.
     for g in gs.GROUP_ORDER:
         want = sorted(k for k, spec in gs.SECTIONS.items() if spec.get(g))
         got = sorted(k for k in gs.SECTIONS if gs.visible_entries(k, g))
         assert got == want, (g, got, want)
-    print("  group sub-panels            OK ->", len(panels), "classes, only io open")
+    print("  group sub-panels            OK ->", len(panels), "classes, quick + io open")
 
     # ── no button lost, none invented ─────────────────────────────────────────
     old = _ops_before()
@@ -281,7 +288,7 @@ def run():
     for game, groups in EXPECTED_REE.items():
         for group in gs.GROUP_ORDER:
             got = _ops_in_order(gs.SECTIONS[game].get(group))
-            assert got == groups[group], f"{game}/{group}: {got} != {groups[group]}"
+            assert got == groups.get(group, []), f"{game}/{group}: {got} != {groups.get(group)}"
     from mtk.core import game_profile
     for code in gs.RE_ENGINE_GAMES:
         tools = game_profile.get(code).ui_tools

@@ -581,11 +581,39 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
     def description(cls, context, properties):
         return T("mhws.operators.preprocess_model_desc")
 
+    # 各步的开关（快速制作分区的弹窗）。默认全开 = 拆步之前的一键行为，外加地面对齐。
+    # 关掉「对齐骨骼」时停在缩放之后，检查 T-pose 与缩放，再用「重新对齐骨骼」继续。
+    tpose: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    ground_to_mesh: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    keep_twist: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    align_bones: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    optimize: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+
     @classmethod
     def poll(cls, context):
         return poll_msg.active_armature(cls, context)
 
+    def invoke(self, context, event):
+        self.keep_twist = not context.scene.mhw_suite_settings.ignore_aux_bones
+        return context.window_manager.invoke_props_dialog(
+            self, width=400, title=T("mhws.operators.preprocess_model_label"))
+
+    def draw(self, context):
+        col = self.layout.column(align=True)
+        col.prop(self, "tpose", text=T("mhws.quick.opt_tpose"))
+        col.prop(self, "ground_to_mesh", text=T("mhws.quick.opt_ground"))
+        col.prop(self, "keep_twist", text=T("mhws.quick.opt_keep_twist"))
+        col.prop(self, "align_bones", text=T("mhws.quick.opt_align"))
+        sub = col.row()
+        sub.enabled = self.align_bones
+        sub.prop(self, "optimize", text=T("mhws.quick.opt_optimize"))
+        if not self.align_bones:
+            note = self.layout.row()
+            note.active = False
+            note.label(text=T("mhws.quick.align_later_note"), icon='INFO')
+
     def execute(self, context):
+        from . import quick_make
         settings = context.scene.mhw_suite_settings
 
         source_arm_obj = context.active_object
@@ -601,9 +629,11 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
 
         settings.import_preset_enum = detected
         settings.pose_import_preset_enum = detected
+        # 扭转骨槽位同时决定对齐与改名，所以记在配对上，后面两步照它来
+        settings.ignore_aux_bones = not self.keep_twist
 
         # Step 2: MMD only — 方向计算
-        if detected == "MMD.json":
+        if detected == "MMD.json" and self.tpose:
             bpy.ops.object.select_all(action='DESELECT')
             source_arm_obj.select_set(True)
             context.view_layer.objects.active = source_arm_obj
@@ -633,18 +663,26 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
             return {'CANCELLED'}
         settings.target_preset_enum = y_preset
 
-        scale = _calc_arm_scale(source_arm_obj, ref_arm_obj, detected)
+        # 地面：非 RE Engine 来源以网格最低点为地面（高跟鞋的鞋底，而不是脚骨），
+        # 缩放比较的是手臂的世界高度，所以必须先落地再算比例，并以地面为缩放中心。
         bpy.ops.object.mode_set(mode='OBJECT')
+        if self.ground_to_mesh:
+            quick_make.drop_to_ground(context, source_arm_obj)
+
+        scale = _calc_arm_scale(source_arm_obj, ref_arm_obj, detected)
         bpy.ops.object.select_all(action='DESELECT')
         source_arm_obj.select_set(True)
         context.view_layer.objects.active = source_arm_obj
-        bpy.ops.transform.resize(value=(scale, scale, scale))
+        loc = source_arm_obj.matrix_world.translation
+        bpy.ops.transform.resize(value=(scale, scale, scale),
+                                 center_override=(loc.x, loc.y, 0.0))
         bpy.ops.object.transform_apply(scale=True)
 
         # Step 4: Y-axis offset alignment
         context.view_layer.update()
         dy = _calc_y_offset(source_arm_obj, ref_arm_obj, detected)
-        if abs(dy) > 1e-4:
+        # 落地挪过骨架时也要应用位置，不然那段位移留在物体变换里
+        if abs(dy) > 1e-4 or self.ground_to_mesh:
             source_arm_obj.location.y += dy
             bpy.ops.object.select_all(action='DESELECT')
             source_arm_obj.select_set(True)
@@ -663,24 +701,6 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
                     child.data = child.data.copy()
             bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 
-        # Step 5: skeleton alignment (source selected, ref as active)
-        bpy.ops.object.select_all(action='DESELECT')
-        source_arm_obj.select_set(True)
-        ref_arm_obj.select_set(True)
-        context.view_layer.objects.active = ref_arm_obj
-        bpy.ops.modder.universal_snap()
-
-        # Step 6: 对齐后自动跑经验修正。优化荒野骨架只做几何摆位，操作对象是 universal_snap
-        # 真正改动的骨架——ref_arm_obj（荒野骨架，snap 时作为 active/Y 被吸附成这具模型的比例），
-        # 不是 source_arm_obj（还挂着原始 MMD 骨架名，且网格此时仍绑定在它自己身上）。
-        # 优化辅助骨骼及权重需要一具「Wilds 命名骨骼 + 已绑定该骨架的网格」同时具备的对象，
-        # 但这一步流程里两者还没合到一起（网格仍绑在 source_arm_obj 上），放这里无法生效，不调用。
-        bpy.ops.object.mode_set(mode='OBJECT')
-        bpy.ops.object.select_all(action='DESELECT')
-        ref_arm_obj.select_set(True)
-        context.view_layer.objects.active = ref_arm_obj
-        bpy.ops.mhws.optimize_skeleton()
-
         # The bundled FBX lands the reference loose in the scene root; the MBT .mesh
         # import this step used to run left it in a .mesh collection, which is what the
         # exporter and the MDF panel look for.  Same collection Import Reference Model
@@ -688,7 +708,17 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
         col = ref_model_ops.move_into_mesh_collection(
             [ref_arm_obj], os.path.splitext(_MHWS_REF_SKELETON_FILE)[0])
 
-        self.report({'INFO'}, T("mhws.operators.preprocess_done"))
+        # 记下这一对，「重新对齐骨骼」「转为荒野模型」不用再选两具骨架
+        quick_make.link_pair(source_arm_obj, ref_arm_obj, keep_twist=self.keep_twist)
+
+        # Step 5 + 6: skeleton alignment, then the empirical fixups on the aligned rig.
+        # 优化辅助骨骼及权重要等网格改绑到荒野骨架后才有意义，放在「转为荒野模型」里。
+        if self.align_bones:
+            quick_make.align_pair(context, source_arm_obj, ref_arm_obj,
+                                  optimize=self.optimize)
+            self.report({'INFO'}, T("mhws.operators.preprocess_done"))
+        else:
+            self.report({'INFO'}, T("mhws.quick.prepared_not_aligned"))
         if col is None:
             self.report({'WARNING'}, T("core.ref_model_ops.mesh_collection_skipped"))
         return {'FINISHED'}

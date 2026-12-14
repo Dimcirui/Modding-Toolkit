@@ -78,10 +78,12 @@ def op(idname, text_key, icon, *, needs=None, props=None, only_if=None):
             'needs': needs, 'props': props or {}, 'only_if': only_if}
 
 
-#: Groups, in the order every game draws them.
-GROUP_ORDER = ('io', 'rig', 'material', 'physics', 'port')
+#: Groups, in the order every game draws them.  'quick' leads: it is the whole
+#: job in a few presses, built from buttons that also live in the other groups.
+GROUP_ORDER = ('quick', 'io', 'rig', 'material', 'physics', 'port')
 
 GROUP_LABELS = {
+    'quick':    ("ui.game_sections.group_quick",    'EXPERIMENTAL'),
     'io':       ("ui.game_sections.group_io",       'FILE'),
     'rig':      ("ui.game_sections.group_rig",      'ARMATURE_DATA'),
     'material': ("ui.game_sections.group_material", 'MATERIAL'),
@@ -367,7 +369,7 @@ COMMON = {
 def _common_entries(game_code, group, tools):
     """COMMON's entries of *group* for a game offering *tools*, in order."""
     out = []
-    for tool, build in COMMON[group]:
+    for tool, build in COMMON.get(group, ()):
         if tool is None or tool in tools:
             got = build(game_code, tools)
             out.extend(got if isinstance(got, tuple) else (got,))
@@ -377,9 +379,21 @@ def _common_entries(game_code, group, tools):
 #: The RE Engine games' own entries, drawn after COMMON's in each group.
 OWN_ENTRIES = {
     'MHWS': {
-        'rig': [
+        # 快速制作: MMD / VRChat -> Wilds in workflow order (games/mhws/quick_make.py),
+        # then the one-click tools that follow it.  Those keep their place in their
+        # own groups too; only the import-and-align moved here.
+        'quick': [
             op("mhws.preprocess_model", "ui.main_panel.btn_mhws_preprocess",
+               'IMPORT'),
+            op("mhws.quick_align", "ui.game_sections.btn_quick_align", 'SNAP_ON'),
+            op("mhws.quick_convert", "ui.game_sections.btn_quick_convert",
                'ARMATURE_DATA'),
+            _pose_check('MHWS'),
+            _add_facial_bones('MHWS'),
+            _fit_colliders('MHWS'),
+            _re_chain('mhws'),
+        ],
+        'rig': [
             op("mhws.optimize_skeleton", "ui.main_panel.btn_mhws_optimize_skeleton",
                'MOD_ARMATURE'),
             op("mhws.optimize_aux_bones", "ui.main_panel.btn_mhws_optimize_aux",
@@ -614,7 +628,7 @@ def draw_group(layout, game_key, group):
 
 #: Groups that start open the first time a user sees them.  Blender remembers
 #: each panel's open state from then on.
-_OPEN_BY_DEFAULT = {'io'}
+_OPEN_BY_DEFAULT = {'quick', 'io'}
 
 def _make_group_panel(group, parent_idname, order):
     label_key, icon = GROUP_LABELS[group]

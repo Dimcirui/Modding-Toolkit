@@ -85,10 +85,10 @@ STRINGS = {
     # ── MHWS_OT_PreprocessModel ──────────────────────────────────────────────
     "mhws.operators.preprocess_model_desc": {
         "EN": "Auto-detect MMD/VRChat -> pose correction -> import reference skeleton (merge its facial bones, "
-              "convert to T-Pose) -> scale/Y-offset calibration -> skeleton alignment -> auto-run skeleton "
-              "optimization on the aligned reference skeleton",
-        "ZH": "自动识别 MMD/VRChat → 姿态校正 → 导入参考骨架（合并表情骨、转 T-Pose）→ 缩放/Y轴偏移校准 → "
-              "骨架对齐 → 对齐后的参考骨架自动运行骨架优化"},
+              "convert to T-Pose) -> ground, scale and Y-offset calibration -> skeleton alignment -> skeleton "
+              "optimization. Each step can be turned off in the dialog",
+        "ZH": "自动识别 MMD/VRChat → 姿态校正 → 导入参考骨架（合并表情骨、转 T-Pose）→ 落地、缩放、Y轴偏移校准 → "
+              "骨架对齐 → 骨架优化。各步可在弹窗中关闭"},
     "mhws.operators.preprocess_model_label": {
         "EN": "One-Click Import & Align Wilds Model", "ZH": "一键导入并对齐荒野模型"},
     "mhws.operators.mmd_vrchat_only": {
@@ -102,6 +102,71 @@ STRINGS = {
               "and retry",
         "ZH": "未能自动检测到荒野骨骼预设，请在面板中手动选择目标预设后重试"},
     "mhws.operators.preprocess_done": {"EN": "Model preprocessing complete", "ZH": "模型预处理完成"},
+
+    # ── 快速制作 (games/mhws/quick_make.py) ─────────────────────────────────
+    "mhws.quick.opt_tpose": {"EN": "MMD: convert A-pose to T-pose", "ZH": "MMD：A-pose 转 T-pose"},
+    "mhws.quick.opt_ground": {
+        "EN": "Put the lowest mesh point on the ground", "ZH": "以网格最低点为地面"},
+    "mhws.quick.opt_keep_twist": {
+        "EN": "Keep twist bones (use auxiliary bone slots)", "ZH": "保留扭转骨（使用辅助骨槽位）"},
+    "mhws.quick.opt_align": {"EN": "Align bones", "ZH": "对齐骨骼"},
+    "mhws.quick.opt_optimize": {"EN": "Optimize Wilds skeleton after aligning",
+                                "ZH": "对齐后优化荒野骨架"},
+    "mhws.quick.align_later_note": {
+        "EN": "Stops after scaling. Check the T-pose, then press Re-align Bones",
+        "ZH": "缩放后停下，检查 T-pose 后再点「重新对齐骨骼」"},
+    "mhws.quick.prepared_not_aligned": {
+        "EN": "Reference skeleton imported and model scaled; bones not aligned yet",
+        "ZH": "已导入参考骨架并缩放模型，骨骼尚未对齐"},
+    "mhws.quick.no_pair": {
+        "EN": "Select the source or Wilds skeleton from One-Click Import & Align, or select both "
+              "with the Wilds skeleton active",
+        "ZH": "选中「一键导入并对齐」得到的源骨架或荒野骨架，或同时选中两具骨架并以荒野骨架为活动物体"},
+    "mhws.quick.already_converted": {
+        "EN": "This pair has already been converted", "ZH": "这对骨架已经转换过"},
+    "mhws.quick.align_desc": {
+        "EN": "Align the Wilds skeleton's base bones to the source skeleton again, then optimize it",
+        "ZH": "重新把荒野骨架的基础骨对齐到源骨架，并优化骨架"},
+    "mhws.quick.align_done": {"EN": "Bones aligned", "ZH": "骨骼已对齐"},
+    "mhws.quick.convert_desc": {
+        "EN": "Graft physics bones, rename vertex groups and bind the meshes to the Wilds skeleton, "
+              "with each step selectable",
+        "ZH": "移植物理骨、重命名顶点组并把网格绑定到荒野骨架，各步可勾选"},
+    "mhws.quick.convert_title": {"EN": "Convert to Wilds Model", "ZH": "转为荒野模型"},
+    "mhws.quick.pair_label": {"EN": "{src} → {ref}", "ZH": "{src} → {ref}"},
+    "mhws.quick.opt_merge_selected": {
+        "EN": "Merge selected source bones into their parents ({n})",
+        "ZH": "源骨架上选中的骨并入父骨（{n} 根）"},
+    "mhws.quick.opt_backup": {
+        "EN": "Back up meshes weighted to them first", "ZH": "合并前备份带这些骨权重的网格"},
+    "mhws.quick.merge_hint": {
+        "EN": "Select helper or facial bones on the source skeleton to merge them",
+        "ZH": "要合并辅助骨或表情骨时，先在源骨架上选中它们"},
+    "mhws.quick.opt_graft": {"EN": "Graft physics bones", "ZH": "移植物理骨骼"},
+    "mhws.quick.opt_orphans": {
+        "EN": "Merge vertex groups with no target bone into the nearest ancestor, drop empty ones",
+        "ZH": "没有对应骨骼的顶点组并入最近的祖先骨，空组删除"},
+    "mhws.quick.opt_rebind": {
+        "EN": "Bind meshes to the Wilds skeleton and move them into its mesh collection",
+        "ZH": "网格改绑到荒野骨架并移入其 mesh 集合"},
+    "mhws.quick.opt_roots": {
+        "EN": "Parent extra root bones to the nearest body bone",
+        "ZH": "多余的根级骨挂到最近的身体骨下"},
+    "mhws.quick.opt_optimize_aux": {
+        "EN": "Optimize auxiliary bones & weights", "ZH": "优化辅助骨骼及权重"},
+    "mhws.quick.opt_hide_source": {"EN": "Hide the source skeleton", "ZH": "隐藏源骨架"},
+    "mhws.quick.opt_pose_check": {
+        "EN": "Pose with the game's standing frame when done", "ZH": "完成后摆游戏站姿检查"},
+    "mhws.quick.backup_done": {"EN": "Weight backup: {name}", "ZH": "权重备份：{name}"},
+    "mhws.quick.no_meshes": {
+        "EN": "No meshes are bound to the source skeleton", "ZH": "源骨架上没有绑定的网格"},
+    "mhws.quick.roots_moved": {"EN": "Root bones reparented: {bones}", "ZH": "根级骨已改挂：{bones}"},
+    "mhws.quick.unmatched_groups": {
+        "EN": "{n} vertex groups have no bone of the same name on the Wilds skeleton: {names}",
+        "ZH": "{n} 个顶点组在荒野骨架上没有同名骨骼：{names}"},
+    "mhws.quick.extra_roots": {
+        "EN": "Root bones other than root: {names}", "ZH": "root 以外的根级骨：{names}"},
+    "mhws.quick.convert_done": {"EN": "Converted to a Wilds model", "ZH": "已转为荒野模型"},
 
     # ── MHWS_OT_AddFacialBones ───────────────────────────────────────────────
     "mhws.operators.add_facial_bones_desc": {
