@@ -137,8 +137,6 @@ STRINGS = {
     "mhws.quick.opt_merge_selected": {
         "EN": "Merge selected source bones into their parents ({n})",
         "ZH": "源骨架上选中的骨并入父骨（{n} 根）"},
-    "mhws.quick.opt_backup": {
-        "EN": "Back up meshes weighted to them first", "ZH": "合并前备份带这些骨权重的网格"},
     "mhws.quick.merge_hint": {
         "EN": "Select helper or facial bones on the source skeleton to merge them",
         "ZH": "要合并辅助骨或表情骨时，先在源骨架上选中它们"},

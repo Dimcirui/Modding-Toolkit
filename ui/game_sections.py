@@ -392,7 +392,7 @@ OWN_ENTRIES = {
             op("mhws.quick_convert", "ui.game_sections.btn_quick_convert",
                'ARMATURE_DATA'),
             _pose_check('MHWS'),
-            _add_facial_bones('MHWS'),
+            # No facial bones: the quick flow does expressions as shape keys (SKS).
             _fit_colliders('MHWS'),
             _re_chain('mhws'),
             # Last: materials from the bundled presets, then batch export.

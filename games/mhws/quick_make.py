@@ -2,7 +2,7 @@
 
 ``mhws.preprocess_model``（一键导入并对齐）做到对齐骨骼为止；这里补上后半段，
 对应 REE-Modding-Skill ``mesh-skill/01-skeleton-port.md`` 第一节的第 8–13 步：
-刷新骨骼颜色、合并辅助骨与表情骨、移植物理骨、重命名顶点组、改绑到荒野骨架、
+刷新骨骼颜色、合并辅助骨与表情骨（表情走形态键 / SKS，不加表情骨）、移植物理骨、重命名顶点组、改绑到荒野骨架、
 根级骨检查、游戏站姿检查。每一步都是转换弹窗里的一个勾选项，默认值照 skill。
 最后一步「生成材质并导出」用 Toolkit 自带的预制材质给每个网格材质生成 mdf2 与
 贴图，绑定到所选部位，再走批量导出（未选部位用空模、骨骼方案用 CBS，照 release
@@ -149,34 +149,6 @@ def selected_bone_names(arm):
         if sel:
             out.append(pb.name)
     return out
-
-
-def backup_weighted_meshes(context, src, bone_names):
-    """带 *bone_names* 权重的网格连同一具骨架副本放进排除的集合，留作之后做表情
-    形态键的底子。副本绑在副本骨架上，不参与后面的剔除辅助骨与改名。"""
-    names = set(bone_names)
-    meshes = [m for m in pose_bake.attached_meshes(src)
-              if any(vg.name in names for vg in m.vertex_groups)]
-    if not meshes:
-        return None
-    col = bpy.data.collections.new(f"{src.name}_WeightBackup")
-    context.scene.collection.children.link(col)
-    arm_c = src.copy()
-    arm_c.data = src.data.copy()
-    col.objects.link(arm_c)
-    for m in meshes:
-        mc = m.copy()
-        mc.data = m.data.copy()
-        col.objects.link(mc)
-        if mc.parent == src:
-            mc.parent = arm_c
-        for mod in mc.modifiers:
-            if mod.type == 'ARMATURE' and mod.object == src:
-                mod.object = arm_c
-    lc = context.view_layer.layer_collection.children.get(col.name)
-    if lc is not None:
-        lc.exclude = True
-    return col
 
 
 def merge_bones_into_parent(context, arm, bone_names):
@@ -363,7 +335,6 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     merge_selected: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
-    backup_weights: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
     graft: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
     drop_helpers: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
     add_end: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
@@ -409,10 +380,6 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
         n = len(selected_bone_names(src)) if src is not None else 0
         col.prop(self, "merge_selected",
                  text=T("mhws.quick.opt_merge_selected").format(n=n))
-        sub = col.row()
-        sub.separator(factor=2.0)
-        sub.enabled = self.merge_selected
-        sub.prop(self, "backup_weights", text=T("mhws.quick.opt_backup"))
         if n == 0:
             hint = col.row()
             hint.active = False
@@ -452,13 +419,10 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
             self.report({'WARNING'}, T(err))
             return {'CANCELLED'}
 
-        # 1. 选中的骨（辅助骨、表情骨）并进父骨；先备份带这些权重的网格
+        # 1. 选中的骨（辅助骨、表情骨）连权重并进父骨。表情走形态键（SKS），
+        #    不留表情骨权重的备份
         merge_names = selected_bone_names(src) if self.merge_selected else []
         if merge_names:
-            if self.backup_weights:
-                col = backup_weighted_meshes(context, src, merge_names)
-                if col is not None:
-                    self.report({'INFO'}, T("mhws.quick.backup_done").format(name=col.name))
             merge_bones_into_parent(context, src, merge_names)
 
         # 2. 刷新骨骼颜色：标出链首 / 链身，移植按它判链

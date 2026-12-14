@@ -103,7 +103,7 @@ EXPECTED_REE = {
         # Quick Make: import-and-align moved here from rig; the rest also stay in
         # their own groups.
         'quick': ["mhws.quick_workspace", "mhws.preprocess_model", "mhws.quick_align", "mhws.quick_convert",
-                  "modder.pose_check", "mhws.add_facial_bones", "modder.fit_colliders",
+                  "modder.pose_check", "modder.fit_colliders",
                   "mhws.auto_create_chains", "mhws.quick_export"],
         'io': ["modder.import_reference_model", "mhws.batch_import_dialog",
                "modder.pre_export_check", "mhws.batch_export_dialog"],
