@@ -27,7 +27,6 @@ exporters (``blender_re_chain.py:1297 exportChainFile``,
 
 from collections import namedtuple
 
-import math
 import bpy
 
 from .i18n import T
@@ -701,11 +700,6 @@ def value_problems(col, header_values=None, arm=None):
         g = getattr(grp, "re_chain_chaingroup", None)
         if g is None:
             continue
-        pgs_all = [getattr(n, "re_chain_chainnode", None) for n in nodes]
-        off = [n.name for n, p in zip(nodes[1:], pgs_all[1:]) if p is not None
-               and not 0 < float(getattr(p, "angleLimitRad", 0.0)) <= 2 * math.pi + 1e-6]
-        if off:
-            out.append((grp, 'angle_limit', {'n': len(off), 'nodes': ", ".join(off[:3])}))
         if bones is not None:
             heads = [bones.get(_node_bone(n) or "") for n in nodes]
             flat = [nodes[i].name for i in range(len(nodes) - 1)
@@ -760,7 +754,7 @@ def value_problems(col, header_values=None, arm=None):
 
 #: value_problems codes that disable part of the file in game.
 VALUE_ERRORS = frozenset({'spring_limit', 'spring_calc', 'exe_order', 'clsp_b',
-                          'clsp_a_all', 'one_click_nodes', 'angle_limit',
+                          'clsp_a_all', 'one_click_nodes',
                           'link_collision_off'})
 
 #: value_problems codes -> their text keys, spelled out for tests/test_ui_translated.py.
@@ -776,7 +770,6 @@ _VAL_KEYS = {
     'root_node':       _K + "val_root_node",
     'none_radius':     _K + "val_none_radius",
     'last_capsule':    _K + "val_last_capsule",
-    'angle_limit':     _K + "val_angle_limit",
     'zero_segment':    _K + "val_zero_segment",
     'branch_exe':      _K + "val_branch_exe",
     'no_collision':    _K + "val_no_collision",

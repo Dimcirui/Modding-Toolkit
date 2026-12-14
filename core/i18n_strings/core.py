@@ -2284,9 +2284,6 @@ STRINGS = {
     "core.pre_export_physics.val_last_capsule": {
         "EN": "Group \"{obj}\" — last node is a Capsule, which does not collide; use a Sphere",
         "ZH": "Group「{obj}」— 末节为 Capsule，不参与碰撞；改为 Sphere"},
-    "core.pre_export_physics.val_angle_limit": {
-        "EN": "Group \"{obj}\" — {n} nodes have Angle Limit 0 or above 360, so they swing without limit: {nodes}",
-        "ZH": "Group「{obj}」— {n} 个节点的 Angle Limit 为 0 或大于 360，摆动不受限制：{nodes}"},
     "core.pre_export_physics.val_zero_segment": {
         "EN": "Group \"{obj}\" — node sits on the next node's bone (zero-length segment), which stiffens the chain: {nodes}",
         "ZH": "Group「{obj}」— 节点与下一节点的骨骼重合（节段长度为零），链会发僵：{nodes}"},

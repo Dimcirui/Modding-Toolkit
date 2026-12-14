@@ -154,19 +154,18 @@ def run():
     link = Obj("LINK_00", "RE_CHAIN_LINK", [lcol])
     got = {(o.name, c) for o, c, _f in pp.value_problems(
         Col([hdr3, st, trunk, branch, bare, link]), None, arm)}
-    assert ("T_hair", "angle_limit") in got           # the tip has 0
+    assert ("T_hair", "angle_limit") not in got       # 0 = no limit, set on purpose
     assert ("T_hair", "zero_segment") in got          # H1 and H2 share a head
     assert ("T_branch", "branch_exe") in got          # B0 hangs off H1, same Exe Order
     assert ("T_ear", "no_collision") in got
     assert ("S0", "link_collision_off") in got
-    assert ("T_branch", "angle_limit") not in got     # the root's limit is not read
-    assert {"angle_limit", "link_collision_off"} <= pp.VALUE_ERRORS
+    assert "link_collision_off" in pp.VALUE_ERRORS and "angle_limit" not in pp.VALUE_ERRORS
     st.re_chain_chainsettings.groupDefaultAttr = 0x10000
     got2 = {c for _o, c, _f in pp.value_problems(Col([hdr3, st, link]), None, arm)}
     assert "link_collision_off" not in got2
     # no armature: the bone-position checks are skipped, the rest still run
     got3 = {c for _o, c, _f in pp.value_problems(Col([hdr3, st, trunk, branch]), None)}
-    assert "zero_segment" not in got3 and "branch_exe" not in got3 and "angle_limit" in got3
+    assert "zero_segment" not in got3 and "branch_exe" not in got3
     for o, code, fields in pp.value_problems(Col([hdr3, st, trunk, branch, bare, link]), None, arm):
         for lang in ("EN", "ZH"):
             _harness.sys.modules["mtk.core.i18n"].STRINGS[pp._VAL_KEYS[code]][lang].format(
