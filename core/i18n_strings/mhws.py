@@ -167,6 +167,39 @@ STRINGS = {
     "mhws.quick.extra_roots": {
         "EN": "Root bones other than root: {names}", "ZH": "root 以外的根级骨：{names}"},
     "mhws.quick.convert_done": {"EN": "Converted to a Wilds model", "ZH": "已转为荒野模型"},
+    "mhws.quick.export_desc": {
+        "EN": "Generate mdf2 materials and textures from the bundled presets, bind the model to the chosen "
+              "armor part and run batch export",
+        "ZH": "用自带的预制材质生成 mdf2 与贴图，把模型绑定到所选防具部位，再批量导出"},
+    "mhws.quick.export_title": {"EN": "Generate Materials & Export", "ZH": "生成材质并导出"},
+    "mhws.quick.section_material": {"EN": "Materials", "ZH": "材质"},
+    "mhws.quick.mode_standard": {"EN": "Generic for all", "ZH": "全部用通用材质"},
+    "mhws.quick.mode_auto": {"EN": "Pick by material name", "ZH": "按材质名选"},
+    "mhws.quick.material_mode_hint_standard": {
+        "EN": "Every material uses the bundled standard preset",
+        "ZH": "所有材质都用自带的 standard 预制材质"},
+    "mhws.quick.material_mode_hint_auto": {
+        "EN": "Hair names use hair, skin/body/face names use skin, the rest standard",
+        "ZH": "名字含头发的用 hair，含皮肤/身体/脸的用 skin，其余用 standard"},
+    "mhws.quick.opt_toon": {
+        "EN": "Toon shading (emissive = base colour)", "ZH": "卡通着色（自发光取颜色贴图）"},
+    "mhws.quick.opt_texture_base": {"EN": "Texture path (under Art/)", "ZH": "贴图路径（Art/ 之下）"},
+    "mhws.quick.section_export": {"EN": "Export", "ZH": "导出"},
+    "mhws.quick.opt_part": {"EN": "Part", "ZH": "部位"},
+    "mhws.quick.opt_mod_root": {"EN": "Mod Root", "ZH": "Mod 根目录"},
+    "mhws.quick.opt_bind_physics": {
+        "EN": "Bind the chain2 / clsp collection too (when there is exactly one)",
+        "ZH": "同时绑定 chain2 / clsp 集合（场景里只有一个时）"},
+    "mhws.quick.convert_first": {
+        "EN": "Run Convert to Wilds Model first", "ZH": "请先运行「转为荒野模型」"},
+    "mhws.quick.materials_failed": {
+        "EN": "{n} materials failed to generate (see the console)", "ZH": "{n} 个材质生成失败（见控制台）"},
+    "mhws.quick.materials_unresolved": {
+        "EN": "{n} texture channels were not found and fell back to defaults",
+        "ZH": "{n} 个贴图通道没找到来源，已用默认值"},
+    "mhws.quick.export_done": {
+        "EN": "{materials} materials generated, exported to {root}",
+        "ZH": "已生成 {materials} 个材质，导出到 {root}"},
 
     # ── MHWS_OT_AddFacialBones ───────────────────────────────────────────────
     "mhws.operators.add_facial_bones_desc": {

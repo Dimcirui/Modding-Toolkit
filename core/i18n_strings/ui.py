@@ -246,6 +246,7 @@ STRINGS = {
     "ui.game_sections.group_quick":    {"EN": "Quick Make",               "ZH": "快速制作"},
     "ui.game_sections.btn_quick_align":   {"EN": "Re-align Bones",           "ZH": "重新对齐骨骼"},
     "ui.game_sections.btn_quick_convert": {"EN": "Convert to Wilds Model",   "ZH": "转为荒野模型"},
+    "ui.game_sections.btn_quick_export":  {"EN": "Generate Materials & Export", "ZH": "生成材质并导出"},
     "ui.game_sections.group_rig":      {"EN": "Skeleton & Mesh",          "ZH": "骨架 & 网格处理"},
     "ui.game_sections.group_material": {"EN": "Material & Texture",       "ZH": "材质 & 贴图处理"},
     "ui.game_sections.group_physics":  {"EN": "Physics",                  "ZH": "物理处理"},

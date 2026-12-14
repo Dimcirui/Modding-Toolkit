@@ -392,6 +392,9 @@ OWN_ENTRIES = {
             _add_facial_bones('MHWS'),
             _fit_colliders('MHWS'),
             _re_chain('mhws'),
+            # Last: materials from the bundled presets, then batch export.
+            op("mhws.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
+               needs='re_mesh'),
         ],
         'rig': [
             op("mhws.optimize_skeleton", "ui.main_panel.btn_mhws_optimize_skeleton",

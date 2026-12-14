@@ -1,15 +1,20 @@
-"""快速制作：MMD / VRChat 模型转荒野猎人网格的分步流程。
+"""快速制作：MMD / VRChat 模型转荒野猎人网格并导出的分步流程。
 
 ``mhws.preprocess_model``（一键导入并对齐）做到对齐骨骼为止；这里补上后半段，
 对应 REE-Modding-Skill ``mesh-skill/01-skeleton-port.md`` 第一节的第 8–13 步：
 刷新骨骼颜色、合并辅助骨与表情骨、移植物理骨、重命名顶点组、改绑到荒野骨架、
 根级骨检查、游戏站姿检查。每一步都是转换弹窗里的一个勾选项，默认值照 skill。
+最后一步「生成材质并导出」用 Toolkit 自带的预制材质给每个网格材质生成 mdf2 与
+贴图，绑定到所选部位，再走批量导出（未选部位用空模、骨骼方案用 CBS，照 release
+skill）。选材质模板这种本该由人决定的事，在这里一律取最通用的那个。
 
 源骨架和参考骨架在导入对齐时配成一对（ID 指针存在两边的自定义属性上），后面
 的按钮从任一具骨架都能找到另一具，不用再按「先选来源、后选目标」的顺序选两具。
 """
 
 import json
+import os
+import re
 
 import bpy
 from mathutils import Matrix, Vector
@@ -524,7 +529,268 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
         return {'FINISHED'}
 
 
-classes = [MHWS_OT_QuickAlign, MHWS_OT_QuickConvert]
+# ── 生成材质并导出 ────────────────────────────────────────────────────────────
+
+#: Toolkit 自带的荒野预制材质（assets/mdf_presets/mhws）
+_PRESET_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__)))), "assets", "mdf_presets", "mhws")
+_GENERIC_PRESET = "standard"
+#: 按材质名选预制材质时的关键字（小写子串）；都不中时用通用材质
+_AUTO_PRESET_KEYWORDS = (
+    ("hair", ("hair", "髪", "髮", "头发", "頭髪", "bang", "ahoge", "ponytail")),
+    ("skin", ("skin", "body", "肌", "皮肤", "face", "顔", "脸")),
+)
+
+_PART_ITEMS = (
+    ("2", "Body", ""), ("1", "Arm", ""), ("3", "Helmet", ""),
+    ("4", "Leg", ""), ("5", "Waist", ""),
+)
+
+
+def preset_path(name):
+    return os.path.join(_PRESET_DIR, name + ".json")
+
+
+def pick_preset(material_name, mode):
+    if mode == 'AUTO':
+        low = material_name.lower()
+        for preset, words in _AUTO_PRESET_KEYWORDS:
+            if any(w in low for w in words):
+                return preset_path(preset)
+    return preset_path(_GENERIC_PRESET)
+
+
+def ascii_slug(text, fallback):
+    slug = re.sub(r"[^A-Za-z0-9_]+", "_", text).strip("_")
+    return slug or fallback
+
+
+def mesh_collection_of(ref):
+    for col in ref.users_collection:
+        if col.get("~TYPE") == "RE_MESH_COLLECTION":
+            return col
+    return None
+
+
+def _mdf_names(mdf_col):
+    return {o.re_mdf_material.materialName for o in mdf_col.all_objects
+            if o.get("~TYPE") == "RE_MDF_MATERIAL"}
+
+
+def _used_materials(mesh_col):
+    seen, out = set(), []
+    for obj in mesh_col.all_objects:
+        if obj.type != 'MESH':
+            continue
+        for slot in obj.material_slots:
+            mat = slot.material
+            if mat is not None and mat.name not in seen:
+                seen.add(mat.name)
+                out.append(mat)
+    return out
+
+
+def generate_quick_materials(context, mesh_col, base_path, natives_root, mode, toon):
+    """mesh 集合里每个 mdf2 还没有的 Blender 材质，按预制材质生成 mdf2 材质与贴图，
+    再按材质拆分网格并改成 RE 的命名。返回 (mdf 集合, 成功数, 失败数, 未解析通道)。"""
+    from ...core.mdf_generator_base import (
+        generator_for, generate_materials, QuickEntry, MdfGenProcessBase,
+        _separate_mesh_by_material)
+    cls = generator_for('MHWS')
+    gen_settings = context.scene.mhws_mdf_generator
+    mdf_col = MdfGenProcessBase._get_or_create_mdf_collection(
+        None, context, mesh_col, gen_settings)
+    have = _mdf_names(mdf_col)
+    entries = []
+    for mat in _used_materials(mesh_col):
+        if mat.name in have:
+            continue
+        entry = QuickEntry(mat, pick_preset(mat.name, mode))
+        if not entry.preset_locked:
+            # 预制材质在 RE Mesh Editor 的 Presets 之外，只能走 override
+            entry.preset_locked = True
+            entry.preset_path_override = entry.material_preset
+        entry.use_toon = toon
+        entries.append(entry)
+    ok = failed = 0
+    unresolved = []
+    if entries:
+        base = base_path.strip().strip("/\\")
+        if cls._path_fixed_prefix:
+            base = cls._path_fixed_prefix.strip("/") + "/" + base
+        ok, failed, unresolved = generate_materials(
+            context, cls, entries, gen_settings, mesh_col, mdf_col, natives_root, base)
+        _separate_mesh_by_material(context, mesh_col)
+    return mdf_col, ok, failed, unresolved
+
+
+def _single_collection(type_tag):
+    cols = [c for c in bpy.data.collections if c.get("~TYPE") == type_tag]
+    return cols[0] if len(cols) == 1 else None
+
+
+class MHWS_OT_QuickExport(bpy.types.Operator):
+    bl_idname = "mhws.quick_export"
+    bl_label = "Generate Materials & Export"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    material_mode: bpy.props.EnumProperty(
+        items=(('STANDARD', "Generic", ""), ('AUTO', "By Name", "")),
+        default='STANDARD', options={'SKIP_SAVE'})
+    toon: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    texture_base: bpy.props.StringProperty(options={'SKIP_SAVE'})
+    part: bpy.props.EnumProperty(items=_PART_ITEMS, default="2", options={'SKIP_SAVE'})
+    bind_physics: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    use_blank: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    use_bonesystem: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    fbxskel_name: bpy.props.StringProperty(options={'SKIP_SAVE'})
+    mod_root: bpy.props.StringProperty(subtype='DIR_PATH', options={'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhws.quick.export_desc")
+
+    @classmethod
+    def poll(cls, context):
+        src, _ref = find_pair(context)
+        if src is None:
+            cls.poll_message_set(T("mhws.quick.no_pair"))
+            return False
+        return True
+
+    def _defaults(self, context):
+        from .profile import PROFILE
+        from ...core import mod_root
+        src, ref = find_pair(context)
+        # 骨架名去掉 mmd_tools / FBX 常带的骨架后缀，剩下的才是模型名
+        name = re.sub(r"[_ .]*(arm|armature)$", "", src.name if src else "", flags=re.I)
+        slug = ascii_slug(name, "Model")
+        if not self.texture_base:
+            self.texture_base = f"QuickMake/{slug}"
+        if not self.fbxskel_name:
+            self.fbxskel_name = context.scene.mhw_suite_settings.mhws_fbxskel_name.strip() \
+                or f"QM_{slug}"
+        if not self.mod_root:
+            self.mod_root = mod_root.read(context.scene, PROFILE.natives.root_key) or ""
+
+    def invoke(self, context, event):
+        self._defaults(context)
+        return context.window_manager.invoke_props_dialog(
+            self, width=460, title=T("mhws.quick.export_title"))
+
+    def draw(self, context):
+        from .batch_export_ui import _get_armor_label
+        layout = self.layout
+        settings = context.scene.mhw_suite_settings
+
+        box = layout.box()
+        box.label(text=T("mhws.quick.section_material"), icon='MATERIAL')
+        row = box.row(align=True)
+        row.prop_enum(self, "material_mode", 'STANDARD', text=T("mhws.quick.mode_standard"))
+        row.prop_enum(self, "material_mode", 'AUTO', text=T("mhws.quick.mode_auto"))
+        hint = box.row()
+        hint.active = False
+        hint.label(text=T("mhws.quick.material_mode_hint_auto" if self.material_mode == 'AUTO'
+                          else "mhws.quick.material_mode_hint_standard"))
+        box.prop(self, "toon", text=T("mhws.quick.opt_toon"))
+        box.prop(self, "texture_base", text=T("mhws.quick.opt_texture_base"))
+
+        box = layout.box()
+        box.label(text=T("mhws.quick.section_export"), icon='EXPORT')
+        box.prop(settings, "mhws_armor_scheme", text=T("core.export_prep.armor_pack"))
+        row = box.row(align=True)
+        row.prop(settings, "mhws_armor_variant", text="")
+        label = _get_armor_label(context, settings.mhws_selected_armor)
+        row.operator("mhws.pick_armor",
+                     text=label if label else T("core.export_prep.pick_armor_placeholder"),
+                     icon='DOWNARROW_HLT')
+        from .batch_export import _PART_LABEL_KEYS
+        row = box.row(align=True)
+        row.label(text=T("mhws.quick.opt_part"))
+        for pid, _n, _d in _PART_ITEMS:
+            row.prop_enum(self, "part", pid, text=T(_PART_LABEL_KEYS[pid]))
+        box.prop(self, "mod_root", text=T("mhws.quick.opt_mod_root"))
+        box.prop(self, "bind_physics", text=T("mhws.quick.opt_bind_physics"))
+        box.prop(self, "use_blank", text=T("ui.prop.use_blank_export"))
+        box.prop(self, "use_bonesystem", text=T("mhws.batch_export_ui.use_bonesystem_label"))
+        sub = box.row()
+        sub.enabled = self.use_bonesystem
+        sub.prop(self, "fbxskel_name", text=T("mhws.batch_export_ui.fbxskel_name_label"))
+
+    def execute(self, context):
+        from .profile import PROFILE
+        from .batch_export import set_binding
+        from ...core import mod_root
+        from ...core.re_mesh_compat import re_mesh_op_available
+
+        self._defaults(context)
+        scene = context.scene
+        settings = scene.mhw_suite_settings
+        src, ref = _pair_or_report(self, context)
+        if src is None:
+            return {'CANCELLED'}
+        if not re_mesh_op_available('exportfile'):
+            self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
+            return {'CANCELLED'}
+        mesh_col = mesh_collection_of(ref)
+        if mesh_col is None or not ref.get(_KEY_DONE):
+            self.report({'WARNING'}, T("mhws.quick.convert_first"))
+            return {'CANCELLED'}
+        armor_id = settings.mhws_selected_armor
+        if not armor_id or armor_id == 'NONE':
+            self.report({'WARNING'}, T("mhws.batch_export.select_armor_set_first"))
+            return {'CANCELLED'}
+
+        root = self.mod_root.strip().rstrip("/\\")
+        if root:
+            mod_root.clear_cache()
+            root, _status = mod_root.normalize(root)
+            scene[PROFILE.natives.root_key] = root
+        natives_root = mod_root.read(scene, PROFILE.natives.root_key)
+        if not natives_root or not os.path.isdir(natives_root):
+            self.report({'ERROR'}, T("core.export_prep.set_mod_root_first"))
+            return {'CANCELLED'}
+
+        # 站姿检查还摆着的话先放回静置姿态：导出按静置姿态写
+        from ...core.pose_check_ops import SAVED, _restore
+        if SAVED in ref:
+            _restore(ref)
+
+        # 1. 材质
+        mdf_col, ok, failed, unresolved = generate_quick_materials(
+            context, mesh_col, self.texture_base, natives_root, self.material_mode, self.toon)
+        if failed:
+            self.report({'WARNING'}, T("mhws.quick.materials_failed").format(n=failed))
+        if unresolved:
+            n = sum(len(c) for _m, c in unresolved)
+            self.report({'INFO'}, T("mhws.quick.materials_unresolved").format(n=n))
+
+        # 2. 绑定到所选部位
+        variant = settings.mhws_armor_variant
+        set_binding(scene, armor_id, variant, self.part, "mesh", mesh_col.name)
+        set_binding(scene, armor_id, variant, self.part, "mdf2", mdf_col.name)
+        if self.bind_physics:
+            for filetype, tag in (("chain2", "RE_CHAIN_COLLECTION"), ("clsp", "RE_CLSP_COLLECTION")):
+                col = _single_collection(tag)
+                if col is not None:
+                    set_binding(scene, armor_id, variant, self.part, filetype, col.name)
+
+        # 3. 导出设置
+        settings.mhws_use_blank_export = self.use_blank
+        settings.mhws_use_bonesystem = self.use_bonesystem
+        if self.use_bonesystem:
+            settings.mhws_fbxskel_name = self.fbxskel_name.strip()
+            settings.mhws_bs_armature = ref
+
+        _select_only(context, (ref,), ref)
+        result = bpy.ops.mhws.batch_export('EXEC_DEFAULT')
+        if 'FINISHED' in result:
+            self.report({'INFO'}, T("mhws.quick.export_done").format(
+                materials=ok, root=natives_root))
+        return result
+
+
+classes = [MHWS_OT_QuickAlign, MHWS_OT_QuickConvert, MHWS_OT_QuickExport]
 
 
 def register():
