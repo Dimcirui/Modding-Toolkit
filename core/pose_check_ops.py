@@ -60,6 +60,18 @@ def _armatures(context):
     return out
 
 
+SKELETON_EXTS = (".fbxskel", ".skeleton", ".refskel")
+
+
+def is_skeleton_file(arm):
+    """An armature imported from the game's animation skeleton (REME names it
+    after the file, ``cha000.skeleton``, and keeps the natives path)."""
+    for text in (arm.name, arm.data.name, arm.get("~ASSETPATH") or ""):
+        if any(ext in str(text).lower() for ext in SKELETON_EXTS):
+            return True
+    return False
+
+
 def _axis_corrections(arm):
     """{bone: 4x4} REME's per-bone axis correction on a converted RE9 rig (file
     frame = Blender frame @ C), empty for any other rig."""
@@ -157,10 +169,16 @@ class MODDER_OT_PoseCheck(bpy.types.Operator):
                 picked.append((arm, pose))
         if not picked:
             return {'CANCELLED'}
-        # Parts of one character share the game's joints: the rig with the most
-        # bones of the frame (the body) poses them, the other parts take its
-        # joints and pose only the bones of their own.
-        picked.sort(key=lambda ap: -len(set(ap[1]["bones"]) & set(ap[0].data.bones.keys())))
+        # Parts of one character share the game's joints.  They come from the
+        # animation skeleton file (fbxskel / skeleton / refskel) when one is
+        # selected -- the mod's own, aligned to its meshes; otherwise the rig
+        # with the most bones of the frame (the body) stands in for it.  The
+        # other rigs take those joints and pose only the bones of their own.
+        picked.sort(key=lambda ap: (not is_skeleton_file(ap[0]),
+                                    -len(set(ap[1]["bones"]) & set(ap[0].data.bones.keys()))))
+        if prefix and len(picked) > 1:
+            self.report({'INFO'}, T(_K + ("joints_skeleton" if is_skeleton_file(picked[0][0])
+                                          else "joints_rig")).format(name=picked[0][0].name))
         shared = {}
         for arm, pose in picked:
             joints = shared.get(pose["motion"])

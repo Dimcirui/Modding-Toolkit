@@ -3187,6 +3187,8 @@ STRINGS = {
     "core.pose_check_ops.has_action": {
         "EN": "The armature has an action: changing frame shows the action again",
         "ZH": "骨架带有动作：切换帧后会重新显示动作"},
+    "core.pose_check_ops.joints_skeleton": {"EN": "Shared joints from the animation skeleton {name}", "ZH": "共用关节取自动画骨架 {name}"},
+    "core.pose_check_ops.joints_rig": {"EN": "Shared joints from {name} (select the mod's fbxskel / skeleton / refskel armature too to use the game's joints)", "ZH": "共用关节取自 {name}（同时选中 mod 自己的 fbxskel / skeleton / refskel 骨架，就会改用游戏的关节）"},
     "core.pose_check_ops.restored": {"EN": "Previous pose restored on {n} armature(s)", "ZH": "已恢复 {n} 个骨架原来的姿势"},
 
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
