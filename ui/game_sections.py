@@ -36,6 +36,7 @@ from ..core.i18n import T
 from ..core.compat import MTK_SHADER_AVAILABLE, op_available
 from ..core.re_mesh_compat import re_mesh_op_available
 from ..core.port_consent import draw_gate
+from ..core.pose_check import has_cutscene_spacing
 
 
 # ── Dependency guards ─────────────────────────────────────────────────────────
@@ -127,8 +128,14 @@ def _fit_colliders():
 
 
 def _pose_check(game_code):
-    return op("modder.pose_check", "ui.game_sections.btn_pose_check", 'POSE_HLT',
-              props={'game': game_code})
+    """The rig at its own spacing; where cutscenes pull bones back to the vanilla
+    spacing (the fakebone games), a second button for that, as a pair."""
+    own = op("modder.pose_check", "ui.game_sections.btn_pose_check", 'POSE_HLT',
+             props={'game': game_code})
+    if not has_cutscene_spacing(game_code):
+        return own
+    return [own, op("modder.pose_check", "ui.game_sections.btn_pose_check_cutscene",
+                    'MOD_ARMATURE', props={'game': game_code, 'cutscene': True})]
 
 
 def _face_weights(game):

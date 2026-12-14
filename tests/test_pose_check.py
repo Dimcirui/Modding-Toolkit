@@ -72,15 +72,51 @@ def with_fakebone(locs):
 def test_pulled_without_fakebone():
     pose = pc.load_pose("re4")
     van = pc.vanilla_locals(pose)
-    out = pc.evaluate(*rig_from(pose, moved_spine), pose, van)
-    assert [n for n, _ in out["pulled"]] == ["Spine_1"]
-    assert abs(out["pulled"][0][1] - 30.0) < 0.01
-    out = pc.evaluate(*rig_from(pose, with_fakebone), pose, van)
+    rig = rig_from(pose, moved_spine)
+    own = pc.evaluate(*rig, pose, van)
+    cut = pc.evaluate(*rig, pose, van, cutscene=True)
+    # listed in both modes; only the cutscene pose moves it
+    assert own["pulled"] == cut["pulled"] and [n for n, _ in cut["pulled"]] == ["Spine_1"]
+    assert abs(cut["pulled"][0][1] - 30.0) < 0.01
+    plain = pc.evaluate(*rig_from(pose), pose, van, cutscene=True)["posed"]
+    for name, mats in (("own", own["posed"]), ("cut", cut["posed"])):
+        gap = np.linalg.norm(mats["Spine_2"][:3, 3] - mats["Spine_1"][:3, 3]) - \
+            np.linalg.norm(plain["Spine_2"][:3, 3] - plain["Spine_1"][:3, 3])
+        rise = mats["Spine_1"][:3, 3] - mats["Spine_0"][:3, 3]
+        base = plain["Spine_1"][:3, 3] - plain["Spine_0"][:3, 3]
+        assert abs(gap) < 1e-6
+        assert (abs(np.linalg.norm(rise - base) - 0.03) < 1e-6) == (name == "own"), name
+    out = pc.evaluate(*rig_from(pose, with_fakebone), pose, van, cutscene=True)
     assert out["pulled"] == []
     # MH Wilds has no fakebone rule: a moved bone keeps its spacing
     wilds = pc.load_pose("mhws")
     out = pc.evaluate(*rig_from(wilds, moved_spine), wilds, pc.vanilla_locals(wilds))
     assert out["pulled"] == []
+
+
+def test_parts_share_joints():
+    """A part file that disagrees with the body on a bone still follows the body's
+    joint; its own extra bones hang off that joint with their own offset."""
+    pose = pc.load_pose("re4")
+    van = pc.vanilla_locals(pose)
+    body = pc.evaluate(*rig_from(pose), pose, van)["posed"]
+
+    def part(locs):
+        moved_spine(locs)
+        locs["Hair_00"] = ["Head", np.array([0.0, 0.1, 0.0]), np.array([0.0, 0.0, 0.0, 1.0])]
+    parents, world = rig_from(pose, part)
+    alone = pc.evaluate(parents, world, pose, van)["posed"]
+    out = pc.evaluate(parents, world, pose, van, joints=body)
+    assert np.linalg.norm(alone["Head"][:3, 3] - body["Head"][:3, 3]) > 0.02
+    for name in body:
+        assert np.allclose(out["posed"][name], body[name]), name
+    local = np.linalg.inv(world["Head"]) @ world["Hair_00"]
+    assert np.allclose(out["posed"]["Hair_00"], body["Head"] @ local)
+    assert out["pulled"] == []
+
+
+def test_cutscene_games():
+    assert [g for g in pc.GAME_POSES if pc.has_cutscene_spacing(g)] == ["RE4", "RE9", "ONI"]
 
 
 def test_matrix_round_trip():
@@ -97,5 +133,7 @@ if __name__ == "__main__":
     test_pick_pose()
     test_standing_frame()
     test_pulled_without_fakebone()
+    test_parts_share_joints()
+    test_cutscene_games()
     test_matrix_round_trip()
     print("PASS")

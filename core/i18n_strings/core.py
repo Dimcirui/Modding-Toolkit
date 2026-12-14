@@ -3161,24 +3161,33 @@ STRINGS = {
 
     # ── core/pose_check_ops.py ────────────────────────────────────────────
     "core.pose_check_ops.desc": {
-        "EN": "Pose the armature with one frame of the game's standing motion, applied the way the game applies it, to judge weights and bone orientations by eye. In RE4, RE9 and Onimusha it also shows the cutscene spacing: without fakebones every bone goes back to the vanilla spacing, and the report lists the bones that move. Only the pose changes; press again to put the previous pose back",
-        "ZH": "用游戏站立动作的一帧、按游戏的方式摆出骨架姿势，用来目测权重和骨骼朝向。RE4、RE9、鬼武者还会按过场的间距摆：不用假头法时每根骨骼都会被拉回原版间距，报告列出会移动的骨骼。只改姿势；再按一次恢复原来的姿势"},
-    "core.pose_check_ops.poll_armature": {"EN": "Select the armature, or a mesh it deforms", "ZH": "请选中骨架，或它驱动的网格"},
+        "EN": "Pose the selected armatures (or those of the selected meshes) with one frame of the game's standing motion, applied the way the game applies it, keeping the armature's own bone spacing, to judge weights and bone orientations by eye. In RE4, RE9 and Onimusha the report also lists the bones a cutscene would pull back to the vanilla spacing without fakebones. Only the pose changes; press again to put the previous pose back",
+        "ZH": "用游戏站立动作的一帧、按游戏的方式摆出选中的骨架（或选中网格的骨架，可多选）的姿势，保留骨架自己的骨骼间距，用来目测权重和骨骼朝向。RE4、RE9、鬼武者的报告还会列出不用假头法时过场会拉回原版间距的骨骼。只改姿势；再按一次恢复原来的姿势"},
+    "core.pose_check_ops.desc_cutscene": {
+        "EN": "The same frame at the cutscene spacing: every bone of the vanilla skeleton file goes back to the vanilla spacing, as cutscenes do to an armature without fakebones. Only the pose changes; press again to put the previous pose back",
+        "ZH": "同一帧，按过场的间距摆：原版骨架文件里的骨骼都回到原版间距，就是过场里不用假头法的骨架的样子。只改姿势；再按一次恢复原来的姿势"},
+    "core.pose_check_ops.poll_armature": {"EN": "Select one or more armatures, or meshes they deform", "ZH": "请选中骨架（可多选），或它们驱动的网格"},
     "core.pose_check_ops.no_frame": {"EN": "No game pose for {game}", "ZH": "{game} 没有游戏姿势"},
     "core.pose_check_ops.no_match": {
         "EN": "None of the armature's bones are in {motion}: is this the right game?",
         "ZH": "骨架里没有 {motion} 驱动的骨骼：游戏选对了吗？"},
     "core.pose_check_ops.posed": {"EN": "Posed with {motion}, frame {frame}", "ZH": "已按 {motion} 第 {frame} 帧摆好姿势"},
+    "core.pose_check_ops.posed_cutscene": {
+        "EN": "Posed with {motion}, frame {frame}, at the cutscene spacing (no fakebones)",
+        "ZH": "已按 {motion} 第 {frame} 帧、过场间距（不用假头法）摆好姿势"},
+    "core.pose_check_ops.would_pull": {
+        "EN": "Without fakebones, cutscenes pull {n} bones back to the vanilla spacing (mm): {bones}",
+        "ZH": "不用假头法时，过场会把 {n} 根骨骼拉回原版间距（毫米）：{bones}"},
     "core.pose_check_ops.pulled": {
-        "EN": "{n} bones go back to the vanilla spacing without fakebones (mm): {bones}",
-        "ZH": "{n} 根骨骼在不用假头法时会被拉回原版间距（毫米）：{bones}"},
+        "EN": "{n} bones moved back to the vanilla spacing (mm): {bones}",
+        "ZH": "{n} 根骨骼已拉回原版间距（毫米）：{bones}"},
     "core.pose_check_ops.clean": {
         "EN": "No bone goes back to the vanilla spacing without fakebones",
         "ZH": "不用假头法时也没有骨骼会被拉回原版间距"},
     "core.pose_check_ops.has_action": {
         "EN": "The armature has an action: changing frame shows the action again",
         "ZH": "骨架带有动作：切换帧后会重新显示动作"},
-    "core.pose_check_ops.restored": {"EN": "Previous pose restored", "ZH": "已恢复原来的姿势"},
+    "core.pose_check_ops.restored": {"EN": "Previous pose restored on {n} armature(s)", "ZH": "已恢复 {n} 个骨架原来的姿势"},
 
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
     "core.collider_fit_ops.desc": {

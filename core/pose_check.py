@@ -13,10 +13,13 @@ What comes out of it:
   skeleton files are no reference for orientation: MH Wilds' fbxskel rests in an
   A-pose while the meshes bind in a T-pose.
 * **pulled** -- the games whose cutscenes key every body bone's translation to the
-  vanilla skeleton file (``no_fakebone``; RE4 csa055 measured).  A rig without
-  fakebones is shown at those spacings, so a bone the mod moved goes back to the
-  vanilla place.  With fakebones the bone's local offset below its ``_end`` parent
-  already is the vanilla one, so nothing moves.
+  vanilla skeleton file (``no_fakebone``; RE4 csa055 measured): the bones such a
+  cutscene moves back to the vanilla place, listed in either mode.  With
+  ``cutscene=True`` the rig is also posed at those spacings, the way a rig
+  without fakebones looks there; without it the rig keeps its own spacing, the
+  pose to judge weights by (some modders ship without fakebones on purpose, or
+  as a separate add-on).  With fakebones a bone's local offset below its
+  ``_end`` parent already is the vanilla one, so nothing moves.
 
 Everything here is game space (Y up, parent-local), numpy only; the Blender side
 is pose_check_ops.
@@ -173,13 +176,24 @@ def hierarchy_order(parents):
     return order
 
 
-def evaluate(parents, rest_world, pose, vanilla=None):
+def has_cutscene_spacing(game_code):
+    """Whether any of the game's frames carries the cutscene rule (``no_fakebone``)."""
+    return any(load_pose(n).get("no_fakebone") == "skeleton" for n in GAME_POSES.get(game_code, ()))
+
+
+def evaluate(parents, rest_world, pose, vanilla=None, cutscene=False, joints=None):
     """Pose the rig.
 
     *parents*     {bone: parent bone or None}
     *rest_world*  {bone: 4x4 rest matrix in game model space}
     *pose*        a validation pose (load_pose)
     *vanilla*     vanilla_locals(pose); needed for ``no_fakebone``
+    *cutscene*    pose at the vanilla spacing where the frame has ``no_fakebone``
+    *joints*      {bone: posed 4x4} of another rig of the same character: those
+                  bones take it as is.  The game runs one set of joints for all
+                  the parts and each part mesh skins against its own bind pose,
+                  so two part files that disagree on a bone's rest still follow
+                  one joint
 
     Returns {"posed": {bone: 4x4}, "pulled": [(bone, mm)]}, largest first.
     """
@@ -188,6 +202,9 @@ def evaluate(parents, rest_world, pose, vanilla=None):
     posed, pulled = {}, []
     for name in hierarchy_order(parents):
         parent = parents[name]
+        if joints is not None and name in joints:
+            posed[name] = joints[name]
+            continue
         rest = rest_world[name]
         local = rest if parent is None else np.linalg.inv(rest_world[parent]) @ rest
         t, r, s = decompose(local)
@@ -199,7 +216,8 @@ def evaluate(parents, rest_world, pose, vanilla=None):
             moved = float(np.linalg.norm(van[1] - t)) * 1000
             if moved > PULL_MM:
                 pulled.append((name, moved))
-            t = van[1]
+            if cutscene:
+                t = van[1]
         if "r" in ch:
             r = np.array(ch["r"], float)
         if "s" in ch:

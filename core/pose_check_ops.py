@@ -1,13 +1,17 @@
 """The Game Pose Check button: pose the rig as the game's standing animation would.
 
-The armature (the active one, or the one deforming the active mesh) is posed with
+Every selected armature (an armature as it is, a mesh by the armature deforming
+it; RE4 parts often come on separate rigs) is posed with
 the game's validation frame (core/pose_check.py); the weights and bone orientations
 can then be judged by eye, and the report lists the bones the animation pulls
 back to vanilla spacing (no fakebones, RE4 / RE9 / Onimusha cutscenes).
 
 Only the pose changes, never the rest pose or the meshes.  The pose it replaced
-is kept on the armature (``mtk_pose_check_saved``); pressing the button again
-puts it back.  An armature with an action shows the action again on the next
+is kept on the armature (``mtk_pose_check_saved``); pressing either button again
+puts it back.  Games with the cutscene rule get two buttons: the rig's own
+spacing (with fakebones, or a deliberate no-fakebone release: the pose to judge
+weights by) and the cutscene's vanilla spacing (what no fakebones look like
+there).  An armature with an action shows the action again on the next
 frame change.
 """
 
@@ -29,8 +33,7 @@ _TO_GAME = np.array(Matrix.Rotation(math.radians(-90.0), 4, 'X'))
 _FROM_GAME = np.array(Matrix.Rotation(math.radians(90.0), 4, 'X'))
 
 
-def _armature(context):
-    obj = context.active_object
+def _armature_of(obj):
     if obj is None:
         return None
     if obj.type == 'ARMATURE':
@@ -42,6 +45,19 @@ def _armature(context):
         if obj.parent is not None and obj.parent.type == 'ARMATURE':
             return obj.parent
     return None
+
+
+def _armatures(context):
+    """The armatures of the active and every selected object (armatures as they
+    are, meshes by their deforming armature), deduplicated, active first: parts
+    split across several rigs are checked together."""
+    out = []
+    objs = [context.active_object] + list(getattr(context, "selected_objects", None) or ())
+    for obj in objs:
+        arm = _armature_of(obj)
+        if arm is not None and arm not in out:
+            out.append(arm)
+    return out
 
 
 def _axis_corrections(arm):
@@ -110,50 +126,82 @@ class MODDER_OT_PoseCheck(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     game: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    cutscene: bpy.props.BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
-        return T(_K + "desc")
+        return T(_K + ("desc_cutscene" if properties.cutscene else "desc"))
 
     @classmethod
     def poll(cls, context):
-        if _armature(context) is None:
+        if not _armatures(context):
             cls.poll_message_set(T(_K + "poll_armature"))
             return False
         return True
 
     def execute(self, context):
-        arm = _armature(context)
-        if SAVED in arm:
-            _restore(arm)
-            self.report({'INFO'}, T(_K + "restored"))
+        arms = _armatures(context)
+        # One press is one toggle for the whole selection: if any of them is
+        # posed by this check, put those back; otherwise pose them all.
+        saved = [a for a in arms if SAVED in a]
+        if saved:
+            for arm in saved:
+                _restore(arm)
+            self.report({'INFO'}, T(_K + "restored").format(n=len(saved)))
             return {'FINISHED'}
+        prefix = len(arms) > 1
+        picked = []
+        for arm in arms:
+            pose = self._frame(arm, f"{arm.name}: " if prefix else "")
+            if pose is not None:
+                picked.append((arm, pose))
+        if not picked:
+            return {'CANCELLED'}
+        # Parts of one character share the game's joints: the rig with the most
+        # bones of the frame (the body) poses them, the other parts take its
+        # joints and pose only the bones of their own.
+        picked.sort(key=lambda ap: -len(set(ap[1]["bones"]) & set(ap[0].data.bones.keys())))
+        shared = {}
+        for arm, pose in picked:
+            joints = shared.get(pose["motion"])
+            posed = self._pose(arm, pose, joints, f"{arm.name}: " if prefix else "")
+            shared.setdefault(pose["motion"], {}).update(
+                {k: v for k, v in posed.items() if joints is None or k not in joints})
+        return {'FINISHED'}
+
+    def _frame(self, arm, tag):
         bones = arm.data.bones
         hint = " ".join([arm.name] + [o.name for o in arm.children])
         pose = pc.pick_pose(self.game, [b.name for b in bones], hint)
         if pose is None:
-            self.report({'ERROR'}, T(_K + "no_frame").format(game=self.game))
-            return {'CANCELLED'}
+            self.report({'ERROR'}, tag + T(_K + "no_frame").format(game=self.game))
+            return None
         if not set(pose["bones"]) & {b.name for b in bones}:
-            self.report({'ERROR'}, T(_K + "no_match").format(motion=pose["motion"]))
-            return {'CANCELLED'}
+            self.report({'ERROR'}, tag + T(_K + "no_match").format(motion=pose["motion"]))
+            return None
+        return pose
+
+    def _pose(self, arm, pose, joints, tag):
+        bones = arm.data.bones
         corr = _axis_corrections(arm)
         result = pc.evaluate({b.name: b.parent.name if b.parent else None for b in bones},
-                             _game_rest(arm, corr), pose, pc.vanilla_locals(pose))
+                             _game_rest(arm, corr), pose, pc.vanilla_locals(pose),
+                             cutscene=self.cutscene, joints=joints)
         _save(arm)
         apply_pose(arm, result["posed"], corr)
         arm.data.pose_position = 'POSE'
 
-        self.report({'INFO'}, T(_K + "posed").format(motion=pose["motion"],
-                                                     frame=int(pose["frame"])))
+        cut = self.cutscene and pose.get("no_fakebone") == "skeleton"
+        self.report({'INFO'}, tag + T(_K + ("posed_cutscene" if cut else "posed")).format(
+            motion=pose["motion"], frame=int(pose["frame"])))
         if result["pulled"]:
-            self.report({'WARNING'}, T(_K + "pulled").format(
+            self.report({'WARNING'}, tag + T(_K + ("pulled" if cut else "would_pull")).format(
                 n=len(result["pulled"]), bones=_names(result["pulled"])))
-        elif pose.get("no_fakebone"):
-            self.report({'INFO'}, T(_K + "clean"))
+        elif pose.get("no_fakebone") and joints is None:
+            self.report({'INFO'}, tag + T(_K + "clean"))
         if arm.animation_data is not None and arm.animation_data.action is not None:
-            self.report({'WARNING'}, T(_K + "has_action"))
-        return {'FINISHED'}
+            self.report({'WARNING'}, tag + T(_K + "has_action"))
+        return result["posed"]
 
 
 classes = (MODDER_OT_PoseCheck,)
