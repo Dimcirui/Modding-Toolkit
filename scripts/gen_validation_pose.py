@@ -6,8 +6,9 @@
 The motlist is read by REE-Lib (REE Content Editor's library) on .NET 10, so run it with a
 Python that has pythonnet. <skeleton> names the skeleton file under assets/ the frame is for.
 <untracked> says where a bone channel the motion does not key gets its value in game:
-"skeleton" (the character's skeleton file) or "motion" (the motion's own bone list; the
-games that need the fakebone method). For "motion" the bone list is written as "base".
+"skeleton" (the character's skeleton file) or "motion" (the motion's own bone list). For "motion" the bone list is written as "base".
+--no-fakebone skeleton marks the games whose cutscenes key every body bone's translation to the
+vanilla skeleton file's value, so a skeleton without fakebones is checked at those spacings.
 """
 
 import argparse
@@ -64,6 +65,9 @@ def main():
     ap.add_argument("skeleton")
     ap.add_argument("untracked", choices=("skeleton", "motion"))
     ap.add_argument("--frame", type=float, default=0.0)
+    ap.add_argument("--no-fakebone", choices=("skeleton",),
+                    help="where a skeleton without fakebones gets every bone's translation in the game's "
+                         "cutscenes (RE4: constant tracks equal to leon.skeleton.5)")
     a = ap.parse_args()
 
     ReeLib = _reelib(a.reelib)
@@ -99,6 +103,7 @@ def main():
         "frame": a.frame,
         "skeleton": a.skeleton,
         "untracked": a.untracked,
+        **({"no_fakebone": a.no_fakebone} if a.no_fakebone else {}),
         "space": "game: Y up, local to the parent bone; r is a quaternion x y z w",
         "bones": {n: dict(sorted(keyed[n].items(), key=lambda kv: "trs".index(kv[0])))
                   for n in order if n in keyed},

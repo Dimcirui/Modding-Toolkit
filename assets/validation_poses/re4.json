@@ -4,6 +4,7 @@
   "frame": 0.0,
   "skeleton": "native_skeletons/re4/leon.skeleton.5",
   "untracked": "skeleton",
+  "no_fakebone": "skeleton",
   "space": "game: Y up, local to the parent bone; r is a quaternion x y z w",
   "bones": {
     "root": {"t": [-0.0, 0.0, 0.0], "r": [0.0, 0.0, 0.0, 1.0], "s": [1.0, 1.0, 1.0]},

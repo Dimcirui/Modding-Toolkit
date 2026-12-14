@@ -86,6 +86,8 @@ def check(game):
     pose = json.load(open(os.path.join(POSES, game + ".json"), encoding="utf-8"))
     assert pose["game"] == game and pose["untracked"] in ("skeleton", "motion")
     assert ("base" in pose) == (pose["untracked"] == "motion")
+    # games whose cutscenes key body translations to the skeleton file (checked without fakebones there)
+    assert pose.get("no_fakebone") == (None if game == "mhws" else "skeleton"), game
     for block in ("bones", "base"):
         for name, c in pose.get(block, {}).items():
             assert c and set(c) <= {"t", "r", "s"}, name
