@@ -72,6 +72,14 @@ def is_skeleton_file(arm):
     return False
 
 
+_KIND_KEYS = {"stand": _K + "kind_stand", "arms": _K + "kind_arms",
+              "crouch": _K + "kind_crouch", "stride": _K + "kind_stride"}
+
+
+def _kind_items(self, context):
+    return [(k, T(_KIND_KEYS[k]), "") for k in (pc.available_kinds(self.game) or ["stand"])]
+
+
 def _axis_corrections(arm):
     """{bone: 4x4} REME's per-bone axis correction on a converted RE9 rig (file
     frame = Blender frame @ C), empty for any other rig."""
@@ -139,6 +147,7 @@ class MODDER_OT_PoseCheck(bpy.types.Operator):
 
     game: bpy.props.StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
     cutscene: bpy.props.BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    pose: bpy.props.EnumProperty(name="Pose", items=_kind_items)
 
     @classmethod
     def description(cls, context, properties):
@@ -150,6 +159,16 @@ class MODDER_OT_PoseCheck(bpy.types.Operator):
             cls.poll_message_set(T(_K + "poll_armature"))
             return False
         return True
+
+    def invoke(self, context, event):
+        # A press on a posed rig puts it back; otherwise pick the pose first
+        # when the game has more than the standing frame.
+        if any(SAVED in a for a in _armatures(context)) or len(pc.available_kinds(self.game)) < 2:
+            return self.execute(context)
+        return context.window_manager.invoke_props_dialog(self, width=260)
+
+    def draw(self, context):
+        self.layout.prop(self, "pose", expand=True, text=T(_K + "pose_label"))
 
     def execute(self, context):
         arms = _armatures(context)
@@ -190,7 +209,7 @@ class MODDER_OT_PoseCheck(bpy.types.Operator):
     def _frame(self, arm, tag):
         bones = arm.data.bones
         hint = " ".join([arm.name] + [o.name for o in arm.children])
-        pose = pc.pick_pose(self.game, [b.name for b in bones], hint)
+        pose = pc.pick_pose(self.game, [b.name for b in bones], hint, self.pose or "stand")
         if pose is None:
             self.report({'ERROR'}, tag + T(_K + "no_frame").format(game=self.game))
             return None

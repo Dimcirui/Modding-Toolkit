@@ -82,9 +82,11 @@ CASES = {
 IK_LIKE = ("_IK", "_Target", "Lookat", "Control")
 
 
-def check(game):
-    pose = json.load(open(os.path.join(POSES, game + ".json"), encoding="utf-8"))
+def check(game, kind="stand"):
+    stem = game if kind == "stand" else f"{game}_{kind}"
+    pose = json.load(open(os.path.join(POSES, stem + ".json"), encoding="utf-8"))
     assert pose["game"] == game and pose["untracked"] in ("skeleton", "motion")
+    assert pose.get("pose", "stand") == kind, stem
     assert ("base" in pose) == (pose["untracked"] == "motion")
     # games whose cutscenes key body translations to the skeleton file (checked without fakebones there)
     assert pose.get("no_fakebone") == (None if game == "mhws" else "skeleton"), game
@@ -105,6 +107,8 @@ def check(game):
         if "t" in c and name in by_name:
             assert math.dist(c["t"], by_name[name]["t"]) < 1e-3, (game, name)
 
+    if kind != "stand":
+        return
     hands, shoulders, toes, head = CASES[game]
     rest, posed = world_positions(skel, {}), world_positions(skel, pose["bones"])
     for hand, shoulder, toe in zip(hands, shoulders, toes):
@@ -114,15 +118,70 @@ def check(game):
     assert posed[head][1] > 1.45, game
 
 
+KINDS = ("arms", "crouch", "stride")
+
+
+def _split(stem):
+    for k in KINDS:
+        if stem.endswith("_" + k):
+            return stem[:-len(k) - 1], k
+    return stem, "stand"
+
+
 def test_all():
-    assert set(CASES) == {f[:-5] for f in os.listdir(POSES) if f.endswith(".json")}
-    for game in CASES:
-        check(game)
+    files = [_split(f[:-5]) for f in os.listdir(POSES) if f.endswith(".json")]
+    assert set(CASES) == {g for g, k in files if k == "stand"}
+    assert {g for g, _k in files} == set(CASES), files      # no extra frame without a standing one
+    for game, kind in files:
+        check(game, kind)
     mhws = json.load(open(os.path.join(POSES, "mhws.json"), encoding="utf-8"))["bones"]
     # the hunter's body moves on COG; Hip and below are rotation only
     assert "t" in mhws["COG"] and "t" not in mhws["Hip"] and "t" not in mhws["L_Thigh"]
 
 
+def test_kinds_pose_what_they_say():
+    """Posed the way the tool poses (root put back, core/pose_check.py), each extra
+    frame does what its kind says: arms up to the shoulders, a crouch with the
+    feet down, a stride with the thighs apart."""
+    import importlib.util
+    import numpy as np
+    sp = importlib.util.spec_from_file_location("pose_check", os.path.join(ROOT, "core", "pose_check.py"))
+    pc = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(pc)
+    side = {"mhws": ("L_UpperArm", "L_Hand", "L_Thigh", "L_Knee", "L_Toe"),
+            "re4": ("L_UpperArm", "L_Hand", "L_Thigh", "L_Shin", "L_Toe"),
+            "re9_ch01": ("L_Arm_Upper", "L_Arm_Hand", "L_Leg_Upper", "L_Leg_Lower", "L_Leg_Toes"),
+            "re9_ch02": ("L_Arm_Upper", "L_Arm_Hand", "L_Leg_Upper", "L_Leg_Lower", "L_Leg_Toes"),
+            "oni": ("L_UpperArm", "L_Hand", "L_Thigh", "L_Knee", "L_Toe")}
+    for f in sorted(os.listdir(POSES)):
+        game, kind = _split(f[:-5])
+        if kind == "stand":
+            continue
+        pose = pc.load_pose(f[:-5])
+        bones = pc.read_skeleton(os.path.join(ROOT, "assets", *pose["skeleton"].split("/")))
+        parents = {b["name"]: (bones[b["parent"]]["name"] if b["parent"] >= 0 else None) for b in bones}
+        world = {}
+        for b in bones:
+            m = pc.compose(np.array(b["t"]), np.array(b["r"]), (1, 1, 1))
+            world[b["name"]] = m if parents[b["name"]] is None else world[parents[b["name"]]] @ m
+        posed = pc.evaluate(parents, world, pose, pc.vanilla_locals(pose))["posed"]
+        y = lambda n, m=posed: m[n][1, 3]
+        arm, hand, thigh, knee, toe = side[game]
+        mirror = lambda n: "R" + n[1:]
+        if kind == "arms":
+            for a, h in ((arm, hand), (mirror(arm), mirror(hand))):
+                assert y(h) > y(a) - 0.25, (f, h)        # hanging is ~0.65 below
+        elif kind == "crouch":
+            hip = "Hip"
+            assert y(hip) < 0.65 * y(hip, world), f
+            assert min(y(toe), y(mirror(toe))) < 0.1, f
+        else:
+            a = posed[knee][:3, 3] - posed[thigh][:3, 3]
+            b = posed[mirror(knee)][:3, 3] - posed[mirror(thigh)][:3, 3]
+            assert math.degrees(math.acos(a @ b / np.linalg.norm(a) / np.linalg.norm(b))) > 55, f
+
+
 if __name__ == "__main__":
     test_all()
+    test_kinds_pose_what_they_say()
     print("PASS")

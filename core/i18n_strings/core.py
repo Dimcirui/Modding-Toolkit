@@ -3161,8 +3161,8 @@ STRINGS = {
 
     # ── core/pose_check_ops.py ────────────────────────────────────────────
     "core.pose_check_ops.desc": {
-        "EN": "Pose the selected armatures (or those of the selected meshes) with one frame of the game's standing motion, applied the way the game applies it, keeping the armature's own bone spacing, to judge weights and bone orientations by eye. In RE4, RE9 and Onimusha the report also lists the bones a cutscene would pull back to the vanilla spacing without fakebones. Only the pose changes; press again to put the previous pose back",
-        "ZH": "用游戏站立动作的一帧、按游戏的方式摆出选中的骨架（或选中网格的骨架，可多选）的姿势，保留骨架自己的骨骼间距，用来目测权重和骨骼朝向。RE4、RE9、鬼武者的报告还会列出不用假头法时过场会拉回原版间距的骨骼。只改姿势；再按一次恢复原来的姿势"},
+        "EN": "Pose the selected armatures (or those of the selected meshes) with one frame of the game's own motions (standing; arms raised, crouch or stride where the game has one), applied the way the game applies it, keeping the armature's own bone spacing, to judge weights and bone orientations by eye. In RE4, RE9 and Onimusha the report also lists the bones a cutscene would pull back to the vanilla spacing without fakebones. Only the pose changes; press again to put the previous pose back",
+        "ZH": "用游戏自己动作的一帧（站立；游戏里有的还可选抬手、蹲下、迈步）、按游戏的方式摆出选中的骨架（或选中网格的骨架，可多选）的姿势，保留骨架自己的骨骼间距，用来目测权重和骨骼朝向。RE4、RE9、鬼武者的报告还会列出不用假头法时过场会拉回原版间距的骨骼。只改姿势；再按一次恢复原来的姿势"},
     "core.pose_check_ops.desc_cutscene": {
         "EN": "The same frame at the cutscene spacing: every bone of the vanilla skeleton file goes back to the vanilla spacing, as cutscenes do to an armature without fakebones. Only the pose changes; press again to put the previous pose back",
         "ZH": "同一帧，按过场的间距摆：原版骨架文件里的骨骼都回到原版间距，就是过场里不用假头法的骨架的样子。只改姿势；再按一次恢复原来的姿势"},
@@ -3189,6 +3189,11 @@ STRINGS = {
         "ZH": "骨架带有动作：切换帧后会重新显示动作"},
     "core.pose_check_ops.joints_skeleton": {"EN": "Shared joints from the animation skeleton {name}", "ZH": "共用关节取自动画骨架 {name}"},
     "core.pose_check_ops.joints_rig": {"EN": "Shared joints from {name} (select the mod's fbxskel / skeleton / refskel armature too to use the game's joints)", "ZH": "共用关节取自 {name}（同时选中 mod 自己的 fbxskel / skeleton / refskel 骨架，就会改用游戏的关节）"},
+    "core.pose_check_ops.pose_label": {"EN": "Pose", "ZH": "姿势"},
+    "core.pose_check_ops.kind_stand": {"EN": "Standing", "ZH": "站立"},
+    "core.pose_check_ops.kind_arms": {"EN": "Arms raised", "ZH": "抬手"},
+    "core.pose_check_ops.kind_crouch": {"EN": "Crouch", "ZH": "蹲下"},
+    "core.pose_check_ops.kind_stride": {"EN": "Stride", "ZH": "迈步"},
     "core.pose_check_ops.restored": {"EN": "Previous pose restored on {n} armature(s)", "ZH": "已恢复 {n} 个骨架原来的姿势"},
 
     # ── core/collider_fit_ops.py ──────────────────────────────────────────

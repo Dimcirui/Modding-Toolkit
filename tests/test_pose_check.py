@@ -115,6 +115,25 @@ def test_parts_share_joints():
     assert out["pulled"] == []
 
 
+def test_pose_kinds():
+    """Extra frames beside the standing one, per game; RE9 picks the character's."""
+    assert pc.available_kinds("RE4") == ["stand", "crouch", "stride"]
+    assert pc.available_kinds("MHWS") == ["stand", "arms", "stride"]
+    assert pc.available_kinds("MHWI") == []
+    grace = pc.pick_pose("RE9", [], "ch0200_20_00 Armature", "crouch")
+    assert grace["game"] == "re9_ch02" and grace["pose"] == "crouch"
+    assert pc.pick_pose("RE4", [], "", "arms") is None
+
+
+def test_root_put_back():
+    """A stride frame travels and turns on the root; posed, the root sits where it rests."""
+    pose = pc.load_pose("re4_stride")
+    parents, world = rig_from(pose)
+    posed = pc.evaluate(parents, world, pose, pc.vanilla_locals(pose))["posed"]
+    root = next(n for n, p in parents.items() if p is None and n == "root")
+    assert np.allclose(posed[root], world[root], atol=1e-6)
+
+
 def test_cutscene_games():
     assert [g for g in pc.GAME_POSES if pc.has_cutscene_spacing(g)] == ["RE4", "RE9", "ONI"]
 
@@ -134,6 +153,8 @@ if __name__ == "__main__":
     test_standing_frame()
     test_pulled_without_fakebone()
     test_parts_share_joints()
+    test_pose_kinds()
+    test_root_put_back()
     test_cutscene_games()
     test_matrix_round_trip()
     print("PASS")

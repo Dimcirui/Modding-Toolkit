@@ -72,13 +72,32 @@ def read_skeleton(path):
     return bones
 
 
+#: Kinds of frame, in menu order.  "stand" is the frame GAME_POSES names; the
+#: others sit beside it as ``<name>_<kind>.json``, where the game's motions
+#: hold one: arms raised (shoulders, armpits), crouch (hips, knees, seat),
+#: stride (inner thighs).  Picked from the games' own motions by measure
+#: (scripts/gen_validation_pose.py --pose).
+POSE_KINDS = ("stand", "arms", "crouch", "stride")
+
+
+def pose_file(name, kind="stand"):
+    return name if kind == "stand" else f"{name}_{kind}"
+
+
+def available_kinds(game_code):
+    """The kinds every one of the game's frames has a file for."""
+    names = GAME_POSES.get(game_code, ())
+    return [k for k in POSE_KINDS if names and all(
+        os.path.exists(os.path.join(POSE_DIR, pose_file(n, k) + ".json")) for n in names)]
+
+
 def load_pose(name):
     with open(os.path.join(POSE_DIR, name + ".json"), encoding="utf-8") as f:
         return json.load(f)
 
 
-def pick_pose(game_code, bone_names, hint=""):
-    """The frame for *game_code*, or None.
+def pick_pose(game_code, bone_names, hint="", kind="stand"):
+    """The frame of *kind* for *game_code*, or None.
 
     Where the game has several (RE9: one per character), the one whose id
     (``re9_ch01`` -> ``ch01``) appears in *hint* -- the armature's and its meshes'
@@ -87,21 +106,23 @@ def pick_pose(game_code, bone_names, hint=""):
     RE9's characters apart: a body rig holds every bone of both skeleton files.
     """
     names = GAME_POSES.get(game_code)
-    if not names:
+    if not names or kind not in available_kinds(game_code):
         return None
     poses = [load_pose(n) for n in names]
     if len(poses) == 1:
-        return poses[0]
+        return load_pose(pose_file(names[0], kind))
     hint = hint.lower()
     named = [p for p in poses if p["game"].split("_", 1)[-1] in hint]
     if len(named) == 1:
-        return named[0]
-    bone_names = set(bone_names)
+        best = named[0]
+    else:
+        bone_names = set(bone_names)
 
-    def share(p):
-        skel = {b["name"] for b in read_skeleton(os.path.join(ASSETS, *p["skeleton"].split("/")))}
-        return len(bone_names & skel) / max(1, len(skel))
-    return max(poses, key=share)
+        def share(p):
+            skel = {b["name"] for b in read_skeleton(os.path.join(ASSETS, *p["skeleton"].split("/")))}
+            return len(bone_names & skel) / max(1, len(skel))
+        best = max(poses, key=share)
+    return load_pose(pose_file(best["game"], kind))
 
 
 def vanilla_locals(pose):
@@ -224,5 +245,32 @@ def evaluate(parents, rest_world, pose, vanilla=None, cutscene=False, joints=Non
             s = np.array(ch["s"], float)
         m = compose(t, r, s)
         posed[name] = m if parent is None else posed[parent] @ m
+    if joints is None:
+        _centre(posed, rest_world, _file_root(vanilla))
     pulled.sort(key=lambda x: -x[1])
     return {"posed": posed, "pulled": pulled}
+
+
+def _file_root(vanilla):
+    """The skeleton file's root bone (where a motion's travel goes), or "root"."""
+    if vanilla:
+        tops = [n for n, v in vanilla.items() if v[0] is None]
+        if tops:
+            return tops[0]
+    return "root"
+
+
+def _centre(posed, rest_world, root):
+    """Put the root back where it rests, carrying the rig with it.
+
+    The skeleton file's root bone holds the motion's travel (root motion): a
+    stride or a turn frame moves and turns it, and a rig posed with that walks
+    away from its mesh.  A rig without that bone (a part mesh's own armature)
+    never takes the travel, so it is left as it is."""
+    if root not in posed or root not in rest_world:
+        return
+    fix = rest_world[root] @ np.linalg.inv(posed[root])
+    if np.allclose(fix, np.eye(4), atol=1e-9):
+        return
+    for n in posed:
+        posed[n] = fix @ posed[n]

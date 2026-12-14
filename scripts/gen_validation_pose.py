@@ -1,12 +1,14 @@
 """Write assets/validation_poses/<game>.json: one frame of a game's standing motion.
 
     <python with pythonnet> scripts/gen_validation_pose.py --reelib <REE Content Editor dir>
-        <file.motlist> <motion index> <game> <skeleton> <untracked> [--frame N]
+        <file.motlist> <motion index> <game> <skeleton> <untracked> [--frame N] [--pose KIND]
 
 The motlist is read by REE-Lib (REE Content Editor's library) on .NET 10, so run it with a
 Python that has pythonnet. <skeleton> names the skeleton file under assets/ the frame is for.
 <untracked> says where a bone channel the motion does not key gets its value in game:
 "skeleton" (the character's skeleton file) or "motion" (the motion's own bone list). For "motion" the bone list is written as "base".
+--pose names the kind of frame (core/pose_check.POSE_KINDS); anything but "stand" is written
+to <game>_<kind>.json beside the standing frame.
 --no-fakebone skeleton marks the games whose cutscenes key every body bone's translation to the
 vanilla skeleton file's value, so a skeleton without fakebones is checked at those spacings.
 """
@@ -65,6 +67,7 @@ def main():
     ap.add_argument("skeleton")
     ap.add_argument("untracked", choices=("skeleton", "motion"))
     ap.add_argument("--frame", type=float, default=0.0)
+    ap.add_argument("--pose", default="stand")
     ap.add_argument("--no-fakebone", choices=("skeleton",),
                     help="where a skeleton without fakebones gets every bone's translation in the game's "
                          "cutscenes (RE4: constant tracks equal to leon.skeleton.5)")
@@ -101,6 +104,7 @@ def main():
         "game": a.game,
         "motion": str(mot.Name),
         "frame": a.frame,
+        **({"pose": a.pose} if a.pose != "stand" else {}),
         "skeleton": a.skeleton,
         "untracked": a.untracked,
         **({"no_fakebone": a.no_fakebone} if a.no_fakebone else {}),
@@ -112,7 +116,8 @@ def main():
         out["base"] = {n: {k: v for k, v in base[n].items() if k not in keyed.get(n, {})}
                        for n in order if set(base[n]) - set(keyed.get(n, {}))}
 
-    path = ROOT / "assets" / "validation_poses" / f"{a.game}.json"
+    stem = a.game if a.pose == "stand" else f"{a.game}_{a.pose}"
+    path = ROOT / "assets" / "validation_poses" / f"{stem}.json"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("{\n")
         heads = [k for k in out if k not in ("bones", "base")]
