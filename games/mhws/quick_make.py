@@ -636,7 +636,6 @@ def _single_collection(type_tag):
 
 #: Windows 文件夹名里不能出现的字符
 _BAD_DIR_CHARS = re.compile(r'[<>:"/\\|?*]')
-_UBS_NOTE = "Requires Unified Bonesystem."
 
 
 class MhwsQuickWorkspace(bpy.types.PropertyGroup):
@@ -710,12 +709,10 @@ def apply_workspace(context):
 
 
 def modinfo_text(ws):
-    desc = ws.description.strip()
-    if ws.use_bonesystem and _UBS_NOTE not in desc:
-        desc = (desc + " " + _UBS_NOTE).strip()
+    # 说明原样照作者写的，不替作者加任何内容
     lines = [f"name={ws.mod_name.strip()}",
              f"version={ws.version.strip() or 'v1.0.0'}",
-             f"description={desc}"]
+             f"description={ws.description.strip()}"]
     if ws.author.strip():
         lines.append(f"author={ws.author.strip()}")
     lines.append("category=Apparel")
