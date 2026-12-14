@@ -167,7 +167,7 @@ def routed_message(preset):
 
 
 def check_source(op, context, src):
-    """来源预设；认不出或该改道时 report 并返回 None。"""
+    """来源预设；认不出、该改道或骨架不能直接用时 report 并返回 None。"""
     preset = resolve_source_preset(context, src)
     if preset is None:
         op.report({'WARNING'}, T("mhws.quick.no_source_preset"))
@@ -175,6 +175,12 @@ def check_source(op, context, src):
     msg = routed_message(preset)
     if msg:
         op.report({'WARNING'}, msg)
+        return None
+    # 没有专属准备步骤的来源，静置姿态与当前姿态又差得远：照做会悄悄产出错的骨架
+    prof = source_profile(preset)
+    if not (prof and prof.get("fbx_prep")) and not src.get(_KEY_TPOSED) \
+            and rest_differs_from_pose(src, preset):
+        op.report({'WARNING'}, T("mhws.quick.rest_pose_unusable"))
         return None
     return preset
 
@@ -186,6 +192,262 @@ def _select_only(context, objs, active):
     for o in objs:
         o.select_set(True)
     context.view_layer.objects.active = active
+
+
+# ── 来源专属的处理（REE-Modding-Skill sources/<来源>/03-mesh-port.md）──────────
+# 只有通用流程覆盖不了的来源才在这里有一行。键是骨骼预设文件名的前缀。
+
+#: 源骨架已做过来源专属的导入准备
+_KEY_PREPARED = "mt_quick_prepared"
+
+SOURCE_PROFILES = {
+    # 终末地 FBX：静置姿态是躺倒的（Y 向上），由当前姿态里骨盆的 90° 旋转扶正，外面
+    # 还套着 0.01 缩放的空物体；当前姿态里可能存了一套连锁骨一起转平的 T-pose。
+    "arknights": {
+        "fbx_prep": True,
+        # 网格名里的这些是 LOD1+ 与阴影代理，只留 LOD0
+        "drop_mesh_patterns": ("*_lod[1-9]", "*shadowproxy*"),
+        # 当前姿态里锁骨的旋转不要：锁骨被转平时角色在游戏内耸肩
+        "zero_pose_slots": ("clavicle_L", "clavicle_R"),
+        # 表情走形态键：face_Head 整棵子树并进头部；修正骨、喉部骨并进父骨
+        "merge_subtrees": ("face_Head",),
+        "merge_patterns": ("*_bend_jnt", "throat_M_a_*"),
+        # 换成猎人骨架后锁骨的子骨抬 12°，否则塌肩
+        "clavicle_raise": 12.0,
+    },
+}
+
+
+def source_profile(preset):
+    if not preset:
+        return None
+    for prefix, prof in SOURCE_PROFILES.items():
+        if preset.lower().startswith(prefix):
+            return prof
+    return None
+
+
+def _fbx_root(obj):
+    while obj.parent is not None:
+        obj = obj.parent
+    return obj
+
+
+def _unparent_keep(obj):
+    world = obj.matrix_world.copy()
+    obj.parent = None
+    obj.matrix_world = world
+
+
+def prepare_source(context, src, preset):
+    """来源专属的导入准备，做过一次就不再做。返回做了什么的说明，或 None。
+
+    按 skill 的顺序：删 LOD1+ / 阴影代理网格与空物体 → 骨架、网格解除父级并应用
+    全部变换（父级的缩放不进姿态骨的平移，要手动乘上）→ 清零指定骨的姿态 → 按当前
+    姿态烘焙网格并应用为静置姿态 → 身高不在 Z 上时绕 X 转 90°。"""
+    import fnmatch
+    prof = source_profile(preset)
+    if prof is None or not prof.get("fbx_prep") or src.get(_KEY_PREPARED):
+        return None
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+
+    root = _fbx_root(src)
+    meshes = pose_bake.attached_meshes(src)
+    drop = [m for m in meshes
+            if any(fnmatch.fnmatch(m.name.lower(), pat) for pat in prof["drop_mesh_patterns"])]
+    keep = [m for m in meshes if m not in drop]
+    for m in drop:
+        bpy.data.objects.remove(m, do_unlink=True)
+
+    scale = src.matrix_world.to_scale().x
+    for obj in [src] + keep:
+        _unparent_keep(obj)
+    empties = [o for o in ([root] + list(root.children_recursive))
+               if o.type == 'EMPTY'] if root is not src else []
+    for o in empties:
+        bpy.data.objects.remove(o, do_unlink=True)
+
+    for m in keep:
+        if m.data.users > 1:
+            m.data = m.data.copy()
+    _select_only(context, [src] + keep, src)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if abs(scale - 1.0) > 1e-6:
+        for pb in src.pose.bones:
+            pb.location = pb.location * scale
+
+    from ...core.bone_mapper import BoneMapManager
+    mapper = BoneMapManager()
+    zeroed = []
+    if mapper.load_preset(preset, is_import_x=True):
+        for slot in prof.get("zero_pose_slots", ()):
+            name, _aux = mapper.get_matches_for_standard(src, slot)
+            pb = src.pose.bones.get(name or "")
+            if pb is not None:
+                pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+                pb.rotation_euler = (0.0, 0.0, 0.0)
+                zeroed.append(pb.name)
+
+    # 烘焙读的是骨骼的求值矩阵：上面改了姿态平移与锁骨，不刷新就按旧姿态烘焙
+    context.view_layer.update()
+    pose_bake.bake_pose_to_rest(src, context)
+
+    # 单位：以默认全局缩放 1 导入带 0.01 空物体的 FBX，模型只有约 2 cm 高（skill 要求
+    # 这种 FBX 用全局缩放 100 导入）。后面落地、对齐的容差都按米算，所以放大到米级。
+    # 姿态此时已烘焙为静置，没有姿态骨平移要跟着缩放。
+    import math
+    unit = 1.0
+    pts = [m.matrix_world @ Vector(c) for m in keep for c in m.bound_box]
+    if pts:
+        height = max(max(p[i] for p in pts) - min(p[i] for p in pts) for i in range(3))
+        if 0.0 < height < 0.2:
+            unit = 10.0 ** round(math.log10(1.7 / height))
+            for obj in [src] + keep:
+                obj.matrix_world = Matrix.Scale(unit, 4) @ obj.matrix_world
+            context.view_layer.update()
+            _select_only(context, [src] + keep, src)
+            bpy.ops.object.transform_apply(location=True, rotation=False, scale=True)
+
+    # 身高轴：网格包围盒 Y 跨度大于 Z 时模型还是 Y 向上
+    pts = [m.matrix_world @ Vector(c) for m in keep for c in m.bound_box]
+    if pts:
+        span = [max(p[i] for p in pts) - min(p[i] for p in pts) for i in range(3)]
+        if span[1] > span[2]:
+            _select_only(context, [src] + keep, src)
+            src.rotation_euler.x += math.radians(90.0)
+            for m in keep:
+                if m.parent is None:
+                    m.rotation_euler.x += math.radians(90.0)
+            context.view_layer.update()
+            bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+
+    # 网格挂回骨架：后面的落地、缩放只动骨架物体，不是子级的网格会弹回原处
+    context.view_layer.update()
+    for m in keep:
+        world = m.matrix_world.copy()
+        m.parent = src
+        m.matrix_parent_inverse = src.matrix_world.inverted()
+        m.matrix_world = world
+
+    src[_KEY_PREPARED] = True
+    _select_only(context, (src,), src)
+    return T("mhws.quick.prepared").format(
+        lods=len(drop), empties=len(empties), zeroed=", ".join(zeroed) or "-",
+        unit=f"×{unit:g}")
+
+
+def rest_differs_from_pose(src, preset, tolerance=0.2):
+    """基础骨在静置姿态与当前姿态下的世界位置相差超过模型高度的 *tolerance* 时为
+    True：真正的骨架存在当前姿态里（终末地这类 FBX），静置姿态不能直接用。"""
+    from ...core.bone_mapper import BoneMapManager
+    mapper = BoneMapManager()
+    if not mapper.load_preset(preset, is_import_x=True):
+        return False
+    mw = src.matrix_world
+    pairs = []
+    for key in mapper.mapping_data:
+        name, _aux = mapper.get_matches_for_standard(src, key)
+        pb = src.pose.bones.get(name or "")
+        if pb is not None:
+            pairs.append((mw @ pb.bone.head_local, mw @ pb.head))
+    if len(pairs) < 4:
+        return False
+    zs = [p[1].z for p in pairs]
+    height = max(zs) - min(zs)
+    if height <= 0:
+        return False
+    return max((a - b).length for a, b in pairs) > tolerance * height
+
+
+def profile_merge_names(src, preset):
+    """来源配置里要并进父骨的骨（整棵子树与按名字匹配的）。"""
+    import fnmatch
+    prof = source_profile(preset)
+    if prof is None:
+        return []
+    bones = src.data.bones
+    out = []
+    for root_name in prof.get("merge_subtrees", ()):
+        b = bones.get(root_name)
+        if b is not None:
+            out.append(b.name)
+            out.extend(c.name for c in b.children_recursive)
+    pats = prof.get("merge_patterns", ())
+    out.extend(b.name for b in bones if any(fnmatch.fnmatchcase(b.name, p) for p in pats))
+    seen = set()
+    return [n for n in out if not (n in seen or seen.add(n))]
+
+
+def raise_clavicle_children(context, ref, degrees):
+    """锁骨的直接子骨（上臂与挂在锁骨上的辅助骨）头部绕锁骨头部上抬 *degrees*：
+    锁骨的朝向与头部不动，子骨朝向不变、整棵子树随之平移；网格中锁骨权重的部分
+    转同一角度，子树的权重部分按各自的平移移动（skill：锁骨倾角的调整）。
+    返回抬起的锁骨名。"""
+    import math
+    from mathutils import Matrix as M
+    from ...core.bone_mapper import BoneMapManager
+    from .operators import _detect_mhws_y_preset
+    mapper = BoneMapManager()
+    y = _detect_mhws_y_preset(ref)
+    if not y or not mapper.load_preset(y, is_import_x=False):
+        return []
+    clavs = []
+    for slot in ("clavicle_L", "clavicle_R"):
+        mains = (mapper.mapping_data.get(slot) or {}).get("main") or []
+        if mains and mains[0] in ref.data.bones and ref.data.bones[mains[0]].children:
+            clavs.append(mains[0])
+    if not clavs:
+        return []
+
+    bones = ref.data.bones
+    # 锁骨的静置朝向事后还原
+    saved = {n: (bones[n].head_local.copy(), bones[n].tail_local.copy()) for n in clavs}
+    _select_only(context, (ref,), ref)
+    bpy.ops.object.mode_set(mode='EDIT')
+    ebs = ref.data.edit_bones
+    rolls = {n: ebs[n].roll for n in clavs}
+    for n in clavs:
+        for ch in ebs[n].children:
+            ch.use_connect = False
+    bpy.ops.object.mode_set(mode='POSE')
+    for pb in ref.pose.bones:
+        pb.matrix_basis = M.Identity(4)
+    context.view_layer.update()
+
+    up = Vector((0.0, 0.0, 1.0))
+    for n in clavs:
+        pb = ref.pose.bones[n]
+        head = pb.head.copy()
+        child = max(pb.children, key=lambda c: len(c.children_recursive))
+        h = child.head - head
+        h.z = 0.0
+        if h.length < 1e-6:
+            continue
+        axis = h.normalized().cross(up).normalized()
+        rot = M.Rotation(math.radians(degrees), 4, axis)
+        pivot = M.Translation(head) @ rot @ M.Translation(-head)
+        child_mats = {c.name: c.matrix.copy() for c in pb.children}
+        pb.matrix = pivot @ pb.matrix
+        context.view_layer.update()
+        for c in pb.children:
+            target = child_mats[c.name].copy()
+            target.translation = pivot @ child_mats[c.name].translation
+            c.matrix = target
+            context.view_layer.update()
+
+    pose_bake.bake_pose_to_rest(ref, context)
+
+    # 锁骨本身的朝向还原（头部本来就没动）
+    bpy.ops.object.mode_set(mode='EDIT')
+    ebs = ref.data.edit_bones
+    for n in clavs:
+        head, tail = saved[n]
+        eb = ebs[n]
+        eb.tail = eb.head + (tail - head)
+        eb.roll = rolls[n]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    return clavs
 
 
 # ── 导入对齐用到的两步 ────────────────────────────────────────────────────────
@@ -460,6 +722,9 @@ class MHWS_OT_QuickTpose(bpy.types.Operator):
         preset = check_source(self, context, src)
         if preset is None:
             return {'CANCELLED'}
+        done = prepare_source(context, src, preset)
+        if done:
+            self.report({'INFO'}, done)
         # 手臂不水平才转（MMD 的 A-pose 会转，VRChat 一般已经是 T-pose）
         level_to_tpose(context, src, preset)
         _select_only(context, (src,), src)
@@ -591,6 +856,12 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
             src.hide_set(False)
         # 要合并的骨先记下名字：导入对齐会换选择
         merge_names = selected_bone_names(src) if self.merge_selected else []
+        preset = resolve_source_preset(context, src)
+        done = prepare_source(context, src, preset)
+        if done:
+            self.report({'INFO'}, done)
+        auto = profile_merge_names(src, preset)
+        merge_names += [n for n in auto if n not in merge_names]
 
         # 0. 导入参考骨架、落地、缩放、对齐（还没转 T-pose 的 MMD 顺带转）
         _s, ref = find_pair(context)
@@ -655,6 +926,14 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
         if moved:
             self.report({'INFO'}, T("mhws.quick.roots_moved").format(
                 bones=", ".join(f"{a} → {b}" for a, b in moved)))
+
+        # 6.5 来源专属：锁骨子骨上抬（终末地 12°）。在物理与碰撞体之前做
+        prof = source_profile(preset)
+        if self.rebind and prof and prof.get("clavicle_raise"):
+            raised = raise_clavicle_children(context, ref, prof["clavicle_raise"])
+            if raised:
+                self.report({'INFO'}, T("mhws.quick.clavicle_raised").format(
+                    deg=prof["clavicle_raise"], bones=", ".join(raised)))
 
         # 7. 辅助骨与权重：要网格已绑在荒野骨架上才有意义
         if self.optimize_aux and self.rebind:

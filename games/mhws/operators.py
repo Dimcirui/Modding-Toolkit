@@ -632,6 +632,11 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
         # 扭转骨槽位同时决定对齐与改名，所以记在配对上，后面两步照它来
         settings.ignore_aux_bones = not self.keep_twist
 
+        # Step 1.5: 来源专属的导入准备（终末地 FBX 等），做过就跳过
+        done = quick_make.prepare_source(context, source_arm_obj, detected)
+        if done:
+            self.report({'INFO'}, done)
+
         # Step 2: 手臂不水平就转 T-pose；快速制作的「转为 T-pose」做过就不再转
         if self.tpose:
             quick_make.level_to_tpose(context, source_arm_obj, detected)

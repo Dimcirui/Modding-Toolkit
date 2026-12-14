@@ -192,6 +192,18 @@ STRINGS = {
     "mhws.quick.route_wilds": {
         "EN": "This is already a Wilds skeleton; there is nothing to convert",
         "ZH": "这已经是荒野骨架，不需要转换"},
+    "mhws.quick.prepared": {
+        "EN": "Source prepared: removed {lods} LOD/shadow meshes and {empties} empties, applied transforms, "
+              "cleared the pose of {zeroed}, made the current pose the rest pose, unit scale {unit}",
+        "ZH": "来源已准备：删除 {lods} 个 LOD/阴影网格与 {empties} 个空物体，应用变换，清零 {zeroed} 的姿态，"
+              "当前姿态已设为静置姿态，单位缩放 {unit}"},
+    "mhws.quick.clavicle_raised": {
+        "EN": "Raised the clavicles' children by {deg}°: {bones}", "ZH": "锁骨子骨已上抬 {deg}°：{bones}"},
+    "mhws.quick.rest_pose_unusable": {
+        "EN": "This skeleton's rest pose is far from its current pose: the real skeleton is in the pose. Apply "
+              "the pose as the rest pose (baking the meshes) first, or clear the pose if it is not wanted",
+        "ZH": "这具骨架的静置姿态与当前姿态相差很大，真正的骨架在当前姿态里。请先把当前姿态应用为静置姿态"
+              "（同时烘焙网格），或在不需要这个姿态时清空它"},
     "mhws.quick.export_desc": {
         "EN": "Generate mdf2 materials and textures from the bundled presets, bind the model to the chosen "
               "armor part and run batch export",
