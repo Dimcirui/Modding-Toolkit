@@ -113,6 +113,10 @@ STRINGS = {
     "ui.main_panel.gt_desc_merge_chains":        {"EN": "Select the heads of multiple chains: merge the other chains bone-by-bone by position into the active bone's chain; overflow is merged into the chain's last bone",
                                                    "ZH": "选中多条链的链首，将其余链按位置逐骨合并到激活骨所在链；源链超出长度的部分并入链末骨"},
 
+    "ui.main_panel.gt_action_split_chain":      {"EN": "Split Active Chain Into Selected Chains", "ZH": "拆分激活链到选中链"},
+    "ui.main_panel.gt_desc_split_chain":        {"EN": "Active chain = the one to remove. Select exactly two other chain heads: the active chain's weights are split 50/50 onto those two chains bone-by-bone (overflow goes to the last bone), then the active chain is deleted",
+                                                 "ZH": "激活链 = 要被拆掉的那条。另外选中恰好两条链的链首：激活链的权重按骨骼逐节对半分给这两条链（超出部分并入链末骨），然后删除激活链"},
+
     # ── MHW_OT_GeneralTools.execute() report messages ──────────────────────────
     "ui.main_panel.gt_err_select_armature":      {"EN": "Please select an armature first", "ZH": "请先选中一个骨架"},
     "ui.main_panel.gt_warn_select_bone_edit":    {"EN": "Please select at least one bone in Edit Mode", "ZH": "请在编辑模式下至少选中一根骨骼"},
@@ -128,6 +132,8 @@ STRINGS = {
     "ui.main_panel.gt_info_merged_into":         {"EN": "Merged {n} bone(s) into [{name}]", "ZH": "已将 {n} 根骨骼并入 [{name}]"},
     "ui.main_panel.gt_warn_no_valid_chain_heads":{"EN": "No valid chain head found to merge (select the head bone of another chain)", "ZH": "未找到有效的待合并链首（请选中其他链的链首骨骼）"},
     "ui.main_panel.gt_info_chains_merged":       {"EN": "Merged {chains} chain(s) into [{name}], processed {pairs} bone pair(s) in total", "ZH": "已将 {chains} 条链合并到 [{name}]，共处理 {pairs} 对骨骼"},
+    "ui.main_panel.gt_err_split_need_two_chains":{"EN": "Split chain needs exactly two other chain heads selected (the active bone is the chain to remove)", "ZH": "拆分链需要恰好选中另外两条链的链首（激活骨所在链会被拆除）"},
+    "ui.main_panel.gt_info_chain_split":         {"EN": "Split [{name}] into {count} chain(s), processed {pairs} bone(s)", "ZH": "已将 [{name}] 拆分到 {count} 条链，共处理 {pairs} 根骨骼"},
     "ui.main_panel.gt_err_need_two_armatures":   {"EN": "Please select two armatures (active one is the target, the other is the source)", "ZH": "请选中两个骨架（激活的为目标，另一个为源）"},
     "ui.main_panel.gt_label_align_pos":          {"EN": "Position Align", "ZH": "位置对齐"},
     "ui.main_panel.gt_info_align_result":        {"EN": "{label}: {n} bone(s)", "ZH": "{label}：{n} 根骨骼"},

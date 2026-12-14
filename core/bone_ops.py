@@ -35,6 +35,7 @@ _GENERAL_TOOLS_ACTIONS = [
     ('ALIGN_POS_ROLL',   "ui.main_panel.gt_action_align_pos_roll",   "ui.main_panel.gt_desc_align_pos_roll"),
     ('ALIGN_FULL',       "ui.main_panel.gt_action_align_full",       "ui.main_panel.gt_desc_align_full"),
     ('MERGE_CHAINS',     "ui.main_panel.gt_action_merge_chains",     "ui.main_panel.gt_desc_merge_chains"),
+    ('SPLIT_CHAIN',      "ui.main_panel.gt_action_split_chain",      "ui.main_panel.gt_desc_split_chain"),
 ]
 def _general_tools_action_items(self, context):
     return [(action_id, T(label_key), T(desc_key)) for action_id, label_key, desc_key in _GENERAL_TOOLS_ACTIONS]
@@ -55,7 +56,7 @@ class MHW_OT_GeneralTools(bpy.types.Operator):
         key = cls._ACTION_DESCRIPTIONS.get(properties.action)
         return T(key) if key else (cls.__doc__ or "")
 
-    def execute(self, context):
+    def _run(self, context):
         arm_obj = context.active_object
         if not arm_obj or arm_obj.type != 'ARMATURE':
             self.report({'ERROR'}, T("ui.main_panel.gt_err_select_armature"))
@@ -128,8 +129,10 @@ class MHW_OT_GeneralTools(bpy.types.Operator):
             # Group into chains
             chains = weight_utils.build_bone_chains(selected_names, arm_obj)
 
-            # Pair up bones per chain; a weightless tail bone at the chain end is skipped
-            pairs = []
+            # Pair up bones per chain; a weightless tail bone at the chain end is skipped.
+            # 保存三元组（前保留骨, 被删骨, 后保留骨）而不是只留一对：后保留骨用来
+            # 把被删骨的权重按比例分摊到两侧，否则整段会变成刚性（梯度消失）。
+            triples = []
             for chain in chains:
                 if len(chain) < 2:
                     continue
@@ -137,16 +140,21 @@ class MHW_OT_GeneralTools(bpy.types.Operator):
                 # Detect tail bone: exclude it from pairing (kept but not deleted) if it has no vertex weights
                 if not weight_utils.bone_has_weights(effective[-1], mesh_objects):
                     effective = effective[:-1]
-                for i in range(0, len(effective) - 1, 2):
-                    pairs.append((effective[i], effective[i + 1]))
+                # 保留下标 0,2,4...；删除下标 1,3,5...
+                for i in range(1, len(effective), 2):
+                    keep_prev = effective[i - 1]
+                    deleted = effective[i]
+                    keep_next = effective[i + 1] if i + 1 < len(effective) else None
+                    triples.append((keep_prev, deleted, keep_next))
 
-            if not pairs:
+            if not triples:
                 self.report({'WARNING'}, T("ui.main_panel.gt_warn_no_pairs"))
                 return {'CANCELLED'}
 
             bpy.ops.object.mode_set(mode='OBJECT')
-            weight_utils.merge_weights_and_delete_bones(arm_obj, pairs)
-            self.report({'INFO'}, T("ui.main_panel.gt_info_chain_simplified").format(n=len(pairs)))
+            # 按比例分给前后两根保留骨（而非全部给父骨），保持权重过渡曲线
+            weight_utils.simplify_chain_weights(arm_obj, triples)
+            self.report({'INFO'}, T("ui.main_panel.gt_info_chain_simplified").format(n=len(triples)))
 
         elif self.action == 'MERGE_TO_ACTIVE':
             if context.mode != 'EDIT_ARMATURE':
@@ -234,6 +242,71 @@ class MHW_OT_GeneralTools(bpy.types.Operator):
             self.report({'INFO'}, T("ui.main_panel.gt_info_chains_merged").format(
                 chains=chain_count, name=active_name, pairs=len(pairs)))
 
+        elif self.action == 'SPLIT_CHAIN':
+            # 激活链被拆掉：它的权重按骨逐节对半分给另外两条选中链，然后再删掉它。
+            # 横向简化用这个，配合 SIMPLIFY_CHAIN（纵向）一起把骨数降下来。
+            if context.mode == 'EDIT_ARMATURE':
+                active = context.active_bone
+                selected_names = [b.name for b in context.selected_editable_bones]
+            elif context.mode == 'POSE':
+                active = context.active_pose_bone
+                selected_names = [b.name for b in context.selected_pose_bones]
+            else:
+                bpy.ops.object.mode_set(mode='EDIT')
+                active = context.active_bone
+                selected_names = [b.name for b in context.selected_editable_bones]
+
+            if not active:
+                self.report({'ERROR'}, T("ui.main_panel.gt_err_need_active_bone"))
+                return {'CANCELLED'}
+
+            active_name = active.name
+            selected_set = set(selected_names)
+
+            # 只留真正的链首（祖先也在选中集合里的跳过），逻辑同 MERGE_CHAINS
+            if context.mode != 'EDIT_ARMATURE':
+                bpy.ops.object.mode_set(mode='EDIT')
+
+            edit_bones = arm_obj.data.edit_bones
+            candidate_heads = []
+            for name in selected_names:
+                if name == active_name:
+                    continue
+                bone = edit_bones.get(name)
+                if bone is None:
+                    continue
+                is_descendant = False
+                parent = bone.parent
+                while parent:
+                    if parent.name in selected_set:
+                        is_descendant = True
+                        break
+                    parent = parent.parent
+                if not is_descendant:
+                    candidate_heads.append(name)
+
+            # 对半分 -> 必须恰好两条接收链，否则分配方式就无从定义了
+            if len(candidate_heads) != 2:
+                bpy.ops.object.mode_set(mode='OBJECT')
+                self.report({'ERROR'}, T("ui.main_panel.gt_err_split_need_two_chains"))
+                return {'CANCELLED'}
+
+            active_chain = weight_utils.build_chain_from_head(active_name, arm_obj)
+            receivers = [weight_utils.build_chain_from_head(h, arm_obj) for h in candidate_heads]
+
+            # 逐节对应：激活链第 i 节 -> 两条接收链各自的 [i]（超出长度时并入最后一节）
+            triples = []
+            for i, src_bone in enumerate(active_chain):
+                target_a = receivers[0][i] if i < len(receivers[0]) else receivers[0][-1]
+                target_b = receivers[1][i] if i < len(receivers[1]) else receivers[1][-1]
+                triples.append((target_a, src_bone, target_b))
+
+            bpy.ops.object.mode_set(mode='OBJECT')
+            # 与纵向简化共用同一套对半分逻辑
+            weight_utils.simplify_chain_weights(arm_obj, triples)
+            self.report({'INFO'}, T("ui.main_panel.gt_info_chain_split").format(
+                name=active_name, count=2, pairs=len(triples)))
+
         elif self.action in ('ALIGN_FULL', 'ALIGN_POS', 'ALIGN_POS_ROLL'):
             selected_arms = [o for o in context.selected_objects if o.type == 'ARMATURE']
             if len(selected_arms) != 2:
@@ -261,6 +334,35 @@ class MHW_OT_GeneralTools(bpy.types.Operator):
             self.report({'INFO'}, T("ui.main_panel.gt_info_align_result").format(label=label_map[self.action], n=count))
 
         return {'FINISHED'}
+
+    def execute(self, context):
+        """Run the tool, then put the armature back in the mode it was in.
+
+        Every action here has to dip into Edit mode to touch bones and Object mode
+        to touch vertex groups.  The old code just stopped at Object mode, so doing
+        several passes in a row (simplify -> split -> simplify again) meant
+        re-entering the previous mode by hand each time.
+        """
+        # context.mode says EDIT_ARMATURE, but Object.mode / mode_set() use EDIT.
+        mode_arg = {'EDIT_ARMATURE': 'EDIT', 'POSE': 'POSE'}
+        arm_obj = context.active_object
+        prev_mode = (mode_arg[context.mode]
+                     if arm_obj is not None and arm_obj.type == 'ARMATURE'
+                     and context.mode in mode_arg
+                     else None)
+        try:
+            return self._run(context)
+        finally:
+            if prev_mode is not None:
+                try:
+                    if context.view_layer.objects.active is not arm_obj:
+                        context.view_layer.objects.active = arm_obj
+                    if arm_obj.mode != prev_mode:
+                        bpy.ops.object.mode_set(mode=prev_mode)
+                except (RuntimeError, TypeError):
+                    pass
+
+
 class MODDER_OT_AutoDetectPreset(bpy.types.Operator):
     """Detect the selected armature's bone coverage and auto-match the best-fitting preset"""
     bl_idname = "modder.auto_detect_preset"

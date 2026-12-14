@@ -178,6 +178,67 @@ def merge_weights_and_delete_bones(armature_obj, bone_pairs):
     bpy.ops.object.mode_set(mode='OBJECT')
     print(f"Deleted {deleted_count} bones.")
     
+def simplify_chain_weights(armature_obj, triples):
+    """把每根待删骨的权重对半分给「前保留骨」和「后保留骨」。
+
+    *triples* 是 ``[(keep_prev, delete, keep_next_or_None), ...]``。
+
+    和 merge_weights_and_delete_bones 的区别：后者把被删骨的权重**整个**加到父骨上，
+    于是「前保留骨 → 后保留骨」整段权重完全一致、梯度消失，简化后的物理会变僵硬。
+    这里平分到两侧，过渡曲线得以保留；没有后骨时全部给前骨。
+
+    为什么是固定的对半分、而不是按骨长比例：被删骨原本就是前后两骨之间的“分界”，
+    对半分能让「两骨权重相等的交汇点」继续落在被删骨自己的位置上，权重分布的形状
+    与简化前一致。若改成按骨长比例分配，交汇点会偏离原来的位置，反而与简化前的
+    过渡曲线不一致。
+
+    返回删掉的骨骼数。"""
+    if not triples:
+        return 0
+
+    # 1. 受影响的网格（与 merge_weights_and_delete_bones 同口径：
+    #    先看姿态修改器，再补上“手挂骨架子级但带待删顶点组”的网格）
+    deleted_names = {delete for _, delete, _ in triples}
+    bound_meshes = {o for o in bpy.data.objects
+                    if o.type == 'MESH' and
+                    any(m.type == 'ARMATURE' and m.object == armature_obj for m in o.modifiers)}
+    extra_meshes = {o for o in bpy.data.objects
+                    if o.type == 'MESH' and o not in bound_meshes and
+                    o.parent == armature_obj and
+                    any(vg.name in deleted_names for vg in o.vertex_groups)}
+    mesh_objects = bound_meshes | extra_meshes
+
+    # 2. 每根待删骨 -> 一份固定的分配表（两边各一半，与顶点坐标无关），
+    #    交给 redistribute_vgroups 搬到目标组：它先读完所有源再写，目标是源也不会算两次，
+    #    目标已有权重会累加。
+    for obj in mesh_objects:
+        vgs = obj.vertex_groups
+        rows = []
+        for keep_prev, delete, keep_next in triples:
+            if vgs.get(delete) is None:
+                continue
+            if keep_next is None or keep_next == keep_prev:
+                parts = [(keep_prev, 1.0)]
+            else:
+                parts = [(keep_prev, 0.5), (keep_next, 0.5)]
+            rows.append((delete, parts))
+        if rows:
+            redistribute_vgroups(obj, rows)
+
+    # 3. 删骨
+    bpy.context.view_layer.objects.active = armature_obj
+    bpy.ops.object.mode_set(mode='EDIT')
+    edit_bones = armature_obj.data.edit_bones
+    deleted_count = 0
+    for _, delete, _ in triples:
+        if delete in edit_bones:
+            edit_bones.remove(edit_bones[delete])
+            deleted_count += 1
+    bpy.ops.object.mode_set(mode='OBJECT')
+    print(f"Deleted {deleted_count} bones (weights split 50/50 to both sides).")
+    return deleted_count
+
+
 def merge_vgroups_multi(obj, source_names, target_name):
     """
     将多个源顶点组权重合并到目标组（单次顶点遍历，上限1.0），合并后删除源组。

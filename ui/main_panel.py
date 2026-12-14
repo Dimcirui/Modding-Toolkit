@@ -629,6 +629,7 @@ class MTK_PT_BasicBones(_SidebarPanel, bpy.types.Panel):
         col.operator("modder.merge_into_parent", text=T("ui.main_panel.btn_merge_into_parent"), icon='SNAP_MIDPOINT')
         col.operator("mhw.general_tools", text=T("ui.main_panel.gt_action_simplify_chain")).action = 'SIMPLIFY_CHAIN'
         col.operator("mhw.general_tools", text=T("ui.main_panel.gt_action_merge_chains")).action = 'MERGE_CHAINS'
+        col.operator("mhw.general_tools", text=T("ui.main_panel.gt_action_split_chain")).action = 'SPLIT_CHAIN'
 
         # NOTE: the armature-align group used to live here. It overlapped with
         # the standard converter's align action, so it now sits behind that
