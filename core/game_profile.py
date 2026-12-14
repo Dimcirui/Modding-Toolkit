@@ -52,8 +52,9 @@ AUTOFIX_TIERS = ("all", "portable")
 #: texture processor are every RE Engine game's, so they are not listed.
 #: "facial" is the MMD face weights and the facial-bone graft together.
 #: "fit_colliders" fits a CLSP's colliders to the skin: chain2 games, the ones
-#: with a CLSP.
-UI_TOOLS = ("batch_import", "pre_export_check", "facial", "shape_keys",
+#: with a CLSP.  "pose_check" poses the rig with the game's standing frame: the
+#: games with one in assets/validation_poses.
+UI_TOOLS = ("batch_import", "pre_export_check", "facial", "shape_keys", "pose_check",
             "packed_shader", "mdf_generator", "mdf_convert", "fit_colliders",
             "auto_chain", "port_source")
 

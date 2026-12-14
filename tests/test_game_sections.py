@@ -33,17 +33,18 @@ ADDED_SINCE = {
              "mhwi.preprocess_model"},
     # Fit Colliders to Skin: the chain2 games, the ones with a CLSP.
     "mhws": {"mhws.batch_import_dialog", "mhws.mdf_convert_material_dialog",
-             "modder.fit_colliders"},
+             "modder.fit_colliders", "modder.pose_check"},
     # MHRS got the same batch importer MHWS already had -- same engine, same
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
     "mhrs": {"mhrs.batch_import_dialog"},
-    "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog"},
+    # Game Pose Check: the games with a frame in assets/validation_poses.
+    "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog", "modder.pose_check"},
     "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog",
-            "modder.fit_colliders"},
+            "modder.fit_colliders", "modder.pose_check"},
     # The scheme batch import (core/scheme_batch_import.py), for the games whose
     # export is scheme-driven.
-    "oni": {"oni.batch_import_dialog"},
+    "oni": {"oni.batch_import_dialog", "modder.pose_check"},
     "dmc5": {"dmc5.batch_import_dialog"},
 }
 
@@ -98,7 +99,7 @@ EXPECTED_REE = {
         'io': ["modder.import_reference_model", "mhws.batch_import_dialog",
                "modder.pre_export_check", "mhws.batch_export_dialog"],
         'rig': ["mhw.mmd_face_weights", "mhws.add_facial_bones", "mt.sks_configure_shape_keys",
-                "mhws.preprocess_model", "mhws.optimize_skeleton", "mhws.optimize_aux_bones"],
+                "modder.pose_check", "mhws.preprocess_model", "mhws.optimize_skeleton", "mhws.optimize_aux_bones"],
         'material': ["mtk.convert_to_packed_shader", "mhws.mdf_tex_processor_dialog",
                      "mhws.mdf_generator_dialog", "mhws.mdf_convert_material_dialog"],
         'physics': ["modder.fit_colliders", "mhws.auto_create_chains"],
@@ -109,7 +110,7 @@ EXPECTED_REE = {
         'io': ["modder.import_reference_model", "re4.batch_import_dialog",
                "modder.pre_export_check", "re4.batch_export_dialog"],
         'rig': ["mhw.mmd_face_weights", "re4.add_facial_bones", "mt.sks_configure_shape_keys",
-                "re4.fakebone_one_click"],
+                "modder.pose_check", "re4.fakebone_one_click"],
         'material': ["mtk.convert_to_packed_shader", "re4.mdf_tex_processor_dialog",
                      "re4.mdf_generator_dialog", "re4.mdf_convert_material_dialog"],
         'physics': ["re4.auto_create_chains"],
@@ -131,7 +132,7 @@ EXPECTED_REE = {
                "modder.pre_export_check", "re9.batch_export_dialog"],
         # Shape-key configuration: added after COMMON.
         'rig': ["mhw.mmd_face_weights", "re9.add_facial_bones", "mt.sks_configure_shape_keys",
-                "re9.sync_child_orientation"],
+                "modder.pose_check", "re9.sync_child_orientation"],
         'material': ["mtk.convert_to_packed_shader", "re9.mdf_tex_processor_dialog",
                      "re9.mdf_generator_dialog", "re9.mdf_convert_material_dialog"],
         'physics': ["modder.fit_colliders", "re9.auto_create_chains"],
@@ -153,7 +154,8 @@ EXPECTED_REE = {
         'io': ["modder.import_reference_model", "oni.batch_import_dialog",
                "modder.pre_export_check", "oni.batch_export_dialog"],
         # MMD face weights: added with its ONI column, after COMMON.
-        'rig': ["mhw.mmd_face_weights", "oni.add_facial_bones", "mt.sks_configure_shape_keys"],
+        'rig': ["mhw.mmd_face_weights", "oni.add_facial_bones", "mt.sks_configure_shape_keys",
+                "modder.pose_check"],
         'material': ["mtk.convert_to_packed_shader", "oni.mdf_tex_processor_dialog",
                      "oni.mdf_generator_dialog", "oni.mdf_convert_material_dialog"],
         # Auto-create chains: added after COMMON.

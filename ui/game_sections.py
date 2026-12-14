@@ -126,6 +126,11 @@ def _fit_colliders():
               'MESH_CAPSULE', needs='re_chain')
 
 
+def _pose_check(game_code):
+    return op("modder.pose_check", "ui.game_sections.btn_pose_check", 'POSE_HLT',
+              props={'game': game_code})
+
+
 def _face_weights(game):
     return op("mhw.mmd_face_weights", "ui.main_panel.btn_mmd_face_weights",
               'SHAPEKEY_DATA', props={'target_game': game})
@@ -331,6 +336,7 @@ COMMON = {
         ('facial',           lambda c, t: _face_weights(c)),
         ('facial',           lambda c, t: _add_facial_bones(c)),
         ('shape_keys',       lambda c, t: _configure_shape_keys(c)),
+        ('pose_check',       lambda c, t: _pose_check(c)),
     ),
     'material': (
         ('packed_shader',    lambda c, t: _packed_shader(c)),

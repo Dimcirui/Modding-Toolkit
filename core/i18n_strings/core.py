@@ -3159,6 +3159,27 @@ STRINGS = {
         "EN": "Imported {ok}, skipped {skip}, failed {fail}; batch export is set up",
         "ZH": "已导入 {ok} 个，跳过 {skip} 个，失败 {fail} 个；批量导出已设置好"},
 
+    # ── core/pose_check_ops.py ────────────────────────────────────────────
+    "core.pose_check_ops.desc": {
+        "EN": "Pose the armature with one frame of the game's standing motion, applied the way the game applies it, to judge weights and bone orientations by eye. In RE4, RE9 and Onimusha it also shows the cutscene spacing: without fakebones every bone goes back to the vanilla spacing, and the report lists the bones that move. Only the pose changes; press again to put the previous pose back",
+        "ZH": "用游戏站立动作的一帧、按游戏的方式摆出骨架姿势，用来目测权重和骨骼朝向。RE4、RE9、鬼武者还会按过场的间距摆：不用假头法时每根骨骼都会被拉回原版间距，报告列出会移动的骨骼。只改姿势；再按一次恢复原来的姿势"},
+    "core.pose_check_ops.poll_armature": {"EN": "Select the armature, or a mesh it deforms", "ZH": "请选中骨架，或它驱动的网格"},
+    "core.pose_check_ops.no_frame": {"EN": "No game pose for {game}", "ZH": "{game} 没有游戏姿势"},
+    "core.pose_check_ops.no_match": {
+        "EN": "None of the armature's bones are in {motion}: is this the right game?",
+        "ZH": "骨架里没有 {motion} 驱动的骨骼：游戏选对了吗？"},
+    "core.pose_check_ops.posed": {"EN": "Posed with {motion}, frame {frame}", "ZH": "已按 {motion} 第 {frame} 帧摆好姿势"},
+    "core.pose_check_ops.pulled": {
+        "EN": "{n} bones go back to the vanilla spacing without fakebones (mm): {bones}",
+        "ZH": "{n} 根骨骼在不用假头法时会被拉回原版间距（毫米）：{bones}"},
+    "core.pose_check_ops.clean": {
+        "EN": "No bone goes back to the vanilla spacing without fakebones",
+        "ZH": "不用假头法时也没有骨骼会被拉回原版间距"},
+    "core.pose_check_ops.has_action": {
+        "EN": "The armature has an action: changing frame shows the action again",
+        "ZH": "骨架带有动作：切换帧后会重新显示动作"},
+    "core.pose_check_ops.restored": {"EN": "Previous pose restored", "ZH": "已恢复原来的姿势"},
+
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
     "core.collider_fit_ops.desc": {
         "EN": "Fit the CLSP's colliders to the ticked meshes' skin: each collider keeps its bones and slot, and gets a new position and radius (limbs become tapered capsules). With no CLSP yet, RE Chain Editor's full body CLSP is imported first",
