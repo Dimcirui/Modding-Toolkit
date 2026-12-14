@@ -110,7 +110,8 @@ def met_colliders(group_obj, node, file_type, has_clsp, own, external):
             nf &= gpg.collisionFilterFlags
         for c in own:
             cpg = c["obj"].re_chain_chaincollision
-            if file_type == "chain2" and gpg.rotationOrder < cpg.minExeOrder:
+            # minExeOrder 只有 DimFork 有；rotationOrder 在上游是字符串枚举。
+            if file_type == "chain2" and int(gpg.rotationOrder) < getattr(cpg, "minExeOrder", 0):
                 continue
             if nf & cpg.collisionFilterFlags:
                 out.append(c)

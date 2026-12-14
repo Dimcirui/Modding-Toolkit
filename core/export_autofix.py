@@ -671,10 +671,11 @@ def apply(context, game, pairs, ids, physics=None):
 
     if 'PHYS_EXE' in ids and physics:
         from .pre_export_physics import exe_order_fixes
+        from .chain_convert import set_exe_order
         n = 0
         for hpg, last, names in exe_order_fixes(physics):
-            hpg.rotationOrder = last
-            n += len(names)
+            if set_exe_order(hpg, last):
+                n += len(names)
         done['PHYS_EXE'] = n
 
     if any(done.values()):

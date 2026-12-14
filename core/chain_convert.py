@@ -593,6 +593,33 @@ def _copy_collection_props(src, dst):
         dst[key] = src[key]
 
 
+def exe_order(pg):
+    """``pg.rotationOrder`` as an int (0 when unreadable).  In a chain2 this field
+    is the Exe Order; the DimFork declares it an IntProperty, upstream RE Chain
+    Editor and MHWilds Chain Editor an EnumProperty of "0".."5"."""
+    try:
+        return int(getattr(pg, "rotationOrder", 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def set_exe_order(pg, value):
+    """Write *value* to ``pg.rotationOrder`` in whichever type the installed
+    chain editor declares.  An enum only holds 0..5: a value outside it is not
+    written and False is returned."""
+    prop = pg.bl_rna.properties.get("rotationOrder")
+    if prop is None:
+        return False
+    if prop.type == 'ENUM':
+        key = str(int(value))
+        if key not in {i.identifier for i in prop.enum_items}:
+            return False
+        pg.rotationOrder = key
+    else:
+        pg.rotationOrder = int(value)
+    return True
+
+
 def chain_file_type_for(collection_name):
     """RE-Chain-Editor's ``chainFileType`` value for a chain collection's name.
 

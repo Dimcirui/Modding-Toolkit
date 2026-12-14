@@ -470,7 +470,7 @@ def _apply_branch_exe_orders(armature, col, before, paths):
     """Write each new group's Exe Order from its path's branch level and raise
     the header's Last Exe Order to match.  chain2 only: in a .chain the same
     field is the rotation order.  Returns the highest level written."""
-    from .chain_convert import chain_file_type_for
+    from .chain_convert import chain_file_type_for, exe_order, set_exe_order
     if chain_file_type_for(col.name) == "chain":
         return 0
     bones = armature.data.bones
@@ -491,12 +491,13 @@ def _apply_branch_exe_orders(armature, col, before, paths):
         g = getattr(o, "re_chain_chaingroup", None)
         if not lv or g is None:
             continue
-        g.rotationOrder = lv
-        top = max(top, lv)
+        # 上游 RE Chain Editor 的枚举只到 5，更深的分支写不进去就保持原值。
+        if set_exe_order(g, lv):
+            top = max(top, lv)
     header = next((o for o in col.all_objects if o.get("TYPE") == "RE_CHAIN_HEADER"), None)
     hpg = getattr(header, "re_chain_header", None)
-    if hpg is not None and top > hpg.rotationOrder:
-        hpg.rotationOrder = top
+    if hpg is not None and top > exe_order(hpg):
+        set_exe_order(hpg, top)
     return top
 
 
