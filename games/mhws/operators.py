@@ -621,10 +621,10 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
             self.report({'WARNING'}, T("core.standard_ops.select_armature_first"))
             return {'CANCELLED'}
 
-        # Step 1: auto-detect X preset (MMD / VRChat only)
-        detected = _detect_source_preset(source_arm_obj)
+        # Step 1: the source preset -- any Toolkit bone preset; sources with a port of
+        # their own (RE Engine games, MHWI) are sent there instead
+        detected = quick_make.check_source(self, context, source_arm_obj)
         if detected is None:
-            self.report({'WARNING'}, T("mhws.operators.mmd_vrchat_only"))
             return {'CANCELLED'}
 
         settings.import_preset_enum = detected
@@ -632,14 +632,9 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
         # 扭转骨槽位同时决定对齐与改名，所以记在配对上，后面两步照它来
         settings.ignore_aux_bones = not self.keep_twist
 
-        # Step 2: MMD only — 方向计算
-        # 快速制作的「转为 T-pose」做过就不再转（A 转 T 不能做两次）
-        if detected == "MMD.json" and self.tpose and not source_arm_obj.get(quick_make._KEY_TPOSED):
-            bpy.ops.object.select_all(action='DESELECT')
-            source_arm_obj.select_set(True)
-            context.view_layer.objects.active = source_arm_obj
-            bpy.ops.modder.mmd_a_to_tpose()
-            source_arm_obj[quick_make._KEY_TPOSED] = True
+        # Step 2: 手臂不水平就转 T-pose；快速制作的「转为 T-pose」做过就不再转
+        if self.tpose:
+            quick_make.level_to_tpose(context, source_arm_obj, detected)
 
         # Step 3: import reference skeleton (bundled, default A-Pose) + merge its facial
         # bones + convert to T-Pose (照搬 MBT importMHWildsfmesh 的两个选项，都默认开启)

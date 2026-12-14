@@ -84,10 +84,10 @@ STRINGS = {
 
     # ── MHWS_OT_PreprocessModel ──────────────────────────────────────────────
     "mhws.operators.preprocess_model_desc": {
-        "EN": "Auto-detect MMD/VRChat -> pose correction -> import reference skeleton (merge its facial bones, "
+        "EN": "Detect the source bone preset -> pose correction -> import reference skeleton (merge its facial bones, "
               "convert to T-Pose) -> ground, scale and Y-offset calibration -> skeleton alignment -> skeleton "
               "optimization. Each step can be turned off in the dialog",
-        "ZH": "自动识别 MMD/VRChat → 姿态校正 → 导入参考骨架（合并表情骨、转 T-Pose）→ 落地、缩放、Y轴偏移校准 → "
+        "ZH": "识别来源骨骼预设 → 姿态校正 → 导入参考骨架（合并表情骨、转 T-Pose）→ 落地、缩放、Y轴偏移校准 → "
               "骨架对齐 → 骨架优化。各步可在弹窗中关闭"},
     "mhws.operators.preprocess_model_label": {
         "EN": "One-Click Import & Align Wilds Model", "ZH": "一键导入并对齐荒野模型"},
@@ -162,14 +162,11 @@ STRINGS = {
         "EN": "Root bones other than root: {names}", "ZH": "root 以外的根级骨：{names}"},
     "mhws.quick.convert_done": {"EN": "Converted to a Wilds model", "ZH": "已转为荒野模型"},
     "mhws.quick.tpose_desc": {
-        "EN": "MMD: convert the A-pose to a T-pose. VRChat: leave the pose. Then check that the upper arm, "
-              "forearm and hand lie level like the hunter's",
-        "ZH": "MMD：A-pose 转 T-pose；VRChat：不改姿态。之后检查上臂、前臂、手是否像猎人一样水平"},
-    "mhws.quick.need_source": {
-        "EN": "Select the skeleton of an MMD or VRChat model",
-        "ZH": "选中 MMD 或 VRChat 模型的骨架"},
-    "mhws.quick.tpose_ok": {
-        "EN": "T-pose OK: the arms lie level", "ZH": "T-pose 正常：手臂水平"},
+        "EN": "Level the arms into the hunter's T-pose if they are not level (A-pose to T-pose, or REE to "
+              "T-Pose for RE Engine skeletons), then check the upper arm, forearm and hand",
+        "ZH": "手臂不水平就转成猎人的 T-pose（A 转 T，RE Engine 骨架用 REE 转 Tpose），再检查上臂、前臂、手是否水平"},
+    "mhws.quick.need_source": {"EN": "Select the skeleton of the model to convert", "ZH": "选中要转换的模型骨架"},
+    "mhws.quick.tpose_ok": {"EN": "T-pose OK ({preset}): the arms lie level", "ZH": "T-pose 正常（{preset}）：手臂水平"},
     "mhws.quick.tpose_tilted": {
         "EN": "Arm segments not level, fix them in pose mode before converting: {segments}",
         "ZH": "以下手臂段不水平，转换前请在姿态模式下调平：{segments}"},
@@ -177,6 +174,24 @@ STRINGS = {
     "mhws.quick.tpose_auto_note": {
         "EN": "Not checked with Convert to T-Pose yet; an MMD model is converted automatically",
         "ZH": "还没用「转为 T-pose」检查过；MMD 模型会自动转换"},
+    "mhws.quick.source_auto": {"EN": "Auto-detect", "ZH": "自动识别"},
+    "mhws.quick.source_label": {"EN": "Source preset", "ZH": "来源预设"},
+    "mhws.quick.ws_section_source": {"EN": "Source", "ZH": "来源"},
+    "mhws.quick.source_detected": {"EN": "Source preset: {preset}", "ZH": "来源预设：{preset}"},
+    "mhws.quick.no_source_preset": {
+        "EN": "No bone preset matches this skeleton: pick one under Source in the Mod workspace, or make one "
+              "with the preset editor",
+        "ZH": "没有骨骼预设认得这具骨架：在 Mod 工作区的「来源」里手选，或先用预设编辑器做一份"},
+    "mhws.quick.route_port": {
+        "EN": "This is a {game} skeleton: its mesh only needs the bone convention changed. Use {button} in "
+              "the {game} section instead",
+        "ZH": "这是 {game} 骨架，网格本身是对的，只需换骨骼约定：请改用 {game} 分区的「{button}」"},
+    "mhws.quick.route_mhwi": {
+        "EN": "This is an MHWI skeleton: use {button} in the MHWI section instead",
+        "ZH": "这是猎人世界骨架：请改用猎人世界分区的「{button}」"},
+    "mhws.quick.route_wilds": {
+        "EN": "This is already a Wilds skeleton; there is nothing to convert",
+        "ZH": "这已经是荒野骨架，不需要转换"},
     "mhws.quick.export_desc": {
         "EN": "Generate mdf2 materials and textures from the bundled presets, bind the model to the chosen "
               "armor part and run batch export",

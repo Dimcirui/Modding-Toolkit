@@ -21,6 +21,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 from ...core.i18n import T
+from ...core.stable_enum import stable_enum
 from ...core import pose_bake, weight_utils
 
 #: 源骨架 -> 参考骨架、参考骨架 -> 源骨架，ID 指针
@@ -89,11 +90,11 @@ def _keep_twist(src, settings):
 
 def set_presets(context, src, ref):
     """把面板上的来源 / 目标预设与扭转骨槽位设成这一对的。失败返回错误文案键。"""
-    from .operators import _detect_source_preset, _detect_mhws_y_preset
+    from .operators import _detect_mhws_y_preset
     settings = context.scene.mhw_suite_settings
-    x = _detect_source_preset(src)
-    if x is None:
-        return "mhws.operators.mmd_vrchat_only"
+    x = resolve_source_preset(context, src)
+    if x is None or routed_message(x):
+        return "mhws.quick.no_source_preset"
     y = _detect_mhws_y_preset(ref)
     if y is None:
         return "mhws.operators.no_wilds_preset_detected"
@@ -102,6 +103,80 @@ def set_presets(context, src, ref):
     settings.target_preset_enum = y
     settings.ignore_aux_bones = not _keep_twist(src, settings)
     return None
+
+
+# ── 来源预设 ──────────────────────────────────────────────────────────────────
+# 任何一份 Toolkit 骨骼预设（assets/presets/import）认得的骨架都能走这条流程。
+# 例外是已经有专门移植的来源：RE Engine 的几款与猎人世界的网格本身就是对的，只是
+# 骨骼约定不同，走重建流程反而有损，改用各自的移植。
+
+#: 来源预设 -> 跨游戏移植的源游戏代码
+_PORT_SOURCES = {"re4.json": "RE4", "re9.json": "RE9", "oni.json": "ONI",
+                 "dmc5.json": "DMC5", "mhwr.json": "MHRS"}
+_MHWI_SOURCE = "mhwi_world.json"
+_WILDS_SOURCE = "mhws.json"
+
+_source_item_cache = []
+
+
+def _source_items(self, context):
+    """工作区的来源预设：自动识别，或任选一份骨骼预设。"""
+    import json as _json
+    from ...core.bone_mapper import _list_preset_files
+    items = [('AUTO', T("mhws.quick.source_auto"), "")]
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), "assets", "presets", "import")
+    for name in _list_preset_files(True):
+        label = name[:-5]
+        try:
+            with open(os.path.join(base, name), encoding="utf-8") as f:
+                label = _json.load(f).get("preset_info", {}).get("name") or label
+        except (OSError, ValueError):
+            pass
+        items.append((name, label, ""))
+    if [i[:2] for i in items] != [i[:2] for i in _source_item_cache]:
+        _source_item_cache[:] = items
+    return _source_item_cache
+
+
+def resolve_source_preset(context, src):
+    """源骨架的骨骼预设文件名：工作区手选的，否则自动识别（全部预设中覆盖率最高、
+    ≥95%），再不行退回 MMD / VRChat 的宽松识别。认不出时 None。"""
+    ws = getattr(context.scene, "mhws_quick_ws", None)
+    pick = getattr(ws, "source_preset", 'AUTO') if ws is not None else 'AUTO'
+    if pick and pick != 'AUTO':
+        return pick
+    from ...core.bone_mapper import auto_detect_preset
+    found = auto_detect_preset(src, True)
+    if found:
+        return found
+    from .operators import _detect_source_preset
+    return _detect_source_preset(src)
+
+
+def routed_message(preset):
+    """这个来源该走别的移植时，给用户的说明；否则 None。"""
+    if preset in _PORT_SOURCES:
+        return T("mhws.quick.route_port").format(
+            game=_PORT_SOURCES[preset], button=T("ui.main_panel.btn_port_mesh_cross_game"))
+    if preset == _MHWI_SOURCE:
+        return T("mhws.quick.route_mhwi").format(button=T("ui.main_panel.btn_port_mhwi_to_mhws"))
+    if preset == _WILDS_SOURCE:
+        return T("mhws.quick.route_wilds")
+    return None
+
+
+def check_source(op, context, src):
+    """来源预设；认不出或该改道时 report 并返回 None。"""
+    preset = resolve_source_preset(context, src)
+    if preset is None:
+        op.report({'WARNING'}, T("mhws.quick.no_source_preset"))
+        return None
+    msg = routed_message(preset)
+    if msg:
+        op.report({'WARNING'}, msg)
+        return None
+    return preset
 
 
 def _select_only(context, objs, active):
@@ -335,6 +410,30 @@ def arm_tilt(src, preset):
     return out
 
 
+def tilted_segments(src, preset):
+    return [(seg, deg) for seg, deg in arm_tilt(src, preset) if deg > _TPOSE_TOLERANCE]
+
+
+def level_to_tpose(context, src, preset):
+    """手臂不水平就转成 T-pose：RE Engine 骨架用「REE 转 Tpose」，其余按预设的上臂、
+    前臂、手槽位调平（「A 转 Tpose」，名字带 MMD，实际按预设走）。已经水平的不动：
+    调平会把姿态应用为静置姿态，没必要时不碰。返回是否转过。"""
+    from ...core.source_tools import REE_TPOSE_SOURCES
+    if src.get(_KEY_TPOSED) or not tilted_segments(src, preset):
+        src[_KEY_TPOSED] = True
+        return False
+    _select_only(context, (src,), src)
+    context.scene.mhw_suite_settings.import_preset_enum = preset
+    if preset in REE_TPOSE_SOURCES:
+        bpy.ops.modder.ree_to_tpose()
+    else:
+        bpy.ops.modder.mmd_a_to_tpose()
+    if context.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    src[_KEY_TPOSED] = True
+    return True
+
+
 class MHWS_OT_QuickTpose(bpy.types.Operator):
     bl_idname = "mhws.quick_tpose"
     bl_label = "Convert to T-Pose"
@@ -352,32 +451,25 @@ class MHWS_OT_QuickTpose(bpy.types.Operator):
         return True
 
     def execute(self, context):
-        from .operators import _detect_source_preset
         src = source_of(context)
         if src is None:
-            return {'CANCELLED'}
-        preset = _detect_source_preset(src)
-        if preset is None:
-            self.report({'WARNING'}, T("mhws.operators.mmd_vrchat_only"))
             return {'CANCELLED'}
         if src.get(_KEY_DONE_SRC):
             self.report({'WARNING'}, T("mhws.quick.already_converted"))
             return {'CANCELLED'}
-        # MMD 是 A-pose，要转；VRChat 本来就是 T-pose，只检查
-        if preset == "MMD.json" and not src.get(_KEY_TPOSED):
-            _select_only(context, (src,), src)
-            bpy.ops.modder.mmd_a_to_tpose()
-        src[_KEY_TPOSED] = True
-        if context.mode != 'OBJECT':
-            bpy.ops.object.mode_set(mode='OBJECT')
+        preset = check_source(self, context, src)
+        if preset is None:
+            return {'CANCELLED'}
+        # 手臂不水平才转（MMD 的 A-pose 会转，VRChat 一般已经是 T-pose）
+        level_to_tpose(context, src, preset)
         _select_only(context, (src,), src)
 
-        tilts = [(seg, deg) for seg, deg in arm_tilt(src, preset) if deg > _TPOSE_TOLERANCE]
+        tilts = tilted_segments(src, preset)
         if tilts:
             self.report({'WARNING'}, T("mhws.quick.tpose_tilted").format(
                 segments=", ".join(f"{seg} {deg:.1f}°" for seg, deg in tilts)))
         else:
-            self.report({'INFO'}, T("mhws.quick.tpose_ok"))
+            self.report({'INFO'}, T("mhws.quick.tpose_ok").format(preset=preset))
         return {'FINISHED'}
 
 
@@ -417,6 +509,9 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
 
     def invoke(self, context, event):
         src = source_of(context)
+        if src is not None and not src.get(_KEY_DONE_SRC) \
+                and check_source(self, context, src) is None:
+            return {'CANCELLED'}
         # 有选中的骨就默认勾上合并：选骨本身就是为了这一步
         self.merge_selected = bool(src is not None and selected_bone_names(src))
         twist = src.get(_KEY_TWIST) if src is not None else None
@@ -435,6 +530,10 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
             row.label(text=T("mhws.quick.pair_label").format(
                 src=src.name, ref=ref.name if ref else T("mhws.quick.ref_pending")),
                 icon='ARMATURE_DATA')
+            preset = resolve_source_preset(context, src)
+            row = layout.row()
+            row.active = False
+            row.label(text=T("mhws.quick.source_detected").format(preset=preset or "?"))
             if not src.get(_KEY_TPOSED):
                 row = layout.row()
                 row.active = False
@@ -485,6 +584,8 @@ class MHWS_OT_QuickConvert(bpy.types.Operator):
             return {'CANCELLED'}
         if src.get(_KEY_DONE_SRC):
             self.report({'WARNING'}, T("mhws.quick.already_converted"))
+            return {'CANCELLED'}
+        if check_source(self, context, src) is None:
             return {'CANCELLED'}
         if not src.visible_get():
             src.hide_set(False)
@@ -698,6 +799,7 @@ _BAD_DIR_CHARS = re.compile(r'[<>:"/\\|?*]')
 
 
 class MhwsQuickWorkspace(bpy.types.PropertyGroup):
+    source_preset: stable_enum("source_preset", _source_items)
     mods_dir: bpy.props.StringProperty(subtype='DIR_PATH')
     mod_name: bpy.props.StringProperty()
     author: bpy.props.StringProperty()
@@ -801,6 +903,17 @@ def draw_workspace(layout, context):
     from .batch_export import _PART_LABEL_KEYS
     ws = context.scene.mhws_quick_ws
     settings = context.scene.mhw_suite_settings
+
+    box = layout.box()
+    box.label(text=T("mhws.quick.ws_section_source"), icon='ARMATURE_DATA')
+    box.prop(ws, "source_preset", text=T("mhws.quick.source_label"))
+    src = source_of(context)
+    if src is not None and ws.source_preset == 'AUTO':
+        hint = box.row()
+        hint.active = False
+        found = resolve_source_preset(context, src)
+        hint.label(text=T("mhws.quick.source_detected").format(preset=found) if found
+                   else T("mhws.quick.no_source_preset"))
 
     box = layout.box()
     box.label(text=T("mhws.quick.ws_section_mod"), icon='FILE_FOLDER')
