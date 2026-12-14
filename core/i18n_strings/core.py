@@ -2184,6 +2184,14 @@ STRINGS = {
               "a group above it never moves in game",
         "ZH": "把 chain2 Header 的 Last Exe Order 提到各组 Exe Order 的最大值；"
               "Exe Order 比它大的组在游戏里不动"},
+    "core.export_autofix.item_sk_seams": {
+        "EN": "Shape Key Seam Vertices", "ZH": "形态键接缝顶点"},
+    "core.export_autofix.tip_sk_seams": {
+        "EN": "Vertices at the same rest position that move differently in a shape key (lip "
+              "and finger seams) swap displacements on export, splitting the lip or spiking the "
+              "fingertips; stagger all but one by 0.01 mm, in every key alike",
+        "ZH": "静置时位置重合、在形态键中移动不同的顶点（唇缝、指缝）导出后会互换位移，"
+              "下唇裂开、指尖出刺；把除第一个外的顶点错开 0.01 mm，各键同步移动"},
     "core.export_autofix.item_legacy": {"EN": "Compat: Legacy Cleanup", "ZH": "兼容：旧版清理"},
     "core.export_autofix.tip_legacy": {
         "EN": "Make Weight Cleanup run RE Mesh Editor's own four cleanup operators instead, "
@@ -2276,6 +2284,21 @@ STRINGS = {
     "core.pre_export_physics.val_last_capsule": {
         "EN": "Group \"{obj}\" — last node is a Capsule, which does not collide; use a Sphere",
         "ZH": "Group「{obj}」— 末节为 Capsule，不参与碰撞；改为 Sphere"},
+    "core.pre_export_physics.val_angle_limit": {
+        "EN": "Group \"{obj}\" — {n} nodes have Angle Limit 0 or above 360, so they swing without limit: {nodes}",
+        "ZH": "Group「{obj}」— {n} 个节点的 Angle Limit 为 0 或大于 360，摆动不受限制：{nodes}"},
+    "core.pre_export_physics.val_zero_segment": {
+        "EN": "Group \"{obj}\" — node sits on the next node's bone (zero-length segment), which stiffens the chain: {nodes}",
+        "ZH": "Group「{obj}」— 节点与下一节点的骨骼重合（节段长度为零），链会发僵：{nodes}"},
+    "core.pre_export_physics.val_branch_exe": {
+        "EN": "Group \"{obj}\" — branches off \"{host}\" but its Exe Order {v} is not after it (use {want})",
+        "ZH": "Group「{obj}」— 挂在「{host}」下的支链，Exe Order {v} 没有排在它之后（应为 {want}）"},
+    "core.pre_export_physics.val_no_collision": {
+        "EN": "Group \"{obj}\" — no collision at all (CLSP Flags A 0, every node None); only ears and accessories go without",
+        "ZH": "Group「{obj}」— 完全没有碰撞（CLSP Flags A 为 0，节点全为 None）；只有耳朵、挂饰可以不碰撞"},
+    "core.pre_export_physics.val_link_collision_off": {
+        "EN": "{n} links have link collision, but the default setting \"{setting}\" switches no collision target on in its Group Default Attribute, so none of it collides",
+        "ZH": "{n} 条 link 带 link collision，但默认设置「{setting}」的 Group Default Attribute 没有开任何碰撞对象，link collision 不生效"},
     "core.pre_export_physics.item_many_colliders": {
         "EN": "{ftype} · {n} colliders point at bones that do not exist: {names}, ...",
         "ZH": "{ftype} · 共 {n} 个碰撞体的骨骼找不到：{names} 等"},
@@ -2556,6 +2579,39 @@ STRINGS = {
     "core.pre_export_check_ops.sub_phys_no_weight": {
         "EN": "Chain Moves No Mesh", "ZH": "整条链都没有权重"},
     "core.pre_export_check_ops.sub_phys_duplicate": {"EN": "Duplicate Chains", "ZH": "重复链"},
+    "core.pre_export_check_ops.sub_mesh_sk_budget": {
+        "EN": "Shape Key Data Too Large (RE4)", "ZH": "形态键数据过大（RE4）"},
+    "core.pre_export_check_ops.sub_skeleton_layout": {
+        "EN": "Skeleton Landmarks (Leg IK)", "ZH": "骨架关键位置（腿部 IK）"},
+    "core.pre_export_check_ops.item_sk_over": {
+        "EN": "{col}: shape key data is at least {mib} MiB; past 64 MiB RE4 drops every key of the mesh. Move parts to another mesh or delete unneeded keys",
+        "ZH": "{col}：形态键数据至少 {mib} MiB；超过 64 MiB 时 RE4 会让这个网格的形态键全部失效。把部件移到其他网格，或删去不需要的键"},
+    "core.pre_export_check_ops.item_sk_maybe": {
+        "EN": "{col}: shape key data is {low}–{high} MiB depending on how the keys are grouped; read the exported mesh back and check it stays under 64 MiB",
+        "ZH": "{col}：形态键数据视分组在 {low}～{high} MiB 之间；导出后读回网格，确认低于 64 MiB"},
+    "core.pre_export_check_ops.item_skel_hip_cog": {
+        "EN": "{arm}: {bones} not on COG's head ({mm} mm off); move them onto it in Edit Mode, nothing else changes",
+        "ZH": "{arm}：{bones} 的头部没有落在 COG 的头部（偏 {mm} mm）；在编辑模式下平移到 COG 头部即可，其余不用动"},
+    "core.pre_export_check_ops.item_skel_cog_height": {
+        "EN": "{arm}: COG at height {z}, the reference skeleton's is {want}; the leg IK bends the knees when standing. Put COG back",
+        "ZH": "{arm}：COG 高 {z}，参考骨架为 {want}；腿部 IK 会让角色站立时弯腿。把 COG 放回原位"},
+    "core.pre_export_check_ops.item_skel_knee_line": {
+        "EN": "{arm}: {bone} is {mm} mm off the hip-ankle line; the knee bends inward when the leg straightens. Optimize Wilds Skeleton fixes it",
+        "ZH": "{arm}：{bone} 偏离髋踝连线 {mm} mm；腿伸直时膝部内曲。「优化荒野骨架」可修正"},
+    "core.pre_export_check_ops.item_skel_foot_offset": {
+        "EN": "{arm}: {bone} is {mm} mm from the vanilla offset to Foot; the leg IK pushes the ankle forward. Optimize Wilds Skeleton fixes it",
+        "ZH": "{arm}：{bone} 相对 Foot 的位置与原版差 {mm} mm；腿部 IK 会把脚踝推向前。「优化荒野骨架」可修正"},
+    "core.pre_export_check_ops.item_skel_roots": {
+        "EN": "{arm}: root-level bones other than root: {bones}; parent them under root",
+        "ZH": "{arm}：root 以外还有根级骨：{bones}；挂到 root 下"},
+    "core.pre_export_check_ops.export_anyway": {
+        "EN": "Export anyway ({n} categories need fixing)", "ZH": "仍要导出（有 {n} 类需要处理）"},
+    "core.pre_export_check_ops.export_blocked": {
+        "EN": "The pre-export check found {n} categories to fix; fix them, or tick Export Anyway and press OK again",
+        "ZH": "导出前检查有 {n} 类需要处理；处理后再导出，或勾选「仍要导出」后再点确定"},
+    "core.pre_export_check_ops.script_errors": {
+        "EN": "Exported without the dialog: the pre-export check found {n} categories to fix (listed in the console)",
+        "ZH": "未经对话框导出：导出前检查有 {n} 类需要处理（详见控制台）"},
     "core.pre_export_check_ops.sub_phys_crossing": {"EN": "Crossing Chains", "ZH": "交叉链"},
     "core.pre_export_check_ops.sub_phys_clsp_unbound": {
         "EN": "Colliders but No clsp", "ZH": "碰撞体在 chain2 里，clsp 没绑定"},

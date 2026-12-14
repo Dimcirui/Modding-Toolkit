@@ -617,6 +617,9 @@ class SchemeExporter:
             # undo step), then the temporary ones wrap the export itself and come
             # off again even if it raises.
             pairs = self.bound_pairs(scene, scheme, self.use_simplified(scene))
+            if spec.check_game is not None and not op.from_dialog:
+                from . import pre_export_check_ops as pec
+                pec.check_for_script(op, context, spec.check_game, pairs, natives_root)
             ids = export_autofix.enabled_items(context, spec.autofix_game)
             done = export_autofix.apply(context, spec.autofix_game, pairs, ids)
             with export_autofix.temporary(context, spec.autofix_game, pairs, ids) as tmp:
@@ -1283,6 +1286,7 @@ def build_classes(exp):
         bl_idname = OPS.batch_export
         bl_label = f"{spec.code} Batch Export"
         bl_options = {'REGISTER'}
+        from_dialog: BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
 
         def execute(self, context):
             show_console = console_export.get_preferences(context).show_console_on_batch_export
@@ -1536,6 +1540,7 @@ def build_classes(exp):
 
         groups: CollectionProperty(type=GroupListItem)
         group_index: IntProperty()
+        export_anyway: BoolProperty(default=False, options={'SKIP_SAVE'})
 
         def invoke(self, context, event):
             self._ui_scale = ui_text_wrap.ui_scale(context)
@@ -1668,6 +1673,7 @@ def build_classes(exp):
 
             if spec.check_game is not None:
                 pec.draw_summary_row(self, layout)
+                pec.draw_error_gate(self, layout)
 
         def _draw_group_detail_simplified(self, layout, scene, character_id, group):
             group_name = group["name"]
@@ -1808,8 +1814,10 @@ def build_classes(exp):
                         op_c.character_id = character_id; op_c.entry_id = entry_id; op_c.suffix = "fbxskel"
 
         def execute(self, context):
+            if spec.check_game is not None and pec.gate_blocks(self):
+                return {'CANCELLED'}
             category, name = OPS.batch_export.split(".")
-            getattr(getattr(bpy.ops, category), name)()
+            getattr(getattr(bpy.ops, category), name)(from_dialog=True)
             return {'FINISHED'}
 
     classes = [GroupListItem, UL_Groups, PickBinding, ToggleEntry, ToggleSimplified,

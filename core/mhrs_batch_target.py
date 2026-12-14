@@ -141,7 +141,9 @@ def export(context, results, *, armor_id, gender, natives_root):
         settings.mhrs_selected_armor = armor_id
         settings.mhrs_gender = gender
         settings.mhrs_shadow_armature = _shadow_armature(results)
-        bpy.ops.mhrs.batch_export('EXEC_DEFAULT')
+        # from_dialog: the port wrote these collections a moment ago; the check a
+        # script-started export runs on its own would only slow every armour down.
+        bpy.ops.mhrs.batch_export('EXEC_DEFAULT', from_dialog=True)
     finally:
         scene[root_key] = saved_root
         for k, v in saved.items():

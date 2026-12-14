@@ -691,6 +691,72 @@ def driven_bones(terminal, count, parent_of):
     return out[::-1]
 
 
+#: MHWilds hunter skeleton landmarks (mesh-skill 01 §5, 05): COG stays at the
+#: reference skeleton's height; Instep and Toe sit at fixed offsets from Foot
+#: (side-signed x, y) -- the leg IK pins Toe where the vanilla animation has it.
+WILDS_COG_HEIGHT = 1.020
+WILDS_FOOT_OFFSETS = {'Instep': (-0.020, -0.080), 'Toe': (-0.005, -0.135)}
+#: Tolerances: coincident heads, COG height, knee off the hip-ankle line,
+#: foot landmark offsets.
+WILDS_SAME = 0.002
+WILDS_COG_TOL = 0.005
+WILDS_KNEE_TOL = 0.002
+WILDS_FOOT_TOL = 0.005
+
+
+def wilds_skeleton_problems(heads, parents):
+    """``[(code, fields)]`` for a MHWilds hunter rig whose landmarks the leg IK
+    and animations rely on are off (mesh-skill 01 §5, 05).
+
+    *heads* maps bone names to rest head positions (x left, y back, z up, the
+    Blender frame RE Mesh Editor imports to); *parents* maps them to their
+    parent's name or None.  A rig without COG is not a hunter rig: nothing to say.
+    """
+    if 'COG' not in heads:
+        return []
+    out = []
+
+    def dist(a, b):
+        return sum((p - q) ** 2 for p, q in zip(a, b)) ** 0.5
+
+    cog = heads['COG']
+    off = [n for n in ('Hip', 'Spine_0') if n in heads and dist(heads[n], cog) > WILDS_SAME]
+    if off:
+        out.append(('hip_cog', {'bones': ", ".join(off),
+                                'mm': f"{max(dist(heads[n], cog) for n in off) * 1000:.1f}"}))
+    if abs(cog[2] - WILDS_COG_HEIGHT) > WILDS_COG_TOL:
+        out.append(('cog_height', {'z': f"{cog[2]:.3f}", 'want': f"{WILDS_COG_HEIGHT:.3f}"}))
+    for side, sign in (('L', 1.0), ('R', -1.0)):
+        thigh, foot = heads.get(f'{side}_Thigh'), heads.get(f'{side}_Foot')
+        if thigh is None or foot is None:
+            continue
+        line = [f - t for f, t in zip(foot, thigh)]
+        # lateral axis: line x forward, forward being -y (games/mhws's _opt_leg_lateral_axis)
+        lat = (line[2], 0.0, -line[0])
+        n = sum(c * c for c in lat) ** 0.5
+        if n > 1e-9:
+            lat = [c / n for c in lat]
+            for b in ('Knee', 'Shin'):
+                h = heads.get(f'{side}_{b}')
+                if h is None:
+                    continue
+                d = abs(sum((p - t) * l for p, t, l in zip(h, thigh, lat)))
+                if d > WILDS_KNEE_TOL:
+                    out.append(('knee_line', {'bone': f'{side}_{b}', 'mm': f"{d * 1000:.1f}"}))
+        for name, (dx, dy) in WILDS_FOOT_OFFSETS.items():
+            h = heads.get(f'{side}_{name}')
+            if h is None:
+                continue
+            want = (foot[0] + sign * dx, foot[1] + dy)
+            d = ((h[0] - want[0]) ** 2 + (h[1] - want[1]) ** 2) ** 0.5
+            if d > WILDS_FOOT_TOL:
+                out.append(('foot_offset', {'bone': f'{side}_{name}', 'mm': f"{d * 1000:.1f}"}))
+    roots = sorted(n for n, p in parents.items() if p is None)
+    if roots != ['root']:
+        out.append(('roots', {'bones': ", ".join(roots[:5])}))
+    return out
+
+
 def unique_casefold_match(name, names):
     """The one name in *names* equal to *name* ignoring case, or None.  Bone
     references are hashed case-sensitively, so ``Hair_L_02`` misses a bone

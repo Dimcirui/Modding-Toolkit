@@ -559,6 +559,7 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
     bl_idname = "mhws.batch_export"
     bl_label = "MHWs Batch Export"
     bl_options = {'REGISTER'}
+    from_dialog: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -613,6 +614,10 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
         # undo step), then the temporary ones wrap the export itself and come
         # off again even if it raises.
         pairs = bound_pairs(scene, armor_id, variant)
+        if not self.from_dialog:
+            from ...core import pre_export_check_ops as pec
+            pec.check_for_script(self, context, 'MHWS', pairs, natives_root,
+                                 physics_context(scene, armor_id, variant, armor_set))
         ids = export_autofix.enabled_items(context, 'MHWS')
         done = export_autofix.apply(context, 'MHWS', pairs, ids,
                                     bound_physics(scene, armor_id, variant, armor_set))

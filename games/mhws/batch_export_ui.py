@@ -204,6 +204,7 @@ class MHWS_OT_BatchExportDialog(bpy.types.Operator):
     bl_idname = "mhws.batch_export_dialog"
     bl_label = "MHWs Batch Exporter"
     bl_options = {'REGISTER'}
+    export_anyway: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -296,6 +297,7 @@ class MHWS_OT_BatchExportDialog(bpy.types.Operator):
                                 autofix_pairs=bound_pairs(scene, armor_id, variant),
                                 hints=hints,
                                 physics=physics_context(scene, armor_id, variant, armor_set))
+        pec.draw_error_gate(self, layout)
 
     @staticmethod
     def _draw_slot(sub, scene, armor_id, variant, part_id, slot, vanilla):
@@ -376,7 +378,9 @@ class MHWS_OT_BatchExportDialog(bpy.types.Operator):
                 op_c.filetype = ft
 
     def execute(self, context):
-        bpy.ops.mhws.batch_export()
+        if pec.gate_blocks(self):
+            return {'CANCELLED'}
+        bpy.ops.mhws.batch_export(from_dialog=True)
         return {'FINISHED'}
 
 

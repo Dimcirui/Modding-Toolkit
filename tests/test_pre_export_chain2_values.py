@@ -29,9 +29,14 @@ class Col:
         self.name = name
 
 
-def node(name, shape, r, children=()):
-    return Obj(name, "RE_CHAIN_NODE", children,
-               re_chain_chainnode={"collisionShape": shape, "collisionRadius": r})
+def node(name, shape, r, children=(), angle=0.5, bone=None):
+    o = Obj(name, "RE_CHAIN_NODE", children,
+            re_chain_chainnode={"collisionShape": shape, "collisionRadius": r,
+                                "angleLimitRad": angle})
+    if bone:
+        con = types.SimpleNamespace(subtarget=bone)
+        o.constraints = types.SimpleNamespace(get=lambda n: con if n == "BoneName" else None)
+    return o
 
 
 def chain(prefix, specs):
@@ -109,6 +114,63 @@ def run():
     dim.re_chain_header.restartDampingHoldIterations = 1
     hp = [f for o, c, f in pp.value_problems(Col([dim]), rec) if c == "header"]
     assert len(hp) == 1 and "restartDampingHoldIterations 1" in hp[0]["fields"], hp
+
+    # ── angle limit, zero-length segment, branch Exe Order, no collision, link collision
+    class V(tuple):
+        def __sub__(self, o):
+            return V(a - b for a, b in zip(self, o))
+
+        @property
+        def length(self):
+            return sum(c * c for c in self) ** 0.5
+
+    class Bone:
+        def __init__(self, name, head, parent=None):
+            self.name, self.head_local, self.parent = name, V(head), parent
+
+    bl = {}
+    for name, head, parent in (("Root", (0, 0, 0), None), ("H0", (0, 0, 1), "Root"),
+                               ("H1", (0, 0, 0.9), "H0"), ("H2", (0, 0, 0.9), "H1"),
+                               ("B0", (0.1, 0, 0.9), "H1"), ("B1", (0.1, 0, 0.8), "B0")):
+        bl[name] = Bone(name, head, bl.get(parent))
+    arm = types.SimpleNamespace(data=types.SimpleNamespace(bones=bl))
+
+    def bchain(prefix, bones, angles, shapes=None):
+        child = None
+        for i in reversed(range(len(bones))):
+            sh = shapes[i] if shapes else ("0" if i == 0 else "1")
+            child = node(f"{prefix}_{i}", sh, 0.001 if sh == "0" else 0.02,
+                         [child] if child else [], angle=angles[i], bone=bones[i])
+        return child
+
+    trunk = group("T_hair", bchain("t", ["H0", "H1", "H2"], [0, 0.5, 0.0]), a=6, exe=1)
+    branch = group("T_branch", bchain("b", ["B0", "B1"], [0, 0.5]), a=6, exe=1)
+    bare = group("T_ear", bchain("e", ["B0", "B1"], [0, 0.5], ["0", "0"]), a=0, exe=2)
+    hdr3 = Obj("HDR", "RE_CHAIN_HEADER", re_chain_header={"rotationOrder": 3, "defaultSettingIdx": 0})
+    st = Obj("S0", "RE_CHAIN_CHAINSETTINGS", re_chain_chainsettings={
+        "id": 0, "groupDefaultAttr": 8, "springLimitRate": 0.0, "springCalcType": "0",
+        "springMaxVelocity": 0.0, "velocityLimit": 0.0, "shockAbsorptionRate": 0.0})
+    lcol = Obj("L_COL", "RE_CHAIN_LINK_COLLISION", re_chain_chainlink_collision={"collisionRadius": 0.03})
+    link = Obj("LINK_00", "RE_CHAIN_LINK", [lcol])
+    got = {(o.name, c) for o, c, _f in pp.value_problems(
+        Col([hdr3, st, trunk, branch, bare, link]), None, arm)}
+    assert ("T_hair", "angle_limit") in got           # the tip has 0
+    assert ("T_hair", "zero_segment") in got          # H1 and H2 share a head
+    assert ("T_branch", "branch_exe") in got          # B0 hangs off H1, same Exe Order
+    assert ("T_ear", "no_collision") in got
+    assert ("S0", "link_collision_off") in got
+    assert ("T_branch", "angle_limit") not in got     # the root's limit is not read
+    assert {"angle_limit", "link_collision_off"} <= pp.VALUE_ERRORS
+    st.re_chain_chainsettings.groupDefaultAttr = 0x10000
+    got2 = {c for _o, c, _f in pp.value_problems(Col([hdr3, st, link]), None, arm)}
+    assert "link_collision_off" not in got2
+    # no armature: the bone-position checks are skipped, the rest still run
+    got3 = {c for _o, c, _f in pp.value_problems(Col([hdr3, st, trunk, branch]), None)}
+    assert "zero_segment" not in got3 and "branch_exe" not in got3 and "angle_limit" in got3
+    for o, code, fields in pp.value_problems(Col([hdr3, st, trunk, branch, bare, link]), None, arm):
+        for lang in ("EN", "ZH"):
+            _harness.sys.modules["mtk.core.i18n"].STRINGS[pp._VAL_KEYS[code]][lang].format(
+                obj=o.name, **fields)
 
     # every code has a text key in the table, and the format fields fill it
     strings = _harness.sys.modules["mtk.core.i18n"].STRINGS

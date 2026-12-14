@@ -91,7 +91,8 @@ _SUB_ORDER = (
     'tex_rgba8', 'tex_mips', 'tex_unreadable', 'tex_empty',
     'mat_pair', 'mat_pair_weak', 'mesh_unmatched', 'mat_unused_fixable', 'mat_unused', 'mat_duplicate',
     'mat_outdated', 'name_illegal', 'mesh_multi_color', 'mat_snapshot_stale',
-    'mesh_structure', 'bone_non_ascii', 'vgroup_no_bone', 'unweighted',
+    'mesh_structure', 'mesh_sk_budget', 'bone_non_ascii', 'vgroup_no_bone', 'unweighted',
+    'skeleton_layout',
     'xform_mirrored', 'xform_degenerate',
     'phys_structure', 'phys_parent', 'phys_bone_retarget', 'phys_bone_missing', 'phys_bone_path',
     'phys_collider_bone', 'phys_no_weight', 'phys_duplicate', 'phys_crossing',
@@ -132,6 +133,8 @@ _SUB_KEYS = {
     'name_illegal':     _K + "sub_name_illegal",
     'unweighted':       _K + "sub_unweighted",
     'mesh_structure':   _K + "sub_mesh_structure",
+    'mesh_sk_budget':   _K + "sub_mesh_sk_budget",
+    'skeleton_layout':  _K + "sub_skeleton_layout",
     'bone_non_ascii':   _K + "sub_bone_non_ascii",
     'vgroup_no_bone':   _K + "sub_vgroup_no_bone",
     'xform_mirrored':   _K + "sub_xform_mirrored",
@@ -591,6 +594,53 @@ def _check_structure(mesh_col, meshes, part, game_code):
     return out
 
 
+def _check_shapekey_budget(mesh_col, meshes, part, game_code):
+    """RE4 drops every shape key of a .mesh whose key data passes 64 MiB
+    (re4-skill 01 §2).  Over the limit for certain: an error; possibly over
+    (depends on how RE Mesh Editor groups the keys): a note to read the file
+    back after export."""
+    if game_code != "RE4" or mesh_col is None:
+        return []
+    from . import shapekey_seams as sks
+    low, high = sks.mesh_budget(meshes)
+    if high <= sks.RE4_LIMIT:
+        return []
+    mib = lambda b: f"{b / 1048576:.0f}"
+    if low > sks.RE4_LIMIT:
+        return [pr.finding('bone', 'mesh_sk_budget', T(_K + "item_sk_over").format(
+            col=mesh_col.name, mib=mib(low)), key=(mesh_col.name, 'sk'), part=part)]
+    return [pr.finding('bone', 'mesh_sk_budget', T(_K + "item_sk_maybe").format(
+        col=mesh_col.name, low=mib(low), high=mib(high)), severity=pr.INFO,
+        key=(mesh_col.name, 'sk'), part=part)]
+
+
+#: wilds_skeleton_problems codes -> their text keys (spelled out for the table check).
+_SKELETON_KEYS = {
+    'hip_cog':     _K + "item_skel_hip_cog",
+    'cog_height':  _K + "item_skel_cog_height",
+    'knee_line':   _K + "item_skel_knee_line",
+    'foot_offset': _K + "item_skel_foot_offset",
+    'roots':       _K + "item_skel_roots",
+}
+
+
+def _check_wilds_skeleton(armatures, part_of_arm):
+    """MHWilds hunter landmarks the leg IK and animations rely on (notes:
+    the game runs, the character stands wrong)."""
+    out = []
+    for arm in armatures:
+        mw = arm.matrix_world
+        heads = {b.name: tuple(mw @ b.head_local) for b in arm.data.bones}
+        parents = {b.name: (b.parent.name if b.parent else None) for b in arm.data.bones}
+        for code, fields in pc.wilds_skeleton_problems(heads, parents):
+            out.append(pr.finding('bone', 'skeleton_layout',
+                                  T(_SKELETON_KEYS[code]).format(arm=arm.name, **fields),
+                                  severity=pr.INFO, key=(arm.name, 'skel', code,
+                                                         fields.get('bone', '')),
+                                  part=part_of_arm.get(arm.name, ""), objects=[arm.name]))
+    return out
+
+
 def physics_bone_refs(armatures):
     """Bone names RE Chain Editor objects point at on *armatures*: node and
     collider constraint subtargets, plus the plain-string fields
@@ -1036,10 +1086,13 @@ def _run_checks_multi(context, game_code, pairs, natives_root, autofix_pairs=Non
         findings += _check_multi_color(meshes, label)
         findings += _check_outdated(materials, label, game_code)
         findings += _check_structure(mesh_col, meshes, label, game_code)
+        findings += _check_shapekey_budget(mesh_col, meshes, label, game_code)
         findings += _check_vertex_groups(meshes, label, arm)
         findings += _check_weights(meshes, label, arm)
         findings += _check_transforms(meshes, label)
     findings += _check_bone_names(armatures, part_of_arm)
+    if game_code == "MHWS":
+        findings += _check_wilds_skeleton(armatures, part_of_arm)
     if physics:
         findings += pphys.check(physics.get('parts'), export_armatures(pairs, autofix_pairs, physics),
                                 physics.get('runtime_bones', ()), game=game_code)
@@ -1198,6 +1251,52 @@ def draw_inline_summary(op, layout, context, game_code, pairs, natives_root,
     have no per-part list of their own to annotate before the summary line."""
     ensure_checked(op, context, game_code, pairs, natives_root, autofix_pairs, hints, physics)
     draw_summary_row(op, layout)
+
+
+def errors_in_last_run():
+    """Categories with an error in the check the dialog drew last (0 if none ran)."""
+    res = _LAST_RUN.get('result')
+    return pr.summary(res[0])[0] if res else 0
+
+
+def draw_error_gate(op, layout):
+    """Under the summary line: with errors, the box that has to be ticked
+    before OK exports (``op.export_anyway``)."""
+    n = errors_in_last_run()
+    if n:
+        row = layout.row()
+        row.alert = True
+        row.prop(op, "export_anyway", text=T(_K + "export_anyway").format(n=n))
+
+
+def gate_blocks(op):
+    """True (and reported) when the dialog's check has errors and the box is not ticked."""
+    n = errors_in_last_run()
+    if n and not op.export_anyway:
+        op.report({'ERROR'}, T(_K + "export_blocked").format(n=n))
+        return True
+    return False
+
+
+def check_for_script(op, context, game, pairs, natives_root, physics=None):
+    """An export started without its dialog (a script) gets the check the
+    dialog would have shown: errors go to the console and one warning; the
+    export goes on, as a script cannot tick a box."""
+    check_pairs = [p for p in pairs if p[1] is not None]
+    try:
+        report, _skipped, _n = run_checks_multi(context, game, check_pairs, natives_root,
+                                                pairs, physics)
+    except Exception as e:      # a check must not stop the export it guards
+        print(f"[pre-export check] skipped: {e!r}")
+        return
+    n_err, _n_info = pr.summary(report)
+    for cat in report:
+        for grp in cat['groups']:
+            for item in grp['items']:
+                if item['severity'] == pr.ERROR:
+                    print("[pre-export check] " + pr.item_line(item))
+    if n_err:
+        op.report({'WARNING'}, T(_K + "script_errors").format(n=n_err))
 
 
 def _pairs_from_last_run():

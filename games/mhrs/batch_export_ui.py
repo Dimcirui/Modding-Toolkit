@@ -175,6 +175,7 @@ class MHRS_OT_BatchExportDialog(bpy.types.Operator):
     bl_idname = "mhrs.batch_export_dialog"
     bl_label = "MHRS Batch Exporter"
     bl_options = {'REGISTER'}
+    export_anyway: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -299,6 +300,7 @@ class MHRS_OT_BatchExportDialog(bpy.types.Operator):
         pairs = _gather_check_pairs(scene, armor_id, gender, active_parts)
         pec.draw_inline_summary(self, layout, context, 'MHRS', pairs, natives_root,
                                 autofix_pairs=bound_pairs(scene, armor_id, gender))
+        pec.draw_error_gate(self, layout)
 
     def _draw_shadow(self, layout, settings, scene=None, armor_id=None, gender=None, parts_mask=None):
         layout.separator()
@@ -322,7 +324,9 @@ class MHRS_OT_BatchExportDialog(bpy.types.Operator):
             box.label(text=T("mhrs.batch_export_ui.no_armature_means_skip"), icon='INFO')
 
     def execute(self, context):
-        bpy.ops.mhrs.batch_export()
+        if pec.gate_blocks(self):
+            return {'CANCELLED'}
+        bpy.ops.mhrs.batch_export(from_dialog=True)
         return {'FINISHED'}
 
 

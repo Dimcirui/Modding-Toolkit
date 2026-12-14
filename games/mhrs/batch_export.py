@@ -389,6 +389,7 @@ class MHRS_OT_BatchExport(bpy.types.Operator):
     bl_idname = "mhrs.batch_export"
     bl_label = "MHRS Batch Export"
     bl_options = {'REGISTER'}
+    from_dialog: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -435,6 +436,9 @@ class MHRS_OT_BatchExport(bpy.types.Operator):
         # undo step), then the temporary ones wrap the export itself and come
         # off again even if it raises.
         pairs = bound_pairs(scene, armor_id, gender)
+        if not self.from_dialog:
+            from ...core import pre_export_check_ops as pec
+            pec.check_for_script(self, context, 'MHRS', pairs, natives_root)
         ids = export_autofix.enabled_items(context, 'MHRS')
         done = export_autofix.apply(context, 'MHRS', pairs, ids)
         meshes = [mesh for _p, _mdf, mesh in pairs if mesh is not None]

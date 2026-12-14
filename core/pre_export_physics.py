@@ -27,6 +27,7 @@ exporters (``blender_re_chain.py:1297 exportChainFile``,
 
 from collections import namedtuple
 
+import math
 import bpy
 
 from .i18n import T
@@ -590,13 +591,48 @@ def _guess_leftovers(st):
     return out
 
 
-def value_problems(col, header_values=None):
+def _default_setting(hpg, objs):
+    """The chain settings object the header's Default Setting picks (the one
+    whose Group Default Attribute switches link collision on), or None.
+    RE Chain Editor's own rule: settings in file order (by id, then name); the
+    fork keeps the choice by id, upstream by index."""
+    settings = sorted((o for o in objs if kind(o) == SETTINGS),
+                      key=lambda o: (getattr(o.re_chain_chainsettings, "id", 0), o.name))
+    if not settings or hpg is None:
+        return None
+    ids = [getattr(o.re_chain_chainsettings, "id", 0) for o in settings]
+    sid = int(getattr(hpg, "defaultSettingID", -1))
+    if sid >= 0:
+        return settings[ids.index(sid)] if sid in ids else None
+    idx = int(getattr(hpg, "defaultSettingIdx", 0))
+    if 0 <= idx < len(settings):
+        return settings[idx]
+    return settings[ids.index(idx)] if idx in ids else settings[0]
+
+
+#: Group Default Attribute bits that give link collision something to hit:
+#: Scene Colliders (CLSP), Chain Collisions, Environment Collision (chain-skill 05).
+_LINK_COLLISION_BITS = 0x10000 | 0x20 | 0x80
+#: A chest jiggle group may go without any collision (chain2_check's exception).
+_CHEST_WORDS = ("breast", "chest", "bust", "xiong", "oppai")
+#: A node closer than this to the next one has no direction (chain-skill 03).
+_ZERO_SEGMENT = 1e-6
+
+
+def _node_bone(node):
+    con = bone_constraint(node)
+    return con.subtarget if con is not None else None
+
+
+def value_problems(col, header_values=None, arm=None):
     """``[(obj, code, fields)]`` for the values in chain2 collection *col* that
     either switch part of the file off in game (codes listed in
     :data:`VALUE_ERRORS`) or differ from chain-skill's conventions (the rest).
     *header_values* is the game's recommended header (``chain_convert.
-    chain2_header``); without one the header is not compared.  *fields*
-    is the ``str.format`` mapping for the code's text."""
+    chain2_header``); without one the header is not compared.  *arm* is the
+    chains' armature, for the checks that need bone positions and parents
+    (zero-length segments, branch Exe Order); without one they are skipped.
+    *fields* is the ``str.format`` mapping for the code's text."""
     objs = _objs(col)
     out = []
     header = next((o for o in objs if kind(o) == HEADER), None)
@@ -638,10 +674,56 @@ def value_problems(col, header_values=None):
         if left:
             out.append((o, 'guess_leftover', {'fields': ", ".join(left)}))
 
-    for grp, nodes in chain_groups(col):
+    # Link collision only collides when the default setting switches a target on.
+    links = [o for o in objs if kind(o) == LINK]
+    with_col = [l for l in links if any(
+        c.get("TYPE") == "RE_CHAIN_LINK_COLLISION"
+        and float(getattr(getattr(c, "re_chain_chainlink_collision", None), "collisionRadius", 0)) > 0
+        for c in l.children)]
+    if with_col:
+        st_obj = _default_setting(hpg, objs)
+        attr = int(getattr(getattr(st_obj, "re_chain_chainsettings", None), "groupDefaultAttr", 0)) \
+            if st_obj is not None else 0
+        if not attr & _LINK_COLLISION_BITS:
+            out.append((st_obj or header or with_col[0], 'link_collision_off',
+                        {'n': len(with_col), 'setting': st_obj.name if st_obj else "—"}))
+
+    groups = chain_groups(col)
+    bone_group = {}         # node bone -> group, for the branch check
+    for grp, nodes in groups:
+        for n in nodes:
+            b = _node_bone(n)
+            if b:
+                bone_group.setdefault(b, grp)
+    bones = arm.data.bones if arm is not None else None
+
+    for grp, nodes in groups:
         g = getattr(grp, "re_chain_chaingroup", None)
         if g is None:
             continue
+        pgs_all = [getattr(n, "re_chain_chainnode", None) for n in nodes]
+        off = [n.name for n, p in zip(nodes[1:], pgs_all[1:]) if p is not None
+               and not 0 < float(getattr(p, "angleLimitRad", 0.0)) <= 2 * math.pi + 1e-6]
+        if off:
+            out.append((grp, 'angle_limit', {'n': len(off), 'nodes': ", ".join(off[:3])}))
+        if bones is not None:
+            heads = [bones.get(_node_bone(n) or "") for n in nodes]
+            flat = [nodes[i].name for i in range(len(nodes) - 1)
+                    if heads[i] is not None and heads[i + 1] is not None
+                    and (heads[i].head_local - heads[i + 1].head_local).length <= _ZERO_SEGMENT]
+            if flat:
+                out.append((grp, 'zero_segment', {'nodes': ", ".join(flat[:3])}))
+            first = heads[0] if heads else None
+            parent = first.parent.name if first is not None and first.parent else None
+            host = bone_group.get(parent) if parent else None
+            if host is not None and host is not grp:
+                hg = getattr(host, "re_chain_chaingroup", None)
+                try:
+                    mine, theirs = int(g.rotationOrder), int(hg.rotationOrder)
+                except (TypeError, ValueError, AttributeError):
+                    mine = theirs = None
+                if mine is not None and mine <= theirs:
+                    out.append((grp, 'branch_exe', {'v': mine, 'host': host.name, 'want': theirs + 1}))
         if last_exe is not None:
             try:
                 exe = int(getattr(g, "rotationOrder", 0))
@@ -670,12 +752,16 @@ def value_problems(col, header_values=None):
             out.append((grp, 'none_radius', {}))
         if len(shapes) > 1 and shapes[-1] == _NODE_CAPSULE:
             out.append((grp, 'last_capsule', {}))
+        if (int(getattr(g, "clspFlags0", 0)) == 0 and all(s == _NODE_NONE for s in shapes)
+                and not any(w in terminal_ref(nodes).lower() for w in _CHEST_WORDS)):
+            out.append((grp, 'no_collision', {}))
     return out
 
 
 #: value_problems codes that disable part of the file in game.
 VALUE_ERRORS = frozenset({'spring_limit', 'spring_calc', 'exe_order', 'clsp_b',
-                          'clsp_a_all', 'one_click_nodes'})
+                          'clsp_a_all', 'one_click_nodes', 'angle_limit',
+                          'link_collision_off'})
 
 #: value_problems codes -> their text keys, spelled out for tests/test_ui_translated.py.
 _VAL_KEYS = {
@@ -690,12 +776,17 @@ _VAL_KEYS = {
     'root_node':       _K + "val_root_node",
     'none_radius':     _K + "val_none_radius",
     'last_capsule':    _K + "val_last_capsule",
+    'angle_limit':     _K + "val_angle_limit",
+    'zero_segment':    _K + "val_zero_segment",
+    'branch_exe':      _K + "val_branch_exe",
+    'no_collision':    _K + "val_no_collision",
+    'link_collision_off': _K + "val_link_collision_off",
 }
 
 
 def _value_findings(part, col, header_values):
     lines = {'phys_value': [], 'phys_convention': []}
-    for obj, code, fields in value_problems(col, header_values):
+    for obj, code, fields in value_problems(col, header_values, _part_armature(part)):
         err = code in VALUE_ERRORS
         sub = 'phys_value' if err else 'phys_convention'
         f = pr.finding('phys', sub, "chain2 · " + T(_VAL_KEYS[code]).format(

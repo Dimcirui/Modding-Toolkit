@@ -49,6 +49,7 @@ ITEMS = (
     ('MAT_NAMES',   "core.export_autofix.item_mat_names",   "core.export_autofix.tip_mat_names",   128, True),
     ('PHYS_TARGET', "core.export_autofix.item_phys_target", "core.export_autofix.tip_phys_target", 256, True),
     ('PHYS_EXE',    "core.export_autofix.item_phys_exe",    "core.export_autofix.tip_phys_exe",    512, True),
+    ('SK_SEAMS',    "core.export_autofix.item_sk_seams",    "core.export_autofix.tip_sk_seams",    1024, True),
     ('LEGACY',      "core.export_autofix.item_legacy",      "core.export_autofix.tip_legacy",      64, False),
 )
 LABEL_KEYS = {i: label for i, label, _tip, _bit, _on in ITEMS}
@@ -58,7 +59,8 @@ LABEL_KEYS = {i: label for i, label, _tip, _bit, _on in ITEMS}
 #:   but what it writes instead (world normals, MHW Model Editor's encoding) was
 #:   only decided for MHWS; nobody has checked what other games' shaders read.
 #: - PHYS_TARGET, PHYS_EXE: those dialogs do not hand the physics bindings over yet.
-_PORTABLE = ('TRIANGULATE', 'WEIGHTS', 'MIRROR', 'TEX_PATHS', 'TEX_EMPTY', 'MAT_NAMES', 'LEGACY')
+_PORTABLE = ('TRIANGULATE', 'WEIGHTS', 'MIRROR', 'TEX_PATHS', 'TEX_EMPTY', 'MAT_NAMES',
+             'SK_SEAMS', 'LEGACY')
 _ITEMS_BY_TIER = {'all': tuple(i for i, *_rest in ITEMS), 'portable': _PORTABLE}
 
 
@@ -457,6 +459,8 @@ def plan(context, game, pairs, physics=None):
     p.mirror_fixable = {o.name for o in meshes if _mirror_fixable(o)}
     p.counts['MIRROR'] = len(p.mirror_fixable)
     p.counts['VCOLOR'] = len(_vcolor_targets(mesh_cols))
+    from . import shapekey_seams
+    p.counts['SK_SEAMS'] = sum(1 for o in meshes if shapekey_seams.seam_count(o))
 
     n_paths = 0
     for obj in _mdf_materials(mdf_cols):
@@ -628,6 +632,10 @@ def apply(context, game, pairs, ids, physics=None):
                 _remove_empty_groups(obj)
                 n += 1
         done['WEIGHTS'] = n
+
+    if 'SK_SEAMS' in ids:
+        from . import shapekey_seams
+        done['SK_SEAMS'] = sum(1 for o in meshes if shapekey_seams.fix_seams(o))
 
     if 'MIRROR' in ids:
         done['MIRROR'] = sum(1 for o in meshes if _mirror_fixable(o) and _fix_mirror(context, o))
