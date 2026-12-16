@@ -15,6 +15,7 @@ from bpy.props import BoolProperty, EnumProperty
 from .i18n import T
 from .mdf_tex_processor_base import mdf_collection_poll
 from .mdf_generator_base import load_preset_enum_items, import_read_preset_json
+from .mdf_port_params import PREFAB_OWNED_NAMES
 
 
 # ── Vanilla Art/ path lookup ────────────────────────────────────────────────
@@ -237,6 +238,8 @@ class MdfConvertMaterialDialogBase(bpy.types.Operator):
                 if migrate_params:
                     new_props_by_name = {p.prop_name: p for p in new_data.propertyList_items}
                     for prop_name, src_item in old_props:
+                        if prop_name in PREFAB_OWNED_NAMES:
+                            continue
                         dst_item = new_props_by_name.get(prop_name)
                         if dst_item is not None and migrate_property_value(dst_item, src_item):
                             params_migrated += 1

@@ -160,6 +160,21 @@ def run():
     assert not any(s == "Whatever" for s, _ in pairs)
     print("  unclassified source works   OK -> resolves off live props")
 
+    # ── 6. counter exposure: always on, blend 1, never overwritten ───────────
+    import json
+    for arch in prefabs["MHWS"]:
+        info = mp.load_prefabs("MHWS")[arch]
+        with open(info["path"], encoding="utf-8") as f:
+            vals = {p["Property Name"]: p["Value"] for p in json.load(f)["Property List"]}
+        for name in pp.PREFAB_OWNED_NAMES:
+            if name in vals:
+                assert vals[name] == 1.0, f"MHWS {arch}: {name} = {vals[name]}, want 1"
+    dp = pp.prefab_props("MHWS", "standard")
+    for mode in pp.MODES:
+        pairs = pp.migration_pairs("MHWS", dp, "MHWS", dp, mode)
+        assert not any(s in pp.PREFAB_OWNED_NAMES for s, _ in pairs), mode
+    print("  counter exposure            OK -> MHWS prefabs 1/1, never migrated")
+
 
 if __name__ == "__main__":
     run()

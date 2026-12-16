@@ -612,7 +612,7 @@
         {
             "Property Name": "Emissive_Power",
             "Data Type": "FLOAT",
-            "Value": 7.5,
+            "Value": 0.0,
             "Padding": 0
         },
         {
@@ -630,7 +630,7 @@
         {
             "Property Name": "CounterExposureEmit_Blend",
             "Data Type": "FLOAT",
-            "Value": 0.75,
+            "Value": 1.0,
             "Padding": 0
         },
         {
@@ -720,7 +720,7 @@
         {
             "Property Name": "AnimEmit_Min",
             "Data Type": "FLOAT",
-            "Value": 0.0,
+            "Value": 1.0,
             "Padding": 0
         },
         {

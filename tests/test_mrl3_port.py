@@ -111,19 +111,20 @@ def run():
     print("  flag decode                 OK -> 6 measured patterns, surf[0] ignored")
 
     # ── 5. Emissive: magnitude has to leave the colour ───────────────────────
-    rgba, power = mp.split_emissive([7.0, 7.0, 7.0])
+    # Emissive_Power is a base-2 exponent: 8x is power 3, not power 8 (= 256x).
+    rgba, power = mp.split_emissive([8.0, 8.0, 8.0])
     assert rgba == [1.0, 1.0, 1.0, 1.0], rgba
-    assert power == 7.0, power
-    # Below 1 the factor is a plain colour and the power stays neutral; folding a
-    # dim colour up to peak 1 would brighten every unlit material.
+    assert power == 3.0, power
+    # Below 1 the factor is a plain colour and the power stays neutral (0 = x1); folding
+    # a dim colour up to peak 1 would brighten every unlit material.
     rgba, power = mp.split_emissive([0.5, 0.25, 0.0])
     assert rgba == [0.5, 0.25, 0.0, 1.0], rgba
-    assert power == 1.0, power
+    assert power == 0.0, power
     # A tinted over-bright factor keeps its hue: (2, 1, 0) is orange at 2x, not red.
     rgba, power = mp.split_emissive([2.0, 1.0, 0.0])
     assert rgba == [1.0, 0.5, 0.0, 1.0], rgba
-    assert power == 2.0, power
-    assert mp.split_emissive([0.0, 0.0, 0.0]) == ([0.0, 0.0, 0.0, 1.0], 1.0)
+    assert power == 1.0, power
+    assert mp.split_emissive([0.0, 0.0, 0.0]) == ([0.0, 0.0, 0.0, 1.0], 0.0)
     print("  emissive split              OK -> hue preserved, magnitude lifted out")
 
     # ── 6. Exclusions ────────────────────────────────────────────────────────

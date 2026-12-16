@@ -107,6 +107,11 @@ BASIC_EXCLUDE_PREFIXES = (
     "Blood_", "Burnt_", "Injury_", "Stain", "Wrinkle", "LightDamage_", "HeavyDamage_",
 )
 
+#: Never migrated, in either mode: the target prefab's value always wins.  MHWS
+#: emissive should always cancel auto exposure fully (user's rule, 2026-12-16), and
+#: every shipped MHWS prefab carries 1 / 1 -- copying a source's 0 would undo that.
+PREFAB_OWNED_NAMES = frozenset({"UseCounterExposureEmit", "CounterExposureEmit_Blend"})
+
 MODES = ("BASIC", "ALL")
 
 
@@ -176,7 +181,7 @@ def migration_pairs(src_game, src_props, dst_game, dst_props, mode):
     pairs = [(s, d) for _, s, d in canon_pairs(src_game, src_props, dst_game, dst_props)]
     seen = {s for s, _ in pairs}
     for s, d in name_matches(src_props, dst_props):
-        if s in seen:
+        if s in seen or s in PREFAB_OWNED_NAMES:
             continue
         if mode == "BASIC" and _is_excluded(s):
             continue

@@ -793,13 +793,13 @@
         {
             "Property Name": "UseCounterExposureEmit",
             "Data Type": "BOOL",
-            "Value": 0.0,
+            "Value": 1.0,
             "Padding": 0
         },
         {
             "Property Name": "CounterExposureEmit_Blend",
             "Data Type": "FLOAT",
-            "Value": 0.0,
+            "Value": 1.0,
             "Padding": 0
         },
         {

@@ -24,6 +24,8 @@ neither reproduced the hand port nor stayed predictable.  Transparency survives 
 Free of ``bpy``: a table over the shipped prefab, checkable offline.
 """
 
+import math
+
 #: Where every MHWI material lands.  The stem of ``assets/mdf_presets/mhws/basic.json``,
 #: whose ``Master Material Path`` is ``MaterialShader/Variation/Base_Equip.mmtr``.
 TARGET_ARCHETYPE = "basic"
@@ -159,8 +161,11 @@ def split_emissive(factor):
     bloom.  MDF splits those two ideas into a colour and a power, so the magnitude has
     to be lifted out here or a 7x emissive lands as plain white and the glow is gone.
 
-    The scales are not the same between the engines and there is no way to calibrate
-    them offline, so the number is carried across as-is.  That inexactness is why the
+    ``Emissive_Power`` is an exponent -- MHWilds multiplies by ``2 ** Emissive_Power``
+    -- so the magnitude goes in as its base-2 log, and "no boost" is 0, not 1.
+
+    Beyond that the engines' scales differ and there is no way to calibrate them
+    offline, so the brightness is otherwise carried across as-is.  That inexactness is why the
     pair sits in the "all" tier rather than the basic one: the prefab's own
     colour/power pairing is already the sensible default, and anyone who wants the
     glow tuned should be tuning it deliberately.
@@ -171,9 +176,9 @@ def split_emissive(factor):
     peak = max(rgb)
     if peak > 1.0:
         rgb = [c / peak for c in rgb]
-        power = peak
+        power = math.log2(peak)
     else:
-        power = 1.0
+        power = 0.0
     return (rgb + [1.0]), power
 
 
