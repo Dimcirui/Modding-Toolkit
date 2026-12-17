@@ -87,6 +87,7 @@
         {
           "id": "cha100_10",
           "mesh": "cha100/10/cha100_10.mesh.221108797",
+          "blank_mesh": "head_ashley.mesh.221108797",
           "mdf2": [
             "cha100/10/cha100_10.mdf2.32",
             "cha100/10/cha100_10b.mdf2.32",

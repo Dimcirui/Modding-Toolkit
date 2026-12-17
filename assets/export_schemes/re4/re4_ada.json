@@ -86,6 +86,7 @@
                 {
                     "id": "cha200_10",
                     "mesh": "cha200/10/cha200_10.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha200/10/cha200_10.mdf2.32"
                     ],
@@ -101,6 +102,7 @@
                 {
                     "id": "cha800_10",
                     "mesh": "cha800/10/cha800_10.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha800/10/cha800_10.mdf2.32",
                         "cha800/10/cha800_10_event.mdf2.32"
@@ -111,6 +113,7 @@
                 {
                     "id": "cha800_11",
                     "mesh": "cha800/11/cha800_11.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha800/11/cha800_11.mdf2.32"
                     ],
@@ -119,6 +122,7 @@
                 {
                     "id": "cha800_12",
                     "mesh": "cha800/12/cha800_12.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha800/12/cha800_12.mdf2.32"
                     ],
@@ -128,6 +132,7 @@
                 {
                     "id": "cha800_13",
                     "mesh": "cha800/13/cha800_13.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha800/13/cha800_13.mdf2.32"
                     ],
@@ -143,6 +148,7 @@
                 {
                     "id": "cha801_10",
                     "mesh": "cha801/10/cha801_10.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha801/10/cha801_10.mdf2.32"
                     ],
@@ -152,6 +158,7 @@
                 {
                     "id": "cha801_13",
                     "mesh": "cha801/13/cha801_13.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha801/13/cha801_13.mdf2.32"
                     ],
@@ -160,6 +167,7 @@
                 {
                     "id": "cha803_10",
                     "mesh": "cha803/10/cha803_10.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha803/10/cha803_10.mdf2.32"
                     ],
@@ -169,6 +177,7 @@
                 {
                     "id": "cha803_13",
                     "mesh": "cha803/13/cha803_13.mesh.221108797",
+                    "blank_mesh": "head_ada.mesh.221108797",
                     "mdf2": [
                         "cha803/13/cha803_13.mdf2.32"
                     ],

@@ -86,6 +86,7 @@
         {
           "id": "cha000_10",
           "mesh": "cha000/10/cha000_10.mesh.221108797",
+          "blank_mesh": "head_leon.mesh.221108797",
           "mdf2": [
             "cha000/10/cha000_10.mdf2.32",
             "cha000/10/cha000_10a.mdf2.32",
@@ -114,6 +115,7 @@
         {
           "id": "cha000_11",
           "mesh": "cha000/11/cha000_11.mesh.221108797",
+          "blank_mesh": "head_leon.mesh.221108797",
           "mdf2": [
             "cha000/11/cha000_11.mdf2.32"
           ],
