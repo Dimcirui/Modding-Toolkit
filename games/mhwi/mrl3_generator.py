@@ -13,6 +13,7 @@ from ...core.mdf_generator_base import (
     MdfGenRefreshBase,
     analyse_entry, bake_entry, run_generator_slots,
     _slugify, _strip_blender_suffix, _separate_mesh_by_material, report_tex_name_collisions,
+    collection_name_map,
     _is_albedo_slot, _generate_solid_texture_path,
     _detect_max_tex_size, _find_meshes_by_material,
     load_mhwi_preset_enum_items, bundled_mhwi_preset,
@@ -436,7 +437,7 @@ class MHWI_OT_Mrl3GenProcess(bpy.types.Operator):
         pbr_paths = bake_entry(self, context, mat, mat_entry, job, mesh_objects, temp_dir,
                                max(_detect_max_tex_size(mat), self._bake_size), self._log_tag)
 
-        tex_name = _slugify(_strip_blender_suffix(mat_name))
+        tex_name = collection_name_map(mod3_col).get(mat_name) or _slugify(_strip_blender_suffix(mat_name))
 
         with open(preset_path, encoding='utf-8') as f:
             preset_data = json.load(f)

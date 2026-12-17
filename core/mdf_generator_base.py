@@ -2027,6 +2027,45 @@ def _strip_blender_suffix(name):
     return re.sub(r'\.\d+$', '', name)
 
 
+def re_name_map(material_names):
+    """``{blender material: RE material name}``, the name used for the MDF material,
+    the separated mesh (``Group_0_Sub_N__<name>``) and the texture files.
+
+    Names that differ only by Blender's ``.001`` suffix share one name on purpose
+    (an import duplicate of the same material).  Names that only collide once
+    slugified -- ``skirts`` and ``skirts+`` both become ``skirts`` -- are different
+    materials: the first in sort order keeps the slug, the rest get ``_1``, ``_2``...
+    Sharing the slug there gave the MDF two materials of one name, which RE Mesh
+    Editor refuses to export (and the textures of one overwrote the other's).
+    """
+    groups = {}
+    for n in sorted(set(material_names), key=lambda n: (_strip_blender_suffix(n), n)):
+        base = _strip_blender_suffix(n)
+        groups.setdefault(_slugify(base), {}).setdefault(base, []).append(n)
+    taken = set(groups)
+    out = {}
+    for slug, bases in groups.items():
+        for i, names in enumerate(bases.values()):
+            name = slug
+            if i:
+                k = i
+                while f"{slug}_{k}" in taken:
+                    k += 1
+                name = f"{slug}_{k}"
+                taken.add(name)
+            for n in names:
+                out[n] = name
+    return out
+
+
+def collection_name_map(mesh_col):
+    """``re_name_map`` over every material the collection's meshes use ({} without one)."""
+    if mesh_col is None:
+        return {}
+    return re_name_map({slot.material.name for o in mesh_col.all_objects if o.type == 'MESH'
+                        for slot in o.material_slots if slot.material is not None})
+
+
 def colliding_tex_names(entries):
     """``[(name, [blender materials])]`` for the names two or more *entries* share.
 
@@ -2034,14 +2073,15 @@ def colliding_tex_names(entries):
     duplicate of ``Body`` and should land on the same files -- but when the two
     really are different materials, the later one silently overwrites the
     earlier one's textures and gets the same MDF material name.  The generator
-    cannot tell the cases apart, so it says so instead of guessing.
+    cannot tell the cases apart, so it says so instead of guessing.  (Names that
+    only collide once slugified are told apart by ``re_name_map``.)
     """
     groups = {}
     for e in entries:
         mat = getattr(e, 'blender_material', '') or ''
         if mat:
-            groups.setdefault(_slugify(_strip_blender_suffix(mat)), []).append(mat)
-    return [(n, ms) for n, ms in groups.items() if len(ms) > 1]
+            groups.setdefault(_strip_blender_suffix(mat), []).append(mat)
+    return [(_slugify(n), ms) for n, ms in groups.items() if len(ms) > 1]
 
 
 def report_tex_name_collisions(op, entries):
@@ -2072,7 +2112,7 @@ def _parse_group_sub_name(obj_name):
     return name
 
 
-def _material_name_for(mat_name, mesh_objects):
+def _material_name_for(mat_name, mesh_objects, name_map=None):
     """The name to give this material's MDF2 materialName -- and, when it
     came from a mesh, the reason _separate_mesh_by_material below leaves
     that mesh's own name alone instead of churning it every generator run.
@@ -2093,6 +2133,8 @@ def _material_name_for(mat_name, mesh_objects):
         name = _parse_group_sub_name(obj.name)
         if name is not None:
             return name
+    if name_map and mat_name in name_map:
+        return name_map[mat_name]
     return _slugify(_strip_blender_suffix(mat_name))
 
 
@@ -2402,12 +2444,14 @@ def _separate_mesh_by_material(context, mesh_col):
         else:
             to_rename.append(obj)
 
+    name_map = re_name_map({o.data.materials[0].name for o in to_rename
+                            if o.data.materials and o.data.materials[0] is not None})
     sub_index = 0
     for obj in sorted(to_rename, key=lambda o: o.name):
         while sub_index in used_subs:
             sub_index += 1
         mat  = obj.data.materials[0] if obj.data.materials else None
-        slug = _slugify(_strip_blender_suffix(mat.name)) if mat else f"unnamed_{sub_index}"
+        slug = name_map[mat.name] if mat else f"unnamed_{sub_index}"
         new_name      = f"Group_0_Sub_{sub_index}__{slug}"
         obj.name      = new_name
         obj.data.name = new_name
@@ -2840,7 +2884,7 @@ class MdfGenProcessBase(bpy.types.Operator):
         # tex_name feeds every texture filename/binding path below and must
         # not carry it -- mirrors core.mdf_tex_processor_base's own
         # mat_item.material_name.removesuffix('_UseSC').
-        material_name = _material_name_for(mat_name, mesh_objects)
+        material_name = _material_name_for(mat_name, mesh_objects, collection_name_map(mesh_col))
         tex_name = material_name.removesuffix('_UseSC')
 
         with open(preset_path, encoding='utf-8') as f:
