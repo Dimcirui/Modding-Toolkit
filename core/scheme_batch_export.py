@@ -1814,6 +1814,7 @@ def build_classes(exp):
                         op_c.character_id = character_id; op_c.entry_id = entry_id; op_c.suffix = "fbxskel"
 
         def execute(self, context):
+            from . import pre_export_check_ops as pec
             if spec.check_game is not None and pec.gate_blocks(self):
                 return {'CANCELLED'}
             category, name = OPS.batch_export.split(".")
