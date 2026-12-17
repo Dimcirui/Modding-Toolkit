@@ -74,7 +74,14 @@ class QuickProfile:
     gen_settings_attr: str = ""
     #: zip file name prefix ("MHWilds")
     zip_prefix: str = ""
+    #: text-key overrides {shared key: game key}, for messages that name the game
+    keys: dict = field(default_factory=dict)
     extra: dict = field(default_factory=dict)
+
+
+def tr(profile, key):
+    """T() of *key*, or of the profile's own key for it."""
+    return T(profile.keys.get(key, key) if profile is not None else key)
 
 
 # ── pairing ───────────────────────────────────────────────────────────────────
@@ -140,11 +147,32 @@ def set_presets(context, src, ref, profile):
         return "mhws.quick.no_source_preset"
     y = profile.target_preset(ref)
     if y is None:
-        return "mhws.operators.no_wilds_preset_detected"
+        return profile.keys.get("mhws.operators.no_wilds_preset_detected",
+                                "mhws.operators.no_wilds_preset_detected")
     settings.import_preset_enum = x
     settings.pose_import_preset_enum = x
     settings.target_preset_enum = y
     settings.ignore_aux_bones = not keep_twist(src, settings)
+    return None
+
+
+def detect_target_preset(game_code, ref=None):
+    """The game's bone (Y) preset file: the first in assets/presets/bone whose
+    ``preset_info.game_code`` matches, else coverage detection against *ref* (>= 95%)."""
+    bone_dir = os.path.join(_ADDON_ROOT, "assets", "presets", "bone")
+    if os.path.isdir(bone_dir):
+        for fname in sorted(os.listdir(bone_dir)):
+            if not fname.endswith('.json'):
+                continue
+            try:
+                with open(os.path.join(bone_dir, fname), encoding='utf-8') as fh:
+                    if json.load(fh).get('preset_info', {}).get('game_code') == game_code:
+                        return fname
+            except Exception:
+                continue
+    if ref is not None:
+        from .bone_mapper import auto_detect_preset
+        return auto_detect_preset(ref, is_import_x=False)
     return None
 
 
@@ -610,7 +638,7 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
 
     y_preset = profile.target_preset(ref)
     if y_preset is None:
-        op.report({'WARNING'}, T("mhws.operators.no_wilds_preset_detected"))
+        op.report({'WARNING'}, tr(profile, "mhws.operators.no_wilds_preset_detected"))
         return None
     settings.target_preset_enum = y_preset
 
@@ -820,10 +848,10 @@ def extra_roots(ref, root_bone="root"):
     return sorted(b.name for b in ref.data.bones if b.parent is None and b.name != root_bone)
 
 
-def pair_or_report(op, context):
+def pair_or_report(op, context, profile=None):
     src, ref = find_pair(context)
     if src is None:
-        op.report({'WARNING'}, T("mhws.quick.no_pair"))
+        op.report({'WARNING'}, tr(profile, "mhws.quick.no_pair"))
     return src, ref
 
 
@@ -937,7 +965,7 @@ def draw_convert(op, context, profile):
         row = layout.row()
         row.active = False
         row.label(text=T("mhws.quick.pair_label").format(
-            src=src.name, ref=ref.name if ref else T("mhws.quick.ref_pending")),
+            src=src.name, ref=ref.name if ref else tr(profile, "mhws.quick.ref_pending")),
             icon='ARMATURE_DATA')
         preset = resolve_source_preset(context, src, profile)
         row = layout.row()
@@ -955,7 +983,7 @@ def draw_convert(op, context, profile):
     col.prop(op, "ground_to_mesh", text=T("mhws.quick.opt_ground"))
     col.prop(op, "keep_twist", text=T("mhws.quick.opt_keep_twist"))
     if profile.post_align is not None:
-        col.prop(op, "optimize_skeleton", text=T("mhws.quick.opt_optimize"))
+        col.prop(op, "optimize_skeleton", text=tr(profile, "mhws.quick.opt_optimize"))
 
     box = layout.box()
     col = box.column(align=True)
@@ -980,7 +1008,7 @@ def draw_convert(op, context, profile):
 
     col = layout.column(align=True)
     col.prop(op, "merge_orphans", text=T("mhws.quick.opt_orphans"))
-    col.prop(op, "rebind", text=T("mhws.quick.opt_rebind"))
+    col.prop(op, "rebind", text=tr(profile, "mhws.quick.opt_rebind"))
     col.prop(op, "fix_roots", text=T("mhws.quick.opt_roots"))
     if profile.aux is not None:
         col.prop(op, "optimize_aux", text=T("mhws.quick.opt_optimize_aux"))
@@ -1099,7 +1127,7 @@ def run_convert(op, context, profile):
     if orphans:
         problems = True
         shown = ", ".join(orphans[:8]) + (" …" if len(orphans) > 8 else "")
-        op.report({'WARNING'}, T("mhws.quick.unmatched_groups").format(
+        op.report({'WARNING'}, tr(profile, "mhws.quick.unmatched_groups").format(
             n=len(orphans), names=shown))
     roots = extra_roots(ref, profile.root_bone)
     if roots:
@@ -1111,7 +1139,7 @@ def run_convert(op, context, profile):
     if op.pose_check:
         bpy.ops.modder.pose_check(game=profile.game_code)
     if not problems:
-        op.report({'INFO'}, T("mhws.quick.convert_done"))
+        op.report({'INFO'}, tr(profile, "mhws.quick.convert_done"))
     return {'FINISHED'}
 
 
@@ -1237,15 +1265,15 @@ def restore_rest(ref):
         _restore(ref)
 
 
-def converted_pair(op, context):
+def converted_pair(op, context, profile=None):
     """(source, reference, mesh collection) of a converted pair, else reports and
     returns (None, None, None)."""
-    src, ref = pair_or_report(op, context)
+    src, ref = pair_or_report(op, context, profile)
     if src is None:
         return None, None, None
     mesh_col = mesh_collection_of(ref)
     if mesh_col is None or not ref.get(KEY_DONE):
-        op.report({'WARNING'}, T("mhws.quick.convert_first"))
+        op.report({'WARNING'}, tr(profile, "mhws.quick.convert_first"))
         return None, None, None
     return src, ref, mesh_col
 
@@ -1342,7 +1370,7 @@ def draw_source_box(layout, context, ws, profile):
                    else T("mhws.quick.no_source_preset"))
 
 
-def draw_mod_box(layout, ws):
+def draw_mod_box(layout, ws, profile=None):
     box = layout.box()
     box.label(text=T("mhws.quick.ws_section_mod"), icon='FILE_FOLDER')
     box.prop(ws, "mods_dir", text=T("mhws.quick.ws_mods_dir"))
@@ -1351,7 +1379,7 @@ def draw_mod_box(layout, ws):
     hint = box.row()
     hint.active = False
     hint.label(text=T("mhws.quick.ws_root_preview").format(path=root) if root
-               else T("mhws.quick.ws_root_unset"))
+               else tr(profile, "mhws.quick.ws_root_unset"))
     box.prop(ws, "author", text=T("mhws.quick.ws_author"))
     box.prop(ws, "version", text=T("mhws.quick.ws_version"))
     box.prop(ws, "description", text=T("mhws.quick.ws_description"))

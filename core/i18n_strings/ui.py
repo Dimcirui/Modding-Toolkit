@@ -253,6 +253,7 @@ STRINGS = {
     "ui.game_sections.btn_quick_workspace": {"EN": "Set Up Mod Workspace", "ZH": "设定 Mod 工作区"},
     "ui.game_sections.btn_quick_tpose":   {"EN": "Convert to T-Pose",        "ZH": "转为 T-pose"},
     "ui.game_sections.btn_quick_convert": {"EN": "One-Click Convert Wilds Model", "ZH": "一键转换荒野模型"},
+    "ui.game_sections.btn_quick_convert_re4": {"EN": "One-Click Convert RE4 Model", "ZH": "一键转换 RE4 模型"},
     "ui.game_sections.btn_quick_materials": {"EN": "Generate Materials", "ZH": "生成材质"},
     "ui.game_sections.btn_quick_export":  {"EN": "Export", "ZH": "导出"},
     "ui.game_sections.group_rig":      {"EN": "Skeleton & Mesh",          "ZH": "骨架 & 网格处理"},

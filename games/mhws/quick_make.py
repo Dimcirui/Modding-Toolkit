@@ -265,7 +265,7 @@ def draw_workspace(layout, context):
     settings = context.scene.mhw_suite_settings
 
     qm.draw_source_box(layout, context, ws, PROFILE)
-    qm.draw_mod_box(layout, ws)
+    qm.draw_mod_box(layout, ws, PROFILE)
 
     box = layout.box()
     box.label(text=T("mhws.quick.section_export"), icon='EXPORT')
@@ -369,7 +369,7 @@ class MHWS_OT_QuickMaterials(bpy.types.Operator):
         if not re_mesh_op_available('exportfile'):
             self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
             return {'CANCELLED'}
-        src, ref, mesh_col = qm.converted_pair(self, context)
+        src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
         if src is None:
             return {'CANCELLED'}
         missing = workspace_missing(context)
@@ -418,7 +418,7 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
         if not re_mesh_op_available('exportfile'):
             self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
             return {'CANCELLED'}
-        src, ref, mesh_col = qm.converted_pair(self, context)
+        src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
         if src is None:
             return {'CANCELLED'}
         missing = workspace_missing(context)

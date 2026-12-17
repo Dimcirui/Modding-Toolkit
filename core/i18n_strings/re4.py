@@ -453,4 +453,45 @@ STRINGS = {
         "EN": "Convert the selected MDF material object(s) to a different RE Mesh Editor preset material, "
               "migrating custom texture paths (and optionally params)",
         "ZH": "将选中的 MDF 材质物体转换为另一个 RE Mesh Editor 预设材质，迁移自定义贴图路径 (可选连带参数)"},
+
+    # ── quick_make.py ────────────────────────────────────────────────────────
+    "re4.quick.route_re4": {
+        "EN": "This is already an RE4 skeleton; there is nothing to convert",
+        "ZH": "这已经是 RE4 骨架，不需要转换"},
+    "re4.quick.character": {"EN": "Character", "ZH": "角色"},
+    "re4.quick.tpose_desc": {
+        "EN": "Level the arms into a T-pose if they are not level (A-pose to T-pose, or REE to T-Pose for "
+              "RE Engine skeletons), then check the upper arm, forearm and hand",
+        "ZH": "手臂不水平就转成 T-pose（A 转 T，RE Engine 骨架用 REE 转 Tpose），再检查上臂、前臂、手是否水平"},
+    "re4.quick.convert_desc": {
+        "EN": "Import the chosen character's RE4 reference skeleton, ground, scale and align the model, graft "
+              "physics bones, rename vertex groups and bind the meshes to the RE4 skeleton, with each step "
+              "selectable",
+        "ZH": "导入所选角色的 RE4 参考骨架，落地、缩放并对齐模型，移植物理骨、重命名顶点组并把网格绑定到 RE4 骨架，"
+              "各步可勾选"},
+    "re4.quick.convert_title": {"EN": "One-Click Convert RE4 Model", "ZH": "一键转换 RE4 模型"},
+    "re4.quick.no_preset_detected": {
+        "EN": "Could not find the RE4 bone preset; select the target preset in the panel and retry",
+        "ZH": "未找到 RE4 骨骼预设，请在面板中选择目标预设后重试"},
+    "re4.quick.convert_done": {"EN": "Converted to an RE4 model", "ZH": "已转为 RE4 模型"},
+    "re4.quick.convert_first": {
+        "EN": "Run One-Click Convert RE4 Model first", "ZH": "请先运行「一键转换 RE4 模型」"},
+    "re4.quick.no_pair": {
+        "EN": "Select the source or RE4 skeleton from One-Click Convert RE4 Model, or select both with the "
+              "RE4 skeleton active",
+        "ZH": "选中「一键转换 RE4 模型」用过的源骨架或 RE4 骨架，或同时选中两具骨架并以 RE4 骨架为活动物体"},
+    "re4.quick.opt_optimize": {
+        "EN": "Optimize RE4 skeleton after aligning (knees, helper bones on the limbs)",
+        "ZH": "对齐后优化 RE4 骨架（膝、肢体上的辅助骨）"},
+    "re4.quick.opt_rebind": {
+        "EN": "Bind meshes to the RE4 skeleton and move them into its mesh collection",
+        "ZH": "网格改绑到 RE4 骨架并移入其 mesh 集合"},
+    "re4.quick.ref_pending": {
+        "EN": "(RE4 skeleton imported on run)", "ZH": "（运行时导入 RE4 骨架）"},
+    "re4.quick.unmatched_groups": {
+        "EN": "{n} vertex groups have no bone of the same name on the RE4 skeleton: {names}",
+        "ZH": "{n} 个顶点组在 RE4 骨架上没有同名骨骼：{names}"},
+    "re4.quick.ws_root_unset": {
+        "EN": "Pick the Mods folder (e.g. Fluffy's Games/RE4R/Mods) and a name",
+        "ZH": "选择 Mods 文件夹（例如 Fluffy 的 Games/RE4R/Mods）并填写名字"},
 }
