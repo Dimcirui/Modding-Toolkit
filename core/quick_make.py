@@ -1320,33 +1320,49 @@ def texture_base(ws):
     return f"{author}/{mod}" if author else f"QuickMake/{mod}"
 
 
-def modinfo_text(ws):
+def modinfo_text(ws, name=None, addon_for=None):
+    """*name* / *addon_for*: an add-on sub-mod's own name and the main mod it needs
+    (release skill: ``Requirement`` and ``addonfor`` both name the main mod)."""
     # the description goes in exactly as the author wrote it
-    lines = [f"name={ws.mod_name.strip()}",
+    lines = [f"name={name or ws.mod_name.strip()}",
              f"version={ws.version.strip() or 'v1.0.0'}",
              f"description={ws.description.strip()}"]
     if ws.author.strip():
         lines.append(f"author={ws.author.strip()}")
     lines.append("category=Apparel")
+    if addon_for:
+        lines += [f"Requirement={addon_for}", f"addonfor={addon_for}"]
     return "\r\n".join(lines) + "\r\n"
 
 
-def write_modinfo(ws, root):
+def write_modinfo(ws, root, name=None, addon_for=None):
     path = os.path.join(root, "modinfo.ini")
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(modinfo_text(ws))
+        f.write(modinfo_text(ws, name, addon_for))
     return path
 
 
-def make_zip(ws, root, prefix):
-    """<prefix> - <name> v<version>.zip beside the mod folder, holding that folder."""
+def make_zip(ws, root, prefix, extra_roots=()):
+    """<prefix> - <name> v<version>.zip beside the mod folder, holding that folder and
+    *extra_roots* (add-on sub-mods, siblings of *root*) each as a top-level folder."""
     import shutil
+    import zipfile
     version = ws.version.strip() or "v1.0.0"
     if not version.lower().startswith("v"):
         version = "v" + version
     stem = BAD_DIR_CHARS.sub("_", f"{prefix} - {ws.mod_name.strip()} {version}")
-    base = os.path.join(os.path.dirname(root), stem)
-    return shutil.make_archive(base, "zip", os.path.dirname(root), os.path.basename(root))
+    parent = os.path.dirname(root)
+    base = os.path.join(parent, stem)
+    if not extra_roots:
+        return shutil.make_archive(base, "zip", parent, os.path.basename(root))
+    path = base + ".zip"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for folder in (root, *extra_roots):
+            for dirpath, _dirs, files in os.walk(folder):
+                for fn in files:
+                    full = os.path.join(dirpath, fn)
+                    zf.write(full, os.path.relpath(full, parent))
+    return path
 
 
 def guess_mod_name(context):
@@ -1385,7 +1401,7 @@ def draw_mod_box(layout, ws, profile=None):
     box.prop(ws, "description", text=T("mhws.quick.ws_description"))
 
 
-def draw_material_box(layout, ws):
+def draw_material_box(layout, ws, profile=None):
     box = layout.box()
     box.label(text=T("mhws.quick.section_material"), icon='MATERIAL')
     row = box.row(align=True)
@@ -1393,7 +1409,7 @@ def draw_material_box(layout, ws):
     row.prop_enum(ws, "material_mode", 'AUTO', text=T("mhws.quick.mode_auto"))
     hint = box.row()
     hint.active = False
-    hint.label(text=T("mhws.quick.material_mode_hint_auto" if ws.material_mode == 'AUTO'
-                      else "mhws.quick.material_mode_hint_standard"))
+    hint.label(text=tr(profile, "mhws.quick.material_mode_hint_auto" if ws.material_mode == 'AUTO'
+                       else "mhws.quick.material_mode_hint_standard"))
     box.prop(ws, "toon", text=T("mhws.quick.opt_toon"))
     return box

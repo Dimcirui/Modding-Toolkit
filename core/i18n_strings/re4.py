@@ -494,4 +494,34 @@ STRINGS = {
     "re4.quick.ws_root_unset": {
         "EN": "Pick the Mods folder (e.g. Fluffy's Games/RE4R/Mods) and a name",
         "ZH": "选择 Mods 文件夹（例如 Fluffy 的 Games/RE4R/Mods）并填写名字"},
+    "re4.quick.ws_desc": {
+        "EN": "Fill in the mod folder, name and export options once; the later steps, the batch exporter "
+              "and the generator panel use them without asking again",
+        "ZH": "一次填好 mod 文件夹、名字和导出选项；后面的步骤以及批量导出、生成器面板都直接使用，不再询问"},
+    "re4.quick.character_locked": {
+        "EN": "The character is the one the model was converted to",
+        "ZH": "角色以转换时所选的为准"},
+    "re4.quick.material_mode_hint_auto": {
+        "EN": "Names with hair use hair, the rest standard (RE4 has no skin preset)",
+        "ZH": "名字含头发的用 hair，其余用 standard（RE4 没有 skin 预制材质）"},
+    "re4.quick.opt_bind_physics": {
+        "EN": "Bind the .chain collection too (when there is exactly one)",
+        "ZH": "同时绑定 .chain 集合（场景里只有一个时）"},
+    "re4.quick.opt_fakebone_addon": {
+        "EN": "Also export a fake-bone skeleton as an add-on sub-mod",
+        "ZH": "另出假头法骨架附加包"},
+    "re4.quick.ws_derived": {
+        "EN": "Textures: _Chainsaw/Character/ch/{tex}    Scheme: {scheme}",
+        "ZH": "贴图：_Chainsaw/Character/ch/{tex}    方案：{scheme}"},
+    "re4.quick.export_desc": {
+        "EN": "Put the whole model and its generated materials into the character's body slots, blank the "
+              "head and hair, then batch export with the vanilla skeleton aligned to the model",
+        "ZH": "把整个模型和生成好的材质放进角色的身体槽位，头部、头发用空模，再按对齐到模型的原生骨架批量导出"},
+    "re4.quick.no_body_groups": {
+        "EN": "Scheme {scheme} names no body group", "ZH": "方案 {scheme} 没有指定身体组"},
+    "re4.quick.fakebone_done": {
+        "EN": "Fake-bone add-on: {path}", "ZH": "假头法附加包：{path}"},
+    "re4.quick.fakebone_failed": {
+        "EN": "The fake-bone skeleton was not written (see the console)",
+        "ZH": "假头法骨架没有写出（见控制台）"},
 }

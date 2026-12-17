@@ -55,9 +55,10 @@ SPEC = SchemeExportSpec(
 )
 
 #: Scheme character -> the model SKS files RE4 bindings under: its actor
-#: (RE4R/Adapter.lua actor_of_path -- cha000 is Leon, cha200/800/801/803 Ada).
-#: SKS drives no other character's face.
-SKS_ACTORS = {"re4_leon": "leon", "re4_ada": "ada"}
+#: (RE4R/Adapter.lua actor_of_path -- cha000 is Leon, cha100/102 Ashley,
+#: cha200/800/801/803 Ada).  Ashley has an actor but no calibration yet, so SKS
+#: applies her presets but reads no expressions from her face.
+SKS_ACTORS = {"re4_leon": "leon", "re4_ashley": "ashley", "re4_ada": "ada"}
 
 
 def part_id(mesh_path):

@@ -410,14 +410,20 @@ OWN_ENTRIES = {
     },
     'RE4': {
         # 快速制作: MMD / VRChat / Endfield -> RE4 (games/re4/quick_make.py), same
-        # order as Wilds.  Workspace, materials and export come with P3.
+        # order as Wilds.
         'quick': [
+            op("re4.quick_workspace", "ui.game_sections.btn_quick_workspace",
+               'FILE_FOLDER'),
             op("re4.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
             op("re4.quick_convert", "ui.game_sections.btn_quick_convert_re4",
                'ARMATURE_DATA'),
             _pose_check('RE4'),
             _fit_colliders('RE4'),
             _re_chain('re4'),
+            op("re4.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
+               needs='re_mesh'),
+            op("re4.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
+               needs='re_mesh'),
         ],
         'rig': [op("re4.fakebone_one_click", "ui.main_panel.btn_gen_fakebone",
                    'ARMATURE_DATA', needs='re_fbxskel')],

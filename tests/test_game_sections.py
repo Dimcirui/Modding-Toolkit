@@ -42,9 +42,10 @@ ADDED_SINCE = {
     # deliberately absent.
     "mhrs": {"mhrs.batch_import_dialog", "modder.fit_colliders"},
     # Game Pose Check: the games with a frame in assets/validation_poses.
-    # RE4 quick make (P2): T-pose and convert; workspace / materials / export in P3.
+    # RE4 quick make: the same six steps as Wilds.
     "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog", "modder.pose_check",
-            "modder.fit_colliders", "re4.quick_tpose", "re4.quick_convert"},
+            "modder.fit_colliders", "re4.quick_workspace", "re4.quick_tpose", "re4.quick_convert",
+            "re4.quick_materials", "re4.quick_export"},
     "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog",
             "modder.fit_colliders", "modder.pose_check"},
     # The scheme batch import (core/scheme_batch_import.py), for the games whose
@@ -121,8 +122,9 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     're4': {
-        'quick': ["re4.quick_tpose", "re4.quick_convert", "modder.pose_check",
-                  "modder.pose_check", "modder.fit_colliders", "re4.auto_create_chains"],
+        'quick': ["re4.quick_workspace", "re4.quick_tpose", "re4.quick_convert",
+                  "modder.pose_check", "modder.pose_check", "modder.fit_colliders",
+                  "re4.auto_create_chains", "re4.quick_materials", "re4.quick_export"],
         'io': ["modder.import_reference_model", "re4.batch_import_dialog",
                "modder.pre_export_check", "re4.batch_export_dialog"],
         'rig': ["mhw.mmd_face_weights", "re4.add_facial_bones", "mt.sks_configure_shape_keys",

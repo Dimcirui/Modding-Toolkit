@@ -32,6 +32,8 @@ _STRIP_SUBTREES = ("FacialDef_Face", "FacialDef_Neck")
 #: 导入时量下的数据（参考骨架上）
 _KEY_HELPERS = "mt_quick_re4_helpers"
 _KEY_CLAVICLE = "mt_quick_re4_clavicle"
+#: 参考骨架是哪个角色的：导出按它选方案，转换后再改工作区里的角色不影响
+_KEY_CHARACTER = "mt_quick_re4_character"
 
 _CHARACTERS = (("leon", "Leon", ""), ("ashley", "Ashley", ""), ("ada", "Ada", ""))
 
@@ -124,6 +126,7 @@ def _strip_ref(arm):
     for n in kill:
         ebs.remove(ebs[n])
     bpy.ops.object.mode_set(mode='OBJECT')
+    arm[_KEY_CHARACTER] = _character(ctx)
 
     mapper = _mapper()
     if mapper is not None:
@@ -345,15 +348,61 @@ PROFILE = qm.QuickProfile(
         "mhws.quick.ref_pending": "re4.quick.ref_pending",
         "mhws.quick.unmatched_groups": "re4.quick.unmatched_groups",
         "mhws.quick.ws_root_unset": "re4.quick.ws_root_unset",
+        "mhws.quick.material_mode_hint_auto": "re4.quick.material_mode_hint_auto",
     },
 )
 
 
-# ── 工作区（P2 只有来源与角色；Mod 与导出那几项 P3 加） ─────────────────────────
+# ── Mod 工作区 ────────────────────────────────────────────────────────────────
+# 与荒野相同：一次填好，存在场景里，设定时同时写进批量导出 / 生成器各自的设置。
+# 没有装备与部位：整个模型放进所选角色方案的身体组（不拆头，表情走 SKS）。
+
+#: 角色 -> 导出方案（assets/export_schemes/re4/）
+_SCHEMES = {"leon": "re4_leon.json", "ashley": "re4_ashley.json", "ada": "re4_ada.json"}
+#: 假头法附加子 mod 的文件夹 / name 后缀
+FAKEBONE_SUFFIX = " - FakeBone"
+
 
 class RE4QuickWorkspace(bpy.types.PropertyGroup):
     source_preset: stable_enum("source_preset", qm.source_items)
     character: bpy.props.EnumProperty(items=_CHARACTERS, default="leon")
+    mods_dir: bpy.props.StringProperty(subtype='DIR_PATH')
+    mod_name: bpy.props.StringProperty()
+    author: bpy.props.StringProperty()
+    version: bpy.props.StringProperty(default="v1.0.0")
+    description: bpy.props.StringProperty()
+    material_mode: bpy.props.EnumProperty(
+        items=(('STANDARD', "Generic", ""), ('AUTO', "By Name", "")), default='STANDARD')
+    toon: bpy.props.BoolProperty(default=False)
+    bind_physics: bpy.props.BoolProperty(default=True)
+    use_blank: bpy.props.BoolProperty(default=True)
+    fakebone_addon: bpy.props.BoolProperty(default=False)
+    write_modinfo: bpy.props.BoolProperty(default=True)
+    make_zip: bpy.props.BoolProperty(default=False)
+
+
+mod_folder = qm.mod_folder
+texture_base = qm.texture_base
+
+
+def ref_character(context, ref=None):
+    """转换时用的角色（参考骨架上记着）；还没转换时取工作区里选的。"""
+    if ref is not None and ref.get(_KEY_CHARACTER) in _SCHEMES:
+        return ref[_KEY_CHARACTER]
+    return _character(context)
+
+
+def scheme_file(context, ref=None):
+    return _SCHEMES[ref_character(context, ref)]
+
+
+def fakebone_folder(ws):
+    root = mod_folder(ws)
+    return root + FAKEBONE_SUFFIX if root else ""
+
+
+def fakebone_name(ws):
+    return ws.mod_name.strip() + FAKEBONE_SUFFIX
 
 
 def _draw_character(layout, context):
@@ -362,6 +411,67 @@ def _draw_character(layout, context):
     row.label(text=T("re4.quick.character"))
     for cid, label, _d in _CHARACTERS:
         row.prop_enum(ws, "character", cid, text=label)
+
+
+def workspace_missing(context):
+    """没填的必填项的文案键；全齐时空列表。"""
+    ws = context.scene.re4_quick_ws
+    out = []
+    if not ws.mods_dir.strip():
+        out.append("mhws.quick.ws_need_mods_dir")
+    if not ws.mod_name.strip():
+        out.append("mhws.quick.ws_need_name")
+    return out
+
+
+def apply_workspace(context):
+    """把工作区写进批量导出与生成器的设置；建好 mod 文件夹。返回 Mod Root。"""
+    import os
+    from .profile import PROFILE as GAME
+    from ...core import mod_root
+    scene = context.scene
+    ws = scene.re4_quick_ws
+    root = mod_folder(ws)
+    if not root:
+        return ""
+    os.makedirs(root, exist_ok=True)
+    mod_root.clear_cache()
+    scene[GAME.natives.root_key] = root
+    scene.re4_mdf_generator.texture_base_path = texture_base(ws)
+    scene.mhw_suite_settings.re4_use_blank_export = ws.use_blank
+    return root
+
+
+def draw_workspace(layout, context):
+    ws = context.scene.re4_quick_ws
+    src, ref = qm.find_pair(context)
+    qm.draw_source_box(layout, context, ws, PROFILE)
+    # 角色决定参考骨架与导出方案：转换之后以参考骨架上记的为准
+    box = layout.box()
+    col = box.column()
+    converted = ref is not None and ref.get(_KEY_CHARACTER) in _SCHEMES
+    col.enabled = not converted
+    _draw_character(col, context)
+    if converted:
+        hint = box.row()
+        hint.active = False
+        hint.label(text=T("re4.quick.character_locked"))
+    qm.draw_mod_box(layout, ws, PROFILE)
+
+    box = layout.box()
+    box.label(text=T("mhws.quick.section_export"), icon='EXPORT')
+    col = box.column(align=True)
+    col.prop(ws, "bind_physics", text=T("re4.quick.opt_bind_physics"))
+    col.prop(ws, "use_blank", text=T("ui.prop.use_blank_export"))
+    col.prop(ws, "fakebone_addon", text=T("re4.quick.opt_fakebone_addon"))
+    col.prop(ws, "write_modinfo", text=T("mhws.quick.ws_write_modinfo"))
+    col.prop(ws, "make_zip", text=T("mhws.quick.ws_make_zip"))
+
+    box = qm.draw_material_box(layout, ws, PROFILE)
+    hint = box.row()
+    hint.active = False
+    hint.label(text=T("re4.quick.ws_derived").format(
+        tex=texture_base(ws), scheme=scheme_file(context, ref)))
 
 
 # ── 操作符 ────────────────────────────────────────────────────────────────────
@@ -427,7 +537,256 @@ class RE4_OT_QuickConvert(bpy.types.Operator):
         return qm.run_convert(self, context, PROFILE)
 
 
-classes = [RE4QuickWorkspace, RE4_OT_QuickTpose, RE4_OT_QuickConvert]
+class RE4_OT_QuickWorkspace(bpy.types.Operator):
+    bl_idname = "re4.quick_workspace"
+    bl_label = "Set Up Mod Workspace"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    #: 从「生成材质」「导出」跳过来时：填齐后接着做那一步
+    then_export: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    then_materials: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("re4.quick.ws_desc")
+
+    def invoke(self, context, event):
+        ws = context.scene.re4_quick_ws
+        if not ws.mod_name.strip():
+            ws.mod_name = qm.guess_mod_name(context)
+        return context.window_manager.invoke_props_dialog(
+            self, width=480, title=T("mhws.quick.ws_title"))
+
+    def draw(self, context):
+        draw_workspace(self.layout, context)
+
+    def execute(self, context):
+        missing = workspace_missing(context)
+        root = apply_workspace(context)
+        if missing:
+            for key in missing:
+                self.report({'WARNING'}, T(key))
+            return {'FINISHED'} if root else {'CANCELLED'}
+        self.report({'INFO'}, T("mhws.quick.ws_done").format(path=root))
+        if self.then_materials:
+            return bpy.ops.re4.quick_materials('EXEC_DEFAULT')
+        if self.then_export:
+            return bpy.ops.re4.quick_export('EXEC_DEFAULT')
+        return {'FINISHED'}
+
+
+def _pair_poll(cls, context):
+    src, _ref = qm.find_pair(context)
+    if src is None:
+        cls.poll_message_set(T("re4.quick.no_pair"))
+        return False
+    return True
+
+
+class RE4_OT_QuickMaterials(bpy.types.Operator):
+    bl_idname = "re4.quick_materials"
+    bl_label = "Generate Materials"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhws.quick.materials_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return _pair_poll(cls, context)
+
+    def invoke(self, context, event):
+        # 贴图路径与 Mod Root 来自工作区：没填齐先打开它
+        if workspace_missing(context):
+            return bpy.ops.re4.quick_workspace('INVOKE_DEFAULT', then_materials=True)
+        return self.execute(context)
+
+    def execute(self, context):
+        from .profile import PROFILE as GAME
+        from ...core import mod_root
+        from ...core.re_mesh_compat import re_mesh_op_available
+
+        scene = context.scene
+        ws = scene.re4_quick_ws
+        if not re_mesh_op_available('exportfile'):
+            self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
+            return {'CANCELLED'}
+        src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
+        if src is None:
+            return {'CANCELLED'}
+        missing = workspace_missing(context)
+        if missing:
+            for key in missing:
+                self.report({'WARNING'}, T(key))
+            return {'CANCELLED'}
+        apply_workspace(context)
+        natives_root = mod_root.read(scene, GAME.natives.root_key)
+        qm.restore_rest(ref)
+        _mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
+            context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon)
+        qm.report_materials(self, ok, failed, unresolved)
+        self.report({'INFO'}, T("mhws.quick.materials_done").format(n=ok))
+        return {'FINISHED'} if not failed else {'CANCELLED'}
+
+
+def single_chain_collection():
+    """场景里唯一的 .chain 集合（.chain2 不算：RE4 方案的槽位是 .chain）；否则 None。"""
+    from ...core.chain_convert import CHAIN_COLLECTION_TYPE, _split_dup_suffix
+    cols = [c for c in bpy.data.collections
+            if c.get("~TYPE") == CHAIN_COLLECTION_TYPE
+            and _split_dup_suffix(c.name)[0].endswith(".chain")]
+    return cols[0] if len(cols) == 1 else None
+
+
+def bind_scheme(scene, scheme, mesh_col, mdf_col, chain_col):
+    """简化模式：整模绑定到方案的身体组，其余组清空（未绑定的项导出时写空模）。
+    返回身体组名列表。"""
+    from .batch_export import EXPORTER
+    cid = scheme["character_id"]
+    body = list(scheme.get("body_groups_for_fbxskel") or ())
+    scene[EXPORTER.simplified_key] = True
+    for group in scheme.get("groups", []):
+        name = group["name"]
+        mine = name in body
+        EXPORTER.set_group_binding(scene, cid, name, "mesh", mesh_col.name if mine else "")
+        EXPORTER.set_group_binding(scene, cid, name, "mdf2", mdf_col.name if mine else "")
+        EXPORTER.set_group_binding(scene, cid, name, "chain",
+                                   chain_col.name if mine and chain_col is not None else "")
+    EXPORTER.set_enabled(scene, cid, "_fbxskel", "fbxskel", True)
+    return body
+
+
+class _SkeletonRun:
+    """export_scheme_fbxskel 写骨架用的最小 run：只记成败。"""
+
+    def __init__(self):
+        self.written, self.failed = [], 0
+
+    def try_export(self, func, filepath, target, label):
+        import os
+        try:
+            os.makedirs(os.path.dirname(filepath), exist_ok=True)
+            print(f"[RE4] {label}: {target} -> {os.path.basename(filepath)}")
+            func(filepath, target)
+            self.written.append(filepath)
+        except Exception as err:
+            print(f"[RE4] FAILED {label}: {err}")
+            self.failed += 1
+
+    def count(self, kind):
+        if kind == "fail":
+            self.failed += 1
+
+
+def export_fakebone_addon(op, context, scheme):
+    """假头法骨架单独写进附加子 mod（与主体同级的文件夹，只含骨架文件）。
+    返回该文件夹，没写出时 None。"""
+    import os
+    from .batch_export import EXPORTER
+    scene = context.scene
+    settings = scene.mhw_suite_settings
+    ws = scene.re4_quick_ws
+    folder = fakebone_folder(ws)
+    os.makedirs(folder, exist_ok=True)
+    run = _SkeletonRun()
+    prev = settings.re4_use_fakebone
+    settings.re4_use_fakebone = True
+    try:
+        EXPORTER.export_scheme_fbxskel(op, context, scene, settings, folder, scheme, run)
+    finally:
+        settings.re4_use_fakebone = prev
+    if run.failed or not run.written:
+        return None
+    if ws.write_modinfo:
+        qm.write_modinfo(ws, folder, name=fakebone_name(ws), addon_for=ws.mod_name.strip())
+    return folder
+
+
+class RE4_OT_QuickExport(bpy.types.Operator):
+    bl_idname = "re4.quick_export"
+    bl_label = "Export"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("re4.quick.export_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return _pair_poll(cls, context)
+
+    def invoke(self, context, event):
+        # 工作区没填齐就先打开它；填齐了直接导出，不再问任何东西
+        if workspace_missing(context):
+            return bpy.ops.re4.quick_workspace('INVOKE_DEFAULT', then_export=True)
+        return self.execute(context)
+
+    def execute(self, context):
+        from .profile import PROFILE as GAME
+        from .batch_export import EXPORTER
+        from ...core import mod_root
+        from ...core.re_mesh_compat import re_mesh_op_available
+
+        scene = context.scene
+        settings = scene.mhw_suite_settings
+        ws = scene.re4_quick_ws
+        if not re_mesh_op_available('exportfile'):
+            self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
+            return {'CANCELLED'}
+        src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
+        if src is None:
+            return {'CANCELLED'}
+        missing = workspace_missing(context)
+        if missing:
+            for key in missing:
+                self.report({'WARNING'}, T(key))
+            return {'CANCELLED'}
+        # 材质由「生成材质」那一步做（最费时，单独一步）；还有没生成的就不导出
+        if qm.report_missing_materials(self, qm.missing_materials(context, PROFILE, mesh_col)):
+            return {'CANCELLED'}
+        mdf_col = qm.find_mdf_collection(context, PROFILE, mesh_col)
+        sfile = scheme_file(context, ref)
+        scheme = EXPORTER.load_scheme(sfile)
+        if not scheme or not scheme.get("body_groups_for_fbxskel"):
+            self.report({'WARNING'}, T("re4.quick.no_body_groups").format(scheme=sfile))
+            return {'CANCELLED'}
+        apply_workspace(context)
+        natives_root = mod_root.read(scene, GAME.natives.root_key)
+        qm.restore_rest(ref)
+
+        # 1. 绑定：整模进身体组；骨架文件一律由原生骨架对齐到模型得出（物理骨不能进
+        #    .skeleton.5，df9851d），主体不带假骨
+        settings.re4_export_scheme = sfile
+        chain_col = single_chain_collection() if ws.bind_physics else None
+        bind_scheme(scene, scheme, mesh_col, mdf_col, chain_col)
+        settings.re4_use_body_arm = True
+        settings.re4_use_fakebone = False
+
+        # 2. 导出（批量导出自己在脚本调用时跑导出前检查与自动修正）、附加包、modinfo、zip
+        qm.select_only(context, (ref,), ref)
+        result = bpy.ops.re4.batch_export('EXEC_DEFAULT')
+        if 'FINISHED' not in result:
+            return result
+        extra = []
+        if ws.fakebone_addon:
+            folder = export_fakebone_addon(self, context, scheme)
+            if folder:
+                extra.append(folder)
+                self.report({'INFO'}, T("re4.quick.fakebone_done").format(path=folder))
+            else:
+                self.report({'WARNING'}, T("re4.quick.fakebone_failed"))
+        if ws.write_modinfo:
+            qm.write_modinfo(ws, natives_root)
+        self.report({'INFO'}, T("mhws.quick.export_done").format(root=natives_root))
+        if ws.make_zip:
+            self.report({'INFO'}, T("mhws.quick.zip_done").format(
+                path=qm.make_zip(ws, natives_root, PROFILE.zip_prefix, extra)))
+        return result
+
+
+classes = [RE4QuickWorkspace, RE4_OT_QuickWorkspace, RE4_OT_QuickTpose, RE4_OT_QuickConvert,
+           RE4_OT_QuickMaterials, RE4_OT_QuickExport]
 
 
 def register():
