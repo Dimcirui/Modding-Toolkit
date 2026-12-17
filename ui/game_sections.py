@@ -394,7 +394,10 @@ OWN_ENTRIES = {
             # No facial bones: the quick flow does expressions as shape keys (SKS).
             _fit_colliders('MHWS'),
             _re_chain('mhws'),
-            # Last: materials from the bundled presets, then batch export.
+            # Last: materials from the bundled presets (the slow step, on its own),
+            # then batch export.
+            op("mhws.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
+               needs='re_mesh'),
             op("mhws.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
                needs='re_mesh'),
         ],

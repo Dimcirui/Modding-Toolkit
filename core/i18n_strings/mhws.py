@@ -204,11 +204,17 @@ STRINGS = {
               "the pose as the rest pose (baking the meshes) first, or clear the pose if it is not wanted",
         "ZH": "这具骨架的静置姿态与当前姿态相差很大，真正的骨架在当前姿态里。请先把当前姿态应用为静置姿态"
               "（同时烘焙网格），或在不需要这个姿态时清空它"},
+    "mhws.quick.materials_desc": {
+        "EN": "Generate mdf2 materials and textures from the bundled presets for every material that has none "
+              "yet. The slowest step; run it again after adding materials",
+        "ZH": "用自带的预制材质，给还没有 mdf2 的每个材质生成 mdf2 与贴图。这是最费时的一步；新增材质后再运行一次"},
+    "mhws.quick.materials_done": {"EN": "{n} materials generated", "ZH": "已生成 {n} 个材质"},
+    "mhws.quick.materials_first": {
+        "EN": "{n} materials have no mdf2 yet ({names}): run Generate Materials first",
+        "ZH": "{n} 个材质还没有 mdf2（{names}）：请先运行「生成材质」"},
     "mhws.quick.export_desc": {
-        "EN": "Generate mdf2 materials and textures from the bundled presets, bind the model to the chosen "
-              "armor part and run batch export",
-        "ZH": "用自带的预制材质生成 mdf2 与贴图，把模型绑定到所选防具部位，再批量导出"},
-    "mhws.quick.export_title": {"EN": "Generate Materials & Export", "ZH": "生成材质并导出"},
+        "EN": "Bind the model and its generated materials to the chosen armor part and run batch export",
+        "ZH": "把模型与生成好的材质绑定到所选防具部位，再批量导出"},
     "mhws.quick.section_material": {"EN": "Materials", "ZH": "材质"},
     "mhws.quick.mode_standard": {"EN": "Generic for all", "ZH": "全部用通用材质"},
     "mhws.quick.mode_auto": {"EN": "Pick by material name", "ZH": "按材质名选"},
@@ -255,9 +261,7 @@ STRINGS = {
     "mhws.quick.ws_need_name": {"EN": "Fill in the mod name", "ZH": "请填写 mod 名字"},
     "mhws.quick.ws_done": {"EN": "Mod workspace: {path}", "ZH": "Mod 工作区：{path}"},
     "mhws.quick.zip_done": {"EN": "Packed: {path}", "ZH": "已打包：{path}"},
-    "mhws.quick.export_done": {
-        "EN": "{materials} materials generated, exported to {root}",
-        "ZH": "已生成 {materials} 个材质，导出到 {root}"},
+    "mhws.quick.export_done": {"EN": "Exported to {root}", "ZH": "已导出到 {root}"},
 
     # ── MHWS_OT_AddFacialBones ───────────────────────────────────────────────
     "mhws.operators.add_facial_bones_desc": {

@@ -5,8 +5,8 @@
 ``mesh-skill/01-skeleton-port.md`` 第一节的第 8–13 步：刷新骨骼颜色、合并辅助骨与
 表情骨（表情走形态键 / SKS，不加表情骨）、移植物理骨、重命名顶点组、改绑到荒野骨架、
 根级骨检查、游戏站姿检查。每一步都是转换弹窗里的一个勾选项，默认值照 skill。
-最后一步「生成材质并导出」用 Toolkit 自带的预制材质给每个网格材质生成 mdf2 与
-贴图，绑定到所选部位，再走批量导出（未选部位用空模、骨骼方案用 CBS，照 release
+「生成材质」用 Toolkit 自带的预制材质给每个网格材质生成 mdf2 与贴图（最费时，
+单独一步）；「导出」把模型绑定到所选部位，再走批量导出（未选部位用空模、骨骼方案用 CBS，照 release
 skill）。选材质模板这种本该由人决定的事，在这里一律取最通用的那个。
 
 各游戏共用的步骤在 ``core/quick_make.py``；这里是荒野的 profile、操作符、工作区里
@@ -299,8 +299,9 @@ class MHWS_OT_QuickWorkspace(bpy.types.Operator):
     bl_label = "Set Up Mod Workspace"
     bl_options = {'REGISTER', 'UNDO'}
 
-    #: 从「生成材质并导出」跳过来时：填齐后接着导出
+    #: 从「生成材质」「导出」跳过来时：填齐后接着做那一步
     then_export: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    then_materials: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -324,14 +325,71 @@ class MHWS_OT_QuickWorkspace(bpy.types.Operator):
                 self.report({'WARNING'}, T(key))
             return {'FINISHED'} if root else {'CANCELLED'}
         self.report({'INFO'}, T("mhws.quick.ws_done").format(path=root))
+        if self.then_materials:
+            return bpy.ops.mhws.quick_materials('EXEC_DEFAULT')
         if self.then_export:
             return bpy.ops.mhws.quick_export('EXEC_DEFAULT')
         return {'FINISHED'}
 
 
+def _pair_poll(cls, context):
+    src, _ref = find_pair(context)
+    if src is None:
+        cls.poll_message_set(T("mhws.quick.no_pair"))
+        return False
+    return True
+
+
+class MHWS_OT_QuickMaterials(bpy.types.Operator):
+    bl_idname = "mhws.quick_materials"
+    bl_label = "Generate Materials"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhws.quick.materials_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return _pair_poll(cls, context)
+
+    def invoke(self, context, event):
+        # 贴图路径与 Mod Root 来自工作区：没填齐先打开它
+        if workspace_missing(context):
+            return bpy.ops.mhws.quick_workspace('INVOKE_DEFAULT', then_materials=True)
+        return self.execute(context)
+
+    def execute(self, context):
+        from .profile import PROFILE as GAME
+        from ...core import mod_root
+        from ...core.re_mesh_compat import re_mesh_op_available
+
+        scene = context.scene
+        ws = scene.mhws_quick_ws
+        if not re_mesh_op_available('exportfile'):
+            self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
+            return {'CANCELLED'}
+        src, ref, mesh_col = qm.converted_pair(self, context)
+        if src is None:
+            return {'CANCELLED'}
+        missing = workspace_missing(context)
+        if missing:
+            for key in missing:
+                self.report({'WARNING'}, T(key))
+            return {'CANCELLED'}
+        apply_workspace(context)
+        natives_root = mod_root.read(scene, GAME.natives.root_key)
+        qm.restore_rest(ref)
+        _mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
+            context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon)
+        qm.report_materials(self, ok, failed, unresolved)
+        self.report({'INFO'}, T("mhws.quick.materials_done").format(n=ok))
+        return {'FINISHED'} if not failed else {'CANCELLED'}
+
+
 class MHWS_OT_QuickExport(bpy.types.Operator):
     bl_idname = "mhws.quick_export"
-    bl_label = "Generate Materials & Export"
+    bl_label = "Export"
     bl_options = {'REGISTER', 'UNDO'}
 
     @classmethod
@@ -340,11 +398,7 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        src, _ref = find_pair(context)
-        if src is None:
-            cls.poll_message_set(T("mhws.quick.no_pair"))
-            return False
-        return True
+        return _pair_poll(cls, context)
 
     def invoke(self, context, event):
         # 工作区没填齐就先打开它；填齐了直接导出，不再问任何东西
@@ -361,40 +415,27 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
         scene = context.scene
         settings = scene.mhw_suite_settings
         ws = scene.mhws_quick_ws
-        src, ref = qm.pair_or_report(self, context)
-        if src is None:
-            return {'CANCELLED'}
         if not re_mesh_op_available('exportfile'):
             self.report({'ERROR'}, T("ui.main_panel.label_need_re_mesh_editor"))
             return {'CANCELLED'}
-        mesh_col = mesh_collection_of(ref)
-        if mesh_col is None or not ref.get(qm.KEY_DONE):
-            self.report({'WARNING'}, T("mhws.quick.convert_first"))
+        src, ref, mesh_col = qm.converted_pair(self, context)
+        if src is None:
             return {'CANCELLED'}
         missing = workspace_missing(context)
         if missing:
             for key in missing:
                 self.report({'WARNING'}, T(key))
             return {'CANCELLED'}
+        # 材质由「生成材质」那一步做（最费时，单独一步）；还有没生成的就不导出
+        if qm.report_missing_materials(self, qm.missing_materials(context, PROFILE, mesh_col)):
+            return {'CANCELLED'}
+        mdf_col = qm.find_mdf_collection(context, PROFILE, mesh_col)
         apply_workspace(context)
         natives_root = mod_root.read(scene, GAME.natives.root_key)
         armor_id = settings.mhws_selected_armor
+        qm.restore_rest(ref)
 
-        # 站姿检查还摆着的话先放回静置姿态：导出按静置姿态写
-        from ...core.pose_check_ops import SAVED, _restore
-        if SAVED in ref:
-            _restore(ref)
-
-        # 1. 材质
-        mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
-            context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon)
-        if failed:
-            self.report({'WARNING'}, T("mhws.quick.materials_failed").format(n=failed))
-        if unresolved:
-            n = sum(len(c) for _m, c in unresolved)
-            self.report({'INFO'}, T("mhws.quick.materials_unresolved").format(n=n))
-
-        # 2. 绑定到所选部位
+        # 1. 绑定到所选部位
         variant = settings.mhws_armor_variant
         set_binding(scene, armor_id, variant, ws.part, "mesh", mesh_col.name)
         set_binding(scene, armor_id, variant, ws.part, "mdf2", mdf_col.name)
@@ -406,15 +447,14 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
         if ws.use_bonesystem:
             settings.mhws_bs_armature = ref
 
-        # 3. 导出、modinfo、zip
+        # 2. 导出、modinfo、zip
         _select_only(context, (ref,), ref)
         result = bpy.ops.mhws.batch_export('EXEC_DEFAULT')
         if 'FINISHED' not in result:
             return result
         if ws.write_modinfo:
             qm.write_modinfo(ws, natives_root)
-        self.report({'INFO'}, T("mhws.quick.export_done").format(
-            materials=ok, root=natives_root))
+        self.report({'INFO'}, T("mhws.quick.export_done").format(root=natives_root))
         if ws.make_zip:
             self.report({'INFO'}, T("mhws.quick.zip_done").format(
                 path=qm.make_zip(ws, natives_root, PROFILE.zip_prefix)))
@@ -422,7 +462,7 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
 
 
 classes = [MhwsQuickWorkspace, MHWS_OT_QuickWorkspace, MHWS_OT_QuickTpose,
-           MHWS_OT_QuickConvert, MHWS_OT_QuickExport]
+           MHWS_OT_QuickConvert, MHWS_OT_QuickMaterials, MHWS_OT_QuickExport]
 
 
 def register():

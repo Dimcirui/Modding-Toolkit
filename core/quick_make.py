@@ -1160,6 +1160,40 @@ def _used_materials(mesh_col):
     return out
 
 
+def mdf_collection_name(context, profile, mesh_col):
+    """The mdf2 collection the generator writes for *mesh_col* (same rule as
+    ``MdfGenProcessBase._get_or_create_mdf_collection``)."""
+    settings = getattr(context.scene, profile.gen_settings_attr)
+    name = settings.mdf_collection_name.strip()
+    if not name:
+        name = (mesh_col.name.replace('.mesh', '.mdf2') if '.mesh' in mesh_col.name
+                else mesh_col.name + ".mdf2")
+    return name
+
+
+def find_mdf_collection(context, profile, mesh_col):
+    return bpy.data.collections.get(mdf_collection_name(context, profile, mesh_col))
+
+
+def _re_names(mesh_col):
+    """``{blender material: RE material name}`` for the collection, the names the
+    generator gives (an already separated mesh's embedded name wins)."""
+    from .mdf_generator_base import (
+        _material_name_for, _find_meshes_by_material, collection_name_map)
+    name_map = collection_name_map(mesh_col)
+    return {mat.name: _material_name_for(mat.name, _find_meshes_by_material(mesh_col, mat.name),
+                                         name_map)
+            for mat in _used_materials(mesh_col)}
+
+
+def missing_materials(context, profile, mesh_col):
+    """Blender materials of *mesh_col* that have no mdf2 material yet (all of them when
+    there is no mdf2 collection)."""
+    mdf_col = find_mdf_collection(context, profile, mesh_col)
+    have = _mdf_names(mdf_col) if mdf_col is not None else set()
+    return [m for m, re_name in _re_names(mesh_col).items() if re_name not in have]
+
+
 def generate_quick_materials(context, profile, mesh_col, base_path, natives_root, mode, toon):
     """For every Blender material in the mesh collection without an mdf2 yet, generate
     the mdf2 material and textures from the bundled preset, then split meshes by material
@@ -1172,9 +1206,10 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
     mdf_col = MdfGenProcessBase._get_or_create_mdf_collection(
         None, context, mesh_col, gen_settings)
     have = _mdf_names(mdf_col)
+    re_names = _re_names(mesh_col)
     entries = []
     for mat in _used_materials(mesh_col):
-        if mat.name in have:
+        if re_names.get(mat.name) in have:
             continue
         entry = QuickEntry(mat, pick_preset(profile, mat.name, mode))
         if not entry.preset_locked:
@@ -1193,6 +1228,43 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
             context, cls, entries, gen_settings, mesh_col, mdf_col, natives_root, base)
         _separate_mesh_by_material(context, mesh_col)
     return mdf_col, ok, failed, unresolved
+
+
+def restore_rest(ref):
+    """Put a rig left in a pose-check pose back: materials bake and export from rest."""
+    from .pose_check_ops import SAVED, _restore
+    if SAVED in ref:
+        _restore(ref)
+
+
+def converted_pair(op, context):
+    """(source, reference, mesh collection) of a converted pair, else reports and
+    returns (None, None, None)."""
+    src, ref = pair_or_report(op, context)
+    if src is None:
+        return None, None, None
+    mesh_col = mesh_collection_of(ref)
+    if mesh_col is None or not ref.get(KEY_DONE):
+        op.report({'WARNING'}, T("mhws.quick.convert_first"))
+        return None, None, None
+    return src, ref, mesh_col
+
+
+def report_materials(op, ok, failed, unresolved):
+    if failed:
+        op.report({'WARNING'}, T("mhws.quick.materials_failed").format(n=failed))
+    if unresolved:
+        n = sum(len(c) for _m, c in unresolved)
+        op.report({'INFO'}, T("mhws.quick.materials_unresolved").format(n=n))
+
+
+def report_missing_materials(op, missing):
+    """Export refuses while materials have no mdf2: report which.  Returns whether any."""
+    if not missing:
+        return False
+    shown = ", ".join(missing[:6]) + (" …" if len(missing) > 6 else "")
+    op.report({'WARNING'}, T("mhws.quick.materials_first").format(n=len(missing), names=shown))
+    return True
 
 
 def single_collection(type_tag):
