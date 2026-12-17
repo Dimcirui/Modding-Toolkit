@@ -1,9 +1,8 @@
 """core/preprocess_align.py — the game-independent measuring done by "one-click import & align".
 
-``mhws.preprocess_model`` carries its own copies of ``_detect_source_preset``,
-``_calc_arm_scale`` and ``_calc_y_offset``; they are wired to Wilds' bone names and
-left alone.  These are the same measurements with the reference-side bone names taken
-from the *target preset* instead, so a second game can use them.
+Quick make (``core/quick_make.py``) carries its own copies of these measurements,
+reading the reference-side arm bones from a fixed name list in the game's profile.
+These take the reference-side names from the *target preset* instead (MHWI uses them).
 
 Both scale and offset compare **world-space arm bones** (upper arm, forearm, hand, both
 sides), which only means anything when the two rigs stand on the same ground plane.

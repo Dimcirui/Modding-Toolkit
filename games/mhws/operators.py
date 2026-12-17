@@ -8,9 +8,8 @@ from ...core import mesh_utils
 from ...core import poll_msg
 from ...core import weight_utils, facial_maps
 from ...core import bone_utils
-from ...core import ref_skeleton, ref_model_ops
+from ...core import ref_skeleton
 from ...core import facial_bones
-from ...core.bone_mapper import BoneMapManager, STANDARD_BONE_NAMES
 from ...core.re_chain_utils import (
     REChainConfig,
     _decompose_chains,
@@ -382,19 +381,7 @@ class MHWS_OT_AutoCreateChains(bpy.types.Operator):
 # 一键导入并对齐荒野模型 (MHWs)
 # ============================================================
 
-_PREPROCESS_X_CANDIDATES = ("MMD.json", "VRChat.json")
-_PREPROCESS_MIN_RATIO = 0.30
 _MHWS_REF_SKELETON_FILE = "MHWilds_Female.fbx"
-_PREPROCESS_REF_ARM_BONES = (
-    "L_UpperArm", "R_UpperArm",
-    "L_Forearm",  "R_Forearm",
-    "L_Hand",     "R_Hand",
-)
-_PREPROCESS_ARM_SLOTS = (
-    "upperarm_L", "upperarm_R",
-    "forearm_L",  "forearm_R",
-    "hand_L",     "hand_R",
-)
 
 # 参考骨架(荒野原生模型)自带的表情骨照搬 MBT importMHWildsfmesh 的 merge_bone_list：
 # 导入后先把这些表情骨合并/删除掉，再转 T-Pose——参考骨架本身没有网格，这一步纯粹是为了
@@ -500,78 +487,6 @@ def _detect_mhws_y_preset(ref_arm_obj=None):
     return None
 
 
-def _detect_source_preset(source_arm_obj):
-    """Check MMD.json / VRChat.json coverage; return filename or None."""
-    from ...core.ui_config import OPTIONAL_BONES
-    best_preset = None
-    best_ratio = 0.0
-    for filename in _PREPROCESS_X_CANDIDATES:
-        mapper = BoneMapManager()
-        if not mapper.load_preset(filename, is_import_x=True):
-            continue
-        total = matched = 0
-        for std_key in STANDARD_BONE_NAMES:
-            if std_key in OPTIONAL_BONES:
-                continue
-            total += 1
-            main, _ = mapper.get_matches_for_standard(source_arm_obj, std_key)
-            if main:
-                matched += 1
-        if total == 0:
-            continue
-        ratio = matched / total
-        if ratio > best_ratio:
-            best_ratio = ratio
-            best_preset = filename
-    return best_preset if best_ratio >= _PREPROCESS_MIN_RATIO else None
-
-
-def _calc_arm_scale(source_arm_obj, ref_arm_obj, detected_preset):
-    """Return source/reference arm-bone average world-Z ratio."""
-    mw_ref = ref_arm_obj.matrix_world
-    ref_z = [
-        (mw_ref @ ref_arm_obj.pose.bones[n].head).z
-        for n in _PREPROCESS_REF_ARM_BONES
-        if ref_arm_obj.pose.bones.get(n)
-    ]
-
-    mapper = BoneMapManager()
-    mapper.load_preset(detected_preset, is_import_x=True)
-    mw_src = source_arm_obj.matrix_world
-    src_z = []
-    for slot in _PREPROCESS_ARM_SLOTS:
-        main_name, _ = mapper.get_matches_for_standard(source_arm_obj, slot)
-        if main_name and source_arm_obj.pose.bones.get(main_name):
-            src_z.append((mw_src @ source_arm_obj.pose.bones[main_name].head).z)
-
-    if not ref_z or not src_z:
-        return 1.0
-    return (sum(ref_z) / len(ref_z)) / (sum(src_z) / len(src_z))
-
-
-def _calc_y_offset(source_arm_obj, ref_arm_obj, detected_preset):
-    """Return mean(ref_y) - mean(src_y) using arm-bone world-Y positions."""
-    mw_ref = ref_arm_obj.matrix_world
-    ref_y = [
-        (mw_ref @ ref_arm_obj.pose.bones[n].head).y
-        for n in _PREPROCESS_REF_ARM_BONES
-        if ref_arm_obj.pose.bones.get(n)
-    ]
-
-    mapper = BoneMapManager()
-    mapper.load_preset(detected_preset, is_import_x=True)
-    mw_src = source_arm_obj.matrix_world
-    src_y = []
-    for slot in _PREPROCESS_ARM_SLOTS:
-        main_name, _ = mapper.get_matches_for_standard(source_arm_obj, slot)
-        if main_name and source_arm_obj.pose.bones.get(main_name):
-            src_y.append((mw_src @ source_arm_obj.pose.bones[main_name].head).y)
-
-    if not ref_y or not src_y:
-        return 0.0
-    return (sum(ref_y) / len(ref_y)) - (sum(src_y) / len(src_y))
-
-
 class MHWS_OT_PreprocessModel(bpy.types.Operator):
     bl_idname = "mhws.preprocess_model"
     bl_label = "One-Click Import & Align Wilds Model"
@@ -614,116 +529,15 @@ class MHWS_OT_PreprocessModel(bpy.types.Operator):
 
     def execute(self, context):
         from . import quick_make
-        settings = context.scene.mhw_suite_settings
-
-        source_arm_obj = context.active_object
-        if not source_arm_obj or source_arm_obj.type != 'ARMATURE':
+        from ...core import quick_make as qm
+        src = context.active_object
+        if not src or src.type != 'ARMATURE':
             self.report({'WARNING'}, T("core.standard_ops.select_armature_first"))
             return {'CANCELLED'}
-
-        # Step 1: the source preset -- any Toolkit bone preset; sources with a port of
-        # their own (RE Engine games, MHWI) are sent there instead
-        detected = quick_make.check_source(self, context, source_arm_obj)
-        if detected is None:
-            return {'CANCELLED'}
-
-        settings.import_preset_enum = detected
-        settings.pose_import_preset_enum = detected
-        # 扭转骨槽位同时决定对齐与改名，所以记在配对上，后面两步照它来
-        settings.ignore_aux_bones = not self.keep_twist
-
-        # Step 1.5: 来源专属的导入准备（终末地 FBX 等），做过就跳过
-        done = quick_make.prepare_source(context, source_arm_obj, detected)
-        if done:
-            self.report({'INFO'}, done)
-
-        # Step 2: 手臂不水平就转 T-pose；快速制作的「转为 T-pose」做过就不再转
-        if self.tpose:
-            quick_make.level_to_tpose(context, source_arm_obj, detected)
-
-        # Step 3: import reference skeleton (bundled, default A-Pose) + merge its facial
-        # bones + convert to T-Pose (照搬 MBT importMHWildsfmesh 的两个选项，都默认开启)
-        # + arm-scale calibration. T-Pose 转换必须先做——后面的缩放/偏移/对齐计算全都假定
-        # 参考骨架是 T-Pose。
-        ref_arm_obj = ref_skeleton.import_reference_armature('mhws', _MHWS_REF_SKELETON_FILE)
-        if ref_arm_obj is None:
-            self.report({'ERROR'}, T("mhws.operators.ref_skeleton_import_failed").format(name=_MHWS_REF_SKELETON_FILE))
-            return {'CANCELLED'}
-
-        _merge_facial_bones_on_reference(ref_arm_obj)
-
-        bpy.ops.object.mode_set(mode='OBJECT')
-        bpy.ops.object.select_all(action='DESELECT')
-        ref_arm_obj.select_set(True)
-        context.view_layer.objects.active = ref_arm_obj
-        bpy.ops.modder.ree_to_tpose()
-
-        # Detect Y (bone) preset: game_code first, then coverage fallback
-        y_preset = _detect_mhws_y_preset(ref_arm_obj)
-        if y_preset is None:
-            self.report({'WARNING'}, T("mhws.operators.no_wilds_preset_detected"))
-            return {'CANCELLED'}
-        settings.target_preset_enum = y_preset
-
-        # 地面：非 RE Engine 来源以网格最低点为地面（高跟鞋的鞋底，而不是脚骨），
-        # 缩放比较的是手臂的世界高度，所以必须先落地再算比例，并以地面为缩放中心。
-        bpy.ops.object.mode_set(mode='OBJECT')
-        if self.ground_to_mesh:
-            quick_make.drop_to_ground(context, source_arm_obj)
-
-        scale = _calc_arm_scale(source_arm_obj, ref_arm_obj, detected)
-        bpy.ops.object.select_all(action='DESELECT')
-        source_arm_obj.select_set(True)
-        context.view_layer.objects.active = source_arm_obj
-        loc = source_arm_obj.matrix_world.translation
-        bpy.ops.transform.resize(value=(scale, scale, scale),
-                                 center_override=(loc.x, loc.y, 0.0))
-        bpy.ops.object.transform_apply(scale=True)
-
-        # Step 4: Y-axis offset alignment
-        context.view_layer.update()
-        dy = _calc_y_offset(source_arm_obj, ref_arm_obj, detected)
-        # 落地挪过骨架时也要应用位置，不然那段位移留在物体变换里
-        if abs(dy) > 1e-4 or self.ground_to_mesh:
-            source_arm_obj.location.y += dy
-            bpy.ops.object.select_all(action='DESELECT')
-            source_arm_obj.select_set(True)
-            for child in source_arm_obj.children:
-                if child.type == 'MESH':
-                    child.select_set(True)
-            context.view_layer.objects.active = source_arm_obj
-            # transform_apply refuses data with more than one user, and an mmd_tools
-            # import leaves the body mesh with several -- not other objects, but
-            # references from mmd_tools' own data (Anon.pmx: one object, 7 users).
-            # Its isolate_users option only splits data shared between objects, so it
-            # refuses these too; preprocess stopped here until the mesh was made
-            # single-user by hand.  The object gets its own copy, as that did.
-            for child in context.selected_objects:
-                if child.type == 'MESH' and child.data.users > 1:
-                    child.data = child.data.copy()
-            bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
-
-        # The bundled FBX lands the reference loose in the scene root; the MBT .mesh
-        # import this step used to run left it in a .mesh collection, which is what the
-        # exporter and the MDF panel look for.  Same collection Import Reference Model
-        # makes for the same file.
-        col = ref_model_ops.move_into_mesh_collection(
-            [ref_arm_obj], os.path.splitext(_MHWS_REF_SKELETON_FILE)[0])
-
-        # 记下这一对，「重新对齐骨骼」「转为荒野模型」不用再选两具骨架
-        quick_make.link_pair(source_arm_obj, ref_arm_obj, keep_twist=self.keep_twist)
-
-        # Step 5 + 6: skeleton alignment, then the empirical fixups on the aligned rig.
-        # 优化辅助骨骼及权重要等网格改绑到荒野骨架后才有意义，放在「转为荒野模型」里。
-        if self.align_bones:
-            quick_make.align_pair(context, source_arm_obj, ref_arm_obj,
-                                  optimize=self.optimize)
-            self.report({'INFO'}, T("mhws.operators.preprocess_done"))
-        else:
-            self.report({'INFO'}, T("mhws.quick.prepared_not_aligned"))
-        if col is None:
-            self.report({'WARNING'}, T("core.ref_model_ops.mesh_collection_skipped"))
-        return {'FINISHED'}
+        ref = qm.preprocess(self, context, src, quick_make.PROFILE, tpose=self.tpose,
+                            ground_to_mesh=self.ground_to_mesh, keep_twist=self.keep_twist,
+                            align_bones=self.align_bones, optimize=self.optimize)
+        return {'FINISHED'} if ref is not None else {'CANCELLED'}
 
 
 # ============================================================
