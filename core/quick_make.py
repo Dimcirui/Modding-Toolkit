@@ -1158,6 +1158,13 @@ def run_convert(op, context, profile):
 
     # 0.5 meshes with no weight at all ride their parent bone (else they follow root)
     bound, left = bind_unweighted_meshes(src)
+    # weights normalized before anything merges them: a merge adds into the target group
+    # and Blender clamps it at 1, so a vertex whose weights sum past 1 (common in Unity
+    # models: Unity normalizes on import, the FBX keeps the raw sums) would lose its
+    # proportions in steps 1 and 4, before direct_convert's own normalize ever ran
+    if getattr(context.scene.mhw_suite_settings, "normalize_weights_first", True):
+        from .standard_ops import _normalize_weights_for
+        _normalize_weights_for(src)
     if bound:
         op.report({'INFO'}, T("mhws.quick.unweighted_bound").format(
             n=len(bound), names=", ".join(bound[:6]) + (" ..." if len(bound) > 6 else "")))
