@@ -18,10 +18,23 @@ The rules, all from chain-skill 04:
   straight line covers every slice's 99th percentile, its two ends are the
   radii.  The thigh starts at 12 % of its segment (the hip capsule covers the
   hip, and a start at the joint pushes the radius out to ~0.13);
-* a collider on one bone (the torso's horizontal capsules, the head) keeps its
-  axis direction and is re-centred on its points, the radius including the
-  slice's own height, as the skill notes;
+* a collider on one bone keeps its axis direction and is re-centred on its
+  points;
 * a left / right pair takes the smaller radius on both sides.
+
+Where this departs from the skill, after fitting a ported body by hand:
+
+* the torso layers take their skin by height band, and their radius is half
+  the front-to-back thickness -- the skill counts half the layer's height too,
+  which made each layer a sphere wider than the chest;
+* a limb's axis is regressed on its own weighted skin, not on the points it
+  wins from its neighbours (the hip takes the thigh's inner top);
+* the shoulder, neck and hand run along their bones; the neck and the
+  shoulders take their narrowest slice (the flare between them is neither's)
+  and only skin above the neck's head;
+* the head is a vertical capsule on the head bone, fitted to the face mesh
+  only, its radius the skin's nearest approach per sector rather than a
+  percentile of every point (the mouth's inside shrank it to 1.7 cm).
 
 The pure functions take numpy arrays and know nothing of Blender; the scene
 side is at the bottom.
@@ -80,19 +93,92 @@ def default_ticked(name, chain_share):
     return chain_share < MESH_CHAIN_SHARE and not any(w in low for w in OUTER_LAYER_WORDS)
 
 
+def is_template(bone, template):
+    """Whether rig bone *bone* is the full body template's *template* under any
+    game's name (_BODY_NAMES): RE4's thigh collider runs L_Thigh -> L_Shin, the
+    Wilds one L_Thigh -> L_Knee."""
+    return bone in _BODY_NAMES.get(template, (template,))
+
+
 def is_tapered_pair(start, end):
     for s in ("L", "R"):
         for a, b in TAPERED_PAIRS:
-            if start == a.format(s=s) and end == b.format(s=s):
+            if is_template(start, a.format(s=s)) and is_template(end, b.format(s=s)):
                 return True
     return False
 
 
+#: Along UpperArm -> Forearm, the slices before this share do not set the
+#: radius: they are the deltoid and the armpit, which the shoulder capsule and
+#: the chest cover.  Counted, the arm's root swelled to 0.09 round an arm 0.04
+#: thick.
+UPPERARM_RADIUS_FROM = 0.2
+
+
+def radius_fraction(start, end):
+    """From where along the segment the slices set the radius."""
+    for s in ("L", "R"):
+        if is_template(start, f"{s}_UpperArm") and is_template(end, f"{s}_Forearm"):
+            return UPPERARM_RADIUS_FROM
+    return 0.0
+
+
 def start_fraction(start, end):
     """Where along the segment the capsule starts (the thigh's 12 %)."""
-    if re.fullmatch(r"[LR]_Thigh", start) and re.fullmatch(r"[LR]_Knee", end):
-        return THIGH_START
+    for s in ("L", "R"):
+        if is_template(start, f"{s}_Thigh") and is_template(end, f"{s}_Knee"):
+            return THIGH_START
     return 0.0
+
+
+#: (start bone, end bone) template pairs whose axis is the bone segment itself:
+#: the shoulder, the neck and the hand.  Regressed, the short shoulder segment
+#: takes the neck's centroids and climbs to the chin; chain-skill 04 runs the
+#: hand along Hand -> MiddleF1.
+ANCHORED_PAIRS = (
+    ("Neck_0", "{s}_UpperArm"),
+    ("Neck_0", "Head"),
+    ("{s}_Hand", "{s}_MiddleF1"),
+)
+
+
+def is_anchored_pair(start, end):
+    for s in ("L", "R"):
+        for a, b in ANCHORED_PAIRS:
+            if is_template(start, a.format(s=s)) and is_template(end, b.format(s=s)):
+                return True
+    return False
+
+
+#: The torso's one-bone colliders, bottom to top (chain-skill 04: horizontal
+#: capsules layered by height).
+TORSO = ("Hip_HJ_00", "Spine_0", "Spine_1", "Spine_2")
+
+
+def torso_bands(colliders, height, neck_height):
+    """``{index: (lo, hi)}``: the height band each torso collider takes skin from.
+
+    Each layer runs from its own bone's head up to the next layer's, the top
+    one to the neck's head and the hip down without limit.  Left to the
+    nearest-shape assignment alone, a layer drifts: the chest capsule grew
+    into the neck and head (r 0.19 at chin height on a ported RE4 body).
+    *height(bone)* gives a bone head's height on the body's up axis.
+    """
+    layers = []
+    for i, c in enumerate(colliders):
+        if c["start_bone"] != c["end_bone"]:
+            continue
+        k = next((k for k, t in enumerate(TORSO) if is_template(c["start_bone"], t)), None)
+        if k is not None:
+            layers.append((k, i, height(c["start_bone"])))
+    order = sorted({(k, h) for k, _i, h in layers})
+    bands = {}
+    for k, i, h in layers:
+        later = [hh for kk, hh in order if kk > k]
+        hi = later[0] if later else (np.inf if neck_height is None else neck_height)
+        lo = -np.inf if k == order[0][0] else h
+        bands[i] = (lo, max(hi, lo))
+    return bands
 
 
 def mirror_name(name):
@@ -217,27 +303,11 @@ def _covering_line(stats):
     return float(r0), float(r1)
 
 
-def fit_segment(points, a, b, tapered=False, start_t=0.0):
-    """A capsule for the skin between bone heads *a* and *b*.
-
-    Returns ``(start, end, r_start, r_end)`` or None with too few points.  The
-    axis is the straight line through the slices' centroids; the capsule runs
-    from *start_t* to 1 along it.  Untapered, both radii are the largest
-    slice's.
-    """
-    a = np.asarray(a, float)
-    b = np.asarray(b, float)
-    d = b - a
-    length = float(np.linalg.norm(d))
-    if length < 1e-6:
-        return None
-    u = d / length
+def _slice_axis(points, a, u, length, start_t):
+    """(start, end) of the line through the slices' centroids, or None."""
     t = (points - a) @ u / length
     sel = (t >= start_t) & (t <= 1.0)
     p, t = points[sel], t[sel]
-    if len(p) < MIN_POINTS:
-        return None
-
     edges = np.linspace(start_t, 1.0, SLICES + 1)
     tc, cc = [], []
     for i in range(SLICES):
@@ -252,8 +322,51 @@ def fit_segment(points, a, b, tapered=False, start_t=0.0):
         return None
     coef = np.polyfit(np.array(tc), np.array(cc), 1)     # (2, 3): slope, intercept
     slope, icpt = coef[0], coef[1]
-    start = icpt + slope * start_t
-    end = icpt + slope * 1.0
+    return icpt + slope * start_t, icpt + slope * 1.0
+
+
+def fit_segment(points, a, b, tapered=False, start_t=0.0, axis_points=None, anchored=False,
+                narrowest=False, radius_from=0.0):
+    """A capsule for the skin between bone heads *a* and *b*.
+
+    Returns ``(start, end, r_start, r_end)`` or None with too few points.  The
+    axis is the straight line through the slices' centroids of *axis_points*
+    (default *points*); the capsule runs from *start_t* to 1 along it.
+    *anchored*: the axis is the bone segment itself.  The radii come from
+    *points*; untapered, both are the largest slice's, or with *narrowest* the
+    smallest's (the neck and the shoulders: the flare between them gave a neck
+    as thick as the chest, or shoulders standing 4 cm above the skin).
+    Slices before *radius_from* (a share of the capsule) do not set the radii.
+    A tapered end takes the line's value no further than half a slice past the
+    last slice with skin: extrapolated to the far end, it ran down to nothing.
+
+    *axis_points* is there for the limbs: the points a collider ends up with are
+    cut by its neighbours -- the hip capsule takes the inner top of the thigh --
+    so their slice centroids lean outward (a thigh starting 9 cm outside its
+    joint); the limb's own weighted skin is the whole cross-section.
+    """
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    d = b - a
+    length = float(np.linalg.norm(d))
+    if length < 1e-6:
+        return None
+    u = d / length
+    t = (points - a) @ u / length
+    sel = (t >= start_t) & (t <= 1.0)
+    p = points[sel]
+    if len(p) < MIN_POINTS:
+        return None
+    if anchored:
+        start, end = a + d * start_t, b
+    else:
+        src = p if axis_points is None else np.asarray(axis_points, float)
+        line = _slice_axis(src, a, u, length, start_t)
+        if line is None and axis_points is not None:
+            line = _slice_axis(p, a, u, length, start_t)
+        if line is None:
+            return None
+        start, end = line
     axis = _unit(end - start)
     if axis is None:
         return None
@@ -264,9 +377,17 @@ def fit_segment(points, a, b, tapered=False, start_t=0.0):
     stats = _slice_stats(along / span, dist, 0.0, 1.0)
     if not stats:
         return None
+    later = [st for st in stats if st[0] >= radius_from]
+    if later:
+        stats = later
     if tapered:
         r0, r1 = _covering_line(stats)
-        ra, rb = r0, r0 + r1
+        half = 0.5 / SLICES
+        ta = max(0.0, stats[0][0] - half)
+        tb = min(1.0, stats[-1][0] + half)
+        ra, rb = r0 + r1 * ta, r0 + r1 * tb
+    elif narrowest:
+        ra = rb = min(r for _t, r in stats)
     else:
         ra = rb = max(r for _t, r in stats)
     ra = max(ra + MARGIN, MIN_RADIUS)
@@ -290,6 +411,37 @@ def fit_along(points, direction):
     s = rel @ v
     dist = np.linalg.norm(rel - s[:, None] * v, axis=1)
     r = max(float(np.percentile(dist, PERCENTILE)) + MARGIN, MIN_RADIUS)
+    lo = float(np.percentile(s, 100 - PERCENTILE)) + r
+    hi = float(np.percentile(s, PERCENTILE)) - r
+    if lo > hi:
+        lo = hi = (lo + hi) / 2
+    return c + lo * v, c + hi * v, r, r
+
+
+def fit_layer(points, direction, forward):
+    """A torso layer: a capsule along *direction* (across the body) whose radius
+    is half the skin's front-to-back thickness (along *forward*) plus the
+    margin, centred between front and back.  Or None.
+
+    The layer's own height is left out of the radius: counting it, each band
+    became a sphere wider than the body (r 0.14 on a chest 0.21 across, 6 cm in
+    front of it); the layers above and below cover the height.
+    """
+    v = _unit(np.asarray(direction, float))
+    if v is None or len(points) < MIN_POINTS:
+        return None
+    f = np.asarray(forward, float)
+    f = _unit(f - (f @ v) * v)
+    if f is None:
+        return fit_along(points, direction)
+    c = points.mean(axis=0)
+    rel = points - c
+    depth = rel @ f
+    lo_f = float(np.percentile(depth, 100 - PERCENTILE))
+    hi_f = float(np.percentile(depth, PERCENTILE))
+    c = c + f * (lo_f + hi_f) / 2
+    r = max((hi_f - lo_f) / 2 + MARGIN, MIN_RADIUS)
+    s = (points - c) @ v
     lo = float(np.percentile(s, 100 - PERCENTILE)) + r
     hi = float(np.percentile(s, PERCENTILE)) - r
     if lo > hi:
@@ -324,12 +476,40 @@ def fit_inscribed(points, normals, origin, direction, base):
     out = (facing > 0.5) & (dist > 0)
     if out.sum() < MIN_POINTS:
         return None
-    r = max(float(np.percentile(dist[out], INSCRIBED_PERCENTILE)), MIN_RADIUS)
+    r = max(_inner_surface(radial[out], dist[out], s[out], v), MIN_RADIUS)
     lo = float(np.percentile(s[out], 100 - PERCENTILE)) + r
     hi = float(np.percentile(s[out], PERCENTILE)) - r
     if lo > hi:
         lo = hi = (lo + hi) / 2
     return o + lo * v, o + hi * v, r, r
+
+
+#: Sectors round the head axis, and layers along it, for the inscribed radius.
+HEAD_SECTORS = 16
+HEAD_LAYERS = 4
+
+
+def _inner_surface(radial, dist, along, axis):
+    """The skin's nearest approach to the axis: the INSCRIBED_PERCENTILE of the
+    outermost distance in each sector x layer cell.
+
+    The outermost point of a cell is the skin there; what lies inside it (the
+    mouth, the tongue, the backs of the eyes) is not.  A percentile of all the
+    points took those: 1.7 cm for a head 10 cm across."""
+    e1 = np.array([1.0, 0.0, 0.0]) if abs(axis[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    e1 = e1 - (e1 @ axis) * axis
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(axis, e1)
+    ang = np.arctan2(radial @ e2, radial @ e1)
+    sector = ((ang + np.pi) / (2 * np.pi) * HEAD_SECTORS).astype(int) % HEAD_SECTORS
+    span = float(along.max() - along.min())
+    layer = np.clip(((along - along.min()) / max(span, 1e-9) * HEAD_LAYERS).astype(int),
+                    0, HEAD_LAYERS - 1)
+    cell = sector * HEAD_LAYERS + layer
+    tops = [float(dist[cell == k].max()) for k in np.unique(cell) if (cell == k).sum() >= 3]
+    if not tops:
+        return float(np.percentile(dist, INSCRIBED_PERCENTILE))
+    return float(np.percentile(tops, INSCRIBED_PERCENTILE))
 
 
 def is_head(start, end):
@@ -370,10 +550,17 @@ def fit_all(points, colliders, rounds=2, normals=None, mirror=None, eligible=Non
                 if is_tapered_pair(c["start_bone"], c["end_bone"]):
                     kind = "tapered"
                 fit = fit_segment(p, c["a"], c["b"], tapered=kind == "tapered",
-                                  start_t=start_fraction(c["start_bone"], c["end_bone"]))
+                                  start_t=start_fraction(c["start_bone"], c["end_bone"]),
+                                  axis_points=c.get("axis_points"),
+                                  anchored=c.get("anchored", False),
+                                  narrowest=c.get("narrowest", False),
+                                  radius_from=radius_fraction(c["start_bone"], c["end_bone"]))
             elif is_head(c["start_bone"], c["end_bone"]):
                 fit = fit_inscribed(p, None if normals is None else normals[owner == i],
-                                    c["shape"][0], c["direction"], c["a"])
+                                    c.get("origin", c["shape"][0]),
+                                    c.get("up", c["direction"]), c["a"])
+            elif c.get("forward") is not None:
+                fit = fit_layer(p, c["direction"], c["forward"])
             elif kind == "sphere":
                 fit = fit_sphere(p)
             else:
@@ -834,24 +1021,87 @@ def initial_shape(c, points, dominant):
     mask = np.isin(np.asarray(dominant), [c["start_bone"], c["end_bone"]])
     p = points[mask]
     if c["start_bone"] != c["end_bone"]:
-        return fit_segment(p, c["a"], c["b"])
+        return fit_segment(p, c["a"], c["b"], anchored=c.get("anchored", False))
+    if c.get("forward") is not None:
+        return fit_layer(p, c["direction"], c["forward"])
     return fit_along(p, c["direction"])
 
 
-def fit_collection(col, arm, meshes, only=None):
-    """Fit *col*'s colliders (those in *only*, when given) to *meshes*' skin;
-    ``(fitted names, skipped names)``.  With *only* (the body set) each starts
+def owner_bones(dominant, parent_of, stop):
+    """Each point's dominant bone walked up to the first bone in *stop* (None
+    when there is none), as an object array."""
+    memo = {}
+    out = []
+    for name in dominant:
+        if name not in memo:
+            x = name
+            while x is not None and x not in stop:
+                x = parent_of.get(x)
+            memo[name] = x
+        out.append(memo[name])
+    return np.array(out, dtype=object)
+
+
+def face_source(source, dominant, parent_of, head_bone, stop):
+    """The mesh (an entry of *source*) the head collider is fitted to: the one
+    with the most skin weighted to the head (chain-skill 04: face points only --
+    a headdress or hat weighted rigidly to the head would swell the head
+    capsule, and its inner side, close to the axis, would shrink the inscribed
+    one to nothing).  *stop*: the bones colliders sit on, where the walk up
+    from each point's dominant bone ends."""
+    if head_bone is None or not len(source):
+        return None
+    on_head = owner_bones(dominant, parent_of, stop) == head_bone
+    if not on_head.any():
+        return None
+    names, counts = np.unique(np.asarray(source)[on_head], return_counts=True)
+    return names[int(np.argmax(counts))]
+
+
+def restrict(eligible, colliders, height, bands, head_base, source=None, face=None,
+             on_head=None, neck_base=None):
+    """Narrow *eligible* (points x colliders) in place: a torso layer takes only
+    its band (torso_bands); the colliders starting on the neck (the neck, the
+    shoulders) only skin above the neck bone's head (*neck_base*) -- the
+    shoulder segment lies across the top of the chest, and every chest point
+    below it projects onto it; nothing but the head takes skin above the head
+    bone's head, or skin weighted to the head (*on_head*, a bool per point:
+    the chin, which went to the shoulder capsules and swelled them to 0.17);
+    and the head takes only the *face* mesh's skin."""
+    for i, (lo, hi) in bands.items():
+        eligible[:, i] &= (height >= lo) & (height <= hi)
+    for i, c in enumerate(colliders):
+        if neck_base is not None and is_template(c["start_bone"], "Neck_0"):
+            eligible[:, i] &= height >= neck_base
+        if is_head(c["start_bone"], c["end_bone"]):
+            if face is not None and source is not None:
+                eligible[:, i] &= np.asarray(source) == face
+            continue
+        if head_base is not None:
+            eligible[:, i] &= height <= head_base + HEAD_BASE_GAP
+        if on_head is not None:
+            eligible[:, i] &= ~np.asarray(on_head, bool)
+    return eligible
+
+
+def plan_fit(col, arm, meshes, only=None):
+    """Fit *col*'s colliders (those in *only*, when given) to *meshes*' skin,
+    writing nothing: ``(colliders, {index: fit})``.  With *only* (the body set) each starts
     from initial_shape, and one left without skin copies a fitted collider on
     the same bones (the full body set's second hip shape)."""
-    pts, nrm, dom = skin_points(meshes, arm)
+    chain_names = chain_bone_names(arm)
+    pts, nrm, dom, src = [], [], [], []
+    for obj in meshes:
+        p, n, d = skin_points([obj], arm, chain_names)
+        pts.append(p)
+        nrm.append(n)
+        dom += d
+        src += [obj.name] * len(p)
+    pts = np.concatenate(pts) if pts else np.zeros((0, 3))
+    nrm = np.concatenate(nrm) if nrm else np.zeros((0, 3))
     cols = [c for c in read_colliders(col, arm) if only is None or c["obj"] in only]
     if not len(pts) or not cols:
-        return [], [c["obj"].name for c in cols]
-    for c in cols:
-        if only is not None:
-            guess = initial_shape(c, pts, dom)
-            if guess is not None:
-                c["shape"] = guess
+        return cols, {}
     m = arm.matrix_world
     mi = m.inverted()
     from mathutils import Vector
@@ -861,8 +1111,43 @@ def fit_collection(col, arm, meshes, only=None):
         q.x = -q.x
         return np.array(m @ q)
     parent_of = {b.name: (b.parent.name if b.parent else None) for b in arm.data.bones}
-    result = fit_all(pts, cols, normals=nrm, mirror=mirror,
-                     eligible=eligibility(dom, parent_of, cols))
+    up = np.array((m.to_3x3() @ Vector((0.0, 0.0, 1.0))).normalized())
+    names = {b.name for b in arm.data.bones}
+
+    def height(bone):
+        return float(np.array(m @ arm.data.bones[bone].head_local) @ up)
+    neck, head = body_name("Neck_0", names), body_name("Head", names)
+    for c in cols:
+        if is_head(c["start_bone"], c["end_bone"]):
+            # chain-skill 04: a vertical capsule on the head bone.
+            b = arm.data.bones[c["start_bone"]]
+            c["origin"] = np.array(m @ b.head_local)
+            c["up"] = np.array(m @ b.tail_local) - c["origin"]
+    stop = {c["start_bone"] for c in cols} | {c["end_bone"] for c in cols}
+    owners = owner_bones(dom, parent_of, stop)
+    for c in cols:
+        if c["start_bone"] == c["end_bone"]:
+            continue
+        if is_anchored_pair(c["start_bone"], c["end_bone"]):
+            c["anchored"] = True
+            c["narrowest"] = is_template(c["start_bone"], "Neck_0")
+        elif is_tapered_pair(c["start_bone"], c["end_bone"]):
+            c["axis_points"] = pts[owners == c["start_bone"]]
+    bands = torso_bands(cols, height, None if neck is None else height(neck))
+    for i in bands:
+        f = np.cross(up, cols[i]["direction"])
+        cols[i]["forward"] = f if np.linalg.norm(f) > 1e-6 else None
+    for c in cols:     # after the axis rules above, which it follows
+        if only is not None:
+            guess = initial_shape(c, pts, dom)
+            if guess is not None:
+                c["shape"] = guess
+    eligible = restrict(eligibility(dom, parent_of, cols), cols, pts @ up, bands,
+                        None if head is None else height(head), src,
+                        face_source(src, dom, parent_of, head, stop),
+                        owners == head if head is not None else None,
+                        None if neck is None else height(neck))
+    result = fit_all(pts, cols, normals=nrm, mirror=mirror, eligible=eligible)
     for i, c in enumerate(cols):
         if i in result or only is None:
             continue
@@ -870,6 +1155,13 @@ def fit_collection(col, arm, meshes, only=None):
                      == (c["start_bone"], c["end_bone"])), None)
         if twin is not None:
             result[i] = result[twin]
+    return cols, result
+
+
+def fit_collection(col, arm, meshes, only=None):
+    """Fit *col*'s colliders (those in *only*, when given) to *meshes*' skin and
+    write them; ``(fitted names, skipped names)``.  See plan_fit."""
+    cols, result = plan_fit(col, arm, meshes, only)
     for i, fit in result.items():
         write_collider(cols[i], fit, arm)
     fitted = [cols[i]["obj"].name for i in sorted(result)]
