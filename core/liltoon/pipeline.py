@@ -25,9 +25,11 @@ import os
 import re
 import shutil
 import tempfile
+from pathlib import Path
 
 from .vendor import install_image
 from .vendor.lil_sources import BASE, LINEAR, SRGB, find_mats, prefab_materials, read_mat, shader_names, unpack
+from .vendor.lil_sources import _read_prefab
 from .vendor.unity_mat_merge import conflict_lines, guid_map
 
 _ADDON_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -119,6 +121,33 @@ class Sources:
                 paths.add(os.path.normcase(hit[0] if isinstance(hit, tuple) else hit))
         return paths, notes
 
+    def model_remaps(self, prefabs=()):
+        """``{FBX material name: {.mat path}}`` from the models' importer remaps
+        (``externalObjects`` in the .fbx.meta): which .mat Unity draws an FBX material
+        with, whatever the two are called.  The models *prefabs* instance, else every
+        model in the sources."""
+        if prefabs:
+            models = set()
+            for p in prefabs:
+                scope = _read_prefab(Path(p), self.guids, {})
+                models |= {str(m) for _hub, m in scope.models}
+        else:
+            models = {os.path.join(d, f) for r in self.roots for d, _, fs in os.walk(r)
+                      for f in fs if f.lower().endswith(".fbx")}
+        out = {}
+        for model in models:
+            try:
+                text = open(model + ".meta", encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            for name, g in _REMAP.findall(text):
+                hit = self.guids.get(g)
+                if hit is not None:
+                    path = hit[0] if isinstance(hit, tuple) else hit
+                    out.setdefault(name.strip(), set()).add(os.path.normcase(path))
+        self.guids.asked.clear()             # a clash here only matters if a pair uses it
+        return out
+
     def prefabs(self):
         return sorted(os.path.join(d, f) for r in self.roots for d, _, fs in os.walk(r)
                       for f in fs if f.endswith(".prefab"))
@@ -150,6 +179,9 @@ def bpy_path(p):
 # ── 2. pairing ──────────────────────────────────────────────────────────────
 
 _SUFFIX = re.compile(r"\.\d{3,}$")
+#: one material entry of a ModelImporter's ``externalObjects``
+_REMAP = re.compile(r"type: UnityEngine:Material\s+assembly: [^\n]*\s+name: ([^\n]*)\s+"
+                    r"second: \{fileID: 2100000, guid: ([0-9a-f]{32})")
 
 
 def _slug(name):
@@ -174,9 +206,22 @@ def pair(blender_names, sources, prefab=None):
             report["prefab_notes"].update(notes)
         pool = [m for m in pool if os.path.normcase(m["asset"]) in scope]
     other_names = {m["name"].casefold() for m in sources.other + sources.fake_shadow}
+    remaps = sources.model_remaps(prefabs)
+    by_path = {os.path.normcase(m["asset"]): m for m in sources.lil}
+    others = {os.path.normcase(m["asset"]) for m in sources.other + sources.fake_shadow}
     out = {}
     for bl in blender_names:
         base = _SUFFIX.sub("", bl)
+        # the importer remap is what Unity draws the FBX material with (Body -> lilToon_Body)
+        mapped = remaps.get(base) or next((v for k, v in remaps.items() if k.casefold() == base.casefold()), None)
+        if mapped and len(mapped) == 1:
+            path = next(iter(mapped))
+            if path in by_path:
+                out[bl] = by_path[path]
+                continue
+            if path in others:
+                report["not_liltoon"].append(bl)
+                continue
         hits = [m for m in pool if m["name"] == base]
         if not hits:
             hits = [m for m in pool if m["name"].casefold() == base.casefold()]
