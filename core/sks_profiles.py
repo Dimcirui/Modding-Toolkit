@@ -295,7 +295,9 @@ class Library:
             if r is None:
                 continue
             out.append((pid, r["name"], self.match_count(pid, names), len(r["channels"]), r["source"]))
-        out.sort(key=lambda t: (-t[2], t[1].lower(), t[0]))
+        # SKS (ActorInstances.lua) takes the first by name with the most hits, except
+        # that arkit wins a tie -- profiles that extend it (Endfield) tie on ARKit faces
+        out.sort(key=lambda t: (-t[2], t[0] != "arkit" or t[2] < 2, t[1].lower(), t[0]))
         return out
 
     def expression_names(self, pid, part_names, min_hits=MIN_HITS):

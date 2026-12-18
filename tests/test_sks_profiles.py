@@ -106,7 +106,8 @@ VRC_EXPECT = {"airi": "airi", "chocolat": "chocolat", "plum": "chocolat", "lime"
               "selestia": "manuka"}
 for face, want in VRC_EXPECT.items():
     ranked = lib.rank(faces[face])
-    check(ranked[0][0] == want and ranked[0][2] > ranked[1][2],
+    # arkit may tie with a profile that extends it (Endfield); SKS gives it the tie
+    check(ranked[0][0] == want and (ranked[0][2] > ranked[1][2] or want == "arkit"),
           f"rank {face}: {ranked[:2]} want {want}")
 for model, keys in mmd.items():
     check(lib.match_count("mmd", keys) > lib.match_count("arkit", keys), f"mmd outranks arkit on {model}")
