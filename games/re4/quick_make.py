@@ -368,7 +368,7 @@ FAKEBONE_SUFFIX = " - FakeBone"
 class RE4QuickWorkspace(bpy.types.PropertyGroup):
     source_preset: stable_enum("source_preset", qm.source_items)
     character: bpy.props.EnumProperty(items=_CHARACTERS, default="leon")
-    mods_dir: bpy.props.StringProperty(subtype='DIR_PATH')
+    mods_dir: bpy.props.StringProperty(subtype='DIR_PATH', update=qm.mods_dir_changed)
     mod_name: bpy.props.StringProperty()
     author: bpy.props.StringProperty()
     version: bpy.props.StringProperty(default="v1.0.0")

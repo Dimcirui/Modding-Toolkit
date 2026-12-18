@@ -1198,9 +1198,34 @@ def pick_preset(profile, material_name, mode):
     return preset_path(profile, profile.generic_preset)
 
 
-def ascii_slug(text, fallback):
-    slug = re.sub(r"[^A-Za-z0-9_]+", "_", text).strip("_")
-    return slug or fallback
+def ascii_text(text):
+    """*text* with its non-ASCII runs transliterated -- Chinese to pinyin, kana
+    to romaji (the pre-export check's bone renamer) -- and its ASCII kept; ''
+    when nothing transliterates."""
+    from .pre_export_check import ascii_name
+    return ascii_name(text or "", fallback="")
+
+
+def name_hash(text):
+    """A short stable tag for *text*: told apart where transliteration gives up."""
+    import hashlib
+    return hashlib.sha1((text or "").encode("utf-8")).hexdigest()[:6]
+
+
+def ascii_slug(text, fallback, prefix="Mod"):
+    """``[A-Za-z0-9_]`` for a game path (texture folder, skeleton name).
+
+    Non-ASCII is transliterated rather than dropped: dropped, every all-Chinese
+    mod name became the same *fallback* and two such mods overwrote each
+    other's textures and skeleton.  A name nothing can be made of (emoji,
+    symbols) becomes *prefix* and a hash of it.  Empty *text*: *fallback*."""
+    text = (text or "").strip()
+    if not text:
+        return fallback
+    slug = re.sub(r"[^A-Za-z0-9_]+", "_", ascii_text(text)).strip("_")
+    if not re.search(r"[A-Za-z0-9]", slug):
+        return f"{prefix}_{name_hash(text)}"
+    return slug
 
 
 def mesh_collection_of(ref):
@@ -1346,8 +1371,36 @@ def single_collection(type_tag):
 BAD_DIR_CHARS = re.compile(r'[<>:"/\\|?*]')
 
 
+#: Names Windows will not give a file or folder, whatever the extension.
+_RESERVED_NAMES = frozenset({"CON", "PRN", "AUX", "NUL",
+                             *(f"COM{i}" for i in range(1, 10)),
+                             *(f"LPT{i}" for i in range(1, 10))})
+#: Longest folder / zip name made from a mod name.
+MAX_NAME = 64
+
+
+def folder_name(text, prefix="Mod", limit=MAX_NAME):
+    """An ASCII file / folder name for *text*, or '' when *text* is empty.
+
+    Fluffy Mod Manager does not take a zip whose name has non-ASCII in it, so
+    the mod folder and the zip are transliterated (ascii_text); characters
+    Windows forbids become ``_``, a reserved name (``CON``) gets a ``_``, and a
+    name nothing can be made of becomes *prefix* and a hash.  An ASCII name
+    comes out as it went in, short of those."""
+    text = (text or "").strip()
+    if not text:
+        return ""
+    name = re.sub(r"[\x00-\x1f]", "_", BAD_DIR_CHARS.sub("_", ascii_text(text)))
+    name = name[:limit].strip(" .")
+    if not re.search(r"[A-Za-z0-9]", name):
+        return f"{prefix}_{name_hash(text)}"
+    if name.split(".")[0].strip().upper() in _RESERVED_NAMES:
+        name += "_"
+    return name
+
+
 def mod_folder(ws):
-    name = BAD_DIR_CHARS.sub("_", ws.mod_name.strip()).strip(" .")
+    name = folder_name(ws.mod_name)
     if not ws.mods_dir.strip() or not name:
         return ""
     return os.path.join(bpy.path.abspath(ws.mods_dir.strip()), name)
@@ -1356,7 +1409,7 @@ def mod_folder(ws):
 def texture_base(ws):
     """Texture path under the game's art root: author/model, as the generator suggests."""
     mod = ascii_slug(ws.mod_name, "Mod")
-    author = ascii_slug(ws.author, "")
+    author = ascii_slug(ws.author, "", prefix="Author")
     return f"{author}/{mod}" if author else f"QuickMake/{mod}"
 
 
@@ -1382,6 +1435,111 @@ def write_modinfo(ws, root, name=None, addon_for=None):
     return path
 
 
+# ── an existing mod in the project folder ───────────────────────────────────
+
+#: How deep under the picked folder a modinfo.ini is looked for: the mod itself,
+#: a project folder holding mods, or a project with a folder of variants.
+MODINFO_DEPTH = 2
+_NOT_REPLACED = (".ini", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".txt", ".md", ".zip")
+
+
+def read_modinfo(path):
+    """modinfo.ini's ``key=value`` lines as ``{lower-case key: value}``."""
+    out = {}
+    try:
+        with open(path, encoding="utf-8-sig", errors="replace") as f:
+            for line in f:
+                key, sep, value = line.partition("=")
+                if sep:
+                    out.setdefault(key.strip().lower(), value.strip())
+    except OSError:
+        pass
+    return out
+
+
+def find_mods(root, depth=MODINFO_DEPTH):
+    """``[{'folder', 'info', 'files'}]`` for every folder at most *depth* below
+    *root* (itself included) holding a modinfo.ini; *files* counts the files it
+    replaces (everything but the modinfo, pictures, notes and zips)."""
+    found = []
+    root = os.path.normpath(root)
+    base = root.count(os.sep)
+    for dirpath, dirs, files in os.walk(root):
+        if dirpath.count(os.sep) - base >= depth:
+            dirs[:] = []
+        if "modinfo.ini" not in {f.lower() for f in files}:
+            continue
+        name = next(f for f in files if f.lower() == "modinfo.ini")
+        count = 0
+        for sub, _d, fs in os.walk(dirpath):
+            count += sum(1 for f in fs if not f.lower().endswith(_NOT_REPLACED))
+        found.append({"folder": dirpath, "info": read_modinfo(os.path.join(dirpath, name)),
+                      "files": count})
+        dirs[:] = []            # a mod's own folders are not mods
+    return found
+
+
+def _needs(info):
+    names = set()
+    for key in ("requirement", "addonfor"):
+        names |= {n.strip() for n in info.get(key, "").split(",") if n.strip()}
+    return names
+
+
+def pick_mod(mods):
+    """The main mod among *mods* (find_mods), or None: one another mod needs
+    (an add-on names its main mod in Requirement / addonfor), else one that is
+    not an add-on itself; among those, the one replacing the most files."""
+    if not mods:
+        return None
+    needed = set().union(*(_needs(m["info"]) for m in mods))
+
+    def names(m):
+        return {m["info"].get("name", "").strip(), os.path.basename(m["folder"])}
+    pool = ([m for m in mods if names(m) & needed]
+            or [m for m in mods if not _needs(m["info"])] or mods)
+    return max(pool, key=lambda m: (m["files"], -len(m["folder"])))
+
+
+_ADOPTING = False
+
+
+def adopt_existing_mod(ws):
+    """When the picked project folder holds a mod (a modinfo.ini in it or a
+    little below), write into that mod: the project folder becomes the mod's
+    parent, the mod name its folder (its modinfo name when that is what the
+    folder is called, as folder_name makes it), and author, version and description come from its
+    modinfo.  Returns the mod folder taken, or None."""
+    global _ADOPTING
+    if _ADOPTING or not ws.mods_dir.strip():
+        return None
+    root = bpy.path.abspath(ws.mods_dir.strip())
+    if not os.path.isdir(root):
+        return None
+    mod = pick_mod(find_mods(root))
+    if mod is None:
+        return None
+    folder = mod["folder"]
+    info = mod["info"]
+    base = os.path.basename(folder)
+    name = info.get("name", "").strip()
+    _ADOPTING = True
+    try:
+        ws.mods_dir = os.path.dirname(folder) + os.sep
+        ws.mod_name = name if name and folder_name(name) == base else base
+        for key in ("author", "version", "description"):
+            if info.get(key):
+                setattr(ws, key, info[key])
+    finally:
+        _ADOPTING = False
+    return folder
+
+
+def mods_dir_changed(ws, _context):
+    """``update`` of the workspaces' project folder."""
+    adopt_existing_mod(ws)
+
+
 def make_zip(ws, root, prefix, extra_roots=()):
     """<prefix> - <name> v<version>.zip beside the mod folder, holding that folder and
     *extra_roots* (add-on sub-mods, siblings of *root*) each as a top-level folder."""
@@ -1390,7 +1548,7 @@ def make_zip(ws, root, prefix, extra_roots=()):
     version = ws.version.strip() or "v1.0.0"
     if not version.lower().startswith("v"):
         version = "v" + version
-    stem = BAD_DIR_CHARS.sub("_", f"{prefix} - {ws.mod_name.strip()} {version}")
+    stem = folder_name(f"{prefix} - {ws.mod_name.strip()} {version}", limit=2 * MAX_NAME)
     parent = os.path.dirname(root)
     base = os.path.join(parent, stem)
     if not extra_roots:

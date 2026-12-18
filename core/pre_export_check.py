@@ -318,9 +318,10 @@ def is_ascii_name(name):
     return all(ord(ch) < 128 for ch in (name or ''))
 
 
-def ascii_name(name):
+def ascii_name(name, fallback='Bone'):
     """*name* with only its non-ASCII runs transliterated, ASCII kept verbatim
-    (``头发_00`` -> ``TouFa_00``, ``Hair.L 左`` -> ``Hair.L Zuo``)."""
+    (``头发_00`` -> ``TouFa_00``, ``Hair.L 左`` -> ``Hair.L Zuo``); *fallback*
+    when nothing but underscores and spaces is left."""
     out = []
     run = []
     for ch in name or '':
@@ -334,7 +335,7 @@ def ascii_name(name):
     if run:
         out.append(_translit(''.join(run)))
     s = ''.join(out)
-    return s if s.strip('_ ') else 'Bone'
+    return s if s.strip('_ ') else fallback
 
 
 def allocate_ascii_names(names, taken):
