@@ -74,7 +74,7 @@ class MT_OT_LilToonRemoveSource(bpy.types.Operator):
 
 
 def draw_sources(layout, ws, ws_attr):
-    """The source list and the optional prefab, for the material box."""
+    """The source list and the optional prefab (quick make's source box)."""
     col = layout.column(align=True)
     col.label(text=T("core.liltoon.sources"), icon='FILE_FOLDER')
     if not ws.liltoon_sources:
@@ -88,9 +88,6 @@ def draw_sources(layout, ws, ws_attr):
         op.ws_attr, op.index = ws_attr, i
     col.operator("mt.liltoon_add_source", text=T("core.liltoon.add_source"), icon='ADD').ws_attr = ws_attr
     layout.prop(ws, "liltoon_prefab", text=T("core.liltoon.prefab"))
-    hint = layout.row()
-    hint.active = False
-    hint.label(text=T("core.liltoon.needs_pack"), icon='INFO')
 
 
 classes = (LilToonSource, MT_OT_LilToonAddSource, MT_OT_LilToonRemoveSource)

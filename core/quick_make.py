@@ -1692,6 +1692,10 @@ def draw_source_box(layout, context, ws, profile):
         found = resolve_source_preset(context, src, profile)
         hint.label(text=T("mhws.quick.source_detected").format(preset=found) if found
                    else T("mhws.quick.no_source_preset"))
+    ws_attr = getattr(profile, "ws_attr", "")
+    if ws_attr and hasattr(ws, "liltoon_sources"):
+        from .liltoon.ops import draw_sources
+        draw_sources(box, ws, ws_attr)
 
 
 def draw_mod_box(layout, ws, profile=None):
@@ -1723,9 +1727,12 @@ def draw_material_box(layout, ws, profile=None, ws_attr=""):
     hint.active = False
     if ws.material_mode == 'LILTOON':
         hint.label(text=T("core.liltoon.mode_hint"))
-        if lil:
-            from .liltoon.ops import draw_sources
-            draw_sources(box, ws, ws_attr)
+        hint = box.row()
+        hint.active = False
+        hint.label(text=T("core.liltoon.sources_hint"), icon='INFO')
+        hint = box.row()
+        hint.active = False
+        hint.label(text=T("core.liltoon.needs_pack"), icon='INFO')
         return box
     hint.label(text=tr(profile, "mhws.quick.material_mode_hint_auto" if ws.material_mode == 'AUTO'
                        else "mhws.quick.material_mode_hint_standard"))

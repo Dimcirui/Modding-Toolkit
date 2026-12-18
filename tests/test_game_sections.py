@@ -37,7 +37,9 @@ ADDED_SINCE = {
     "mhws": {"mhws.batch_import_dialog", "mhws.mdf_convert_material_dialog",
              "modder.fit_colliders", "modder.pose_check",
              "mhws.quick_workspace", "mhws.quick_tpose", "mhws.quick_convert",
-             "mhws.quick_materials", "mhws.quick_export", "modder.quick_create_chains"},
+             "mhws.quick_materials", "mhws.quick_export", "modder.quick_create_chains",
+             # Unity models: import what the avatar prefab shows (core/unity).
+             "mt.unity_import"},
     # MHRS got the same batch importer MHWS already had -- same engine, same
     # RE Mesh Editor, so the same round trip was simply missing rather than
     # deliberately absent.
@@ -46,7 +48,8 @@ ADDED_SINCE = {
     # RE4 quick make: the same six steps as Wilds.
     "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog", "modder.pose_check",
             "modder.fit_colliders", "re4.quick_workspace", "re4.quick_tpose", "re4.quick_convert",
-            "re4.quick_materials", "re4.quick_export", "modder.quick_create_chains"},
+            "re4.quick_materials", "re4.quick_export", "modder.quick_create_chains",
+            "mt.unity_import"},
     "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog",
             "modder.fit_colliders", "modder.pose_check"},
     # The scheme batch import (core/scheme_batch_import.py), for the games whose
@@ -108,7 +111,7 @@ EXPECTED_REE = {
     'mhws': {
         # Quick Make: import-and-align moved here from rig; the rest also stay in
         # their own groups.
-        'quick': ["mhws.quick_workspace", "mhws.quick_tpose", "mhws.quick_convert",
+        'quick': ["mhws.quick_workspace", "mt.unity_import", "mhws.quick_tpose", "mhws.quick_convert",
                   "modder.pose_check", "modder.quick_create_chains",
                   "modder.fit_colliders", "mhws.quick_materials",
                   "mt.sks_configure_shape_keys", "mhws.quick_export"],
@@ -123,7 +126,7 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     're4': {
-        'quick': ["re4.quick_workspace", "re4.quick_tpose", "re4.quick_convert",
+        'quick': ["re4.quick_workspace", "mt.unity_import", "re4.quick_tpose", "re4.quick_convert",
                   "modder.pose_check", "modder.pose_check", "modder.quick_create_chains",
                   "modder.fit_colliders", "re4.quick_materials",
                   "mt.sks_configure_shape_keys", "re4.quick_export"],

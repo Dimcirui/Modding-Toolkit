@@ -401,6 +401,9 @@ OWN_ENTRIES = {
             op("mhws.quick_workspace", "ui.game_sections.btn_quick_workspace",
                'FILE_FOLDER'),
             # The one checkpoint a person makes: the T-pose, then everything else.
+            # Unity models: import what the avatar prefab shows (core/unity).
+            op("mt.unity_import", "ui.game_sections.btn_unity_import", 'IMPORT',
+               props={'ws_attr': "mhws_quick_ws"}),
             op("mhws.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
             op("mhws.quick_convert", "ui.game_sections.btn_quick_convert",
                'ARMATURE_DATA'),
@@ -430,6 +433,9 @@ OWN_ENTRIES = {
         'quick': [
             op("re4.quick_workspace", "ui.game_sections.btn_quick_workspace",
                'FILE_FOLDER'),
+            # Unity models: import what the avatar prefab shows (core/unity).
+            op("mt.unity_import", "ui.game_sections.btn_unity_import", 'IMPORT',
+               props={'ws_attr': "re4_quick_ws"}),
             op("re4.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
             op("re4.quick_convert", "ui.game_sections.btn_quick_convert_re4",
                'ARMATURE_DATA'),
