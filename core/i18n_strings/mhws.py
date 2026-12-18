@@ -246,17 +246,17 @@ STRINGS = {
         "EN": "{n} texture channels were not found and fell back to defaults",
         "ZH": "{n} 个贴图通道没找到来源，已用默认值"},
     "mhws.quick.ws_desc": {
-        "EN": "Fill in the mod folder, name, armor slot and export choices once; the later steps and the "
+        "EN": "Fill in the project folder, mod name, armor slot and export choices once; the later steps and the "
               "batch export and generator panels use them without asking again",
-        "ZH": "一次填好 mod 文件夹、名字、装备槽位和导出选项；后面的步骤以及批量导出、生成器面板都直接使用，不再询问"},
+        "ZH": "一次填好项目文件夹、Mod 名、装备槽位和导出选项；后面的步骤以及批量导出、生成器面板都直接使用，不再询问"},
     "mhws.quick.ws_title": {"EN": "Mod Workspace", "ZH": "Mod 工作区"},
     "mhws.quick.ws_section_mod": {"EN": "Mod", "ZH": "Mod"},
-    "mhws.quick.ws_mods_dir": {"EN": "Mods folder", "ZH": "Mods 文件夹"},
-    "mhws.quick.ws_mod_name": {"EN": "Name", "ZH": "名字"},
+    "mhws.quick.ws_mods_dir": {"EN": "Project folder", "ZH": "项目文件夹"},
+    "mhws.quick.ws_mod_name": {"EN": "Mod name", "ZH": "Mod 名"},
     "mhws.quick.ws_root_preview": {"EN": "Mod Root: {path}", "ZH": "Mod 根目录：{path}"},
     "mhws.quick.ws_root_unset": {
-        "EN": "Pick the Mods folder (e.g. Fluffy's Games/MHWilds/Mods) and a name",
-        "ZH": "选择 Mods 文件夹（例如 Fluffy 的 Games/MHWilds/Mods）并填写名字"},
+        "EN": "Pick the project location; a folder named after the mod is created in it",
+        "ZH": "选择项目位置后，将会用填写的 Mod 名创建单独的文件夹"},
     "mhws.quick.ws_author": {"EN": "Author", "ZH": "作者"},
     "mhws.quick.ws_version": {"EN": "Version", "ZH": "版本"},
     "mhws.quick.ws_description": {"EN": "Description", "ZH": "说明"},
@@ -264,8 +264,8 @@ STRINGS = {
     "mhws.quick.ws_make_zip": {"EN": "Pack a zip after export", "ZH": "导出后打包 zip"},
     "mhws.quick.ws_derived": {
         "EN": "Textures: Art/{tex}   Skeleton: {skel}", "ZH": "贴图：Art/{tex}    骨骼方案：{skel}"},
-    "mhws.quick.ws_need_mods_dir": {"EN": "Pick the Mods folder", "ZH": "请选择 Mods 文件夹"},
-    "mhws.quick.ws_need_name": {"EN": "Fill in the mod name", "ZH": "请填写 mod 名字"},
+    "mhws.quick.ws_need_mods_dir": {"EN": "Pick the project folder", "ZH": "请选择项目文件夹"},
+    "mhws.quick.ws_need_name": {"EN": "Fill in the mod name", "ZH": "请填写 Mod 名"},
     "mhws.quick.ws_done": {"EN": "Mod workspace: {path}", "ZH": "Mod 工作区：{path}"},
     "mhws.quick.zip_done": {"EN": "Packed: {path}", "ZH": "已打包：{path}"},
     "mhws.quick.export_done": {"EN": "Exported to {root}", "ZH": "已导出到 {root}"},

@@ -492,12 +492,12 @@ STRINGS = {
         "EN": "{n} vertex groups have no bone of the same name on the RE4 skeleton: {names}",
         "ZH": "{n} 个顶点组在 RE4 骨架上没有同名骨骼：{names}"},
     "re4.quick.ws_root_unset": {
-        "EN": "Pick the Mods folder (e.g. Fluffy's Games/RE4R/Mods) and a name",
-        "ZH": "选择 Mods 文件夹（例如 Fluffy 的 Games/RE4R/Mods）并填写名字"},
+        "EN": "Pick the project location; a folder named after the mod is created in it",
+        "ZH": "选择项目位置后，将会用填写的 Mod 名创建单独的文件夹"},
     "re4.quick.ws_desc": {
-        "EN": "Fill in the mod folder, name and export options once; the later steps, the batch exporter "
+        "EN": "Fill in the project folder, mod name and export options once; the later steps, the batch exporter "
               "and the generator panel use them without asking again",
-        "ZH": "一次填好 mod 文件夹、名字和导出选项；后面的步骤以及批量导出、生成器面板都直接使用，不再询问"},
+        "ZH": "一次填好项目文件夹、Mod 名和导出选项；后面的步骤以及批量导出、生成器面板都直接使用，不再询问"},
     "re4.quick.character_locked": {
         "EN": "The character is the one the model was converted to",
         "ZH": "角色以转换时所选的为准"},
@@ -508,8 +508,8 @@ STRINGS = {
         "EN": "Bind the .chain collection too (when there is exactly one)",
         "ZH": "同时绑定 .chain 集合（场景里只有一个时）"},
     "re4.quick.opt_fakebone_addon": {
-        "EN": "Also export a fake-bone skeleton as an add-on sub-mod",
-        "ZH": "另出假头法骨架附加包"},
+        "EN": "Also create a fake-bone add-on package",
+        "ZH": "额外创建假头法附加组件包"},
     "re4.quick.ws_derived": {
         "EN": "Textures: _Chainsaw/Character/ch/{tex}    Scheme: {scheme}",
         "ZH": "贴图：_Chainsaw/Character/ch/{tex}    方案：{scheme}"},
