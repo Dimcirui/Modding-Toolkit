@@ -499,6 +499,83 @@ def _clear_self_collision(col, before):
     return n
 
 
+#: chain-skill 06-build "节点与碰撞": the groups that do not collide at all,
+#: and the long strips that collide as capsules.  Keys are chain_classifier's.
+_NO_COLLISION_TYPES = frozenset({"ear", "accessory_bouncy", "body_jiggle"})
+_STRIP_TYPES = frozenset({
+    "hair_generic", "hair_front_bangs", "hair_long_curly", "hair_long_wavy",
+    "hair_long_straight", "hair_short", "hair_medium", "hair_twintail",
+    "hair_braided", "accessory_ribbon", "accessory_ribbon_long",
+    "cloth_sleeves", "fur_tail", "cloth_coat"})
+_SHAPE_NONE, _SHAPE_SPHERE, _SHAPE_CAPSULE = "0", "1", "2"
+_NONE_RADIUS = 0.001
+
+
+def node_shape_plan(type_key, count):
+    """(shapes, collides) for a group of *count* nodes of chain type *type_key*.
+
+    chain-skill 06-build: the root node is None; a group that does not
+    collide (ears, dangling accessories, breast jiggle) is None throughout;
+    a long strip is Capsule up to the last node, which is a Sphere; the rest
+    keep the builder's Sphere.  *collides* False also means CLSP Flags A = 0."""
+    if count <= 0:
+        return [], True
+    if type_key in _NO_COLLISION_TYPES:
+        return [_SHAPE_NONE] * count, False
+    body = _SHAPE_CAPSULE if type_key in _STRIP_TYPES else _SHAPE_SPHERE
+    shapes = [_SHAPE_NONE] + [body] * (count - 1)
+    if count > 1:
+        shapes[-1] = _SHAPE_SPHERE
+    return shapes, True
+
+
+def _group_nodes(group_obj):
+    """The group's nodes root first (each node parents the next)."""
+    node = next((c for c in group_obj.children if c.get("TYPE") == "RE_CHAIN_NODE"), None)
+    out = []
+    while node is not None:
+        out.append(node)
+        node = next((c for c in node.children if c.get("TYPE") == "RE_CHAIN_NODE"), None)
+    return out
+
+
+def _rewrite_node_shapes(col, before, entries, types_by_head):
+    """Give the groups this run made chain-skill's node shapes, whatever RE
+    Chain Editor version built them (every one seeds Sphere 0.03 and CLSP
+    Flags -1/-1).  Returns {"groups", "silent"}: groups rewritten, and how
+    many of them collide with nothing."""
+    type_by_terminal = {path[-1]: types_by_head.get(head.name)
+                        for head, _paths, path in entries if path}
+    n = silent = 0
+    # A snapshot: setting a node's shape makes RE Chain Editor add capsule
+    # display objects to the collection, and iterating all_objects through
+    # that crashes Blender.
+    groups = [o for o in col.all_objects
+              if o.name not in before and o.get("TYPE") == "RE_CHAIN_CHAINGROUP"]
+    for o in groups:
+        con = next((c for c in o.constraints if c.type == 'COPY_LOCATION'), None)
+        t = type_by_terminal.get(con.subtarget) if con is not None else None
+        nodes = _group_nodes(o)
+        shapes, collides = node_shape_plan(t, len(nodes))
+        for node, shape in zip(nodes, shapes):
+            pg = getattr(node, "re_chain_chainnode", None)
+            if pg is None:
+                continue
+            if pg.collisionShape != shape:
+                pg.collisionShape = shape
+            if shape == _SHAPE_NONE:
+                pg.collisionRadius = _NONE_RADIUS
+        g = getattr(o, "re_chain_chaingroup", None)
+        if g is not None:
+            if hasattr(g, "clspFlags1"):
+                g.clspFlags1 = 0
+            if not collides and hasattr(g, "clspFlags0"):
+                g.clspFlags0 = 0
+        n += 1
+        silent += not collides
+    return {"groups": n, "silent": silent}
+
+
 def _apply_branch_exe_orders(armature, col, before, paths):
     """Write each new group's Exe Order from its path's branch level and raise
     the header's Last Exe Order to match.  chain2 only: in a .chain the same
@@ -1088,6 +1165,11 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
     if created > 0:
         n = _clear_self_collision(col, cs_before)
         print(f"[ChainGen] Self Collision cleared on {n} groups", file=sys.stderr)
+        from .chain_classifier import classify_heads
+        types_by_head = classify_heads({pb.name: pb.bone for pb in chain_heads}, physics_bones)
+        res = _rewrite_node_shapes(col, cs_before, all_entries, types_by_head)
+        print(f"[ChainGen] node shapes rewritten on {res['groups']} groups "
+              f"({res['silent']} without collision)", file=sys.stderr)
         top = _apply_branch_exe_orders(armature, col, cs_before,
                                        [path for _h, _p, path in all_entries])
         print(f"[ChainGen] branch Exe Order: highest level {top}", file=sys.stderr)

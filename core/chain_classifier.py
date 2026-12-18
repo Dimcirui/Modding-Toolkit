@@ -277,6 +277,10 @@ def _match_cjk(keywords, name):
     return any(kw in name for kw in keywords)
 
 
+def _is_hair(norm, tokens, bone_name):
+    return _match_latin(_GENERIC_HAIR_LATIN, norm, tokens) or _match_cjk(_GENERIC_HAIR_CJK, bone_name)
+
+
 def infer_physics_type(bone_name, depth):
     """根据骨骼名推测类型键，无匹配返回 None。depth 只用来分长短飘带。"""
     norm = bone_name.lower()
@@ -284,12 +288,15 @@ def infer_physics_type(bone_name, depth):
 
     for type_key, latin_kw, cjk_kw in _RULES:
         if _match_latin(latin_kw, norm, tokens) or _match_cjk(cjk_kw, bone_name):
+            # "Hair_ear_L" is the lock beside the ear, not an ear
+            if type_key == "ear" and _is_hair(norm, tokens, bone_name):
+                continue
             if type_key == "accessory_ribbon" and depth >= LONG_RIBBON_DEPTH:
                 return "accessory_ribbon_long"
             return type_key
 
     # 通用发型（只有 hair/髪/发，无风格词）→ 通用兜底，不按 depth 切分
-    if _match_latin(_GENERIC_HAIR_LATIN, norm, tokens) or _match_cjk(_GENERIC_HAIR_CJK, bone_name):
+    if _is_hair(norm, tokens, bone_name):
         return _generic_hair()
 
     return None

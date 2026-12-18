@@ -66,6 +66,7 @@ def run():
         "Tentacle_00": "tentacle", "Eyelid_L": "eyelid", "Cheek_L": "flesh_jiggle",
         "Float_00": "floating", "Breast_L": "body_jiggle", "Bangs_00": "hair_front_bangs",
         "Hair_Side_L": "hair_medium", "Hair_00": "hair_generic",
+        "Hair_ear_3_L": "hair_generic", "耳朵毛_L": "ear",
         "Bone_Chain_00": None, "physics_chain_01": None,
     }
     for name, want in cases.items():

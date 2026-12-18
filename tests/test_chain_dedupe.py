@@ -178,6 +178,17 @@ def run():
     assert ("R", "A0", "A1") in [tuple(e[2]) for e in eh2] and "R" not in static2, eh2
     print("  标了主干延续的父骨照旧进链       OK")
 
+    # 节点改写（chain-skill 06-build）：根 None；耳朵/挂饰/胸不碰撞；长条 Capsule、末节 Sphere
+    plan = rcu.node_shape_plan
+    assert plan("hair_generic", 4) == (["0", "2", "2", "1"], True)
+    assert plan("accessory_bouncy", 3) == (["0", "0", "0"], False)
+    assert plan("body_jiggle", 2) == (["0", "0"], False)
+    assert plan("cloth_skirt", 3) == (["0", "1", "1"], True)
+    assert plan(None, 3) == (["0", "1", "1"], True)
+    assert plan("fur_tail", 1) == (["0"], True)
+    assert plan("hair_short", 0) == ([], True)
+    print("  节点形状改写                     OK -> 根 None、挂饰全 None、长条 Capsule+末节 Sphere")
+
     assert rcu.branch_levels([("X0", "X1", "X2")], {"X1": "X0", "X2": "X1"}.get) == \
         {("X0", "X1", "X2"): 0}
     assert rcu.branch_levels([], parent.get) == {}
