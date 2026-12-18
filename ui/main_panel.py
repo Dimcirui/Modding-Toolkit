@@ -8,7 +8,7 @@ from . import game_sections
 from . import name_cleanup
 from ..core.mdf_generator_base import (
     MHW_OT_SetChannelSize, MHW_OT_SetShaderSource,
-    MHW_OT_GenCopyMaterial, MHW_OT_GenPasteMaterial,
+    MHW_OT_GenCopyMaterial, MHW_OT_GenPasteMaterial, MHW_OT_GenTickMaterials,
 )
 from ..core.mdf_generator_ui_base import MDFGEN_UL_materials
 from ..core.bone_utils import get_import_presets_callback, get_target_presets_callback
@@ -1018,6 +1018,7 @@ classes = [
     MHW_OT_SetShaderSource,
     MHW_OT_GenCopyMaterial,
     MHW_OT_GenPasteMaterial,
+    MHW_OT_GenTickMaterials,
     MDFGEN_UL_materials,
     MTK_PT_Root,
     *game_sections.make_group_panels(ROOT_IDNAME),

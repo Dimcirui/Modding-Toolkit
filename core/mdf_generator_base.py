@@ -1902,6 +1902,40 @@ _CLIPBOARD_FIELDS = (
 )
 
 
+def ticked_entries(entries):
+    """The entries Generate makes: the ticked ones."""
+    return [e for e in entries if getattr(e, "generate", True)]
+
+
+_TICK_DESC = {"ALL": "core.mdf_generator_ui_base.tick_all_desc",
+              "NONE": "core.mdf_generator_ui_base.tick_none_desc",
+              "INVERT": "core.mdf_generator_ui_base.tick_invert_desc"}
+
+
+class MHW_OT_GenTickMaterials(bpy.types.Operator):
+    """Tick every material in the generator's list, none, or swap them."""
+    bl_idname  = "mhw.gen_tick_materials"
+    bl_label   = "Tick Materials"
+    bl_options = {'INTERNAL', 'UNDO'}
+
+    settings_attr: bpy.props.StringProperty()
+    action: bpy.props.EnumProperty(items=(('ALL', "All", ""), ('NONE', "None", ""),
+                                          ('INVERT', "Invert", "")))
+
+    @classmethod
+    def description(cls, context, properties):
+        return T(_TICK_DESC.get(properties.action, "core.mdf_generator_ui_base.tick_all_desc"))
+
+    def execute(self, context):
+        settings = getattr(context.scene, self.settings_attr, None)
+        if settings is None:
+            return {'CANCELLED'}
+        for e in settings.material_list:
+            e.generate = (True if self.action == 'ALL' else False if self.action == 'NONE'
+                          else not e.generate)
+        return {'FINISHED'}
+
+
 def _entry_by_name(settings, mat_name):
     return next((e for e in settings.material_list if e.blender_material == mat_name), None)
 
@@ -2469,7 +2503,7 @@ def _separate_mesh_by_material(context, mesh_col):
 # Not every game's entry PropertyGroup has every field (e.g. only MHWI has
 # hide_snow_overlay/ao_strength) -- getattr(..., None) below skips the rest.
 _PRESERVED_ENTRY_FIELDS = (
-    'expanded', 'slots_expanded', 'material_preset', 'shader_source', 'use_toon',
+    'generate', 'expanded', 'slots_expanded', 'material_preset', 'shader_source', 'use_toon',
     'generate_mipmaps', 'skip_textures',
     'use_ao', 'ao_image', 'ao_ch', 'ao_inv', 'ao_strength',
     'hide_snow_overlay',
@@ -2515,10 +2549,13 @@ class MdfGenRefreshBase(bpy.types.Operator):
         # Snapshot user-adjusted settings before rebuilding, keyed by material
         # name, so they can be re-applied instead of lost to clear().
         preserved = {}
+        carried = {}
         for old in settings.material_list:
             preserved[old.blender_material] = {
                 field: getattr(old, field, None) for field in _PRESERVED_ENTRY_FIELDS
             }
+            if getattr(old, 'preset_locked', False) and getattr(old, 'preset_path_override', ""):
+                carried[old.blender_material] = old.preset_path_override
 
         settings.material_list.clear()
 
@@ -2568,6 +2605,16 @@ class MdfGenRefreshBase(bpy.types.Operator):
                 except AttributeError:
                     pass
                 best = locked_path
+            elif mat_name in carried:
+                # A bundled prefab put on the entry from outside (quick make's
+                # Generate Materials): the material has no node to stamp it on,
+                # so the entry is all that remembers it.
+                try:
+                    item.preset_locked = True
+                    item.preset_path_override = carried[mat_name]
+                except AttributeError:
+                    pass
+                best = guess_best_preset(mat_name, preset_items)
             else:
                 try:
                     item.preset_locked = False
@@ -2795,10 +2842,15 @@ class MdfGenProcessBase(bpy.types.Operator):
             self.report({'ERROR'}, T("core.mdf_generator_base.cannot_load_preset_tool"))
             return {'CANCELLED'}
 
+        picked = ticked_entries(settings.material_list)
+        if not picked:
+            self.report({'ERROR'}, T("core.mdf_generator_base.none_ticked"))
+            return {'CANCELLED'}
+
         mdf_col = self._get_or_create_mdf_collection(context, mesh_col, settings)
 
         export_count, fail_count, unresolved = generate_materials(
-            context, cls, settings.material_list, settings, mesh_col, mdf_col,
+            context, cls, picked, settings, mesh_col, mdf_col,
             natives_root, base_path,
             tex_utils=(ImageListToDDS, DDSToTex), read_preset=readPresetJSON)
         self._unresolved_channels = unresolved
@@ -2952,6 +3004,13 @@ class MdfGenProcessBase(bpy.types.Operator):
             raise RuntimeError(f"readPresetJSON returned None for '{mat_name}'")
 
         mat_obj.re_mdf_material.materialName = material_name
+        # Generating again replaces the material of that name: left, the mdf2
+        # held two materials called the same, and which one the game took was
+        # down to their order.
+        for old in [o for o in getattr(mdf_col, "all_objects", ())
+                    if o is not mat_obj and o.get("~TYPE") == "RE_MDF_MATERIAL"
+                    and getattr(o.re_mdf_material, "materialName", None) == material_name]:
+            bpy.data.objects.remove(old)
         for binding in mat_obj.re_mdf_material.textureBindingList_items:
             if binding.textureType in slot_mdf_paths:
                 binding.path = slot_mdf_paths[binding.textureType]

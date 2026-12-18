@@ -631,6 +631,18 @@ STRINGS = {
         "EN": "Needs a bake, but no mesh in the collection uses this material",
         "ZH": "需要烘焙，但集合里没有网格使用这个材质"},
     "core.mdf_generator_ui_base.slots": {"EN": "Slot results", "ZH": "槽位结果"},
+    "core.mdf_generator_ui_base.ticked": {"EN": "Generate {n} / {total}", "ZH": "生成 {n} / {total}"},
+    "core.mdf_generator_ui_base.tick_all": {"EN": "All", "ZH": "全选"},
+    "core.mdf_generator_ui_base.tick_none": {"EN": "None", "ZH": "全不选"},
+    "core.mdf_generator_ui_base.tick_invert": {"EN": "Invert", "ZH": "反选"},
+    "core.mdf_generator_ui_base.tick_all_desc": {
+        "EN": "Tick every material: all are generated", "ZH": "勾选全部材质：全部生成"},
+    "core.mdf_generator_ui_base.tick_none_desc": {
+        "EN": "Untick every material", "ZH": "取消勾选全部材质"},
+    "core.mdf_generator_ui_base.tick_invert_desc": {
+        "EN": "Swap ticked and unticked materials", "ZH": "勾选与未勾选的材质互换"},
+    "core.mdf_generator_base.none_ticked": {
+        "EN": "No material is ticked: tick the ones to generate", "ZH": "没有勾选材质：请勾选要生成的材质"},
     "core.mdf_generator_ui_base.copy_desc": {
         "EN": "Copy this material's settings (preset, toggles, AO)",
         "ZH": "复制这个材质的设置（预设、开关、AO）"},

@@ -79,6 +79,9 @@ class MDFGEN_UL_materials(bpy.types.UIList):
         bakes = _bakes(item)
         problem = _no_preset(item) or (bakes and item.mesh_count == 0)
         row = layout.row(align=True)
+        row.prop(item, "generate", text="")
+        row = row.row(align=True)
+        row.active = item.generate
         split = row.split(factor=0.42, align=True)
         split.label(text=item.blender_material,
                     icon='ERROR' if problem else 'MATERIAL')
@@ -217,6 +220,14 @@ class MdfGenDialogBase(bpy.types.Operator):
             layout.label(text=T(cls._empty_hint_key), icon='INFO')
             return
 
+        ticked = sum(1 for e in settings.material_list if getattr(e, "generate", True))
+        row = layout.row(align=True)
+        row.label(text=T("core.mdf_generator_ui_base.ticked").format(
+            n=ticked, total=len(settings.material_list)))
+        for action, key in (('ALL', "tick_all"), ('NONE', "tick_none"), ('INVERT', "tick_invert")):
+            op = row.operator("mhw.gen_tick_materials", text=T("core.mdf_generator_ui_base." + key))
+            op.settings_attr = cls._settings_attr
+            op.action = action
         layout.template_list("MDFGEN_UL_materials", cls._settings_attr,
                              settings, "material_list", settings, "material_list_idx",
                              rows=_LIST_ROWS)

@@ -37,6 +37,7 @@ def _oni_get_presets(self, context):
 
 class ONIGenMaterialEntry(bpy.types.PropertyGroup):
     blender_material: bpy.props.StringProperty(name="Blender Material")
+    generate:         bpy.props.BoolProperty(default=True)   # ticked: made by Generate
     material_preset:  stable_enum(
         "material_preset",
         name="Preset",

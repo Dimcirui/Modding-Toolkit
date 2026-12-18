@@ -109,6 +109,7 @@ def _mhwi_find_meshes_by_material(mod3_col, material_name):
 
 class MhwiGenMaterialEntry(bpy.types.PropertyGroup):
     blender_material: bpy.props.StringProperty()
+    generate:         bpy.props.BoolProperty(default=True)   # ticked: made by Generate
     material_preset:  stable_enum(
         "material_preset", name="Preset", items=_mhwi_get_presets)
     expanded:         bpy.props.BoolProperty(default=True)
@@ -340,6 +341,8 @@ class MHWI_OT_Mrl3GenProcess(bpy.types.Operator):
 
         try:
             for mat_entry in settings.material_list:
+                if not getattr(mat_entry, "generate", True):
+                    continue
                 try:
                     _t_mat = time.time()
                     self._process_one_material(
