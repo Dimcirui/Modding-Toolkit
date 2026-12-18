@@ -373,8 +373,11 @@ def convert(game_code, pairs, re_names, mdf_col, natives_root, base_path, *, tex
                 src = _pow2_copy(src, os.path.join(tmp, "pow2"))
             parts = prefix.strip("/").split("/")
             disk = os.path.join(natives_root, "natives", "STM", *parts, f"{stem}.tex.{tex_version}")
+            # QUALITY mips (each level box-averaged from the source): lilToon art is full of
+            # thin high-contrast lines (hair strands, outlines) that Fast's recursive CUBIC
+            # leaves 20-30% too sharp by mip 3-4, and they shimmer at a distance in game
             write_slot_tex(src, disk, tmp, dds_fmt="BC7_UNORM_SRGB" if srgb else "BC7_UNORM",
-                           generate_mipmaps=True, image_to_dds=image_to_dds,
+                           generate_mipmaps=True, mip_quality='QUALITY', image_to_dds=image_to_dds,
                            dds_to_tex=lambda p, o: dds_to_tex(p, tex_version, o))
             written.append(disk)
 
