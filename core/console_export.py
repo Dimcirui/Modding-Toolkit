@@ -60,7 +60,10 @@ def kept_open_for_export(enabled):
     be open when the batch starts, this will close it instead -- the same
     limitation those addons already live with.
     """
-    if not enabled or sys.platform != 'win32':
+    # Background Blender has no window: console_toggle dereferences it and crashes,
+    # ours and the companion addons' alike, so theirs are switched off there too.
+    background = bpy.app.background
+    if (not enabled and not background) or sys.platform != 'win32':
         yield
         return
 
@@ -69,7 +72,8 @@ def kept_open_for_export(enabled):
     for prefs, attr, _ in saved:
         setattr(prefs, attr, False)
     try:
-        bpy.ops.wm.console_toggle()
+        if not background:
+            bpy.ops.wm.console_toggle()
         yield
     finally:
         for prefs, attr, value in saved:
