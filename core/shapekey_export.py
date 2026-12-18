@@ -170,9 +170,12 @@ class MT_ShapeKeyExportSettings(bpy.types.PropertyGroup):
         description="Sort keys into expression / sculpt by an SKS expression profile and write an "
                     "SKS preset; off = keys export as ticked / locked",
         default=True)
+    # Expression keys only, profile = the best match, on every mesh: a model
+    # straight from MMD / VRChat carries hundreds of other keys that only slow
+    # the export.  Without a matching profile nothing goes out (effective_filter).
     key_filter: EnumProperty(
         name="Keys", description="Which shape keys are exported",
-        items=_filter_items, default=0)
+        items=_filter_items, default=dict(FILTERS)["EXPRESSION"])
     profile: StringProperty(
         name="Expression Profile",
         description="SKS expression profile that decides which keys are expression keys; "
@@ -185,7 +188,7 @@ class MT_ShapeKeyExportSettings(bpy.types.PropertyGroup):
         name="Only Meshes with Expression Keys",
         description="On: the key option applies only to meshes with an expression key; the others "
                     "export as ticked / locked.  Off: it applies to every mesh",
-        default=True)
+        default=False)
     empty_as_sections: BoolProperty(
         name="Empty Keys as Sections",
         description="Shape keys that move nothing on every object of a mesh (separators such as "
@@ -296,8 +299,10 @@ def split_keys(lib, profile_id, collection):
 
 
 def effective_filter(key_filter, profile_id, scoped=False):
-    """The filter in effect: the ones that need a profile fall back to FOLLOW."""
-    needs = NEEDS_PROFILE + (("SCULPT",) if scoped else ())
+    """The filter in effect: the ones that need a profile fall back to FOLLOW --
+    except EXPRESSION, which without a profile exports nothing (no profile, no
+    expression keys) rather than every ticked key."""
+    needs = ("EXPR_SCULPT",) + (("SCULPT",) if scoped else ())
     if not key_filter or (key_filter in needs and not profile_id):
         return "FOLLOW"
     return key_filter
@@ -613,6 +618,8 @@ def draw(layout, scene, game, collections, mod_root=None):
         out=n_out, expr=n_expr, used=n_used, unused=n_unused), icon='INFO')
     if key_filter != pg.key_filter:
         box.label(text=T("core.shapekey_export.filter_needs_profile"), icon='ERROR')
+    elif key_filter == "EXPRESSION" and not profile_id:
+        box.label(text=T("core.shapekey_export.expression_no_profile"), icon='ERROR')
 
     box.prop(pg, "empty_as_sections", text=T("core.shapekey_export.empty_as_sections"))
     row = box.row(align=True)
@@ -800,6 +807,9 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
     game: StringProperty(options={'HIDDEN'})
     key_filter: EnumProperty(name="Keys", items=_conf_filter_items)
     profile: EnumProperty(name="Expression Profile", items=_conf_profile_items)
+    # Quick make: no meshes selected = the converted model's; the choice is also
+    # written into the export's shape key settings, so its export follows it.
+    quick: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -807,11 +817,23 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        return any(o.type == 'MESH' for o in context.selected_objects)
+        if any(o.type == 'MESH' for o in context.selected_objects):
+            return True
+        from .quick_chain_ops import chain_armature
+        return chain_armature(context) is not None
+
+    def _objects(self, context):
+        picked = [o for o in context.selected_objects if o.type == 'MESH']
+        if picked or not self.quick:
+            return picked
+        from .quick_chain_ops import chain_armature
+        from .collider_fit import deformed_meshes
+        arm = chain_armature(context)
+        return deformed_meshes(arm) if arm is not None else []
 
     def _state(self, context):
         lib = configure_library(self.game)
-        groups = configure_groups(context.selected_objects)
+        groups = configure_groups(self._objects(context))
         profile_id = None
         ranked = _conf_rank_cache.get(self.game, [])
         ids = {r[0] for r in ranked}
@@ -825,7 +847,7 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
     def invoke(self, context, event):
         if self.game not in GAMES:
             return {'CANCELLED'}
-        groups = configure_groups(context.selected_objects)
+        groups = configure_groups(self._objects(context))
         if not groups:
             self.report({'WARNING'}, T("core.shapekey_export.configure_none"))
             return {'CANCELLED'}
@@ -862,7 +884,7 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
         if self.game not in GAMES:
             return {'CANCELLED'}
         if self.game not in _conf_rank_cache:     # run without the dialog (redo / script)
-            groups = configure_groups(context.selected_objects)
+            groups = configure_groups(self._objects(context))
             _conf_rank_cache[self.game] = configure_library(self.game).rank(
                 [n for names, _o in groups for n in names])
         _lib, _groups, profile_id, rows = self._state(context)
@@ -875,6 +897,12 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
             k.lock_shape = False
         for k in off:
             k.mute = True
+        pg = settings_of(context.scene, self.game) if self.quick else None
+        if pg is not None:
+            pg.export = True
+            pg.use_sks = True
+            pg.key_filter = self.key_filter
+            pg.profile = profile_id or ""
         self.report({'INFO'}, T("core.shapekey_export.configure_done").format(
             on=len(on), off=len(off)))
         return {'FINISHED'}

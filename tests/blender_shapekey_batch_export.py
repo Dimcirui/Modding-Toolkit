@@ -109,7 +109,7 @@ def flags(obj):
 
 def run_common(sk, frm, game, pg, col, obj, tmp, export_op, mesh_path, sks_dir, part, sculpt_name):
     check("default mode = REME default", pg.export and pg.mode == "KEEPNORMALS_SURFACE", (pg.export, pg.mode))
-    check("default filter = follow", pg.key_filter == "FOLLOW", pg.key_filter)
+    check("default filter = expression keys only", pg.key_filter == "EXPRESSION", pg.key_filter)
 
     ranked = sk.ranked_profiles(game, [col], tmp)
     check("arkit ranked first (unticked/locked keys count)",
@@ -148,6 +148,14 @@ def run_common(sk, frm, game, pg, col, obj, tmp, export_op, mesh_path, sks_dir, 
                   and c["schema"] == "sks.sculpt/1" and c["target"] == {"part": part}, c)
         else:
             check(f"{key_filter}: no sculpt preset", c is None, c)
+
+    # No matching profile: expression-only (the default) sends nothing out
+    # instead of falling back to every ticked key; expression + sculpt still falls back.
+    none_out = [k.name for _o, k, _e, out in sk.plan(None, None, col, "EXPRESSION") if out]
+    check("EXPRESSION without a profile exports nothing",
+          sk.effective_filter("EXPRESSION", None) == "EXPRESSION" and none_out == [], none_out)
+    check("EXPR_SCULPT without a profile falls back to follow",
+          sk.effective_filter("EXPR_SCULPT", None) == "FOLLOW")
 
     # Dialog box, per filter
     for key_filter in ("FOLLOW", "EXPR_SCULPT", "EXPRESSION", "SCULPT"):

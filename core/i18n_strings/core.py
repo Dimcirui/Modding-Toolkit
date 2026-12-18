@@ -3088,6 +3088,9 @@ STRINGS = {
     "core.shapekey_export.filter_needs_profile": {
         "EN": "No expression profile matches, so keys are exported as ticked / locked",
         "ZH": "没有匹配的表情方案，将按勾选和锁定导出"},
+    "core.shapekey_export.expression_no_profile": {
+        "EN": "No expression profile matches, so no shape keys are exported",
+        "ZH": "没有匹配的表情方案，不导出形态键"},
     "core.shapekey_export.write_preset": {"EN": "Write SKS Preset", "ZH": "写入 SKS 预设"},
     "core.shapekey_export.empty_as_sections": {
         "EN": "Empty Keys as Section Titles", "ZH": "无效果的键写成分段标题"},
@@ -3197,6 +3200,19 @@ STRINGS = {
     "core.pose_check_ops.kind_stride": {"EN": "Stride", "ZH": "迈步"},
     "core.pose_check_ops.restored": {"EN": "Previous pose restored on {n} armature(s)", "ZH": "已恢复 {n} 个骨架原来的姿势"},
 
+    # ── core/quick_chain_ops.py ───────────────────────────────────────────
+    "core.quick_chain_ops.desc": {
+        "EN": "Build the physics chains on the selected RE Engine skeleton, or on the game skeleton "
+              "when the scene holds only it and its source, into a new .chain/.chain2 collection",
+        "ZH": "在选中的 REE 骨架上创建物理链；场景里只有来源骨架和目标游戏骨架时不用选，直接用目标游戏骨架。"
+              "链放进新建的 chain/chain2 集合"},
+    "core.quick_chain_ops.poll_armature": {
+        "EN": "Select the RE Engine skeleton (or keep only the source and game skeletons in the scene)",
+        "ZH": "请选中 REE 骨架（或场景里只留来源骨架和目标游戏骨架）"},
+    "core.quick_chain_ops.poll_chain_editor": {
+        "EN": "Needs RE Chain Editor", "ZH": "需要 RE Chain Editor"},
+    "core.quick_chain_ops.done": {
+        "EN": "Chains built on {arm} into {col}", "ZH": "已在 {arm} 上创建物理链，放入 {col}"},
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
     "core.collider_fit_ops.desc": {
         "EN": "Create a full body collider set (hip, spine, arms, hands, head, legs and feet) on the armature's own bones: RE Chain Editor's full body CLSP rebuilt on this skeleton, or, with Fit to the model's shape, fitted to the ticked meshes' skin (limbs become tapered capsules). It goes into a new CLSP or an existing CLSP / chain2 collection; in RE4, MH Rise and DMC5 into an existing chain collection. Colliders the target already has on the same bones are reshaped, not doubled",

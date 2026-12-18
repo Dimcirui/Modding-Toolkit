@@ -124,6 +124,12 @@ def _re_chain(prefix):
               'LINKED', needs='re_chain')
 
 
+def _quick_chain(game_code):
+    """Quick make's chain step: picks the skeleton and makes the collection itself."""
+    return op("modder.quick_create_chains", "ui.main_panel.btn_create_re_chain",
+              'LINKED', needs='re_chain', props={'game': game_code})
+
+
 def _fit_colliders(game_code=None):
     """No game: the chain2 + clsp targets (a new CLSP or an existing one)."""
     return op("modder.fit_colliders", "ui.game_sections.btn_fit_colliders",
@@ -153,6 +159,14 @@ def _configure_shape_keys(game_code):
     return op("mt.sks_configure_shape_keys",
               "ui.game_sections.btn_configure_shape_keys", 'SHAPEKEY_DATA',
               props={'game': game_code})
+
+
+def _quick_shape_keys(game_code):
+    """Quick make's shape key step: the converted model's meshes when none are
+    selected, and the choice becomes the export's shape key setting."""
+    return op("mt.sks_configure_shape_keys",
+              "ui.game_sections.btn_configure_shape_keys", 'SHAPEKEY_DATA',
+              props={'game': game_code, 'quick': True})
 
 
 def _batch_export(prefix, label_key, needs='re_mesh'):
@@ -392,12 +406,14 @@ OWN_ENTRIES = {
                'ARMATURE_DATA'),
             _pose_check('MHWS'),
             # No facial bones: the quick flow does expressions as shape keys (SKS).
+            # Chains first, then colliders: fitting them shrinks the nodes they touch.
+            _quick_chain('MHWS'),
             _fit_colliders('MHWS'),
-            _re_chain('mhws'),
             # Last: materials from the bundled presets (the slow step, on its own),
             # then batch export.
             op("mhws.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
                needs='re_mesh'),
+            _quick_shape_keys('MHWS'),
             op("mhws.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
                needs='re_mesh'),
         ],
@@ -418,10 +434,11 @@ OWN_ENTRIES = {
             op("re4.quick_convert", "ui.game_sections.btn_quick_convert_re4",
                'ARMATURE_DATA'),
             _pose_check('RE4'),
+            _quick_chain('RE4'),
             _fit_colliders('RE4'),
-            _re_chain('re4'),
             op("re4.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
                needs='re_mesh'),
+            _quick_shape_keys('RE4'),
             op("re4.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
                needs='re_mesh'),
         ],

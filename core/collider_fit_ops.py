@@ -166,12 +166,40 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         if names:
             self.report({'INFO'}, T(_K + ("dropped" if self.fit else "dropped_preset")).format(
                 n=len(names), names=", ".join(names)))
+        _clear_rest_contacts(arm, self.report)
         if skipped:
             self.report({'WARNING'}, T(_K + "done_skipped").format(
                 n=len(fitted), m=len(skipped), names=", ".join(skipped)))
         else:
             self.report({'INFO'}, T(_K + ("done" if self.fit else "placed")).format(n=len(fitted)))
         return {'FINISHED'}
+
+
+def _clear_rest_contacts(arm, report):
+    """Shrink the nodes of *arm*'s chains that the colliders touch at rest --
+    what one-click chain creation does when the colliders come first (quick
+    make builds the chains first).  Nodes already clear are left alone."""
+    from . import rest_clearance
+    shrunk, stuck = 0, []
+    for col in bpy.data.collections:
+        if col.get("~TYPE") != "RE_CHAIN_COLLECTION":
+            continue
+        if not any(getattr(o.constraints.get("BoneName"), "target", None) == arm
+                   for o in col.all_objects if o.get("TYPE") == "RE_CHAIN_NODE"):
+            continue
+        try:
+            contacts = rest_clearance.check(col, arm, rest_clearance.clsp_for(arm))
+            shrunk += rest_clearance.apply(contacts)
+        except Exception as e:      # a broken chain must not cost the colliders
+            print(f"[FitColliders] rest clearance skipped on {col.name}: {e!r}")
+            continue
+        stuck += [c["node"].name for c in contacts if c["new_radius"] is None]
+    if shrunk:
+        report({'INFO'}, T("core.re_chain_utils.clearance_shrunk").format(n=shrunk))
+    if stuck:
+        shown = ", ".join(stuck[:8]) + (" …" if len(stuck) > 8 else "")
+        report({'WARNING'}, T("core.re_chain_utils.clearance_stuck").format(
+            n=len(stuck), names=shown))
 
 
 def _bone_label(root):
