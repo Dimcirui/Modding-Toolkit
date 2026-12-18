@@ -635,6 +635,25 @@ def _straighten_chain_orientations(armature, physics_bones):
     return count
 
 
+def _drop_stale_heads(chain_heads, physics_bones, report=None):
+    """The chain heads that are still physics bones under the import preset.
+
+    chain_role marks stay on the bones from the conversion that wrote them;
+    an import preset fixed since (twist and face helpers moved out of physics)
+    does not reach a rig converted before, so its helpers came out as chains.
+    The marks are left on the bones; the chains just are not made."""
+    kept = [pb for pb in chain_heads if pb.name in physics_bones]
+    dropped = sorted(pb.name for pb in chain_heads if pb.name not in physics_bones)
+    if dropped:
+        print(f"[ChainGen] not physics under the import preset, no chain: {', '.join(dropped)}",
+              file=sys.stderr)
+        if report is not None:
+            from .i18n import T
+            report({'INFO'}, T("core.re_chain_utils.stale_heads").format(
+                n=len(dropped), bones=", ".join(dropped[:6]) + (" ..." if len(dropped) > 6 else "")))
+    return kept
+
+
 def _build_physics_bones_set(context, armature):
     """构建物理骨骼名称集合（排除预设骨）。"""
     settings = context.scene.mhw_suite_settings
@@ -1115,17 +1134,23 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
         return {'CANCELLED'}
 
     physics_bones = _build_physics_bones_set(context, armature)
+    chain_heads = _drop_stale_heads(chain_heads, physics_bones, report)
+    if not chain_heads:
+        toolpanel.chainFileType = saved_file_type
+        return {'CANCELLED'}
 
     if config.sync_orientation:
         chain_head_names = [pb.name for pb in chain_heads]
         n = _sync_chain_orientations(armature, chain_head_names, physics_bones)
         print(f"[ChainGen] sync_orientation: aligned {n} chain heads", file=sys.stderr)
-        chain_heads = [pb for pb in armature.pose.bones if pb.get("chain_role") in ("head", "branch_head")]
+        chain_heads = [pb for pb in armature.pose.bones
+                       if pb.get("chain_role") in ("head", "branch_head") and pb.name in physics_bones]
 
     if config.straighten_orientation:
         n = _straighten_chain_orientations(armature, physics_bones)
         print(f"[ChainGen] straighten_orientation: straightened {n} physics bones", file=sys.stderr)
-        chain_heads = [pb for pb in armature.pose.bones if pb.get("chain_role") in ("head", "branch_head")]
+        chain_heads = [pb for pb in armature.pose.bones
+                       if pb.get("chain_role") in ("head", "branch_head") and pb.name in physics_bones]
 
     t_decompose = time.perf_counter()
     static_hubs = set()

@@ -466,6 +466,9 @@ STRINGS = {
     "core.bone_utils.no_folder": {"EN": "Preset folder not found", "ZH": "未找到文件夹"},
     "core.bone_utils.no_folder_desc": {"EN": "Check the addon's assets folder", "ZH": "请检查 assets 目录"},
     "core.bone_utils.no_armature": {"EN": "No armature available", "ZH": "无可用骨架"},
+    "core.re_chain_utils.stale_heads": {
+        "EN": "{n} marked chain heads are not physics bones under the import preset, no chain made: {bones}",
+        "ZH": "{n} 根标记为链首的骨在当前导入预设下不是物理骨，未创建链：{bones}"},
     "core.re_chain_utils.static_hubs": {
         "EN": "{n} bones shared by several chains stay static, each chain starts below them: {bones}",
         "ZH": "{n} 根多条链共同的父骨保持静止，各链从其子骨开始：{bones}"},

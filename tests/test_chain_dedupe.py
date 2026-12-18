@@ -234,7 +234,17 @@ def guess_group_attr():
     print("  猜测分组的组级碰撞开关           OK -> 不碰撞的类型清掉，其余不动")
 
 
+def stale_heads():
+    """旧转换留下的链首标记：当前预设下已不是物理骨的不建链。"""
+    rcu = sys.modules["mtk.core.re_chain_utils"]
+    heads = [types.SimpleNamespace(name=n) for n in ("Twist elbow_L", "Hair_00", "Cheek1_L")]
+    kept = rcu._drop_stale_heads(heads, {"Hair_00", "Hair_01"})
+    assert [h.name for h in kept] == ["Hair_00"]
+    print("  过期链首标记                     OK -> 不再是物理骨的链首被跳过")
+
+
 if __name__ == "__main__":
     run()
     existing_paths()
     guess_group_attr()
+    stale_heads()
