@@ -267,6 +267,17 @@ STRINGS = {
     "mhws.quick.ws_need_mods_dir": {"EN": "Pick the project folder", "ZH": "请选择项目文件夹"},
     "mhws.quick.ws_need_name": {"EN": "Fill in the mod name", "ZH": "请填写 Mod 名"},
     "mhws.quick.ws_done": {"EN": "Mod workspace: {path}", "ZH": "Mod 工作区：{path}"},
+    "mhws.quick.export_units": {"EN": "Export these files:", "ZH": "导出这些文件："},
+    "mhws.quick.unit_mesh": {
+        "EN": "Mesh (with the bone setup and shape key presets)",
+        "ZH": "网格 mesh（连同骨骼方案与形态键预设）"},
+    "mhws.quick.unit_mdf2": {"EN": "Materials (mdf2)", "ZH": "材质 mdf2"},
+    "mhws.quick.unit_chain": {"EN": "Physics chains (chain2)", "ZH": "物理链 chain2"},
+    "mhws.quick.unit_clsp": {"EN": "Colliders (clsp)", "ZH": "碰撞体 clsp"},
+    "mhws.quick.export_units_hint": {
+        "EN": "Unticked files stay as they are, not blanked; modinfo and the zip are rewritten",
+        "ZH": "没勾的文件保持原样，不会被清空；modinfo 与 zip 每次重写"},
+    "mhws.quick.export_units_none": {"EN": "Tick at least one file type", "ZH": "至少勾选一种文件"},
     "mhws.quick.zip_done": {"EN": "Packed: {path}", "ZH": "已打包：{path}"},
     "mhws.quick.export_done": {"EN": "Exported to {root}", "ZH": "已导出到 {root}"},
 

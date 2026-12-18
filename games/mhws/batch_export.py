@@ -11,6 +11,7 @@ from ...core import console_export
 from ...core import export_prep
 from ...core import export_autofix
 from ...core import mod_root
+from ...core import export_filter
 from ...core import lua_bone_system
 from ...core.i18n import T
 from ...core import json_cache
@@ -656,6 +657,9 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
                 filetype = optional_editors.slot_type(slot)
                 filepath = _make_filepath(natives_root, base_path, part_id, variant_armor_id, filetype)
                 label = f"{part_name} {slot.upper()}"
+                if not export_filter.allowed(filetype):
+                    print(f"[MHWs] {label}: not in this export, left as is")
+                    continue
 
                 # jcns / gpuc: bindable only while their editor is installed.  An
                 # unbound one is not counted at all, so with nothing bound the
@@ -730,8 +734,9 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
                     print(f"[MHWs] FAILED {label}: {err}")
                     fail_count += 1
 
-        # ── Bonesystem ──
-        if settings.mhws_use_bonesystem:
+        # ── Bonesystem / Lua Bone System: they follow the mesh ──
+        bones_too = export_filter.allowed("mesh")
+        if settings.mhws_use_bonesystem and bones_too:
             ok, msg = _do_bonesystem_export(context, settings, variant_armor_id)
             if ok:
                 self.report({'INFO'}, msg)
@@ -742,7 +747,9 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
         # ── Lua Bone System ──
         # Mutually exclusive with Bonesystem; the props' update callbacks enforce
         # it, but a .blend saved before that can still have both on.
-        if settings.mhws_use_lua_bone_system and settings.mhws_use_bonesystem:
+        if not bones_too:
+            pass
+        elif settings.mhws_use_lua_bone_system and settings.mhws_use_bonesystem:
             self.report({'WARNING'}, T("mhws.batch_export.lua_bone_skipped_both"))
         elif settings.mhws_use_lua_bone_system:
             ok, msg = _do_lua_bone_export(

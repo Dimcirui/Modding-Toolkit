@@ -1405,6 +1405,28 @@ def make_zip(ws, root, prefix, extra_roots=()):
     return path
 
 
+# ── export: which file types ──────────────────────────────────────────────────
+
+#: The units quick make's Export offers, in drawing order (core/export_filter.UNITS).
+EXPORT_UNITS = ("mesh", "mdf2", "chain", "clsp")
+_UNIT_KEYS = {"mesh": "mhws.quick.unit_mesh", "mdf2": "mhws.quick.unit_mdf2",
+              "chain": "mhws.quick.unit_chain", "clsp": "mhws.quick.unit_clsp"}
+
+
+def picked_units(op, units):
+    """The ticked units; None when all are (an unfiltered export)."""
+    got = [u for u in units if getattr(op, f"export_{u}", True)]
+    return None if len(got) == len(units) else got
+
+
+def draw_export_units(op, layout, profile, units):
+    col = layout.column(align=True)
+    col.label(text=T("mhws.quick.export_units"))
+    for u in units:
+        col.prop(op, f"export_{u}", text=tr(profile, _UNIT_KEYS[u]))
+    layout.label(text=T("mhws.quick.export_units_hint"), icon='INFO')
+
+
 def guess_mod_name(context):
     """The model's name for an empty workspace: source armature name without the
     armature suffix, or the .blend name."""

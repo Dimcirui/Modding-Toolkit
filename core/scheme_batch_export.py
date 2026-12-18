@@ -30,6 +30,7 @@ from .re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from .bone_utils import align_armatures_by_name, keep_unmatched_relative
 from . import console_export
 from . import mod_root
+from . import export_filter
 from .export_verify import checked
 from . import poll_msg
 from . import json_cache
@@ -825,6 +826,9 @@ class SchemeExporter:
 
         def try_export(func, filepath, target, label):
             nonlocal export_count, fail_count, skip_count
+            if not export_filter.allowed(filepath):
+                print(f"{tag} {label}: not in this export, left as is")
+                return
             if not target or target == "NONE":
                 skip_count += 1
                 return
@@ -866,6 +870,9 @@ class SchemeExporter:
 
         def try_blank(filetype, filepath, label, filename=None):
             nonlocal export_count, skip_count
+            if not export_filter.allowed(filetype):
+                print(f"{tag} {label}: not in this export, left as is")
+                return
             if filetype in spec.no_blank_types:
                 print(f"{tag} {label}: not bound, left as is (no blank for {filetype})")
                 skip_count += 1
@@ -897,7 +904,8 @@ class SchemeExporter:
         run = _Run(try_export=try_export, try_blank=try_blank, make_full=make_full, count=count)
 
         if not spec.scheme_fbxskel_last:
-            self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
+            if export_filter.allowed("skeleton"):
+                self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
 
         # --- Per entry ---
         for group in scheme["groups"]:
@@ -1150,7 +1158,8 @@ class SchemeExporter:
                                            f"{optional_editors.slot_label(slot)} {entry_id}")
 
         if spec.scheme_fbxskel_last:
-            self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
+            if export_filter.allowed("skeleton"):
+                self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
 
         if fail_count > 0:
             op.report({'WARNING'}, T("core.export.done_with_fail").format(

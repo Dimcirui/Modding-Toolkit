@@ -513,6 +513,10 @@ STRINGS = {
     "re4.quick.ws_derived": {
         "EN": "Textures: _Chainsaw/Character/ch/{tex}    Scheme: {scheme}",
         "ZH": "贴图：_Chainsaw/Character/ch/{tex}    方案：{scheme}"},
+    "re4.quick.unit_mesh": {
+        "EN": "Mesh (with the skeleton files, the fake-bone add-on and shape key presets)",
+        "ZH": "网格 mesh（连同骨架文件、假头法附加组件包与形态键预设）"},
+    "re4.quick.unit_chain": {"EN": "Physics chains (chain)", "ZH": "物理链 chain"},
     "re4.quick.export_desc": {
         "EN": "Put the whole model and its generated materials into the character's body slots, blank the "
               "head and hair, then batch export with the vanilla skeleton aligned to the model",

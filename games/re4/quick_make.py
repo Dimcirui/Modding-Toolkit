@@ -343,6 +343,8 @@ PROFILE = qm.QuickProfile(
         "mhws.quick.convert_done": "re4.quick.convert_done",
         "mhws.quick.convert_first": "re4.quick.convert_first",
         "mhws.quick.no_pair": "re4.quick.no_pair",
+        "mhws.quick.unit_mesh": "re4.quick.unit_mesh",
+        "mhws.quick.unit_chain": "re4.quick.unit_chain",
         "mhws.quick.opt_optimize": "re4.quick.opt_optimize",
         "mhws.quick.opt_rebind": "re4.quick.opt_rebind",
         "mhws.quick.ref_pending": "re4.quick.ref_pending",
@@ -707,6 +709,13 @@ class RE4_OT_QuickExport(bpy.types.Operator):
     bl_idname = "re4.quick_export"
     bl_label = "Export"
     bl_options = {'REGISTER', 'UNDO'}
+    # Which file types this export writes; the rest are left as they are.
+    # Not remembered: each export starts as a full one.
+    export_mesh: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    export_mdf2: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    export_chain: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+
+    UNITS = ("mesh", "mdf2", "chain")
 
     @classmethod
     def description(cls, context, properties):
@@ -720,7 +729,10 @@ class RE4_OT_QuickExport(bpy.types.Operator):
         # 工作区没填齐就先打开它；填齐了直接导出，不再问任何东西
         if workspace_missing(context):
             return bpy.ops.re4.quick_workspace('INVOKE_DEFAULT', then_export=True)
-        return self.execute(context)
+        return context.window_manager.invoke_props_dialog(self, width=380)
+
+    def draw(self, context):
+        qm.draw_export_units(self, self.layout, PROFILE, self.UNITS)
 
     def execute(self, context):
         from .profile import PROFILE as GAME
@@ -742,8 +754,14 @@ class RE4_OT_QuickExport(bpy.types.Operator):
             for key in missing:
                 self.report({'WARNING'}, T(key))
             return {'CANCELLED'}
+        units = qm.picked_units(self, self.UNITS)
+        if units == []:
+            self.report({'ERROR'}, T("mhws.quick.export_units_none"))
+            return {'CANCELLED'}
         # 材质由「生成材质」那一步做（最费时，单独一步）；还有没生成的就不导出
-        if qm.report_missing_materials(self, qm.missing_materials(context, PROFILE, mesh_col)):
+        # （只导出物理时不需要材质）
+        if (units is None or {"mesh", "mdf2"} & set(units)) and qm.report_missing_materials(
+                self, qm.missing_materials(context, PROFILE, mesh_col)):
             return {'CANCELLED'}
         mdf_col = qm.find_mdf_collection(context, PROFILE, mesh_col)
         sfile = scheme_file(context, ref)
@@ -765,11 +783,13 @@ class RE4_OT_QuickExport(bpy.types.Operator):
 
         # 2. 导出（批量导出自己在脚本调用时跑导出前检查与自动修正）、附加包、modinfo、zip
         qm.select_only(context, (ref,), ref)
-        result = bpy.ops.re4.batch_export('EXEC_DEFAULT')
+        from ...core import export_filter
+        with export_filter.only(units):
+            result = bpy.ops.re4.batch_export('EXEC_DEFAULT')
         if 'FINISHED' not in result:
             return result
         extra = []
-        if ws.fakebone_addon:
+        if ws.fakebone_addon and (units is None or "mesh" in units):
             folder = export_fakebone_addon(self, context, scheme)
             if folder:
                 extra.append(folder)

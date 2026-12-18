@@ -391,6 +391,14 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
     bl_idname = "mhws.quick_export"
     bl_label = "Export"
     bl_options = {'REGISTER', 'UNDO'}
+    # Which file types this export writes; the rest are left as they are.
+    # Not remembered: each export starts as a full one.
+    export_mesh: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    export_mdf2: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    export_chain: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    export_clsp: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+
+    UNITS = qm.EXPORT_UNITS
 
     @classmethod
     def description(cls, context, properties):
@@ -404,7 +412,10 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
         # 工作区没填齐就先打开它；填齐了直接导出，不再问任何东西
         if workspace_missing(context):
             return bpy.ops.mhws.quick_workspace('INVOKE_DEFAULT', then_export=True)
-        return self.execute(context)
+        return context.window_manager.invoke_props_dialog(self, width=380)
+
+    def draw(self, context):
+        qm.draw_export_units(self, self.layout, PROFILE, self.UNITS)
 
     def execute(self, context):
         from .profile import PROFILE as GAME
@@ -426,8 +437,14 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
             for key in missing:
                 self.report({'WARNING'}, T(key))
             return {'CANCELLED'}
+        units = qm.picked_units(self, self.UNITS)
+        if units == []:
+            self.report({'ERROR'}, T("mhws.quick.export_units_none"))
+            return {'CANCELLED'}
         # 材质由「生成材质」那一步做（最费时，单独一步）；还有没生成的就不导出
-        if qm.report_missing_materials(self, qm.missing_materials(context, PROFILE, mesh_col)):
+        # （只导出物理时不需要材质）
+        if (units is None or {"mesh", "mdf2"} & set(units)) and qm.report_missing_materials(
+                self, qm.missing_materials(context, PROFILE, mesh_col)):
             return {'CANCELLED'}
         mdf_col = qm.find_mdf_collection(context, PROFILE, mesh_col)
         apply_workspace(context)
@@ -449,7 +466,9 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
 
         # 2. 导出、modinfo、zip
         _select_only(context, (ref,), ref)
-        result = bpy.ops.mhws.batch_export('EXEC_DEFAULT')
+        from ...core import export_filter
+        with export_filter.only(units):
+            result = bpy.ops.mhws.batch_export('EXEC_DEFAULT')
         if 'FINISHED' not in result:
             return result
         if ws.write_modinfo:
