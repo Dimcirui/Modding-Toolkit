@@ -165,8 +165,8 @@ def run_common(sk, frm, game, pg, col, obj, tmp, export_op, mesh_path, sks_dir, 
         texts = [t for _n, t, _a in Stub.calls if t]
         ops = [a for n, _t, a in Stub.calls if n == "operator"]
         check(f"draw {key_filter}: texts are str", texts and all(isinstance(t, str) for t in texts), texts)
-        check(f"draw {key_filter}: profile picker only when not sculpt-only",
-              ("mt.sks_pick_profile" in ops) == (key_filter != "SCULPT"), ops)
+        # sculpt-only needs the profile too, to leave the expression keys out
+        check(f"draw {key_filter}: profile picker", "mt.sks_pick_profile" in ops, ops)
         check(f"draw {key_filter}: sculpt-only hint",
               (sk.T("core.shapekey_export.sculpt_only_hint") in texts) == (key_filter == "SCULPT"), texts)
         check(f"draw {key_filter}: inactive-expression warning only for follow",

@@ -121,6 +121,9 @@ def main(tmp):
     be.set_binding(bpy.context.scene, "pl001", "mm", "2", "mesh", col.name)
     pg = s.mhws_shapekeys
     pg.write_preset = False         # sections alone must still produce a names table
+    # no expression profile matches these names, and the default (expression keys
+    # only) would then export nothing: sections are a FOLLOW-export feature here
+    pg.key_filter = "FOLLOW"
 
     check("moving_names merges objects", sk.moving_names(col) == MOVES_A | MOVES_B,
           sorted(sk.moving_names(col)))

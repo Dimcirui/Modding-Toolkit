@@ -109,7 +109,7 @@ def flags(obj):
 
 def run_common(sk, frm, game, pg, col, obj, tmp, export_op, mesh_path, sks_dir, part, sculpt_name):
     check("default mode = REME default", pg.export and pg.mode == "KEEPNORMALS_SURFACE", (pg.export, pg.mode))
-    check("default filter = follow", pg.key_filter == "FOLLOW", pg.key_filter)
+    check("default filter = expression keys only", pg.key_filter == "EXPRESSION", pg.key_filter)
 
     ranked = sk.ranked_profiles(game, [col], tmp)
     check("arkit ranked first (unticked/locked keys count)",
@@ -157,8 +157,8 @@ def run_common(sk, frm, game, pg, col, obj, tmp, export_op, mesh_path, sks_dir, 
         texts = [t for _n, t, _a in Stub.calls if t]
         ops = [a for n, _t, a in Stub.calls if n == "operator"]
         check(f"draw {key_filter}: texts are str", texts and all(isinstance(t, str) for t in texts), texts)
-        check(f"draw {key_filter}: profile picker only when not sculpt-only",
-              ("mt.sks_pick_profile" in ops) == (key_filter != "SCULPT"), ops)
+        # sculpt-only needs the profile too, to leave the expression keys out
+        check(f"draw {key_filter}: profile picker", "mt.sks_pick_profile" in ops, ops)
         check(f"draw {key_filter}: sculpt-only hint",
               (sk.T("core.shapekey_export.sculpt_only_hint") in texts) == (key_filter == "SCULPT"), texts)
         check(f"draw {key_filter}: inactive-expression warning only for follow",
@@ -209,7 +209,12 @@ def run_common(sk, frm, game, pg, col, obj, tmp, export_op, mesh_path, sks_dir, 
     pg.write_preset = False
     shutil.rmtree(os.path.join(tmp, "reframework"), ignore_errors=True)
     export_op()
-    check("preset off: nothing written", not os.path.isdir(os.path.join(tmp, "reframework")))
+    # Rise keeps only channel-name hashes, so the names table is written regardless
+    names_dir = os.path.join(tmp, "reframework", "data", "ShapeKeySystem", "mods", "names")
+    check("preset off: no binding or sculpt preset", not os.path.isdir(sks_dir), sks_dir)
+    check("preset off: names table still written",
+          os.path.isdir(names_dir) and len(os.listdir(names_dir)) == 1,
+          os.listdir(names_dir) if os.path.isdir(names_dir) else None)
     pg.write_preset = True
 
     # Activate All: ticks and unlocks the two inactive expression keys, nothing else
