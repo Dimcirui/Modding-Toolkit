@@ -1,12 +1,20 @@
-"""Quick make's first step for Unity models: import what the avatar prefab shows.
+"""Quick make's first step for Unity models: import what the avatar shows.
 
-From the workspace's Unity sources (unitypackages or folders) and its prefab (or
-the one avatar prefab found in them), every model instance the prefab shows is
-imported with the settings the VRChat port needs (binary FBX, the importer's
-bone axes and leaf bones kept), then set to the prefab's default state:
+Inputs, from the mod workspace: the Unity sources (unitypackages or folders), the
+avatar prefab (or the one found in them) and any outfit prefabs (an outfit
+package's prefab, put on the avatar with Modular Avatar).  Every mesh those
+prefabs show is imported with the settings the VRChat port needs (binary FBX,
+the importer's bone axes and leaf bones kept), then:
 
-* meshes whose GameObject or renderer is off by default are removed;
-* blend shape weights the prefab overrides are set on the shape keys.
+* only the meshes ticked in the workspace's list are kept.  The list holds every
+  mesh of the avatar and the outfits, the ones shown by default ticked (a prop
+  switched off, another variant's piece start unticked).  The avatar's own
+  clothes under an outfit are for a person to untick: Unity users switch them off
+  by hand and nothing in the prefab says so;
+* blend shape weights the prefabs set go on the shape keys, and Modular Avatar
+  Blendshape Sync copies the body's values to the outfit;
+* every other armature is merged into the avatar's (``armature_merge``);
+* optionally, physics chains no kept mesh is weighted to are removed (``chain_cull``).
 
 The armature records where it came from (``mtk_unity_source``) for later steps.
 """
@@ -18,7 +26,7 @@ import re
 import bpy
 
 from ..i18n import T
-from . import fbx_tree, prefab_scene
+from . import armature_merge, chain_cull, fbx_tree, prefab_scene
 
 #: VRC Avatar Descriptor's script (SDK3); marks the avatar prefab among the others
 AVATAR_DESCRIPTOR = "67cc4cb7839cd3741b63733d5adf0442"
@@ -26,17 +34,66 @@ KEY_SOURCE = "mtk_unity_source"
 _SUFFIX = re.compile(r"\.\d{3,}$")
 
 
-def avatar_prefabs(sources):
+class UnityMeshToggle(bpy.types.PropertyGroup):
+    """One mesh in the workspace's list: imported or not."""
+    name: bpy.props.StringProperty()
+    key: bpy.props.StringProperty()          # "<FBX path>|<mesh node>"
+    source: bpy.props.StringProperty()       # the prefab it comes from, for the list's headings
+    keep: bpy.props.BoolProperty(default=True)
+
+
+# ── sources and prefab lists ────────────────────────────────────────────────
+
+_cache = {}
+
+
+def sources_of(ws):
+    """The workspace's opened sources, kept while the list and the files are unchanged."""
+    from ..liltoon.ops import source_paths
+    from ..liltoon.pipeline import open_sources, bpy_path
+    paths = tuple(source_paths(ws))
+    key = tuple((p, os.path.getmtime(bpy_path(p)) if os.path.exists(bpy_path(p)) else 0) for p in paths)
+    hit = _cache.get("sources")
+    if hit is None or hit[0] != key:
+        _cache.clear()
+        _cache["sources"] = (key, open_sources(paths))
+    return _cache["sources"][1]
+
+
+def _prefabs_with(sources, marker):
     out = []
     for p in sources.prefabs():
         try:
             with open(p, encoding="utf-8", errors="ignore") as f:
-                if AVATAR_DESCRIPTOR in f.read():
+                if marker in f.read():
                     out.append(p)
         except OSError:
             continue
     return out
 
+
+def avatar_prefabs(sources):
+    return _prefabs_with(sources, AVATAR_DESCRIPTOR)
+
+
+def outfit_prefabs(sources):
+    """Prefabs carrying Modular Avatar's Merge Armature."""
+    return _prefabs_with(sources, "\n  mergeTarget:")
+
+
+def label(sources, path):
+    """``Assets/...`` path of a prefab inside the sources, for lists."""
+    for r in sources.roots:
+        try:
+            rel = os.path.relpath(path, r)
+        except ValueError:
+            continue
+        if not rel.startswith(".."):
+            return rel.replace("\\", "/")
+    return os.path.basename(path)
+
+
+# ── import ──────────────────────────────────────────────────────────────────
 
 def _asset_path(guids):
     def get(guid):
@@ -45,6 +102,16 @@ def _asset_path(guids):
             return None
         return hit[0] if isinstance(hit, tuple) else hit
     return get
+
+
+def _layer_of(layer, collection):
+    if layer.collection == collection:
+        return layer
+    for child in layer.children:
+        hit = _layer_of(child, collection)
+        if hit is not None:
+            return hit
+    return None
 
 
 def _import_fbx(context, path, collection):
@@ -63,36 +130,18 @@ def _import_fbx(context, path, collection):
     return [o for o in bpy.data.objects if o not in before]
 
 
-def _layer_of(layer, collection):
-    if layer.collection == collection:
-        return layer
-    for child in layer.children:
-        hit = _layer_of(child, collection)
-        if hit is not None:
-            return hit
-    return None
-
-
-def _match(objects, model):
-    """``{mesh object: renderer}`` by FBX node name (Blender's ``.001`` suffix ignored)."""
-    by_name = {}
-    for k, o in model.objects.items():
-        if k >= 0 and model.nodes[k].is_mesh:
-            by_name.setdefault(model.nodes[k].name, []).append(o)
-    out, ambiguous = {}, []
+def _by_node(objects, nodes):
+    """``{mesh node name: object}`` (Blender's ``.001`` ignored); names several nodes share are left out."""
+    names = [n.name for n in nodes if n.is_mesh]
+    unique = {n for n in names if names.count(n) == 1}
+    out, dup = {}, sorted(set(names) - unique)
     for ob in objects:
         if ob.type != 'MESH':
             continue
-        name = ob.name if ob.name in by_name else _SUFFIX.sub("", ob.name)
-        hits = by_name.get(name, ())
-        if len(hits) != 1:
-            if len(hits) > 1:
-                ambiguous.append(ob.name)
-            continue
-        rend = next((c for c in hits[0].comps if c.kind == "Renderer"), None)
-        if rend is not None:
-            out[ob] = rend
-    return out, ambiguous
+        name = ob.name if ob.name in unique else _SUFFIX.sub("", ob.name)
+        if name in unique:
+            out[name] = ob
+    return out, dup
 
 
 def _set_weights(ob, weights):
@@ -111,45 +160,199 @@ def _set_weights(ob, weights):
     return n
 
 
-def import_prefab(context, sources, prefab):
-    """Import the models *prefab* shows.  Returns a report dict."""
+def _remove(ob):
+    data = ob.data
+    bpy.data.objects.remove(ob, do_unlink=True)
+    if data is not None and data.users == 0:
+        bpy.data.meshes.remove(data)
+
+
+def mesh_key(path, node):
+    return os.path.normcase(os.path.abspath(path)) + "|" + node
+
+
+def mesh_entries(sources, avatar, outfits=()):
+    """``[(key, mesh name, prefab name, shown by default)]`` of the avatar's and the outfits' meshes."""
+    reader = prefab_scene.Reader(_asset_path(sources.guids))
+    out, seen = [], set()
+    for p in [avatar] + list(outfits):
+        sc = reader.read(p)
+        label = sc.roots[0].name if sc.roots else os.path.splitext(os.path.basename(p))[0]
+        for path, node, _c, live in prefab_scene.all_meshes(sc, reader):
+            key = mesh_key(path, node)
+            if key not in seen:
+                seen.add(key)
+                out.append((key, node, label, live))
+    return out
+
+
+def resolve_avatar(ws, sources):
+    """The workspace's avatar prefab, or the one avatar prefab in the sources; else None."""
+    if ws.liltoon_prefab.strip():
+        return bpy.path.abspath(ws.liltoon_prefab)
+    found = avatar_prefabs(sources)
+    return found[0] if len(found) == 1 else None
+
+
+def outfit_paths(ws):
+    return [bpy.path.abspath(o.path) for o in ws.unity_outfits if o.path.strip()]
+
+
+def fill_mesh_list(ws, sources):
+    """Refill the workspace's mesh list from its avatar and outfits, keeping the ticks
+    of meshes already listed.  Empties it when there is no avatar to read."""
+    old = {m.key: m.keep for m in ws.unity_meshes}
+    ws.unity_meshes.clear()
+    avatar = resolve_avatar(ws, sources)
+    if avatar is None:
+        return
+    for key, name, label, live in mesh_entries(sources, avatar, outfit_paths(ws)):
+        m = ws.unity_meshes.add()
+        m.key, m.name, m.source, m.keep = key, name, label, old.get(key, live)
+
+
+def refresh_mesh_list(op, ws):
+    """``fill_mesh_list`` after a change of avatar or outfits; problems become a warning."""
+    try:
+        fill_mesh_list(ws, sources_of(ws))
+    except Exception as e:                           # unreadable prefab or source: the import reports it
+        ws.unity_meshes.clear()
+        op.report({'WARNING'}, str(e))
+
+
+def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
+    """Import the meshes of *avatar* and *outfits* (prefab paths) that are ticked:
+    *ticks* maps ``mesh_key`` to a bool; a mesh it does not list (or no *ticks*)
+    follows its default.  *cull*: remove the physics chains left without weight.
+    Returns a report dict."""
     notes = {}
     reader = prefab_scene.Reader(_asset_path(sources.guids), notes)
-    scope = reader.read(prefab)
-    models = prefab_scene.shown_models(scope)
-    rep = dict(models=[], hidden=[], weights=0, ambiguous=[], ascii=[], notes=notes, armatures=[])
-    if not models:
-        return rep
-    name = scope.roots[0].name if scope.roots else os.path.splitext(os.path.basename(prefab))[0]
-    coll = bpy.data.collections.new(name)
-    context.scene.collection.children.link(coll)
-    for m in models:
-        if not fbx_tree.is_binary_fbx(m.path):
-            rep["ascii"].append(os.path.basename(m.path))
-            continue
-        made = _import_fbx(context, m.path, coll)
-        rep["models"].append(os.path.basename(m.path))
-        pairs, amb = _match(made, m)
-        rep["ambiguous"] += amb
-        for ob, rend in pairs.items():
-            if not rend.live():
-                rep["hidden"].append(ob.name)
-                data = ob.data
-                bpy.data.objects.remove(ob)
-                if data is not None and data.users == 0:
-                    bpy.data.meshes.remove(data)
-            elif rend.weights:
-                rep["weights"] += _set_weights(ob, rend.weights)
-        for ob in made:
-            try:
-                if ob.type == 'ARMATURE':
-                    ob[KEY_SOURCE] = json.dumps({"prefab": prefab, "fbx": m.path, "guid": m.guid,
-                                                 "instance": m.root.path()}, ensure_ascii=False)
-                    rep["armatures"].append(ob)
-            except ReferenceError:                   # removed above
+    rep = dict(models=[], unticked=[], weights=0, synced=0, ambiguous=[], ascii=[], notes=notes,
+               merged=[], armature=None, culled=([], 0, []))
+    scopes = [(avatar, reader.read(avatar))]
+    for p in outfits:
+        scopes.append((p, reader.read(p)))
+    wanted = {}                                     # FBX path -> {node: renderer}
+    owner_of = {}                                   # FBX path -> index in scopes that first showed it
+    obj_of = {}                                     # id(renderer) -> (FBX path, node)
+    for k, (_p, sc) in enumerate(scopes):
+        for path, node, rend, live in prefab_scene.all_meshes(sc, reader):
+            if (path, node) in obj_of.values():
+                continue                             # listed by an earlier prefab
+            obj_of[id(rend)] = (path, node)
+            if not (ticks or {}).get(mesh_key(path, node), live):
                 continue
+            wanted.setdefault(path, {}).setdefault(node, rend)
+            owner_of.setdefault(path, k)
+    av_paths = [p for p in wanted if owner_of[p] == 0]
+    if not av_paths:
+        return rep
+    primary = max(av_paths, key=lambda p: len(wanted[p]))
+    root = scopes[0][1].roots[0].name if scopes[0][1].roots else os.path.splitext(os.path.basename(avatar))[0]
+    coll = bpy.data.collections.new(root)
+    context.scene.collection.children.link(coll)
+    objects, arms = {}, {}                          # (path, node) -> mesh object; path -> armatures
+    for path in sorted(wanted, key=lambda p: (p != primary, owner_of[p])):
+        if not fbx_tree.is_binary_fbx(path):
+            rep["ascii"].append(os.path.basename(path))
+            continue
+        made = _import_fbx(context, path, coll)
+        rep["models"].append(os.path.basename(path))
+        nodes = reader._load(path)[0]
+        by_node, dup = _by_node(made, nodes)
+        rep["ambiguous"] += dup
+        for node, ob in by_node.items():
+            rend = wanted[path].get(node)
+            if rend is None:
+                rep["unticked"].append(ob.name)
+                _remove(ob)
+                continue
+            objects[(path, node)] = ob
+            if rend.weights:
+                rep["weights"] += _set_weights(ob, rend.weights)
+        arms[path] = [o for o in made if _alive(o) and o.type == 'ARMATURE']
+    body = (arms.get(primary) or [None])[0]
+    if body is None:
+        return rep
+    body[KEY_SOURCE] = json.dumps({"prefab": avatar, "fbx": primary, "outfits": list(outfits)},
+                                  ensure_ascii=False)
+    rep["armature"] = body
+    # Blendshape Sync: outfit shape keys follow the body's
+    body_meshes = {node: ob for (path, node), ob in objects.items() if path == primary}
+    for _p, sc in scopes:
+        for owner, binds in prefab_scene.blendshape_syncs(sc):
+            rend = next((c for c in owner.comps if c.kind.endswith("Renderer")), None)
+            ob = objects.get(obj_of.get(id(rend))) if rend is not None else None
+            if ob is None or ob.data.shape_keys is None:
+                continue
+            for ref, shape, local in binds:
+                src = body_meshes.get(ref.rsplit("/", 1)[-1])
+                skb = src.data.shape_keys.key_blocks.get(shape) if src and src.data.shape_keys else None
+                kb = ob.data.shape_keys.key_blocks.get(local)
+                if skb is not None and kb is not None and kb.value != skb.value:
+                    kb.slider_max = max(kb.slider_max, skb.value)
+                    kb.value = skb.value
+                    rep["synced"] += 1
+    # every other armature into the body's
+    names_map = {}                                  # FBX path -> {its bone: body bone}
+    for path, found in arms.items():
+        for x in found:
+            if x == body:
+                continue
+            sc = scopes[owner_of[path]][1]
+            tag = sc.roots[0].name if owner_of[path] > 0 and sc.roots else ""
+            mas = prefab_scene.merge_armatures(sc)
+            ma = next((m for m in mas if m[0].fbx is not None and m[0].fbx.path == path), None) or \
+                (mas[0] if mas and owner_of[path] > 0 else None)
+            if ma is not None:
+                r = armature_merge.merge(context, body, x, mode="ma", target=ma[1].rsplit("/", 1)[-1],
+                                         prefix=ma[2], suffix=ma[3], tag=tag)
+            else:
+                r = armature_merge.merge(context, body, x, mode="near", tag=tag)
+            rep["merged"].append(r)
+            names_map[path] = r["names"]
+    if cull:
+        rep["culled"] = _cull(context, body, primary, scopes, owner_of, names_map)
     return rep
 
+
+def _cull(context, body, primary, scopes, owner_of, names_map):
+    """``chain_cull.cull`` on the PhysBone chains of every prefab, named as in *body*."""
+    bones = body.data.bones
+    paths_of = {}
+    for path, k in owner_of.items():
+        paths_of.setdefault(k, []).append(path)
+
+    def bone_of(go, k):
+        if go.fbx is not None and go.node >= 0:
+            path, name = go.fbx.path, go.fbx.nodes[go.node].name
+            return name if path == primary else names_map.get(path, {}).get(name)
+        name = go.name                              # an unpacked prefab's own object: named as the bone
+        for path in paths_of.get(k, ()):
+            hit = name if path == primary else names_map.get(path, {}).get(name)
+            if hit is not None:
+                return hit
+        return name if name in bones else None
+
+    chains, protected = [], set()
+    for k, (_p, sc) in enumerate(scopes):
+        for root, ignored in prefab_scene.physbones(sc):
+            r = bone_of(root, k)
+            if r is not None:
+                chains.append((r, {n for n in (bone_of(i, k) for i in ignored) if n}))
+        protected |= {n for n in (bone_of(c, k) for c in prefab_scene.colliders(sc)) if n}
+    return chain_cull.cull(context, body, chains, protected)
+
+
+def _alive(ob):
+    try:
+        ob.name
+        return True
+    except ReferenceError:
+        return False
+
+
+# ── operators ───────────────────────────────────────────────────────────────
 
 class MT_OT_UnityImport(bpy.types.Operator):
     bl_idname = "mt.unity_import"
@@ -164,18 +367,17 @@ class MT_OT_UnityImport(bpy.types.Operator):
 
     def execute(self, context):
         from ..liltoon.ops import source_paths
-        from ..liltoon.pipeline import LilToonError, open_sources
+        from ..liltoon.pipeline import LilToonError
         ws = getattr(context.scene, self.ws_attr, None)
         if ws is None:
             return {'CANCELLED'}
-        paths = source_paths(ws)
-        if not paths:
+        if not source_paths(ws):
             self.report({'ERROR'}, T("core.unity.need_sources"))
             return {'CANCELLED'}
         if context.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
         try:
-            sources = open_sources(paths)
+            sources = sources_of(ws)
         except LilToonError as e:
             self.report({'ERROR'}, str(e))
             return {'CANCELLED'}
@@ -188,11 +390,14 @@ class MT_OT_UnityImport(bpy.types.Operator):
                 return {'CANCELLED'}
             prefab = found[0]
             ws.liltoon_prefab = prefab
-        if not os.path.isfile(prefab):
-            self.report({'ERROR'}, T("core.unity.no_prefab").format(path=prefab))
-            return {'CANCELLED'}
+        outfits = outfit_paths(ws)
+        for p in [prefab] + outfits:
+            if not os.path.isfile(p):
+                self.report({'ERROR'}, T("core.unity.no_prefab").format(path=p))
+                return {'CANCELLED'}
+        ticks = {m.key: m.keep for m in ws.unity_meshes} or None
         try:
-            rep = import_prefab(context, sources, prefab)
+            rep = import_unity(context, sources, prefab, outfits, ticks, cull=ws.unity_cull_chains)
         except (OSError, ValueError, fbx_tree.FbxError) as e:
             self.report({'ERROR'}, str(e))
             return {'CANCELLED'}
@@ -204,24 +409,186 @@ class MT_OT_UnityImport(bpy.types.Operator):
             if not rep["ascii"]:
                 self.report({'ERROR'}, T("core.unity.no_models"))
             return {'CANCELLED'}
-        if rep["hidden"]:
-            self.report({'INFO'}, T("core.unity.hidden").format(names=", ".join(rep["hidden"])))
+        if rep["unticked"]:
+            self.report({'INFO'}, T("core.unity.unticked").format(names=", ".join(rep["unticked"])))
         if rep["ambiguous"]:
             self.report({'WARNING'}, T("core.unity.ambiguous").format(names=", ".join(rep["ambiguous"])))
-        arms = rep["armatures"]
-        if len(arms) > 1:
-            self.report({'WARNING'}, T("core.unity.multi_armature").format(n=len(arms)))
-        if arms:
+        for r in rep["merged"]:
+            self.report({'INFO'}, T("core.unity.merged").format(
+                name=r["armature"], merged=r["merged"], added=r["added"]))
+            if r["renamed"]:
+                self.report({'WARNING'}, T("core.unity.renamed").format(
+                    names=", ".join("%s -> %s" % kv for kv in r["renamed"].items())))
+        roots, n, kept = rep["culled"]
+        if n:
+            self.report({'INFO'}, T("core.unity.culled").format(chains=len(roots), bones=n))
+        if kept:
+            self.report({'INFO'}, T("core.unity.cull_kept").format(names=", ".join(kept)))
+        body = rep["armature"]
+        if body is not None:
             for ob in context.selected_objects:
                 ob.select_set(False)
-            arms[0].select_set(True)
-            context.view_layer.objects.active = arms[0]
+            body.select_set(True)
+            context.view_layer.objects.active = body
         self.report({'INFO'}, T("core.unity.done").format(
-            n=len(rep["models"]), prefab=os.path.basename(prefab), keys=rep["weights"]))
+            n=len(rep["models"]), prefab=os.path.basename(prefab), keys=rep["weights"] + rep["synced"]))
         return {'FINISHED'}
 
 
-classes = (MT_OT_UnityImport,)
+def _prefab_items(self, context):
+    ws = getattr(context.scene, self.ws_attr, None)
+    items = []
+    if ws is not None:
+        try:
+            sources = sources_of(ws)
+        except Exception:                            # bad source path: an empty list, the import reports it
+            sources = None
+        if sources is not None:
+            found = avatar_prefabs(sources) if self.role == 'AVATAR' else outfit_prefabs(sources)
+            items = [(p, label(sources, p), "") for p in found]
+    _cache["items"] = items                         # Blender needs the strings kept alive
+    return items or [("", "-", "")]
+
+
+class MT_OT_UnityPickPrefab(bpy.types.Operator):
+    bl_idname = "mt.unity_pick_prefab"
+    bl_label = "Pick Prefab"
+    bl_options = {'REGISTER', 'UNDO'}
+    bl_property = "prefab"
+
+    ws_attr: bpy.props.StringProperty(options={'HIDDEN'})
+    role: bpy.props.EnumProperty(items=(('AVATAR', "Avatar", ""), ('OUTFIT', "Outfit", "")),
+                                 options={'HIDDEN'})
+    prefab: bpy.props.EnumProperty(items=_prefab_items)
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("core.unity.pick_avatar_desc" if properties.role == 'AVATAR' else "core.unity.add_outfit_desc")
+
+    def invoke(self, context, event):
+        context.window_manager.invoke_search_popup(self)
+        return {'RUNNING_MODAL'}
+
+    def execute(self, context):
+        ws = getattr(context.scene, self.ws_attr, None)
+        if ws is None or not self.prefab:
+            return {'CANCELLED'}
+        if self.role == 'AVATAR':
+            ws.liltoon_prefab = self.prefab
+        elif self.prefab not in [o.path for o in ws.unity_outfits]:
+            ws.unity_outfits.add().path = self.prefab
+        refresh_mesh_list(self, ws)
+        return {'FINISHED'}
+
+
+class MT_OT_UnityRemoveOutfit(bpy.types.Operator):
+    bl_idname = "mt.unity_remove_outfit"
+    bl_label = "Remove Outfit"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    ws_attr: bpy.props.StringProperty(options={'HIDDEN'})
+    index: bpy.props.IntProperty(options={'HIDDEN'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("core.unity.remove_outfit_desc")
+
+    def execute(self, context):
+        ws = getattr(context.scene, self.ws_attr, None)
+        if ws is None or not 0 <= self.index < len(ws.unity_outfits):
+            return {'CANCELLED'}
+        ws.unity_outfits.remove(self.index)
+        refresh_mesh_list(self, ws)
+        return {'FINISHED'}
+
+
+def draw_prefabs(layout, ws, ws_attr):
+    """Avatar prefab and outfit prefabs, below the source list."""
+    col = layout.column(align=True)
+    row = col.row(align=True)
+    name = os.path.basename(ws.liltoon_prefab) if ws.liltoon_prefab.strip() else T("core.unity.avatar_auto")
+    row.label(text=T("core.unity.avatar"))
+    op = row.operator("mt.unity_pick_prefab", text=name, icon='OUTLINER_OB_ARMATURE')
+    op.ws_attr, op.role = ws_attr, 'AVATAR'
+    if ws.liltoon_prefab.strip():
+        row.operator("mt.unity_clear_avatar", text="", icon='X').ws_attr = ws_attr
+    col.label(text=T("core.unity.outfits"))
+    for i, o in enumerate(ws.unity_outfits):
+        row = col.row(align=True)
+        row.label(text=os.path.basename(o.path), icon='MATCLOTH')
+        op = row.operator("mt.unity_remove_outfit", text="", icon='X')
+        op.ws_attr, op.index = ws_attr, i
+    op = col.operator("mt.unity_pick_prefab", text=T("core.unity.add_outfit"), icon='ADD')
+    op.ws_attr, op.role = ws_attr, 'OUTFIT'
+    col = layout.column(align=True)
+    row = col.row(align=True)
+    row.label(text=T("core.unity.meshes"))
+    row.operator("mt.unity_list_meshes", text="", icon='FILE_REFRESH').ws_attr = ws_attr
+    hint = col.row()
+    hint.active = False
+    hint.label(text=T("core.unity.meshes_hint" if ws.unity_meshes else "core.unity.meshes_empty"))
+    col.prop(ws, "unity_cull_chains", text=T("core.unity.cull_chains"))
+    grid, source = None, None
+    for m in ws.unity_meshes:
+        if m.source != source:
+            source = m.source
+            col.label(text=source, icon='OUTLINER_COLLECTION')
+            grid = col.grid_flow(columns=2, even_columns=True, align=True)
+        grid.prop(m, "keep", text=m.name)
+
+
+class MT_OT_UnityListMeshes(bpy.types.Operator):
+    bl_idname = "mt.unity_list_meshes"
+    bl_label = "List Avatar Meshes"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    ws_attr: bpy.props.StringProperty(options={'HIDDEN'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("core.unity.list_meshes_desc")
+
+    def execute(self, context):
+        from ..liltoon.pipeline import LilToonError
+        ws = getattr(context.scene, self.ws_attr, None)
+        if ws is None:
+            return {'CANCELLED'}
+        try:
+            sources = sources_of(ws)
+            if resolve_avatar(ws, sources) is None:
+                found = avatar_prefabs(sources)
+                names = ", ".join(os.path.basename(p) for p in found[:8]) or "-"
+                self.report({'ERROR'}, T("core.unity.pick_prefab").format(n=len(found), names=names))
+                return {'CANCELLED'}
+            fill_mesh_list(ws, sources)
+        except (LilToonError, OSError, ValueError, fbx_tree.FbxError) as e:
+            self.report({'ERROR'}, str(e))
+            return {'CANCELLED'}
+        return {'FINISHED'}
+
+
+class MT_OT_UnityClearAvatar(bpy.types.Operator):
+    bl_idname = "mt.unity_clear_avatar"
+    bl_label = "Clear Avatar Prefab"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    ws_attr: bpy.props.StringProperty(options={'HIDDEN'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("core.unity.clear_avatar_desc")
+
+    def execute(self, context):
+        ws = getattr(context.scene, self.ws_attr, None)
+        if ws is None:
+            return {'CANCELLED'}
+        ws.liltoon_prefab = ""
+        refresh_mesh_list(self, ws)
+        return {'FINISHED'}
+
+
+classes = (UnityMeshToggle, MT_OT_UnityImport, MT_OT_UnityPickPrefab, MT_OT_UnityRemoveOutfit,
+           MT_OT_UnityListMeshes, MT_OT_UnityClearAvatar)
 
 
 def register():

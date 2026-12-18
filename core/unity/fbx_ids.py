@@ -12,7 +12,14 @@ the .meta) an object's fileID is the XXH64 (seed 0) of
 * an FBX with a single top-level node merges it into the root, unless the
   importer's Preserve Hierarchy is on.
 
-Measured on Shinano: every FBX object its prefabs reference resolves.
+Older models (before 2019.3) list their IDs in the .meta instead:
+``fileIDToRecycleName`` (``100000: Hips``, class ID x 100000 + n) or a non-empty
+``internalIDToNameTable``; ``table_ids`` reads both, by node name.
+
+Measured on a VRChat library of 151 packages: every reference to a model's bones
+and meshes resolves.  What does not is a dangling override (the .meta's skeleton
+still names nodes the FBX renamed since; Unity ignores those too) or a material
+embedded in the FBX.
 """
 
 import re
@@ -103,6 +110,40 @@ def node_paths(nodes, preserve=False):
         else:
             paths.append(paths[n.parent] + "/" + n.name)
     return paths
+
+
+#: Unity class IDs of the objects a model holds
+CLASS_TYPES = {1: "GameObject", 4: "Transform", 137: "SkinnedMeshRenderer", 23: "MeshRenderer",
+               33: "MeshFilter", 43: "Mesh"}
+
+
+def table_ids(meta_text, nodes):
+    """``{fileID: (node index or -1, type)}`` from an old-style .meta name table; empty
+    when the .meta has none (the IDs are hashes then)."""
+    meta_text = meta_text or ""
+    pairs = []                                       # (fileID, class ID, name)
+    m = re.search(r"(?ms)^  fileIDToRecycleName:\s*\n(.*?)(?=^  [A-Za-z_])", meta_text)
+    if m:
+        for fid, name in re.findall(r"(?m)^    (-?\d+): ?(.*)$", m.group(1)):
+            pairs.append((int(fid), int(fid) // 100000, name.strip()))
+    m = re.search(r"(?ms)^  internalIDToNameTable:\s*\n(.*?)(?=^  [A-Za-z_])", meta_text)
+    if m:
+        for cls, fid, name in re.findall(r"- first:\s*\n\s+(\d+): (-?\d+)\s*\n\s+second: ?([^\n]*)", m.group(1)):
+            pairs.append((int(fid), int(cls), name.strip()))
+    if not pairs:
+        return {}
+    first = {}
+    for k, n in enumerate(nodes):
+        first.setdefault(n.name, k)
+    out = {}
+    for fid, cls, name in pairs:
+        t = CLASS_TYPES.get(cls)
+        if t is None:
+            continue
+        k = -1 if name in ("//RootNode", "") else first.get(name)
+        if k is not None:
+            out[fid] = (k, t)
+    return out
 
 
 def model_ids(nodes, preserve=False):

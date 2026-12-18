@@ -1319,7 +1319,8 @@ def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, native
         raise lp.LilToonError(T("core.mdf_generator_base.cannot_load_preset_tool"))
     src = lp.open_sources(sources)
     re_names = _re_names(mesh_col)
-    pairs, rep = lp.pair(list(re_names), src, bpy.path.abspath(prefab) if prefab.strip() else None)
+    prefabs = [prefab] if isinstance(prefab, str) else list(prefab or ())
+    pairs, rep = lp.pair(list(re_names), src, [bpy.path.abspath(p) for p in prefabs if p.strip()])
     unresolved = lp.check_references(src, pairs)
     if rep["ambiguous"]:
         report('WARNING', "core.liltoon.ambiguous", n=len(rep["ambiguous"]), names=names(rep["ambiguous"]))

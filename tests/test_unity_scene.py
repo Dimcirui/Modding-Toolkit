@@ -97,6 +97,17 @@ def run():
     assert ids.node_paths(tree.read_tree(prop), preserve=True) == ["//RootNode/root/Sofa"]
     print("  binary FBX tree                 OK -> parents, paths, single-node merge")
 
+    old_meta = ("ModelImporter:\n  fileIDToRecycleName:\n    100000: //RootNode\n    100002: Hips\n"
+                "    400002: Hips\n    13700000: Body\n    4300000: Body\n  externalObjects: {}\n")
+    t = ids.table_ids(old_meta, nodes)
+    assert t == {100000: (-1, "GameObject"), 100002: (1, "GameObject"), 400002: (1, "Transform"),
+                 13700000: (3, "SkinnedMeshRenderer"), 4300000: (3, "Mesh")}, t
+    new_meta = ("ModelImporter:\n  internalIDToNameTable:\n  - first:\n      4: 7\n    second: Spine\n"
+                "  externalObjects: {}\n")
+    assert ids.table_ids(new_meta, nodes) == {7: (2, "Transform")}
+    assert ids.table_ids("  internalIDToNameTable: []\n  externalObjects: {}\n", nodes) == {}
+    print("  old .meta name tables           OK -> fileIDToRecycleName, internalIDToNameTable")
+
     # 2. prefab: body instance, Under hidden, Body weight[1] = 100; a nested prefab with the prop, switched off
     smr = ids.object_id("SkinnedMeshRenderer", "//RootNode/root/Body")
     under_go = ids.object_id("GameObject", "//RootNode/root/Under")
@@ -138,7 +149,55 @@ def run():
     assert pb.owner.fbx is m and pb.owner.path() == "Avatar/Armature/Hips/Spine", pb.owner.path()
     prop_model = [x for x in sc.models if x.path == prop][0]
     assert prop_model.root.parent is m.root and not prop_model.root.live()
+    every = [(os.path.basename(pth), node, live) for pth, node, _c, live in scene.all_meshes(sc, reader)]
+    assert sorted(every) == [("Body.fbx", "Body", True), ("Body.fbx", "Under", False), ("Prop.fbx", "Sofa", False)], every
     print("  prefab state                    OK -> hidden mesh, weight override, nested prop off, bone owner")
+
+    # 3. an unpacked outfit prefab: own objects, m_Mesh into the FBX, Modular Avatar components
+    mesh_id = ids.file_id("Mesh", "Under")
+    outfit = os.path.join(tmp, "Outfit.prefab")
+    with open(outfit, "w", encoding="utf-8") as f:
+        f.write("%%YAML 1.1\n"
+                "--- !u!1 &10\nGameObject:\n  m_Name: Outfit\n  m_IsActive: 1\n"
+                "--- !u!4 &11\nTransform:\n  m_GameObject: {fileID: 10}\n  m_Father: {fileID: 0}\n"
+                "--- !u!1 &20\nGameObject:\n  m_Name: Dress\n  m_IsActive: 1\n"
+                "--- !u!4 &21\nTransform:\n  m_GameObject: {fileID: 20}\n  m_Father: {fileID: 11}\n"
+                "--- !u!137 &22\nSkinnedMeshRenderer:\n  m_GameObject: {fileID: 20}\n  m_Enabled: 1\n"
+                "  m_Mesh: {fileID: %d, guid: %s, type: 3}\n  m_BlendShapeWeights:\n  - 0\n  - 50\n"
+                "--- !u!1 &30\nGameObject:\n  m_Name: Armature.1\n  m_IsActive: 1\n"
+                "--- !u!4 &31\nTransform:\n  m_GameObject: {fileID: 30}\n  m_Father: {fileID: 11}\n"
+                "--- !u!114 &32\nMonoBehaviour:\n  m_GameObject: {fileID: 30}\n  m_Enabled: 1\n"
+                "  m_Script: {fileID: 11500000, guid: %s, type: 3}\n  mergeTarget:\n    referencePath: Armature\n"
+                "  prefix: \n  suffix: _o\n  mangleNames: 1\n"
+                "--- !u!114 &23\nMonoBehaviour:\n  m_GameObject: {fileID: 20}\n  m_Enabled: 1\n"
+                "  m_Script: {fileID: 11500000, guid: %s, type: 3}\n  Bindings:\n  - ReferenceMesh:\n"
+                "      referencePath: Body\n    Blendshape: Big\n    LocalBlendshape: \n"
+                % (mesh_id, GUID_BODY, "d" * 32, "e" * 32))
+    sc = reader.read(outfit)
+    live = [(os.path.basename(pth), node, c.weights) for pth, node, c in scene.live_meshes(sc, reader)]
+    assert live == [("Body.fbx", "Under", {0: 0.0, 1: 50.0})], live
+    ma = [(o.name, t, pre, suf) for o, t, pre, suf in scene.merge_armatures(sc)]
+    assert ma == [("Armature.1", "Armature", "", "_o")], ma
+    sync = [(o.name, b) for o, b in scene.blendshape_syncs(sc)]
+    assert sync == [("Dress", [("Body", "Big", "Big")])], sync
+    # PhysBone (root transform + ignore list) and a collider, on the outfit's own bones
+    pb_prefab = os.path.join(tmp, "Pb.prefab")
+    with open(pb_prefab, "w", encoding="utf-8") as f:
+        f.write("%YAML 1.1\n"
+                "--- !u!1 &1\nGameObject:\n  m_Name: Skirt\n  m_IsActive: 1\n"
+                "--- !u!4 &2\nTransform:\n  m_GameObject: {fileID: 1}\n  m_Father: {fileID: 0}\n"
+                "--- !u!1 &3\nGameObject:\n  m_Name: Bow\n  m_IsActive: 1\n"
+                "--- !u!4 &4\nTransform:\n  m_GameObject: {fileID: 3}\n  m_Father: {fileID: 2}\n"
+                "--- !u!114 &5\nMonoBehaviour:\n  m_GameObject: {fileID: 1}\n  m_Enabled: 1\n"
+                "  rootTransform: {fileID: 2}\n  ignoreTransforms:\n  - {fileID: 4}\n"
+                "  endpointPosition: {x: 0, y: 0, z: 0}\n"
+                "--- !u!114 &6\nMonoBehaviour:\n  m_GameObject: {fileID: 3}\n  m_Enabled: 1\n"
+                "  rootTransform: {fileID: 0}\n  shapeType: 0\n  insideBounds: 0\n")
+    sc = reader.read(pb_prefab)
+    pbs = [(r.name, [i.name for i in ign]) for r, ign in scene.physbones(sc)]
+    assert pbs == [("Skirt", ["Bow"])], pbs
+    assert [o.name for o in scene.colliders(sc)] == ["Bow"]
+    print("  unpacked outfit prefab          OK -> m_Mesh by name hash, Merge Armature, Blendshape Sync, PhysBone")
 
 
 if __name__ == "__main__":

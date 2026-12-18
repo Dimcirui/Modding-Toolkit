@@ -157,15 +157,21 @@ def _slug(name):
 
 
 def pair(blender_names, sources, prefab=None):
-    """``{blender material: .mat dict}`` plus a report.
+    """``{blender material: .mat dict}`` plus a report.  *prefab*: a path or a list of
+    paths (the avatar and its outfits); their materials are the candidates.
 
     report keys: ``unmatched`` (no lilToon .mat of that name), ``ambiguous``
     (several, name -> paths), ``not_liltoon`` (a .mat of that name exists but
     uses another shader), ``prefab_notes``."""
     pool = sources.lil
     report = dict(unmatched=[], ambiguous={}, not_liltoon=[], prefab_notes={})
-    if prefab:
-        scope, report["prefab_notes"] = sources.prefab_assets(prefab)
+    prefabs = [prefab] if isinstance(prefab, str) else [p for p in (prefab or ()) if p]
+    if prefabs:
+        scope = set()
+        for p in prefabs:
+            got, notes = sources.prefab_assets(p)
+            scope |= got
+            report["prefab_notes"].update(notes)
         pool = [m for m in pool if os.path.normcase(m["asset"]) in scope]
     other_names = {m["name"].casefold() for m in sources.other + sources.fake_shadow}
     out = {}

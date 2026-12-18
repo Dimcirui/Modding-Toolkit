@@ -2,9 +2,10 @@
 the outer file's overrides applied.
 
 Only what quick make needs is kept: GameObjects (name, active, parent), renderers
-(enabled, blend shape weights) and MonoBehaviours (script and raw text, for the
-physics step).  Every object of a model instance knows its FBX node, so a prefab
-reference to an FBX bone gives the bone's name.
+(enabled, blend shape weights, the mesh an unpacked prefab points at) and
+MonoBehaviours (script and raw text: Modular Avatar, PhysBone).  Every object of a
+model instance knows its FBX node, so a prefab reference to an FBX bone gives the
+bone's name.
 
 Rules (REE-Modding-Skill ``sources/vrchat/01-data.md`` section 5):
 
@@ -62,7 +63,7 @@ class GameObject:
 
 
 class Component:
-    __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text")
+    __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text", "mesh")
 
     def __init__(self, kind, owner=None):
         self.kind, self.owner = kind, owner
@@ -70,6 +71,7 @@ class Component:
         self.weights = {}        # blend shape index -> weight (0..100), overrides only
         self.script = None       # MonoBehaviour: (fileID, guid)
         self.text = ""
+        self.mesh = (0, "")      # renderer of the prefab's own: m_Mesh (fileID, guid)
 
     def live(self):
         return self.enabled and not self.removed and self.owner is not None and self.owner.live()
@@ -137,14 +139,40 @@ class Reader:
         self.notes[msg] = self.notes.get(msg, 0) + 1
 
     # ── models ──
-    def model(self, path, guid):
+    def _load(self, path):
         if path not in self._trees:
             meta = ""
             if os.path.isfile(path + ".meta"):
                 meta = open(path + ".meta", encoding="utf-8", errors="ignore").read()
             nodes = fbx_tree.read_tree(path)
-            self._trees[path] = (nodes, fbx_ids.model_ids(nodes, fbx_ids.preserve_hierarchy(meta)))
-        nodes, ids = self._trees[path]
+            table = fbx_ids.table_ids(meta, nodes)
+            if table:                                # an older model: IDs listed in the .meta
+                meshes = {f: nodes[k].name for f, (k, t) in table.items() if t == "Mesh" and k >= 0}
+                ids = {f: v for f, v in table.items() if v[1] != "Mesh"}
+                if not any(k == -1 for k, _t in ids.values()):
+                    ids.update({f: v for f, v in fbx_ids.model_ids(nodes).items() if v[0] == -1})
+            else:
+                meshes = {fbx_ids.file_id("Mesh", n.name): n.name for n in nodes if n.is_mesh}
+                ids = fbx_ids.model_ids(nodes, fbx_ids.preserve_hierarchy(meta))
+            self._trees[path] = (nodes, ids, meshes)
+        return self._trees[path]
+
+    def mesh_node(self, ref):
+        """(FBX path, mesh node name) of an ``m_Mesh`` reference into a model, or None.
+        A model's mesh asset is named after its node: ``Type:Mesh-><name>0``."""
+        fid, guid = ref
+        path = self.asset_path(guid) if fid and guid else None
+        if path is None or not path.lower().endswith(MODEL_EXT):
+            return None
+        try:
+            name = self._load(path)[2].get(fid)
+        except (OSError, fbx_tree.FbxError) as e:
+            self.note(str(e))
+            return None
+        return (path, name) if name is not None else None
+
+    def model(self, path, guid):
+        nodes, ids, _meshes = self._load(path)
         scope, model = Scope(), Model(path, guid, nodes)
         stem = os.path.splitext(os.path.basename(path))[0]
         renderer = {}                               # node -> its one renderer (SMR or MeshRenderer ID)
@@ -243,6 +271,7 @@ class Reader:
             c.enabled = _value(doc, "m_Enabled") != "0"
             if kind.endswith("Renderer"):
                 c.weights = _weights(doc)
+                c.mesh = _ref(_field(doc, "m_Mesh"))
             elif kind == "MonoBehaviour":
                 c.script = _ref(_field(doc, "m_Script"))
                 c.text = doc
@@ -303,4 +332,105 @@ def shown_models(scope):
     for m in scope.models:
         if any(c.kind.endswith("Renderer") and c.live() for o in m.objects.values() for c in o.comps):
             out.append(m)
+    return out
+
+
+def all_meshes(scope, reader):
+    """``[(FBX path, mesh node name, renderer, shown by default)]`` of every renderer:
+    those of model instances and those of the prefab's own objects that point at a
+    model mesh.  One entry per mesh; a shown renderer wins over a hidden one."""
+    out, at = [], {}
+    for c in renderers(scope):
+        o = c.owner
+        if o is None or c.removed:
+            continue
+        if o.fbx is not None and o.node >= 0:
+            key = (o.fbx.path, o.fbx.nodes[o.node].name)
+        else:
+            key = reader.mesh_node(c.mesh)
+            if key is None:
+                continue
+        live = c.live()
+        if key not in at:
+            at[key] = len(out)
+            out.append((key[0], key[1], c, live))
+        elif live and not out[at[key]][3]:
+            out[at[key]] = (key[0], key[1], c, live)
+    return out
+
+
+def live_meshes(scope, reader):
+    """``[(FBX path, mesh node name, renderer)]`` of the renderers shown by default."""
+    return [(p, n, c) for p, n, c, live in all_meshes(scope, reader) if live]
+
+
+def _ref_path(text, key):
+    m = re.search(r"(?m)^  " + key + r":\s*\n\s+referencePath: ?([^\n]*)$", text)
+    return m.group(1).strip() if m else None
+
+
+def merge_armatures(scope):
+    """Modular Avatar Merge Armature components that are on: ``[(GameObject, target path, prefix, suffix)]``.
+
+    Recognized by their fields, not their script GUID."""
+    out = []
+    for c in scope.comps.values():
+        if c.kind != "MonoBehaviour" or not c.live() or "\n  mergeTarget:" not in c.text:
+            continue
+        target = _ref_path(c.text, "mergeTarget")
+        out.append((c.owner, target or "", _value(c.text, "prefix"), _value(c.text, "suffix")))
+    return out
+
+
+def blendshape_syncs(scope):
+    """Modular Avatar Blendshape Sync: ``[(GameObject, [(reference mesh path, shape, local shape)])]``."""
+    out = []
+    for c in scope.comps.values():
+        if c.kind != "MonoBehaviour" or not c.live() or "\n  Bindings:" not in c.text or "ReferenceMesh:" not in c.text:
+            continue
+        pairs = re.findall(r"ReferenceMesh:\s*\n\s+referencePath: ?([^\n]*)\n\s+Blendshape: ?([^\n]*)\n"
+                           r"\s+LocalBlendshape: ?([^\n]*)", c.text)
+        if pairs:
+            out.append((c.owner, [(a.strip(), b.strip(), (l.strip() or b.strip())) for a, b, l in pairs]))
+    return out
+
+
+def _refs(scope, text, key):
+    """GameObjects a component's list field (``key:`` then ``- {fileID: ..}`` lines) points at."""
+    m = re.search(r"(?m)^  " + key + r":[ \t]*(?:\[\])?((?:\n  -[ \t]*\{[^}]*\})*)", text)
+    out = []
+    for ref in re.findall(r"\{[^}]*\}", m.group(1)) if m else ():
+        o = scope.objects.get(_ref(ref)[0])
+        if o is not None:
+            out.append(o)
+    return out
+
+
+def _root(scope, c):
+    fid = _ref(_field(c.text, "rootTransform"))[0]
+    return scope.objects.get(fid) if fid else c.owner
+
+
+def physbones(scope):
+    """VRC PhysBones that are on: ``[(root GameObject, [ignored GameObjects])]``.
+    The chain is the root and every descendant, minus the ignored ones and theirs.
+    Recognized by their fields, not their script."""
+    out = []
+    for c in scope.comps.values():
+        if c.kind == "MonoBehaviour" and c.live() and "\n  rootTransform:" in c.text \
+                and "\n  endpointPosition:" in c.text:
+            root = _root(scope, c)
+            if root is not None:
+                out.append((root, _refs(scope, c.text, "ignoreTransforms")))
+    return out
+
+
+def colliders(scope):
+    """GameObjects VRC PhysBone colliders sit on (their root transform)."""
+    out = []
+    for c in scope.comps.values():
+        if c.kind == "MonoBehaviour" and "\n  shapeType:" in c.text and "\n  insideBounds:" in c.text:
+            root = _root(scope, c)
+            if root is not None:
+                out.append(root)
     return out

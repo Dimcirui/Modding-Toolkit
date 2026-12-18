@@ -87,7 +87,8 @@ def draw_sources(layout, ws, ws_attr):
         op = row.operator("mt.liltoon_remove_source", text="", icon='X')
         op.ws_attr, op.index = ws_attr, i
     col.operator("mt.liltoon_add_source", text=T("core.liltoon.add_source"), icon='ADD').ws_attr = ws_attr
-    layout.prop(ws, "liltoon_prefab", text=T("core.liltoon.prefab"))
+    from ..unity.import_ops import draw_prefabs
+    draw_prefabs(layout, ws, ws_attr)
 
 
 classes = (LilToonSource, MT_OT_LilToonAddSource, MT_OT_LilToonRemoveSource)

@@ -26,6 +26,7 @@ from ...core.i18n import T
 from ...core.stable_enum import stable_enum
 from ...core import quick_make as qm
 from ...core.liltoon.ops import LilToonSource, source_paths
+from ...core.unity.import_ops import UnityMeshToggle
 from ...core import twist_chain
 
 #: 参考骨架上要整棵删掉的子树根（面部骨，来自头部件）
@@ -379,6 +380,9 @@ class RE4QuickWorkspace(bpy.types.PropertyGroup):
         default='STANDARD')
     liltoon_sources: bpy.props.CollectionProperty(type=LilToonSource)
     liltoon_prefab: bpy.props.StringProperty(subtype='FILE_PATH')
+    unity_outfits: bpy.props.CollectionProperty(type=LilToonSource)
+    unity_meshes: bpy.props.CollectionProperty(type=UnityMeshToggle)
+    unity_cull_chains: bpy.props.BoolProperty(default=True)
     toon: bpy.props.BoolProperty(default=False)
     bind_physics: bpy.props.BoolProperty(default=True)
     use_blank: bpy.props.BoolProperty(default=True)
@@ -641,7 +645,8 @@ class RE4_OT_QuickMaterials(bpy.types.Operator):
         qm.restore_rest(ref)
         _mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
             context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon,
-            liltoon_sources=source_paths(ws), liltoon_prefab=ws.liltoon_prefab, op=self)
+            liltoon_sources=source_paths(ws),
+            liltoon_prefab=[ws.liltoon_prefab] + [o.path for o in ws.unity_outfits], op=self)
         qm.report_materials(self, ok, failed, unresolved)
         self.report({'INFO'}, T("mhws.quick.materials_done").format(n=ok))
         return {'FINISHED'} if not failed else {'CANCELLED'}

@@ -19,6 +19,7 @@ from ...core.i18n import T
 from ...core.stable_enum import stable_enum
 from ...core import quick_make as qm
 from ...core.liltoon.ops import LilToonSource, source_paths
+from ...core.unity.import_ops import UnityMeshToggle
 from ...core.quick_make import (   # noqa: F401  (re-exported: operators.py, scripts)
     link_pair, find_pair, source_of, prepare_source, level_to_tpose, drop_to_ground,
     tilted_segments, unmatched_groups, extra_roots, mesh_collection_of, ascii_slug,
@@ -210,6 +211,9 @@ class MhwsQuickWorkspace(bpy.types.PropertyGroup):
         default='STANDARD')
     liltoon_sources: bpy.props.CollectionProperty(type=LilToonSource)
     liltoon_prefab: bpy.props.StringProperty(subtype='FILE_PATH')
+    unity_outfits: bpy.props.CollectionProperty(type=LilToonSource)
+    unity_meshes: bpy.props.CollectionProperty(type=UnityMeshToggle)
+    unity_cull_chains: bpy.props.BoolProperty(default=True)
     toon: bpy.props.BoolProperty(default=False)
     bind_physics: bpy.props.BoolProperty(default=True)
     use_blank: bpy.props.BoolProperty(default=True)
@@ -396,7 +400,8 @@ class MHWS_OT_QuickMaterials(bpy.types.Operator):
         qm.restore_rest(ref)
         _mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
             context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon,
-            liltoon_sources=source_paths(ws), liltoon_prefab=ws.liltoon_prefab, op=self)
+            liltoon_sources=source_paths(ws),
+            liltoon_prefab=[ws.liltoon_prefab] + [o.path for o in ws.unity_outfits], op=self)
         qm.report_materials(self, ok, failed, unresolved)
         self.report({'INFO'}, T("mhws.quick.materials_done").format(n=ok))
         return {'FINISHED'} if not failed else {'CANCELLED'}
