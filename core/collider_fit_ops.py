@@ -48,8 +48,21 @@ class MODDER_FitColliderMesh(bpy.types.PropertyGroup):
     share: bpy.props.FloatProperty()
 
 
+def _armature(context):
+    """The active armature (or the active mesh's); with neither, a quick-make scene's
+    game skeleton, so the button works whatever is selected."""
+    obj = context.active_object
+    if obj is not None and obj.type == 'ARMATURE':
+        return obj
+    if obj is not None and obj.type == 'MESH' and obj.parent is not None and obj.parent.type == 'ARMATURE':
+        return obj.parent
+    from .quick_make import find_pair
+    _src, ref = find_pair(context)
+    return ref
+
+
 def _target_items(self, context):
-    arm = context.active_object
+    arm = _armature(context)
     items = []
     if not _is_chain_game(self.game):
         items.append((NEW, T(_K + "new_clsp"), ""))
@@ -75,7 +88,7 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        arm = context.active_object
+        arm = _armature(context)
         if arm is None or arm.type != 'ARMATURE':
             cls.poll_message_set(T(_K + "poll_armature"))
             return False
@@ -85,7 +98,7 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         return True
 
     def invoke(self, context, event):
-        arm = context.active_object
+        arm = _armature(context)
         chain = cf.chain_bone_names(arm)
         self.meshes.clear()
         shares = [(cf.mesh_chain_share(obj, arm, chain), obj) for obj in cf.deformed_meshes(arm)]
@@ -124,7 +137,7 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
             sub.label(text=T(_K + "chain_share").format(p=round(item.share * 100)))
 
     def execute(self, context):
-        arm = context.active_object
+        arm = _armature(context)
         meshes = [bpy.data.objects[i.name] for i in self.meshes
                   if i.use and bpy.data.objects.get(i.name) is not None]
         if self.fit and not meshes:

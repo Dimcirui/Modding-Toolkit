@@ -34,13 +34,9 @@ def chain_armature(context):
     picked = [o for o in context.selected_objects if o.type == 'ARMATURE']
     if len(picked) == 1:
         return _quick_ref(picked[0])
-    arms = [o for o in context.scene.objects if o.type == 'ARMATURE']
-    if len(arms) == 2:
-        for a in arms:
-            ref = qm.armature(qm.obj_prop(a, qm.KEY_REF))
-            if ref is not None and ref in arms:
-                return ref
-    return None
+    # nothing picked (or something else): the scene's converted pair
+    _src, ref = qm.scene_pair(context)
+    return ref
 
 
 def _collection_stem(context, arm, game):

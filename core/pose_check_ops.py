@@ -57,6 +57,12 @@ def _armatures(context):
         arm = _armature_of(obj)
         if arm is not None and arm not in out:
             out.append(arm)
+    if not out:
+        # nothing picked: a quick-make scene's game skeleton is the one to check
+        from .quick_make import find_pair
+        _src, ref = find_pair(context)
+        if ref is not None:
+            out.append(ref)
     return out
 
 

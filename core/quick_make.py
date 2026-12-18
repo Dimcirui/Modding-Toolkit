@@ -124,13 +124,38 @@ def find_pair(context):
     if active is not None and len(arms) == 2 and active in arms:
         other = arms[0] if arms[1] == active else arms[1]
         return other, active
-    return None, None
+    return scene_pair(context)
+
+
+def scene_pair(context):
+    """The scene's one converted pair, when the selection does not name one.
+
+    A quick-make scene holds the source, its game skeleton and the collections the
+    game needs, so there is nothing to pick; with two or more pairs it is (None, None)
+    and the caller asks for a selection."""
+    pairs = []
+    for o in context.scene.objects:
+        if o.type != 'ARMATURE':
+            continue
+        ref = armature(obj_prop(o, KEY_REF))
+        if ref is not None and ref.name in context.scene.objects and (o, ref) not in pairs:
+            pairs.append((o, ref))
+    return pairs[0] if len(pairs) == 1 else (None, None)
 
 
 def source_of(context):
-    """The armature to convert: the paired one, else the active armature."""
+    """The armature to convert: the paired one, else the active armature, else the
+    scene's only armature."""
     src, _ref = find_pair(context)
-    return src if src is not None else armature(context.active_object)
+    if src is not None:
+        return src
+    active = armature(context.active_object)
+    if active is None and context.active_object is not None:
+        active = armature(context.active_object.parent)
+    if active is not None:
+        return active
+    arms = [o for o in context.scene.objects if o.type == 'ARMATURE']
+    return arms[0] if len(arms) == 1 else None
 
 
 def keep_twist(src, settings):
@@ -1737,6 +1762,8 @@ def draw_source_box(layout, context, ws, profile):
     if ws_attr and hasattr(ws, "liltoon_sources") and is_vrchat(ws):
         from .liltoon.ops import draw_sources
         draw_sources(box, ws, ws_attr)
+    if hasattr(ws, "mmd_pmx") and source_kind(ws) == 'MMD':
+        box.prop(ws, "mmd_pmx", text=T("core.mmd_flow.pmx"))
 
 
 def draw_mod_box(layout, ws, profile=None):
