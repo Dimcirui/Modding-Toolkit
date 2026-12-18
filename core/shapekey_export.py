@@ -88,6 +88,51 @@ def reme_features():
     return {}
 
 
+def has_static_normals():
+    """Whether the installed REME reads Static Normals (``RE_StaticNormals``)."""
+    return reme_features().get("static_normals", 0) >= 1
+
+
+#: The fork's Static Normals flags: a dict on the Key datablock, key name -> 1.
+#: A flagged key exports the authored normals instead of normals turned by its
+#: deformation, so a toon face's shading stays put while the mouth moves.
+STATIC_NORMALS_PROP = "RE_StaticNormals"
+
+
+def is_static(k):
+    flagged = k.id_data.get(STATIC_NORMALS_PROP)
+    return flagged is not None and k.name in flagged
+
+
+def set_static(k, static):
+    keys = k.id_data
+    flagged = keys.get(STATIC_NORMALS_PROP)
+    if static:
+        if flagged is None:
+            keys[STATIC_NORMALS_PROP] = {}
+            flagged = keys[STATIC_NORMALS_PROP]
+        flagged[k.name] = 1
+    elif flagged is not None and k.name in flagged:
+        del flagged[k.name]
+        if not flagged:
+            del keys[STATIC_NORMALS_PROP]
+
+
+def _snapshot_static_names():
+    """Let the fork's rename tracking see flags written here, so renaming a key
+    afterwards moves its flag.  Without the fork module nothing reads them anyway."""
+    for name in bpy.context.preferences.addons.keys():
+        if isinstance(getattr(sys.modules.get(name), "REME_FEATURES", None), dict):
+            mod = sys.modules.get(name + ".modules.mesh.re_mesh_operators")
+            fn = getattr(mod, "snapshotShapeKeyNames", None)
+            if fn is not None:
+                try:
+                    fn()
+                except Exception:
+                    pass
+            return
+
+
 def available_modes(game):
     """Modes the installed REME takes for *game* (from :data:`MODES`); [] when
     it exports none or cannot be told not to."""
@@ -194,6 +239,11 @@ class MT_ShapeKeyExportSettings(bpy.types.PropertyGroup):
         description="Shape keys that move nothing on every object of a mesh (separators such as "
                     "=====EYE=====) are left out of the mesh and written as section titles in the "
                     "SKS names table, before the next exported key",
+        default=True)
+    static_normals: BoolProperty(
+        name="Static Normals on Expression Keys",
+        description="Export the expression keys with REME's Static Normals, so a stylised face "
+                    "keeps its authored shading while it moves",
         default=True)
     preset_name: StringProperty(
         name="Preset Name",
@@ -385,8 +435,9 @@ def effective_mode(pg, modes):
 
 class _Session:
     def __init__(self, game, pg, mode, key_filter, profile_id, lib, scoped=False,
-                 empty_sections=False):
+                 empty_sections=False, static_normals=False):
         self.game = game
+        self.static_normals = static_normals    # flag exported expression keys static
         self.empty_sections = empty_sections    # empty sculpt keys -> section titles
         self.sections = {}              # SKS key the section goes before -> title
         self.scoped = scoped            # filter only meshes with expression keys
@@ -422,9 +473,10 @@ def session(context, game, collections=(), mod_root=None):
             scoped = pg.only_expression_meshes
             key_filter = effective_filter(pg.key_filter, profile_id, scoped)
             empty = pg.empty_as_sections
-        s = _Session(game, pg, mode, key_filter, profile_id, lib, scoped, empty)
+        static = bool(profile_id) and pg.static_normals and has_static_normals()
+        s = _Session(game, pg, mode, key_filter, profile_id, lib, scoped, empty, static)
         print(f"[{game}] shape keys: mode={mode or 'REME default'} filter={key_filter} "
-              f"profile={profile_id or '-'}")
+              f"profile={profile_id or '-'} static_normals={static}")
     prev, _ACTIVE = _ACTIVE, s
     try:
         yield s
@@ -444,6 +496,10 @@ def filtered(collection_name):
     leaves out and unmute / unlock the expression keys it forces out; note the
     sculpt values it exports.  Every flag goes back afterwards.
 
+    With the session's ``static_normals``, the expression keys it exports carry
+    the fork's Static Normals flag for the export (and lose it again afterwards
+    where they did not have it).
+
     With the session's ``empty_sections``, a ticked, unlocked sculpt key that
     moves nothing on any object of the mesh is left out too and becomes the
     section title of the next key that goes out after it on the same object
@@ -454,6 +510,7 @@ def filtered(collection_name):
         yield
         return
     changed = []        # (key, mute, lock_shape) as they were
+    made_static = []    # keys flagged Static Normals for this export only
     left_out = forced = n_sections = 0
     moving = moving_names(col) if s.empty_sections else None
     try:
@@ -486,15 +543,21 @@ def filtered(collection_name):
                 s.names.append(k.name)
             if is_expr:
                 s.expression_exported = True
+                if s.static_normals and not is_static(k):
+                    set_static(k, True)
+                    made_static.append(k)
             else:
                 key = sks_profiles.key_of(k.name)
                 v = min(max(float(k.value), 0.0), SCULPT_MAX)
                 s.values[key] = max(v, s.values.get(key, 0.0))
-        if left_out or forced or n_sections:
+        if left_out or forced or n_sections or made_static:
             print(f"[{s.game}] {collection_name}: {left_out} shape keys left out, "
-                  f"{forced} forced out ({s.key_filter}), {n_sections} empty -> sections")
+                  f"{forced} forced out ({s.key_filter}), {n_sections} empty -> sections, "
+                  f"{len(made_static)} expression keys static normals")
         yield
     finally:
+        for k in made_static:
+            set_static(k, False)
         for k, mute, lock in reversed(changed):
             k.mute = mute
             k.lock_shape = lock
@@ -622,6 +685,8 @@ def draw(layout, scene, game, collections, mod_root=None):
         box.label(text=T("core.shapekey_export.expression_no_profile"), icon='ERROR')
 
     box.prop(pg, "empty_as_sections", text=T("core.shapekey_export.empty_as_sections"))
+    if has_static_normals():
+        box.prop(pg, "static_normals", text=T("core.shapekey_export.static_normals"))
     row = box.row(align=True)
     row.prop(pg, "write_preset", text=T("core.shapekey_export.write_preset"))
     sub = row.row(align=True)
@@ -770,6 +835,11 @@ def configure_plan(lib, profile_id, groups, key_filter):
     return out
 
 
+def static_targets(plan_rows):
+    """Expression keys the configure run exports, which get Static Normals."""
+    return [k for k, is_expr, out in plan_rows if is_expr and out]
+
+
 def configure_changes(plan_rows):
     """(keys to tick / unlock, keys to untick): what :func:`filtered` would change."""
     on = [k for k, _e, out in plan_rows if out and not is_active(k)]
@@ -810,6 +880,11 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
     # Quick make: no meshes selected = the converted model's; the choice is also
     # written into the export's shape key settings, so its export follows it.
     quick: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    static_normals: BoolProperty(
+        name="Static Normals on Expression Keys",
+        description="Also flag the expression keys Static Normals (REME), so a stylised face "
+                    "keeps its authored shading while it moves",
+        default=True)
 
     @classmethod
     def description(cls, context, properties):
@@ -830,6 +905,9 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
         from .collider_fit import deformed_meshes
         arm = chain_armature(context)
         return deformed_meshes(arm) if arm is not None else []
+
+    def _flags_static(self):
+        return self.static_normals and has_static_normals()
 
     def _state(self, context):
         lib = configure_library(self.game)
@@ -859,6 +937,7 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
                 self.key_filter = pg.key_filter
             ids = {r[0] for r in _conf_rank_cache[self.game]}
             self.profile = pg.profile if pg.profile in ids else "__AUTO__"
+            self.static_normals = pg.static_normals
         return context.window_manager.invoke_props_dialog(
             self, width=420, title=T("core.shapekey_export.configure_title"),
             confirm_text=T("core.shapekey_export.configure_apply"))
@@ -867,6 +946,8 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
         col = self.layout.column()
         col.prop(self, "key_filter", text=T("core.shapekey_export.filter_label"))
         col.prop(self, "profile", text=T("core.shapekey_export.profile_label"))
+        if has_static_normals():
+            col.prop(self, "static_normals", text=T("core.shapekey_export.static_normals"))
         _lib, groups, profile_id, rows = self._state(context)
         if profile_id is None and self.key_filter in NEEDS_PROFILE:
             col.label(text=T("core.shapekey_export.configure_no_profile"), icon='ERROR')
@@ -878,6 +959,9 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
             icon='INFO')
         box.label(text=T("core.shapekey_export.configure_changes").format(
             on=len(on), off=len(off)), icon='SHAPEKEY_DATA')
+        if self._flags_static():
+            box.label(text=T("core.shapekey_export.configure_static").format(
+                n=len(static_targets(rows))), icon='NORMALS_FACE')
         box.label(text=T("core.shapekey_export.configure_hint"))
 
     def execute(self, context):
@@ -897,14 +981,24 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
             k.lock_shape = False
         for k in off:
             k.mute = True
+        n_static = 0
+        if self._flags_static():
+            targets = static_targets(rows)
+            for k in targets:
+                set_static(k, True)
+            n_static = len(targets)
+            _snapshot_static_names()
         pg = settings_of(context.scene, self.game) if self.quick else None
         if pg is not None:
             pg.export = True
             pg.use_sks = True
             pg.key_filter = self.key_filter
             pg.profile = profile_id or ""
-        self.report({'INFO'}, T("core.shapekey_export.configure_done").format(
-            on=len(on), off=len(off)))
+            pg.static_normals = self.static_normals
+        msg = T("core.shapekey_export.configure_done").format(on=len(on), off=len(off))
+        if n_static:
+            msg += T("core.shapekey_export.configure_static_done").format(n=n_static)
+        self.report({'INFO'}, msg)
         return {'FINISHED'}
 
 

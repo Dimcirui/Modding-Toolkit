@@ -3109,6 +3109,14 @@ STRINGS = {
     "core.shapekey_export.write_preset": {"EN": "Write SKS Preset", "ZH": "写入 SKS 预设"},
     "core.shapekey_export.empty_as_sections": {
         "EN": "Empty Keys as Section Titles", "ZH": "无效果的键写成分段标题"},
+    "core.shapekey_export.static_normals": {
+        "EN": "Static Normals on Expression Keys", "ZH": "表情形态键使用静态法向"},
+    "core.shapekey_export.configure_static": {
+        "EN": "Will flag {n} expression keys Static Normals",
+        "ZH": "将给 {n} 个表情形态键打上静态法向标记"},
+    "core.shapekey_export.configure_static_done": {
+        "EN": "; {n} expression keys flagged Static Normals",
+        "ZH": "；{n} 个表情形态键已标记静态法向"},
     "core.shapekey_export.preset_name": {"EN": "Preset Name", "ZH": "预设名称"},
     "core.shapekey_export.preset_written": {
         "EN": "SKS preset written ({n} files)", "ZH": "已写入 SKS 预设（{n} 个文件）"},
