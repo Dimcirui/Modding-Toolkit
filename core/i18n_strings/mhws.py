@@ -155,6 +155,13 @@ STRINGS = {
     "mhws.quick.no_meshes": {
         "EN": "No meshes are bound to the source skeleton", "ZH": "源骨架上没有绑定的网格"},
     "mhws.quick.roots_moved": {"EN": "Root bones reparented: {bones}", "ZH": "根级骨已改挂：{bones}"},
+    "mhws.quick.unweighted_bound": {
+        "EN": "{n} meshes with no weights bound whole to their parent bone: {names}",
+        "ZH": "{n} 个没有权重的网格已整块绑到父骨：{names}"},
+    "mhws.quick.unweighted_left": {
+        "EN": "{n} meshes have no weights and no parent bone, so in game they follow the root: {names}. "
+              "Weight them by hand",
+        "ZH": "{n} 个网格没有任何权重、也没有父骨，游戏里会跟着根骨走：{names}。请手动刷权重"},
     "mhws.quick.unmatched_groups": {
         "EN": "{n} vertex groups have no bone of the same name on the Wilds skeleton: {names}",
         "ZH": "{n} 个顶点组在荒野骨架上没有同名骨骼：{names}"},

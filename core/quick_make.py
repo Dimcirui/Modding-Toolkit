@@ -736,6 +736,37 @@ def _mapped_source_bones(context, src):
     return out
 
 
+def bind_unweighted_meshes(src):
+    """Meshes of *src* with no weight at all: bound whole to their parent bone.
+
+    A mesh parented to a bone (no Armature modifier, no groups) rides that bone in the
+    source; converted as is it has nothing to rename, and exported it follows bone 0
+    (root) -- a hat or a hair piece left behind when the head moves.  Bound here to the
+    parent bone, it is renamed and rebound with everything else.  A mesh parented to
+    the armature itself has no parent bone and stays as it is: nothing says which bone
+    it belongs to.  Returns (bound names, left names)."""
+    bound, left = [], []
+    for obj in pose_bake.attached_meshes(src):
+        if any(g.weight > 0.0 for v in obj.data.vertices for g in v.groups):
+            continue
+        bone = obj.parent_bone if obj.parent is src and obj.parent_type == 'BONE' else ""
+        if not bone or bone not in src.data.bones:
+            left.append(obj.name)
+            continue
+        world = obj.matrix_world.copy()
+        obj.parent_type = 'OBJECT'
+        obj.parent_bone = ""
+        obj.matrix_world = world
+        vg = obj.vertex_groups.get(bone) or obj.vertex_groups.new(name=bone)
+        vg.add(range(len(obj.data.vertices)), 1.0, 'REPLACE')
+        mod = next((m for m in obj.modifiers if m.type == 'ARMATURE'), None)
+        if mod is None:
+            mod = obj.modifiers.new("Armature", 'ARMATURE')
+        mod.object = src
+        bound.append(obj.name)
+    return bound, left
+
+
 def merge_orphan_groups(context, src, ref, meshes):
     """Before renaming: source-bone vertex groups that will not be renamed and have no
     same-named bone on the reference (not grafted) merge into the nearest ancestor that
@@ -1060,6 +1091,15 @@ def run_convert(op, context, profile):
     if err:
         op.report({'WARNING'}, T(err))
         return {'CANCELLED'}
+
+    # 0.5 meshes with no weight at all ride their parent bone (else they follow root)
+    bound, left = bind_unweighted_meshes(src)
+    if bound:
+        op.report({'INFO'}, T("mhws.quick.unweighted_bound").format(
+            n=len(bound), names=", ".join(bound[:6]) + (" ..." if len(bound) > 6 else "")))
+    if left:
+        op.report({'WARNING'}, T("mhws.quick.unweighted_left").format(
+            n=len(left), names=", ".join(left[:6]) + (" ..." if len(left) > 6 else "")))
 
     # 1. selected bones (helpers, facial) merge into parents with their weights.
     #    Expressions go through shape keys (SKS): no facial weights are kept
