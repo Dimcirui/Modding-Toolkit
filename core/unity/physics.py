@@ -9,7 +9,10 @@ carried over (REE-Modding-Skill ``sources/vrchat/03-physbone.md``):
   point.  Built by the toolkit's chain builder (``re_chain_utils``), so header,
   collider filter, node shapes per part type and Exe Order are the ones-click's;
 * node radius = PhysBone radius x radius curve x port scale; a PhysBone that
-  collides with nothing has no node shapes and CLSP Flags A 0;
+  lists no colliders has no node shapes and CLSP Flags A 0 (``allowCollision``
+  is not read: it only lets colliders outside the list, other players' hands, in),
+  and so do the part types that collide with nothing (breasts, hips, ears, bouncy
+  accessories), whatever colliders their PhysBone lists;
 * angle limits: Angle -> cone, Hinge -> hinge, Polar -> oval, angle x 2, the
   frame from the bone's rest rotation, ``limitRotation`` and the next bone;
 * colliders: every collider an enabled PhysBone lists, one shape and one bit
@@ -466,9 +469,14 @@ def build(context, game, src, tgt, sources, stem):
         bits = 0
         for c in ch.colliders:
             bits |= bit_of.get(id(c), 0)
-        collide = bool(f.get("allowCollision", 1)) and bits != 0
         gp = g.re_chain_chaingroup
         nodes = re_chain_utils._group_nodes(g)
+        # allowCollision is about colliders outside this list (other players' hands);
+        # the listed ones always collide.  Except in a group the one-click left without
+        # any node shape: breasts, hips, ears, bouncy accessories collide with nothing
+        # (chain-skill), whatever colliders the PhysBone lists.
+        silent = all(n.re_chain_chainnode.collisionShape == "0" for n in nodes)
+        collide = bits != 0 and not silent
         for i, node in enumerate(nodes):
             np_ = node.re_chain_chainnode
             bone = path[i] if i < len(path) else None
