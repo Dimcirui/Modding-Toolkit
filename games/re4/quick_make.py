@@ -602,6 +602,15 @@ class RE4_OT_QuickMaterials(bpy.types.Operator):
         # 贴图路径与 Mod Root 来自工作区：没填齐先打开它
         if workspace_missing(context):
             return bpy.ops.re4.quick_workspace('INVOKE_DEFAULT', then_materials=True)
+        # 材质都已生成：打开生成器弹窗调整细节，确定后按调整重新生成（同名材质替换）
+        _src, ref = qm.find_pair(context)
+        mesh_col = qm.mesh_collection_of(ref) if ref is not None and ref.get(qm.KEY_DONE) else None
+        if mesh_col is not None and not qm.missing_materials(context, PROFILE, mesh_col):
+            ws = context.scene.re4_quick_ws
+            apply_workspace(context)
+            qm.restore_rest(ref)
+            qm.seed_generator(context, PROFILE, mesh_col, ws.material_mode, ws.toon)
+            return bpy.ops.re4.mdf_generator_dialog('INVOKE_DEFAULT')
         return self.execute(context)
 
     def execute(self, context):

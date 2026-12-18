@@ -1323,6 +1323,25 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
     return mdf_col, ok, failed, unresolved
 
 
+def seed_generator(context, profile, mesh_col, mode, toon):
+    """Fill the game's MDF2 generator with *mesh_col*'s materials as quick make
+    made them -- its bundled preset per material, its toon switch -- so the
+    generator dialog opens on what is there, for the details quick make does
+    not ask about (AO, texture sizes, mipmaps, channel sources).  An entry
+    already carrying a preset (an earlier visit, a packed-shader prefab) keeps
+    it and the user's adjustments."""
+    settings = getattr(context.scene, profile.gen_settings_attr)
+    settings.mesh_collection = mesh_col
+    getattr(bpy.ops, profile.game_code.lower()).mdf_gen_refresh()
+    for entry in settings.material_list:
+        if getattr(entry, "preset_locked", False):
+            continue
+        entry.preset_locked = True
+        entry.preset_path_override = pick_preset(profile, entry.blender_material, mode)
+        entry.use_toon = toon
+    return settings
+
+
 def restore_rest(ref):
     """Put a rig left in a pose-check pose back: materials bake and export from rest."""
     from .pose_check_ops import SAVED, _restore
