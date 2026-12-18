@@ -125,6 +125,7 @@ class RE9_OT_AutoCreateChains(bpy.types.Operator):
     settings_mode: bpy.props.EnumProperty(
         name="Settings Mode",
         items=_get_settings_mode_items,
+        default=2,  # GUESS: typed settings per chain kind
     )
     auto_create_collection: bpy.props.BoolProperty(
         name="Auto Create Collection",
@@ -158,7 +159,7 @@ class RE9_OT_AutoCreateChains(bpy.types.Operator):
     apply_angle_ramp: bpy.props.BoolProperty(
         name="Auto Apply Angle Ramp",
         description="Automatically call apply_angle_limit_ramp after chain creation (max 60°, 4 gradient levels)",
-        default=False,
+        default=True,
     )
 
     @classmethod

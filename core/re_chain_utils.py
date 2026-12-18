@@ -325,25 +325,38 @@ def uninstall_chain_type_sync():
     return 1
 
 
-def _decompose_chains(head_pb, armature, physics_bones):
-    """将以 head_pb 为根的物理链递归分解为多条线性路径。"""
+def _decompose_chains(head_pb, armature, physics_bones, static=None):
+    """将以 head_pb 为根的物理链递归分解为多条线性路径。
+
+    链的起点（主链首或分支起点）有两根以上物理子骨、又没有标主干延续时，它是几条链
+    共同的父骨（外套、眼镜的挂件根骨，蝴蝶结的结），自己不进链、保持静止，各子骨
+    各自起链（chain-skill 06「清点可作物理的骨件」）。以前它被当成链首：带着 Free
+    Root Rotation 的链首会转向下一节点，于是整件外套、整副眼镜跟着它翻。链中间的
+    分叉（尾巴中段挂着缎带）照旧：主干到分叉骨收尾，各分支从子骨开始。
+    *static* 给了就把这些静止的父骨名放进去。"""
     paths = []
 
     def walk(pb, current_path):
-        current_path = current_path + [pb.name]
-
         bone_data = armature.data.bones.get(pb.name)
-        if not bone_data:
-            paths.append(current_path)
-            return
-
         physics_children = [
             armature.pose.bones[c.name]
-            for c in bone_data.children
+            for c in (bone_data.children if bone_data else ())
             if c.name in physics_bones
             and armature.pose.bones.get(c.name)
             and not c.name.endswith('_End')
         ]
+        if (not current_path and len(physics_children) >= 2
+                and not any(c.get("chain_role") == "main_continue" for c in physics_children)):
+            if static is not None:
+                static.add(pb.name)
+            for child in physics_children:
+                walk(child, [])
+            return
+
+        current_path = current_path + [pb.name]
+        if not bone_data:
+            paths.append(current_path)
+            return
 
         if not physics_children:
             end_pb = armature.pose.bones.get(f"{pb.name}_End")
@@ -396,7 +409,7 @@ def _existing_chain_paths(col):
     return paths
 
 
-def _collect_chain_entries(chain_heads, armature, physics_bones, existing=()):
+def _collect_chain_entries(chain_heads, armature, physics_bones, existing=(), static=None):
     """把各链首分解出的路径收成 [(head_pb, paths, path)]，同一条骨骼序列只留一份。
 
     去重不能省：分叉骨的物理子骨同时被标成 branch_head，而 _decompose_chains 从
@@ -426,7 +439,7 @@ def _collect_chain_entries(chain_heads, armature, physics_bones, existing=()):
     entries = []
     dup = 0
     for head_pb in ordered:
-        paths = _decompose_chains(head_pb, armature, physics_bones)
+        paths = _decompose_chains(head_pb, armature, physics_bones, static)
         for path in paths:
             if len(path) < 2:
                 print(f"[ChainGen] skip single-bone path: {path[0] if path else '?'} "
@@ -464,6 +477,26 @@ def branch_levels(paths, parent_of):
     for p in paths:
         level(p)
     return levels
+
+
+#: Group attribute Self Collision, the same bit in .chain and .chain2.
+_SELF_COLLISION = 16
+
+
+def _clear_self_collision(col, before):
+    """Turn Self Collision off on the groups this run made.  RE Chain Editor
+    seeds every new .chain group with it (ChainGroupData's 33971); with its
+    0.03 node spheres on millimetre segments the nodes push each other apart
+    at rest and short chains splay.  Finished chains do not use it."""
+    n = 0
+    for o in col.all_objects:
+        if o.name in before or o.get("TYPE") != "RE_CHAIN_CHAINGROUP":
+            continue
+        g = getattr(o, "re_chain_chaingroup", None)
+        if g is not None and int(g.attrFlags) & _SELF_COLLISION:
+            g.attrFlags = int(g.attrFlags) & ~_SELF_COLLISION
+            n += 1
+    return n
 
 
 def _apply_branch_exe_orders(armature, col, before, paths):
@@ -747,7 +780,7 @@ def _apply_collider_filter(col, before_names, path):
     return n
 
 
-def _apply_angle_ramp_all(context, armature, col, max_angle, iterations):
+def _apply_angle_ramp_all(context, armature, col, max_angle, iterations, skip=frozenset()):
     """创建完成后，对集合中所有 chain group 应用角度限制坡度。
 
     re_chain.apply_angle_limit_ramp 算子会遍历 bpy.context.selected_objects 中
@@ -757,8 +790,11 @@ def _apply_angle_ramp_all(context, armature, col, max_angle, iterations):
     算子上下文采纳，一旦为空算子就静默 CANCELLED。因此这里用 temp_override 显式传入
     selected_objects + active_object，并同时真实 select_set 作双保险，单次调用处理全部组。
     """
+    # *skip*: objects already in the collection before this run -- their angles may be
+    # hand-tuned, and the ramp is now on by default
     group_objs = [o for o in col.all_objects
-                  if o.get("TYPE") in ("RE_CHAIN_CHAINGROUP", "RE_CHAIN_SUBGROUP")]
+                  if o.get("TYPE") in ("RE_CHAIN_CHAINGROUP", "RE_CHAIN_SUBGROUP")
+                  and o.name not in skip]
     if not group_objs:
         print("[ChainGen] apply_angle_ramp: no chain group objects found in collection",
               file=sys.stderr)
@@ -966,8 +1002,17 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
         chain_heads = [pb for pb in armature.pose.bones if pb.get("chain_role") in ("head", "branch_head")]
 
     t_decompose = time.perf_counter()
+    static_hubs = set()
     all_entries, dup = _collect_chain_entries(
-        chain_heads, armature, physics_bones, _existing_chain_paths(col))
+        chain_heads, armature, physics_bones, _existing_chain_paths(col), static_hubs)
+    if static_hubs:
+        print(f"[ChainGen] shared parents kept static: {', '.join(sorted(static_hubs))}",
+              file=sys.stderr)
+        if report is not None:
+            from .i18n import T
+            report({'INFO'}, T("core.re_chain_utils.static_hubs").format(
+                n=len(static_hubs), bones=", ".join(sorted(static_hubs)[:6])
+                + (" ..." if len(static_hubs) > 6 else "")))
     t_decompose = time.perf_counter() - t_decompose
     print(f"[ChainGen] _decompose_chains: {t_decompose:.4f}s  "
           f"({len(chain_heads)} heads -> {len(all_entries)} paths, "
@@ -1041,6 +1086,8 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
               f"'{config.collider_filter_path}'", file=sys.stderr)
 
     if created > 0:
+        n = _clear_self_collision(col, cs_before)
+        print(f"[ChainGen] Self Collision cleared on {n} groups", file=sys.stderr)
         top = _apply_branch_exe_orders(armature, col, cs_before,
                                        [path for _h, _p, path in all_entries])
         print(f"[ChainGen] branch Exe Order: highest level {top}", file=sys.stderr)
@@ -1056,6 +1103,7 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
     if config.apply_angle_ramp and created > 0:
         toolpanel.chainCollection = col  # alignChains() 可能改变了集合指针，重新断言
         _apply_angle_ramp_all(context, armature, col,
-                              config.apply_angle_ramp_max, config.apply_angle_ramp_iter)
+                              config.apply_angle_ramp_max, config.apply_angle_ramp_iter,
+                              skip=cs_before)
 
     return {'FINISHED'}

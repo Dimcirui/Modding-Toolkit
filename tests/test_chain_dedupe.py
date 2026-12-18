@@ -159,6 +159,25 @@ def run():
                    ("C0", "C1"): 1, ("D0", "D1"): 1}, lv4
     print("  支链层级（有延续标记）           OK -> 主干穿过分叉，支链都是 1")
 
+    # 几条链共同的父骨（外套根骨）：链首有两根物理子骨 -> 自己静止，各子骨起链。
+    # 分支起点同理（尾巴中段挂的缎带结 K）；链中间的分叉（T1）照旧收尾。
+    hub = _Armature({"R": ["A0", "B0"], "A0": ["A1"], "B0": ["B1"],
+                     "T0": ["T1"], "T1": ["T2", "K"], "K": ["K1", "K2"]})
+    h_phys = set(hub.data.bones)
+    _mark_roles(hub, h_phys)
+    static = set()
+    eh, _dh = rcu._collect_chain_entries(_heads(hub), hub, h_phys, static=static)
+    ph = sorted(tuple(e[2]) for e in eh)
+    assert ph == sorted([("A0", "A1"), ("B0", "B1"), ("T0", "T1")]), ph
+    assert static == {"R", "K"}, static
+    print("  共同父骨静止，各子骨起链         OK -> R、K 不进链，T1 照旧收尾")
+    # 标了主干延续就照旧穿过
+    hub.pose.bones["A0"]["chain_role"] = "main_continue"
+    static2 = set()
+    eh2, _ = rcu._collect_chain_entries(_heads(hub), hub, h_phys, static=static2)
+    assert ("R", "A0", "A1") in [tuple(e[2]) for e in eh2] and "R" not in static2, eh2
+    print("  标了主干延续的父骨照旧进链       OK")
+
     assert rcu.branch_levels([("X0", "X1", "X2")], {"X1": "X0", "X2": "X1"}.get) == \
         {("X0", "X1", "X2"): 0}
     assert rcu.branch_levels([], parent.get) == {}

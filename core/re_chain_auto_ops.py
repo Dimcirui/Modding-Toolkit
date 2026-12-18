@@ -50,7 +50,8 @@ def make_auto_create_chains(game_code):
         bl_options = {'REGISTER', 'UNDO'}
 
         chain_collection: bpy.props.EnumProperty(name="Chain Collection", items=_col_items)
-        settings_mode: bpy.props.EnumProperty(name="Settings Mode", items=_settings_mode_items)
+        settings_mode: bpy.props.EnumProperty(name="Settings Mode", items=_settings_mode_items,
+                                                default=2)  # GUESS
         auto_create_collection: bpy.props.BoolProperty(name="Auto Create Collection",
                                                        default=False)
         collection_name: bpy.props.StringProperty(name="Collection Name", default="")
@@ -58,7 +59,7 @@ def make_auto_create_chains(game_code):
                                                        default=False)
         has_no_markers: bpy.props.BoolProperty(default=False, options={'HIDDEN'})
         auto_refresh: bpy.props.BoolProperty(name="Auto Refresh Bone Colors", default=False)
-        apply_angle_ramp: bpy.props.BoolProperty(name="Auto Apply Angle Ramp", default=False)
+        apply_angle_ramp: bpy.props.BoolProperty(name="Auto Apply Angle Ramp", default=True)
         fix_rest_clearance: bpy.props.BoolProperty(name="Fix Rest Contact", default=True)
 
         @classmethod
