@@ -18,8 +18,12 @@ carried over (REE-Modding-Skill ``sources/vrchat/03-physbone.md``):
   for chain2 games, into the .chain itself for RE4.  A group's CLSP Flags A is
   the bits of its PhysBone's colliders.
 
-Chain Settings values are not mapped from the PhysBone (pull, spring and
-stiffness have no chain2 counterpart): the part presets are used.
+Chain Settings (MH Wilds only): Damping, Spring Force, Gravity, Reduce Distance
+and Motion Force come from the PhysBone through a fitted mapping
+(``physbone_kinematics``); groups that come out alike share one settings
+object, a copy of the part preset's, which keeps the rest (wind and so on).
+Other games keep the part presets (the mapping was calibrated on MH Wilds'
+chain2 only).
 
 Unity's bone frame is the Blender bone's frame times ``K0`` when the FBX was
 imported without automatic bone orientation (measured on every bone of a real
@@ -491,6 +495,80 @@ def build(context, game, src, tgt, sources, stem):
             gp.clspFlags0 = bits if collide else 0
         if hasattr(gp, "clspFlags1"):
             gp.clspFlags1 = 0
+    if game == "MHWS":                       # calibrated against MH Wilds' chain2 only
+        rep["settings"] = _apply_kinematics(context, col, spec)
     if not chain2:
         chain_convert.apply_own_collider_filters(col)
     return rep
+
+
+def _copy_props(src, dst, skip=("id", "name", "rna_type")):
+    """Every plain property of one PropertyGroup onto another (collections item by item)."""
+    for p in src.bl_rna.properties:
+        k = p.identifier
+        if k in skip or p.is_readonly and p.type != 'COLLECTION':
+            continue
+        if p.type == 'COLLECTION':
+            dcol = getattr(dst, k)
+            dcol.clear()
+            for item in getattr(src, k):
+                _copy_props(item, dcol.add(), skip=("rna_type",))
+        elif p.type != 'POINTER':
+            try:
+                setattr(dst, k, getattr(src, k))
+            except (AttributeError, TypeError, ValueError):
+                pass
+
+
+def _apply_kinematics(context, col, spec):
+    """Each PhysBone group's Chain Settings from its PhysBone (``physbone_kinematics``):
+    groups whose mapped values agree share one settings object, a copy of the part
+    preset's with the mapped fields written over it.  Returns the settings count."""
+    from . import physbone_kinematics as pk
+    from ..compat import op_available
+    if pk.FIELDS is None or not op_available('re_chain', 'create_chain_settings'):
+        return 0
+    clusters = {}
+    for g in [o for o in col.all_objects if o.get("TYPE") == "RE_CHAIN_CHAINGROUP"]:
+        hit = spec.get(_terminal(g))
+        cs = g.parent
+        if hit is None or cs is None or getattr(cs, "re_chain_chainsettings", None) is None:
+            continue
+        mapped = pk.chain2_settings(hit[0].fields)
+        clusters.setdefault((cs.name, pk.settings_key(mapped)), (cs, mapped, []))[2].append(g)
+    tool = context.scene.re_chain_toolpanel
+    saved = (tool.chainCollection, tool.chainFileType)
+    used = {}
+    made = 0
+    try:
+        tool.chainCollection, tool.chainFileType = col, "chain2"
+        for (cs_name, _key), (cs, mapped, groups) in clusters.items():
+            if cs_name not in used:          # the first cluster takes the preset's own object
+                used[cs_name] = True
+                target = cs
+            else:
+                before = {o.name for o in col.all_objects}
+                if bpy.ops.re_chain.create_chain_settings() != {'FINISHED'}:
+                    continue
+                new = [o for o in col.all_objects if o.name not in before
+                       and o.get("TYPE") == "RE_CHAIN_CHAINSETTINGS"]
+                if not new:
+                    continue
+                target = new[0]
+                _copy_props(cs.re_chain_chainsettings, target.re_chain_chainsettings)
+                if cs.parent is not None and target.parent is not cs.parent:
+                    target.parent = cs.parent
+                for g in groups:
+                    wm = g.matrix_world.copy()
+                    g.parent = target
+                    g.matrix_world = wm
+            pg = target.re_chain_chainsettings
+            for k, v in mapped.items():
+                try:
+                    setattr(pg, k, v)
+                except (AttributeError, TypeError, ValueError):
+                    print(f"[PhysBone] Chain Settings field not set: {k}", file=sys.stderr)
+            made += 1
+    finally:
+        tool.chainCollection, tool.chainFileType = saved
+    return made

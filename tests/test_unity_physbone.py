@@ -103,6 +103,28 @@ def run():
     assert ev(step, 0.6) == 0.2
     print("  curve_eval                  OK")
 
+    # the fitted PhysBone -> chain2 mapping: values inside the calibrated ranges,
+    # the shape the RE Chain Editor properties take, curves entering as their mean
+    pk = importlib.import_module("mtkunity.physbone_kinematics")
+    assert len(pk.FEATURES) == 11 and all(len(v[3]) == 11 for v in pk.FIELDS.values())
+    for adv in (0, 1):
+        for pull in (0.0, 0.2, 1.0):
+            for grav in (0.0, 0.3, 1.0):
+                s = pk.chain2_settings({"integrationType": adv, "pull": pull, "spring": 0.5, "stiffness": 0.3,
+                                        "gravity": grav, "gravityFalloff": 0.5, "immobile": 0.4})
+                assert 0.06 <= s["damping"] <= 0.97 and s["minDamping"] == s["secondDamping"] == s["damping"], s
+                assert 0.0 <= s["springForce"] <= 1.0 and s["springCalcType"] == "0"
+                assert s["gravity"][0] == s["gravity"][2] == 0.0 and -20.0 <= s["gravity"][1] <= 0.0
+                assert 0.18 <= s["reduceSelfDistanceRate"] <= 0.582
+                assert s["secondReduceDistanceRate"] == s["reduceSelfDistanceRate"]
+                assert 0.0 <= s["motionForce"] <= 120.0
+    base = {"pull": 0.4}
+    half = {"pull": 0.8, "pullCurve": [(0.0, 0.5, 0.0, 0.0), (1.0, 0.5, 0.0, 0.0)]}   # flat 0.5 curve
+    assert pk.features(base) == pk.features(half)
+    a = pk.chain2_settings({"pull": 0.2, "spring": 0.2})
+    assert pk.settings_key(a) == pk.settings_key(dict(a)) and len(pk.settings_key(a)) == 5
+    print("  physbone_kinematics         OK")
+
 
 if __name__ == "__main__":
     run()
