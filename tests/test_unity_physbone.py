@@ -112,7 +112,7 @@ def run():
             for grav in (0.0, 0.3, 1.0):
                 s = pk.chain2_settings({"integrationType": adv, "pull": pull, "spring": 0.5, "stiffness": 0.3,
                                         "gravity": grav, "gravityFalloff": 0.5, "immobile": 0.4})
-                assert 0.06 <= s["damping"] <= 0.97 and s["minDamping"] == s["secondDamping"] == s["damping"], s
+                assert 0.06 * pk.DAMPING_SCALE - 1e-9 <= s["damping"] <= 0.97 * pk.DAMPING_SCALE + 1e-9 and s["minDamping"] == s["secondDamping"] == s["damping"], s
                 assert 0.0 <= s["springForce"] <= 1.0 and s["springCalcType"] == "0"
                 assert s["gravity"][0] == s["gravity"][2] == 0.0 and -20.0 <= s["gravity"][1] <= 0.0
                 assert 0.18 <= s["reduceSelfDistanceRate"] <= 0.582

@@ -25,11 +25,18 @@ Converting through Dynamic Bone (FACS01's formulas) came out at 0.150 and
 through VRM SpringBone (esperecyan's) at 0.32, so the fit is direct.  The
 Rotation spring (Spring Calc Type 1) could not be calibrated: the offline
 solver has no port of it.
+
+Damping is written at DAMPING_SCALE of the fitted value (the fit puts it near
+0.95, far above what vanilla chains use; scaled, it lands near 0.2).  The figures
+above are for the unscaled fit.
 """
 
 import math
 
 from . import physbone
+
+#: Damping as written / Damping as fitted (2026-12-18, by the author's call)
+DAMPING_SCALE = 0.21
 
 #: Feature order of the weight rows (see ``features``)
 FEATURES = ("one", "pull", "spring", "stiffness_adv", "gravity", "gravity_at_rest", "immobile",
@@ -85,7 +92,7 @@ def chain2_settings(f):
         if curve == "sq":
             s *= s
         v[name] = lo + (hi - lo) * s
-    d = v["damping"]
+    d = v["damping"] * DAMPING_SCALE
     r = v["reduceSelfDistanceRate"]
     return {
         "damping": d, "minDamping": d, "secondDamping": d, "secondMinDamping": d, "dampingPow": 1.0,
