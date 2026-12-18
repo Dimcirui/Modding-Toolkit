@@ -1,0 +1,987 @@
+{
+    "presetType": "RE_MDF_MATERIAL",
+    "MDFVersion": "MHWILDS",
+    "presetVersion": 5,
+    "Material Header": {
+        "Material Name": "Wilds_lilToon2",
+        "Master Material Path": "MaterialShader/Variation/Wilds_lilToon2.mmtr",
+        "Material Shader Type": "0"
+    },
+    "Flags": {
+        "Ver32Unknown": -1,
+        "Ver32Unknown1": -1,
+        "Ver32Unknown2": -1,
+        "FlagBitFlag": -2013265768,
+        "FlagBitFlagB": 0,
+        "ShaderLODNum": 0,
+        "BakeTextureArraySize": 0
+    },
+    "Property List": [
+        {
+            "Property Name": "ColorParam",
+            "Data Type": "COLOR",
+            "Value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "MetalParam",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "RoughnessParam",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "OcclusionParam",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "AlphaAdjust",
+            "Data Type": "FLOAT",
+            "Value": 0.5,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "AlphaTest_Ref",
+            "Data Type": "FLOAT",
+            "Value": 0.10000000149011612,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "UseTempDither",
+            "Data Type": "BOOL",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "DitherShift",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "BackFaceFlipNormal",
+            "Data Type": "BOOL",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "Dissolve",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 12,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "ObjectOffset",
+            "Data Type": "VEC4",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_LightMin",
+            "Data Type": "FLOAT",
+            "Value": 0.05000000074505806,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowSideDim",
+            "Data Type": "FLOAT",
+            "Value": 0.75,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_LightLimit",
+            "Data Type": "FLOAT",
+            "Value": 0.8999999761581421,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_NativeNormalBlend",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowColor",
+            "Data Type": "COLOR",
+            "Value": [
+                1.0,
+                0.910377025604248,
+                0.9189130067825317,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow2ndColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.9622640013694763,
+                0.9123349785804749,
+                0.9491249918937683,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow3rdColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowBorderColor",
+            "Data Type": "COLOR",
+            "Value": [
+                1.0,
+                0.7882350087165833,
+                0.8542320132255554,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowAOShift",
+            "Data Type": "VEC4",
+            "Value": [
+                1.0,
+                0.0,
+                1.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow1Border",
+            "Data Type": "FLOAT",
+            "Value": 0.5,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow1Blur",
+            "Data Type": "FLOAT",
+            "Value": 0.10000000149011612,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow2Border",
+            "Data Type": "FLOAT",
+            "Value": 0.44999998807907104,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow2Blur",
+            "Data Type": "FLOAT",
+            "Value": 0.30000001192092896,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow3Border",
+            "Data Type": "FLOAT",
+            "Value": 0.25,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow3Blur",
+            "Data Type": "FLOAT",
+            "Value": 0.10000000149011612,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowBorderRange",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowMainStrength",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ShadowPostAO",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow3AOScale",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Shadow3AOOffset",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_UseShadow1Tex",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_UseShadow2Tex",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_UseShadow3Tex",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Main2ndColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Main3rdColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Main2ndBlendMode",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Main2ndEnableLighting",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Main3rdBlendMode",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Main3rdEnableLighting",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapST",
+            "Data Type": "VEC4",
+            "Value": [
+                1.0,
+                1.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCap2ndColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapBlend",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapBlendMode",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapMainStrength",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapZRotCancel",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCapNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCap2ndBlend",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCap2ndBlendMode",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCap2ndMainStrength",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCap2ndZRotCancel",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_MatCap2ndNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 8,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.5849059820175171,
+                0.5849059820175171,
+                0.5849059820175171,
+                0.6000000238418579
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimShadeColor",
+            "Data Type": "COLOR",
+            "Value": [
+                1.0,
+                1.0,
+                1.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimBorder",
+            "Data Type": "FLOAT",
+            "Value": 0.5,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimBlur",
+            "Data Type": "FLOAT",
+            "Value": 0.10000000149011612,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimFresnelPower",
+            "Data Type": "FLOAT",
+            "Value": 3.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimMainStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimBlendMode",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimShadowMask",
+            "Data Type": "FLOAT",
+            "Value": 0.5,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimBackfaceMask",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimShadeBorder",
+            "Data Type": "FLOAT",
+            "Value": 0.5,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimShadeBlur",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimShadeFresnelPower",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_RimShadeNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_BacklightColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_BacklightBorder",
+            "Data Type": "FLOAT",
+            "Value": 0.6000000238418579,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_BacklightBlur",
+            "Data Type": "FLOAT",
+            "Value": 0.20000000298023224,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_BacklightDirectivity",
+            "Data Type": "FLOAT",
+            "Value": 10.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_BacklightViewStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_BacklightNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 12,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ReflectionColor",
+            "Data Type": "COLOR",
+            "Value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Smoothness",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Metallic",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Reflectance",
+            "Data Type": "FLOAT",
+            "Value": 0.03999999910593033,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GSAAStrength",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ApplySpecular",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_SpecularToon",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_SpecularBorder",
+            "Data Type": "FLOAT",
+            "Value": 0.5,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_SpecularBlur",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ApplyReflection",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_SpecularNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_ReflectionBlendMode",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 4,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterColor",
+            "Data Type": "COLOR",
+            "Value": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterTileX",
+            "Data Type": "FLOAT",
+            "Value": 256.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterTileY",
+            "Data Type": "FLOAT",
+            "Value": 256.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterSize",
+            "Data Type": "FLOAT",
+            "Value": 0.1599999964237213,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterContrast",
+            "Data Type": "FLOAT",
+            "Value": 50.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterSpeed",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterAngleLimit",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterLightDirWeight",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterColorRandom",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterMainStrength",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterNormalStrength",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterPostContrast",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterSensitivity",
+            "Data Type": "FLOAT",
+            "Value": 0.25,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterEnableLighting",
+            "Data Type": "FLOAT",
+            "Value": 1.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterShadowMask",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterBackfaceMask",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_GlitterScaleRandomize",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Bump2ndST",
+            "Data Type": "VEC4",
+            "Value": [
+                1.0,
+                1.0,
+                0.0,
+                0.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Bump2ndScale",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Bump2ndUseMask",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 8,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_EmissionColor",
+            "Data Type": "COLOR",
+            "Value": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_DebugView",
+            "Data Type": "FLOAT",
+            "Value": 0.0,
+            "Padding": 12,
+            "FrontPadding": 0
+        },
+        {
+            "Property Name": "LIL_Auto_LightDir",
+            "Data Type": "VEC4",
+            "Value": [
+                0.4000000059604645,
+                0.800000011920929,
+                0.44999998807907104,
+                1.0
+            ],
+            "Padding": 0,
+            "FrontPadding": 0
+        }
+    ],
+    "Texture Bindings": [
+        {
+            "Texture Type": "BaseDielectricMap",
+            "Texture Path": "systems/rendering/NullBlack.tex"
+        },
+        {
+            "Texture Type": "NormalRoughnessOcclusionMap",
+            "Texture Path": "systems/rendering/NullNormalRoughnessOcclusion.tex"
+        },
+        {
+            "Texture Type": "AlphaTranslucentOcclusionSSSMap",
+            "Texture Path": "systems/rendering/NullATOS.tex"
+        },
+        {
+            "Texture Type": "noisemap",
+            "Texture Path": "MasterMaterial/Textures/bluenoise_msk1.tex"
+        },
+        {
+            "Texture Type": "MP_noise",
+            "Texture Path": "MasterMaterial/Textures/MP_noise_MSK4.tex"
+        },
+        {
+            "Texture Type": "LIL_Main2ndTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_Main3rdTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_Shadow1stTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_Shadow2ndTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_Shadow3rdTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_MatCapTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_MatCap2ndTex",
+            "Texture Path": "systems/rendering/NullGray.tex"
+        },
+        {
+            "Texture Type": "LIL_ReflectionColorTex",
+            "Texture Path": "systems/rendering/NullWhite.tex"
+        },
+        {
+            "Texture Type": "LIL_GlitterColorTex",
+            "Texture Path": "systems/rendering/NullWhite.tex"
+        },
+        {
+            "Texture Type": "LIL_Bump2ndTex",
+            "Texture Path": "systems/rendering/NullNormalRoughness.tex"
+        },
+        {
+            "Texture Type": "LIL_EmissionTex",
+            "Texture Path": "systems/rendering/NullBlack.tex"
+        },
+        {
+            "Texture Type": "LIL_MaskShadow",
+            "Texture Path": "systems/rendering/NullWhite.tex"
+        },
+        {
+            "Texture Type": "LIL_MaskLayer",
+            "Texture Path": "systems/rendering/NullWhite.tex"
+        },
+        {
+            "Texture Type": "LIL_MaskRim",
+            "Texture Path": "systems/rendering/NullWhite.tex"
+        },
+        {
+            "Texture Type": "LIL_MaskSurface",
+            "Texture Path": "systems/rendering/NullWhite.tex"
+        },
+        {
+            "Texture Type": "Ripple_1Dtex",
+            "Texture Path": "MasterMaterial/Textures/hagitori_ripple_ALB.tex"
+        },
+        {
+            "Texture Type": "Ripple_Texture3D",
+            "Texture Path": "MasterMaterial/Textures/Noise3D_MSK3.tex"
+        }
+    ],
+    "MMTRS Data": [],
+    "GPBF Data": [
+        "DynamicMat_BAB,MasterMaterial/ByteAddressBuffer/StainMeshBAB.gpbf,0,1",
+        "FoliageBAB_StaticParam,MasterMaterial/ByteAddressBuffer/FoliageBAB_StaticParam.gpbf,0,1",
+        "FoliageBAB_DynamicParam,MasterMaterial/ByteAddressBuffer/FoliageBAB_DynamicParam.gpbf,0,1"
+    ]
+}

@@ -1,0 +1,10 @@
+{
+ "upstream": "REE-lilToon/lilToon/converter",
+ "commit": "14cd429b856bbe5e81080f42af0d94be8a506e8e",
+ "files": {
+  "lil_mdf_params.py": "86bf33577e9b6822a2e2a687ae82b29b910eb65af79dd462b79b125637841676",
+  "lil_base_textures.py": "9a8475f8632ac286a5a6f32ba0de6820eb6055673e7cb8d91dd4f57b4386e01b",
+  "unity_mat_merge.py": "864e7df555cadd8b841e49c86d6bc6d9978d09e81163120b90b0120fd360565c",
+  "lil_sources.py": "fc1d189bd6ee240df32f5f71d69ab1c649e8b78cd394d151c8a2ea0ae060fb4c"
+ }
+}

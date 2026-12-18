@@ -18,6 +18,7 @@ import bpy
 from ...core.i18n import T
 from ...core.stable_enum import stable_enum
 from ...core import quick_make as qm
+from ...core.liltoon.ops import LilToonSource, source_paths
 from ...core.quick_make import (   # noqa: F401  (re-exported: operators.py, scripts)
     link_pair, find_pair, source_of, prepare_source, level_to_tpose, drop_to_ground,
     tilted_segments, unmatched_groups, extra_roots, mesh_collection_of, ascii_slug,
@@ -205,7 +206,10 @@ class MhwsQuickWorkspace(bpy.types.PropertyGroup):
     description: bpy.props.StringProperty()
     part: bpy.props.EnumProperty(items=_PART_ITEMS, default="2")
     material_mode: bpy.props.EnumProperty(
-        items=(('STANDARD', "Generic", ""), ('AUTO', "By Name", "")), default='STANDARD')
+        items=(('STANDARD', "Generic", ""), ('AUTO', "By Name", ""), ('LILTOON', "lilToon", "")),
+        default='STANDARD')
+    liltoon_sources: bpy.props.CollectionProperty(type=LilToonSource)
+    liltoon_prefab: bpy.props.StringProperty(subtype='FILE_PATH')
     toon: bpy.props.BoolProperty(default=False)
     bind_physics: bpy.props.BoolProperty(default=True)
     use_blank: bpy.props.BoolProperty(default=True)
@@ -287,7 +291,7 @@ def draw_workspace(layout, context):
     col.prop(ws, "write_modinfo", text=T("mhws.quick.ws_write_modinfo"))
     col.prop(ws, "make_zip", text=T("mhws.quick.ws_make_zip"))
 
-    box = qm.draw_material_box(layout, ws)
+    box = qm.draw_material_box(layout, ws, PROFILE, "mhws_quick_ws")
     hint = box.row()
     hint.active = False
     hint.label(text=T("mhws.quick.ws_derived").format(
@@ -360,7 +364,8 @@ class MHWS_OT_QuickMaterials(bpy.types.Operator):
         # 材质都已生成：打开生成器弹窗调整细节，确定后按调整重新生成（同名材质替换）
         _src, ref = qm.find_pair(context)
         mesh_col = qm.mesh_collection_of(ref) if ref is not None and ref.get(qm.KEY_DONE) else None
-        if mesh_col is not None and not qm.missing_materials(context, PROFILE, mesh_col):
+        if (mesh_col is not None and getattr(context.scene, "mhws_quick_ws").material_mode != 'LILTOON'
+                and not qm.missing_materials(context, PROFILE, mesh_col)):
             ws = context.scene.mhws_quick_ws
             apply_workspace(context)
             qm.restore_rest(ref)
@@ -390,7 +395,8 @@ class MHWS_OT_QuickMaterials(bpy.types.Operator):
         natives_root = mod_root.read(scene, GAME.natives.root_key)
         qm.restore_rest(ref)
         _mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
-            context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon)
+            context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon,
+            liltoon_sources=source_paths(ws), liltoon_prefab=ws.liltoon_prefab, op=self)
         qm.report_materials(self, ok, failed, unresolved)
         self.report({'INFO'}, T("mhws.quick.materials_done").format(n=ok))
         return {'FINISHED'} if not failed else {'CANCELLED'}

@@ -1,0 +1,6613 @@
+{
+ "note": "lilToon parameters of four materials of a VRChat model (Shinano); texture assets are stand-ins the test generates",
+ "renderers": [
+  {
+   "path": "all",
+   "enabled": true,
+   "activeInHierarchy": true,
+   "materials": [
+    "Shinano_costume",
+    "Shinano_face",
+    "Shinano_face_alpha",
+    "Shinano_hair"
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "floats": {
+    "_AAStrength": 1.0,
+    "_AlphaBoostFA": 10.0,
+    "_AlphaMaskMode": 1.0,
+    "_AlphaMaskScale": 1.0,
+    "_AlphaMaskValue": 0.0,
+    "_AlphaToMask": 0.0,
+    "_Anisotropy2MatCap": 0.0,
+    "_Anisotropy2MatCap2nd": 0.0,
+    "_Anisotropy2Reflection": 0.0,
+    "_Anisotropy2ndBitangentWidth": 1.0,
+    "_Anisotropy2ndShift": 0.0,
+    "_Anisotropy2ndShiftNoiseScale": 0.0,
+    "_Anisotropy2ndSpecularStrength": 0.0,
+    "_Anisotropy2ndTangentWidth": 1.0,
+    "_AnisotropyBitangentWidth": 1.0,
+    "_AnisotropyScale": 1.0,
+    "_AnisotropyShift": 0.0,
+    "_AnisotropyShiftNoiseScale": 0.0,
+    "_AnisotropySpecularStrength": 1.0,
+    "_AnisotropyTangentWidth": 1.0,
+    "_ApplyReflection": 1.0,
+    "_ApplySpecular": 1.0,
+    "_ApplySpecularFA": 1.0,
+    "_AsOverlay": 0.0,
+    "_AsUnlit": 0.0,
+    "_AudioLink2Emission": 0.0,
+    "_AudioLink2Emission2nd": 0.0,
+    "_AudioLink2Emission2ndGrad": 0.0,
+    "_AudioLink2EmissionGrad": 0.0,
+    "_AudioLink2Main2nd": 0.0,
+    "_AudioLink2Main3rd": 0.0,
+    "_AudioLink2Vertex": 0.0,
+    "_AudioLinkAsLocal": 0.0,
+    "_AudioLinkMask_UVMode": 0.0,
+    "_AudioLinkUVMode": 1.0,
+    "_AudioLinkVertexUVMode": 1.0,
+    "_BackfaceForceShadow": 1.0,
+    "_BacklightBackfaceMask": 1.0,
+    "_BacklightBlur": 0.2,
+    "_BacklightBorder": 0.6,
+    "_BacklightDirectivity": 10.0,
+    "_BacklightMainStrength": 0.5,
+    "_BacklightNormalStrength": 1.0,
+    "_BacklightReceiveShadow": 1.0,
+    "_BacklightViewStrength": 1.0,
+    "_BeforeExposureLimit": 10000.0,
+    "_BitKey0": 0.0,
+    "_BitKey1": 0.0,
+    "_BitKey10": 0.0,
+    "_BitKey11": 0.0,
+    "_BitKey12": 0.0,
+    "_BitKey13": 0.0,
+    "_BitKey14": 0.0,
+    "_BitKey15": 0.0,
+    "_BitKey16": 0.0,
+    "_BitKey17": 0.0,
+    "_BitKey18": 0.0,
+    "_BitKey19": 0.0,
+    "_BitKey2": 0.0,
+    "_BitKey20": 0.0,
+    "_BitKey21": 0.0,
+    "_BitKey22": 0.0,
+    "_BitKey23": 0.0,
+    "_BitKey24": 0.0,
+    "_BitKey25": 0.0,
+    "_BitKey26": 0.0,
+    "_BitKey27": 0.0,
+    "_BitKey28": 0.0,
+    "_BitKey29": 0.0,
+    "_BitKey3": 0.0,
+    "_BitKey30": 0.0,
+    "_BitKey31": 0.0,
+    "_BitKey4": 0.0,
+    "_BitKey5": 0.0,
+    "_BitKey6": 0.0,
+    "_BitKey7": 0.0,
+    "_BitKey8": 0.0,
+    "_BitKey9": 0.0,
+    "_BlendOp": 0.0,
+    "_BlendOpAlpha": 0.0,
+    "_BlendOpAlphaFA": 4.0,
+    "_BlendOpFA": 4.0,
+    "_Bump2ndMap_UVMode": 0.0,
+    "_Bump2ndScale": 1.0,
+    "_BumpScale": 0.5,
+    "_ColorMask": 15.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DissolveNoiseStrength": 0.1,
+    "_DistanceFadeMode": 0.0,
+    "_DistanceFadeRimFresnelPower": 5.0,
+    "_DitherMaxValue": 255.0,
+    "_DstBlend": 0.0,
+    "_DstBlendAlpha": 10.0,
+    "_DstBlendAlphaFA": 1.0,
+    "_DstBlendFA": 1.0,
+    "_DummyProperty": 0.0,
+    "_Emission2ndBlend": 1.0,
+    "_Emission2ndBlendMode": 1.0,
+    "_Emission2ndFluorescence": 0.0,
+    "_Emission2ndGradSpeed": 1.0,
+    "_Emission2ndMainStrength": 0.0,
+    "_Emission2ndMap_UVMode": 0.0,
+    "_Emission2ndParallaxDepth": 0.0,
+    "_Emission2ndUseGrad": 0.0,
+    "_EmissionBlend": 1.0,
+    "_EmissionBlendMode": 1.0,
+    "_EmissionFluorescence": 0.0,
+    "_EmissionGradSpeed": 1.0,
+    "_EmissionMainStrength": 0.0,
+    "_EmissionMap_UVMode": 0.0,
+    "_EmissionParallaxDepth": 0.0,
+    "_EmissionUseGrad": 0.0,
+    "_FlipNormal": 1.0,
+    "_GSAAStrength": 0.0,
+    "_GlitterAngleRandomize": 0.0,
+    "_GlitterApplyShape": 0.0,
+    "_GlitterApplyTransparency": 1.0,
+    "_GlitterBackfaceMask": 0.0,
+    "_GlitterColorTex_UVMode": 0.0,
+    "_GlitterEnableLighting": 1.0,
+    "_GlitterMainStrength": 0.0,
+    "_GlitterNormalStrength": 1.0,
+    "_GlitterPostContrast": 1.0,
+    "_GlitterScaleRandomize": 0.0,
+    "_GlitterSensitivity": 0.25,
+    "_GlitterShadowMask": 0.0,
+    "_GlitterUVMode": 0.0,
+    "_GlitterVRParallaxStrength": 1.0,
+    "_IDMask1": 0.0,
+    "_IDMask2": 0.0,
+    "_IDMask3": 0.0,
+    "_IDMask4": 0.0,
+    "_IDMask5": 0.0,
+    "_IDMask6": 0.0,
+    "_IDMask7": 0.0,
+    "_IDMask8": 0.0,
+    "_IDMaskCompile": 0.0,
+    "_IDMaskControlsDissolve": 0.0,
+    "_IDMaskFrom": 8.0,
+    "_IDMaskIndex1": 0.0,
+    "_IDMaskIndex2": 0.0,
+    "_IDMaskIndex3": 0.0,
+    "_IDMaskIndex4": 0.0,
+    "_IDMaskIndex5": 0.0,
+    "_IDMaskIndex6": 0.0,
+    "_IDMaskIndex7": 0.0,
+    "_IDMaskIndex8": 0.0,
+    "_IDMaskIsBitmap": 0.0,
+    "_IDMaskPrior1": 0.0,
+    "_IDMaskPrior2": 0.0,
+    "_IDMaskPrior3": 0.0,
+    "_IDMaskPrior4": 0.0,
+    "_IDMaskPrior5": 0.0,
+    "_IDMaskPrior6": 0.0,
+    "_IDMaskPrior7": 0.0,
+    "_IDMaskPrior8": 0.0,
+    "_IgnoreEncryption": 0.0,
+    "_Invisible": 0.0,
+    "_LightMaxLimit": 1.0,
+    "_LightMinLimit": 0.05,
+    "_Main2ndDissolveNoiseStrength": 0.1,
+    "_Main2ndEnableLighting": 1.0,
+    "_Main2ndTexAlphaMode": 0.0,
+    "_Main2ndTexAngle": 0.0,
+    "_Main2ndTexBlendMode": 0.0,
+    "_Main2ndTexIsDecal": 0.0,
+    "_Main2ndTexIsLeftOnly": 0.0,
+    "_Main2ndTexIsMSDF": 0.0,
+    "_Main2ndTexIsRightOnly": 0.0,
+    "_Main2ndTexShouldCopy": 0.0,
+    "_Main2ndTexShouldFlipCopy": 0.0,
+    "_Main2ndTexShouldFlipMirror": 0.0,
+    "_Main2ndTex_Cull": 0.0,
+    "_Main2ndTex_UVMode": 0.0,
+    "_Main3rdDissolveNoiseStrength": 0.1,
+    "_Main3rdEnableLighting": 1.0,
+    "_Main3rdTexAlphaMode": 0.0,
+    "_Main3rdTexAngle": 0.0,
+    "_Main3rdTexBlendMode": 0.0,
+    "_Main3rdTexIsDecal": 0.0,
+    "_Main3rdTexIsLeftOnly": 0.0,
+    "_Main3rdTexIsMSDF": 0.0,
+    "_Main3rdTexIsRightOnly": 0.0,
+    "_Main3rdTexShouldCopy": 0.0,
+    "_Main3rdTexShouldFlipCopy": 0.0,
+    "_Main3rdTexShouldFlipMirror": 0.0,
+    "_Main3rdTex_Cull": 0.0,
+    "_Main3rdTex_UVMode": 0.0,
+    "_MainGradationStrength": 0.0,
+    "_MatCap2ndApplyTransparency": 1.0,
+    "_MatCap2ndBackfaceMask": 0.0,
+    "_MatCap2ndBlend": 1.0,
+    "_MatCap2ndBlendMode": 1.0,
+    "_MatCap2ndBumpScale": 1.0,
+    "_MatCap2ndCustomNormal": 0.0,
+    "_MatCap2ndEnableLighting": 1.0,
+    "_MatCap2ndLod": 0.0,
+    "_MatCap2ndMainStrength": 0.0,
+    "_MatCap2ndNormalStrength": 1.0,
+    "_MatCap2ndPerspective": 1.0,
+    "_MatCap2ndShadowMask": 0.0,
+    "_MatCap2ndVRParallaxStrength": 1.0,
+    "_MatCap2ndZRotCancel": 1.0,
+    "_MatCapApplyTransparency": 1.0,
+    "_MatCapBackfaceMask": 0.0,
+    "_MatCapBlend": 1.0,
+    "_MatCapBlendMode": 1.0,
+    "_MatCapBumpScale": 1.0,
+    "_MatCapCustomNormal": 0.0,
+    "_MatCapEnableLighting": 1.0,
+    "_MatCapLod": 0.0,
+    "_MatCapMainStrength": 0.0,
+    "_MatCapNormalStrength": 1.0,
+    "_MatCapPerspective": 1.0,
+    "_MatCapShadowMask": 0.0,
+    "_MatCapVRParallaxStrength": 1.0,
+    "_MatCapZRotCancel": 1.0,
+    "_Metallic": 0.0,
+    "_MonochromeLighting": 0.0,
+    "_OffsetFactor": 0.0,
+    "_OffsetUnits": 0.0,
+    "_OutlineAlphaToMask": 0.0,
+    "_OutlineBlendOp": 0.0,
+    "_OutlineBlendOpAlpha": 0.0,
+    "_OutlineBlendOpAlphaFA": 4.0,
+    "_OutlineBlendOpFA": 4.0,
+    "_OutlineColorMask": 15.0,
+    "_OutlineCull": 1.0,
+    "_OutlineDeleteMesh": 0.0,
+    "_OutlineDisableInVR": 0.0,
+    "_OutlineDstBlend": 0.0,
+    "_OutlineDstBlendAlpha": 10.0,
+    "_OutlineDstBlendAlphaFA": 1.0,
+    "_OutlineDstBlendFA": 1.0,
+    "_OutlineEnableLighting": 1.0,
+    "_OutlineFixWidth": 0.0,
+    "_OutlineLitApplyTex": 0.0,
+    "_OutlineLitOffset": -8.0,
+    "_OutlineLitScale": 10.0,
+    "_OutlineLitShadowReceive": 0.0,
+    "_OutlineOffsetFactor": 0.0,
+    "_OutlineOffsetUnits": 0.0,
+    "_OutlineSrcBlend": 1.0,
+    "_OutlineSrcBlendAlpha": 1.0,
+    "_OutlineSrcBlendAlphaFA": 0.0,
+    "_OutlineSrcBlendFA": 1.0,
+    "_OutlineStencilComp": 8.0,
+    "_OutlineStencilFail": 0.0,
+    "_OutlineStencilPass": 0.0,
+    "_OutlineStencilReadMask": 255.0,
+    "_OutlineStencilRef": 0.0,
+    "_OutlineStencilWriteMask": 255.0,
+    "_OutlineStencilZFail": 0.0,
+    "_OutlineVectorScale": 1.0,
+    "_OutlineVectorUVMode": 0.0,
+    "_OutlineVertexR2Width": 0.0,
+    "_OutlineWidth": 0.035,
+    "_OutlineZBias": 0.0,
+    "_OutlineZClip": 1.0,
+    "_OutlineZTest": 2.0,
+    "_OutlineZWrite": 1.0,
+    "_Parallax": 0.02,
+    "_ParallaxOffset": 0.5,
+    "_Reflectance": 0.0,
+    "_ReflectionApplyTransparency": 1.0,
+    "_ReflectionBlendMode": 1.0,
+    "_ReflectionCubeEnableLighting": 1.0,
+    "_ReflectionCubeOverride": 0.0,
+    "_ReflectionNormalStrength": 1.0,
+    "_RimApplyTransparency": 1.0,
+    "_RimBackfaceMask": 1.0,
+    "_RimBlendMode": 1.0,
+    "_RimBlur": 0.4,
+    "_RimBorder": 0.8,
+    "_RimDirRange": 0.0,
+    "_RimDirStrength": 0.0,
+    "_RimEnableLighting": 1.0,
+    "_RimFresnelPower": 1.0,
+    "_RimIndirBlur": 0.1,
+    "_RimIndirBorder": 0.5,
+    "_RimIndirRange": 0.0,
+    "_RimMainStrength": 0.0,
+    "_RimNormalStrength": 1.0,
+    "_RimShadeBlur": 1.0,
+    "_RimShadeBorder": 0.5,
+    "_RimShadeFresnelPower": 1.0,
+    "_RimShadeNormalStrength": 1.0,
+    "_RimShadowMask": 1.0,
+    "_RimVRParallaxStrength": 1.0,
+    "_Shadow2ndBlur": 0.7,
+    "_Shadow2ndBorder": 0.45,
+    "_Shadow2ndNormalStrength": 1.0,
+    "_Shadow2ndReceive": 0.0,
+    "_Shadow3rdBlur": 0.1,
+    "_Shadow3rdBorder": 0.25,
+    "_Shadow3rdNormalStrength": 1.0,
+    "_Shadow3rdReceive": 0.0,
+    "_ShadowBlur": 0.17,
+    "_ShadowBlurMaskLOD": 0.0,
+    "_ShadowBorder": 0.5,
+    "_ShadowBorderMaskLOD": 0.0,
+    "_ShadowBorderRange": 0.0,
+    "_ShadowColorType": 0.0,
+    "_ShadowEnvStrength": 0.0,
+    "_ShadowFlatBlur": 1.0,
+    "_ShadowFlatBorder": 1.0,
+    "_ShadowMainStrength": 0.0,
+    "_ShadowMaskType": 0.0,
+    "_ShadowNormalStrength": 1.0,
+    "_ShadowPostAO": 0.0,
+    "_ShadowReceive": 1.0,
+    "_ShadowStrength": 1.0,
+    "_ShadowStrengthMaskLOD": 0.0,
+    "_ShiftBackfaceUV": 0.0,
+    "_Smoothness": 0.861,
+    "_SpecularBlur": 0.0,
+    "_SpecularBorder": 0.989,
+    "_SpecularNormalStrength": 1.0,
+    "_SpecularToon": 0.0,
+    "_SrcBlend": 1.0,
+    "_SrcBlendAlpha": 1.0,
+    "_SrcBlendAlphaFA": 0.0,
+    "_SrcBlendFA": 1.0,
+    "_StencilComp": 8.0,
+    "_StencilFail": 0.0,
+    "_StencilPass": 0.0,
+    "_StencilReadMask": 255.0,
+    "_StencilRef": 0.0,
+    "_StencilWriteMask": 255.0,
+    "_StencilZFail": 0.0,
+    "_SubpassCutoff": 0.5,
+    "_TessEdge": 10.0,
+    "_TessFactorMax": 3.0,
+    "_TessShrink": 0.0,
+    "_TessStrength": 0.5,
+    "_TransparentMode": 0.0,
+    "_UDIMDiscardCompile": 0.0,
+    "_UDIMDiscardMode": 0.0,
+    "_UDIMDiscardRow0_0": 0.0,
+    "_UDIMDiscardRow0_1": 0.0,
+    "_UDIMDiscardRow0_2": 0.0,
+    "_UDIMDiscardRow0_3": 0.0,
+    "_UDIMDiscardRow1_0": 0.0,
+    "_UDIMDiscardRow1_1": 0.0,
+    "_UDIMDiscardRow1_2": 0.0,
+    "_UDIMDiscardRow1_3": 0.0,
+    "_UDIMDiscardRow2_0": 0.0,
+    "_UDIMDiscardRow2_1": 0.0,
+    "_UDIMDiscardRow2_2": 0.0,
+    "_UDIMDiscardRow2_3": 0.0,
+    "_UDIMDiscardRow3_0": 0.0,
+    "_UDIMDiscardRow3_1": 0.0,
+    "_UDIMDiscardRow3_2": 0.0,
+    "_UDIMDiscardRow3_3": 0.0,
+    "_UDIMDiscardUV": 0.0,
+    "_UseAnisotropy": 0.0,
+    "_UseAudioLink": 0.0,
+    "_UseBacklight": 1.0,
+    "_UseBump2ndMap": 0.0,
+    "_UseBumpMap": 1.0,
+    "_UseClippingCanceller": 0.0,
+    "_UseDither": 0.0,
+    "_UseEmission": 0.0,
+    "_UseEmission2nd": 0.0,
+    "_UseGlitter": 0.0,
+    "_UseMain2ndTex": 0.0,
+    "_UseMain3rdTex": 0.0,
+    "_UseMatCap": 0.0,
+    "_UseMatCap2nd": 0.0,
+    "_UseOutline": 0.0,
+    "_UsePOM": 0.0,
+    "_UseParallax": 0.0,
+    "_UseReflection": 0.0,
+    "_UseRim": 1.0,
+    "_UseRimShade": 0.0,
+    "_UseShadow": 1.0,
+    "_VertexLightStrength": 0.0,
+    "_ZClip": 1.0,
+    "_ZTest": 4.0,
+    "_ZWrite": 1.0,
+    "_e2gai": 2.0,
+    "_e2gci": 2.0,
+    "_egai": 2.0,
+    "_egci": 2.0,
+    "_lilDirectionalLightStrength": 1.0,
+    "_lilShadowCasterBias": 0.0,
+    "_lilToonVersion": 44.0
+   },
+   "colors": {
+    "_AudioLinkDefaultValue": [
+     0.0,
+     0.0,
+     2.0,
+     0.75
+    ],
+    "_AudioLinkLocalMapParams": [
+     120.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_AudioLinkVertexStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkVertexStrength": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_AudioLinkVertexUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_BackfaceColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_BacklightColor": [
+     11.984312,
+     11.984312,
+     11.984312,
+     1.0
+    ],
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color2nd": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color3rd": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_DissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_DistanceFadeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_DistanceFadeRimColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_Emission2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Emission2ndMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_EmissionColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_EmissionMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterAtras": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_GlitterParams1": [
+     256.0,
+     256.0,
+     0.16,
+     50.0
+    ],
+    "_GlitterParams2": [
+     0.25,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Keys": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_LightDirectionOverride": [
+     0.0,
+     0.001,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main2ndDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main2ndDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main2ndTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main2ndTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main2ndTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main3rdDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main3rdDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main3rdTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main3rdTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main3rdTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MainTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MainTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MatCapBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCapColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineColor": [
+     0.3254717,
+     0.3429077,
+     0.4339623,
+     1.0
+    ],
+    "_OutlineLitColor": [
+     1.0,
+     0.19999996,
+     0.0,
+     0.0
+    ],
+    "_OutlineTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ReflectionColor": [
+     2.7954402,
+     2.7954402,
+     2.7954402,
+     1.0
+    ],
+    "_ReflectionCubeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_RimColor": [
+     0.74901944,
+     0.74901944,
+     0.74901944,
+     1.0
+    ],
+    "_RimIndirColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_RimShadeColor": [
+     0.5,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "_Shadow2ndColor": [
+     0.7885814,
+     0.8721754,
+     0.9339623,
+     1.0
+    ],
+    "_Shadow3rdColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ShadowAOShift": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowAOShift2": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowBorderColor": [
+     1.0,
+     0.41037738,
+     0.41037738,
+     1.0
+    ],
+    "_ShadowColor": [
+     0.75371706,
+     0.6799573,
+     0.754717,
+     1.0
+    ],
+    "_e2ga0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_e2ga2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2gc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_e2gc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_ega0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_ega2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_egc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_egc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ]
+   },
+   "textures": {
+    "_AlphaMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyShiftNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyTangentMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkLocalMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BacklightColorTex": {
+     "asset": "tex/Shinano_costume_lim_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseColorMap": {
+     "asset": "tex/Shinano_costume.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseMap": {
+     "asset": "tex/Shinano_costume.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BumpMap": {
+     "asset": "tex/Shinano_costume_normal.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DitherTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterShapeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainColorAdjustMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainGradationTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainTex": {
+     "asset": "tex/Shinano_costume.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MetallicGlossMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineTex": {
+     "asset": "tex/Shinano_costume.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineVectorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineWidthMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ParallaxMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionCubeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimColorTex": {
+     "asset": "tex/Shinano_costume_lim_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimShadeMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow2ndColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow3rdColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBlurMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBorderMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowStrengthMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_SmoothnessTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "name": "Shinano_costume",
+   "asset": "Shinano_costume.mat",
+   "shader": "Hidden/lilToonOutline",
+   "renderQueue": 2000
+  },
+  {
+   "floats": {
+    "_AAStrength": 1.0,
+    "_AlphaBoostFA": 10.0,
+    "_AlphaMaskMode": 0.0,
+    "_AlphaMaskScale": 1.0,
+    "_AlphaMaskValue": 0.0,
+    "_AlphaToMask": 0.0,
+    "_Anisotropy2MatCap": 0.0,
+    "_Anisotropy2MatCap2nd": 0.0,
+    "_Anisotropy2Reflection": 0.0,
+    "_Anisotropy2ndBitangentWidth": 1.0,
+    "_Anisotropy2ndShift": 0.0,
+    "_Anisotropy2ndShiftNoiseScale": 0.0,
+    "_Anisotropy2ndSpecularStrength": 0.0,
+    "_Anisotropy2ndTangentWidth": 1.0,
+    "_AnisotropyBitangentWidth": 1.0,
+    "_AnisotropyScale": 1.0,
+    "_AnisotropyShift": 0.0,
+    "_AnisotropyShiftNoiseScale": 0.0,
+    "_AnisotropySpecularStrength": 1.0,
+    "_AnisotropyTangentWidth": 1.0,
+    "_ApplyReflection": 0.0,
+    "_ApplySpecular": 1.0,
+    "_ApplySpecularFA": 1.0,
+    "_AsOverlay": 0.0,
+    "_AsUnlit": 0.0,
+    "_AudioLink2Emission": 0.0,
+    "_AudioLink2Emission2nd": 0.0,
+    "_AudioLink2Emission2ndGrad": 0.0,
+    "_AudioLink2EmissionGrad": 0.0,
+    "_AudioLink2Main2nd": 0.0,
+    "_AudioLink2Main3rd": 0.0,
+    "_AudioLink2Vertex": 0.0,
+    "_AudioLinkAsLocal": 0.0,
+    "_AudioLinkMask_UVMode": 0.0,
+    "_AudioLinkUVMode": 1.0,
+    "_AudioLinkVertexUVMode": 1.0,
+    "_BackfaceForceShadow": 0.0,
+    "_BacklightBackfaceMask": 1.0,
+    "_BacklightBlur": 0.05,
+    "_BacklightBorder": 0.35,
+    "_BacklightDirectivity": 5.0,
+    "_BacklightMainStrength": 0.0,
+    "_BacklightNormalStrength": 1.0,
+    "_BacklightReceiveShadow": 1.0,
+    "_BacklightViewStrength": 1.0,
+    "_BeforeExposureLimit": 10000.0,
+    "_BitKey0": 0.0,
+    "_BitKey1": 0.0,
+    "_BitKey10": 0.0,
+    "_BitKey11": 0.0,
+    "_BitKey12": 0.0,
+    "_BitKey13": 0.0,
+    "_BitKey14": 0.0,
+    "_BitKey15": 0.0,
+    "_BitKey16": 0.0,
+    "_BitKey17": 0.0,
+    "_BitKey18": 0.0,
+    "_BitKey19": 0.0,
+    "_BitKey2": 0.0,
+    "_BitKey20": 0.0,
+    "_BitKey21": 0.0,
+    "_BitKey22": 0.0,
+    "_BitKey23": 0.0,
+    "_BitKey24": 0.0,
+    "_BitKey25": 0.0,
+    "_BitKey26": 0.0,
+    "_BitKey27": 0.0,
+    "_BitKey28": 0.0,
+    "_BitKey29": 0.0,
+    "_BitKey3": 0.0,
+    "_BitKey30": 0.0,
+    "_BitKey31": 0.0,
+    "_BitKey4": 0.0,
+    "_BitKey5": 0.0,
+    "_BitKey6": 0.0,
+    "_BitKey7": 0.0,
+    "_BitKey8": 0.0,
+    "_BitKey9": 0.0,
+    "_BlendOp": 0.0,
+    "_BlendOpAlpha": 0.0,
+    "_BlendOpAlphaFA": 4.0,
+    "_BlendOpFA": 4.0,
+    "_Bump2ndMap_UVMode": 0.0,
+    "_Bump2ndScale": 1.0,
+    "_BumpScale": 1.0,
+    "_ColorMask": 15.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.5,
+    "_DissolveNoiseStrength": 0.1,
+    "_DistanceFadeMode": 0.0,
+    "_DistanceFadeRimFresnelPower": 5.0,
+    "_DitherMaxValue": 255.0,
+    "_DstBlend": 0.0,
+    "_DstBlendAlpha": 10.0,
+    "_DstBlendAlphaFA": 1.0,
+    "_DstBlendFA": 1.0,
+    "_DummyProperty": 0.0,
+    "_Emission2ndBlend": 1.0,
+    "_Emission2ndBlendMode": 1.0,
+    "_Emission2ndFluorescence": 0.0,
+    "_Emission2ndGradSpeed": 1.0,
+    "_Emission2ndMainStrength": 0.0,
+    "_Emission2ndMap_UVMode": 0.0,
+    "_Emission2ndParallaxDepth": 0.0,
+    "_Emission2ndUseGrad": 0.0,
+    "_EmissionBlend": 1.0,
+    "_EmissionBlendMode": 1.0,
+    "_EmissionFluorescence": 0.0,
+    "_EmissionGradSpeed": 100.0,
+    "_EmissionMainStrength": 1.0,
+    "_EmissionMap_UVMode": 0.0,
+    "_EmissionParallaxDepth": 0.0,
+    "_EmissionUseGrad": 0.0,
+    "_FlipNormal": 0.0,
+    "_GSAAStrength": 0.0,
+    "_GlitterAngleRandomize": 0.0,
+    "_GlitterApplyShape": 0.0,
+    "_GlitterApplyTransparency": 1.0,
+    "_GlitterBackfaceMask": 1.0,
+    "_GlitterColorTex_UVMode": 0.0,
+    "_GlitterEnableLighting": 1.0,
+    "_GlitterMainStrength": 0.0,
+    "_GlitterNormalStrength": 1.0,
+    "_GlitterPostContrast": 1.0,
+    "_GlitterScaleRandomize": 0.0,
+    "_GlitterSensitivity": 0.25,
+    "_GlitterShadowMask": 0.0,
+    "_GlitterUVMode": 0.0,
+    "_GlitterVRParallaxStrength": 1.0,
+    "_IDMask1": 0.0,
+    "_IDMask2": 0.0,
+    "_IDMask3": 0.0,
+    "_IDMask4": 0.0,
+    "_IDMask5": 0.0,
+    "_IDMask6": 0.0,
+    "_IDMask7": 0.0,
+    "_IDMask8": 0.0,
+    "_IDMaskCompile": 0.0,
+    "_IDMaskControlsDissolve": 0.0,
+    "_IDMaskFrom": 8.0,
+    "_IDMaskIndex1": 0.0,
+    "_IDMaskIndex2": 0.0,
+    "_IDMaskIndex3": 0.0,
+    "_IDMaskIndex4": 0.0,
+    "_IDMaskIndex5": 0.0,
+    "_IDMaskIndex6": 0.0,
+    "_IDMaskIndex7": 0.0,
+    "_IDMaskIndex8": 0.0,
+    "_IDMaskIsBitmap": 0.0,
+    "_IDMaskPrior1": 0.0,
+    "_IDMaskPrior2": 0.0,
+    "_IDMaskPrior3": 0.0,
+    "_IDMaskPrior4": 0.0,
+    "_IDMaskPrior5": 0.0,
+    "_IDMaskPrior6": 0.0,
+    "_IDMaskPrior7": 0.0,
+    "_IDMaskPrior8": 0.0,
+    "_IgnoreEncryption": 0.0,
+    "_Invisible": 0.0,
+    "_LightMaxLimit": 1.0,
+    "_LightMinLimit": 0.05,
+    "_Main2ndDissolveNoiseStrength": 0.1,
+    "_Main2ndEnableLighting": 1.0,
+    "_Main2ndTexAlphaMode": 0.0,
+    "_Main2ndTexAngle": 0.0,
+    "_Main2ndTexBlendMode": 0.0,
+    "_Main2ndTexIsDecal": 0.0,
+    "_Main2ndTexIsLeftOnly": 0.0,
+    "_Main2ndTexIsMSDF": 0.0,
+    "_Main2ndTexIsRightOnly": 0.0,
+    "_Main2ndTexShouldCopy": 0.0,
+    "_Main2ndTexShouldFlipCopy": 0.0,
+    "_Main2ndTexShouldFlipMirror": 0.0,
+    "_Main2ndTex_Cull": 0.0,
+    "_Main2ndTex_UVMode": 0.0,
+    "_Main3rdDissolveNoiseStrength": 0.1,
+    "_Main3rdEnableLighting": 1.0,
+    "_Main3rdTexAlphaMode": 0.0,
+    "_Main3rdTexAngle": 0.0,
+    "_Main3rdTexBlendMode": 0.0,
+    "_Main3rdTexIsDecal": 0.0,
+    "_Main3rdTexIsLeftOnly": 0.0,
+    "_Main3rdTexIsMSDF": 0.0,
+    "_Main3rdTexIsRightOnly": 0.0,
+    "_Main3rdTexShouldCopy": 0.0,
+    "_Main3rdTexShouldFlipCopy": 0.0,
+    "_Main3rdTexShouldFlipMirror": 0.0,
+    "_Main3rdTex_Cull": 0.0,
+    "_Main3rdTex_UVMode": 0.0,
+    "_MainGradationStrength": 0.0,
+    "_MatCap2ndApplyTransparency": 1.0,
+    "_MatCap2ndBackfaceMask": 0.0,
+    "_MatCap2ndBlend": 1.0,
+    "_MatCap2ndBlendMode": 1.0,
+    "_MatCap2ndBumpScale": 1.0,
+    "_MatCap2ndCustomNormal": 0.0,
+    "_MatCap2ndEnableLighting": 1.0,
+    "_MatCap2ndLod": 0.0,
+    "_MatCap2ndMainStrength": 0.0,
+    "_MatCap2ndNormalStrength": 1.0,
+    "_MatCap2ndPerspective": 1.0,
+    "_MatCap2ndShadowMask": 0.0,
+    "_MatCap2ndVRParallaxStrength": 1.0,
+    "_MatCap2ndZRotCancel": 1.0,
+    "_MatCapApplyTransparency": 1.0,
+    "_MatCapBackfaceMask": 0.0,
+    "_MatCapBlend": 1.0,
+    "_MatCapBlendMode": 1.0,
+    "_MatCapBumpScale": 1.0,
+    "_MatCapCustomNormal": 0.0,
+    "_MatCapEnableLighting": 1.0,
+    "_MatCapLod": 0.0,
+    "_MatCapMainStrength": 0.0,
+    "_MatCapNormalStrength": 1.0,
+    "_MatCapPerspective": 1.0,
+    "_MatCapShadowMask": 0.0,
+    "_MatCapVRParallaxStrength": 1.0,
+    "_MatCapZRotCancel": 1.0,
+    "_Metallic": 0.0,
+    "_MonochromeLighting": 0.0,
+    "_OffsetFactor": 0.0,
+    "_OffsetUnits": 0.0,
+    "_OutlineAlphaToMask": 0.0,
+    "_OutlineBlendOp": 0.0,
+    "_OutlineBlendOpAlpha": 0.0,
+    "_OutlineBlendOpAlphaFA": 4.0,
+    "_OutlineBlendOpFA": 4.0,
+    "_OutlineColorMask": 15.0,
+    "_OutlineCull": 1.0,
+    "_OutlineDeleteMesh": 0.0,
+    "_OutlineDisableInVR": 0.0,
+    "_OutlineDstBlend": 0.0,
+    "_OutlineDstBlendAlpha": 10.0,
+    "_OutlineDstBlendAlphaFA": 1.0,
+    "_OutlineDstBlendFA": 1.0,
+    "_OutlineEnableLighting": 1.0,
+    "_OutlineFixWidth": 0.0,
+    "_OutlineLitApplyTex": 0.0,
+    "_OutlineLitOffset": -8.0,
+    "_OutlineLitScale": 10.0,
+    "_OutlineLitShadowReceive": 0.0,
+    "_OutlineOffsetFactor": 0.0,
+    "_OutlineOffsetUnits": 0.0,
+    "_OutlineSrcBlend": 1.0,
+    "_OutlineSrcBlendAlpha": 1.0,
+    "_OutlineSrcBlendAlphaFA": 0.0,
+    "_OutlineSrcBlendFA": 1.0,
+    "_OutlineStencilComp": 8.0,
+    "_OutlineStencilFail": 0.0,
+    "_OutlineStencilPass": 0.0,
+    "_OutlineStencilReadMask": 255.0,
+    "_OutlineStencilRef": 0.0,
+    "_OutlineStencilWriteMask": 255.0,
+    "_OutlineStencilZFail": 0.0,
+    "_OutlineVectorScale": 1.0,
+    "_OutlineVectorUVMode": 0.0,
+    "_OutlineVertexR2Width": 0.0,
+    "_OutlineWidth": 0.045,
+    "_OutlineZBias": 0.01,
+    "_OutlineZClip": 1.0,
+    "_OutlineZTest": 2.0,
+    "_OutlineZWrite": 1.0,
+    "_Parallax": 0.02,
+    "_ParallaxOffset": 0.5,
+    "_Reflectance": 0.0,
+    "_ReflectionApplyTransparency": 1.0,
+    "_ReflectionBlendMode": 1.0,
+    "_ReflectionCubeEnableLighting": 1.0,
+    "_ReflectionCubeOverride": 0.0,
+    "_ReflectionNormalStrength": 1.0,
+    "_RimApplyTransparency": 1.0,
+    "_RimBackfaceMask": 0.0,
+    "_RimBlendMode": 1.0,
+    "_RimBlur": 0.1,
+    "_RimBorder": 0.5,
+    "_RimDirRange": 0.0,
+    "_RimDirStrength": 0.0,
+    "_RimEnableLighting": 1.0,
+    "_RimFresnelPower": 3.0,
+    "_RimIndirBlur": 0.1,
+    "_RimIndirBorder": 0.5,
+    "_RimIndirRange": 0.0,
+    "_RimMainStrength": 0.0,
+    "_RimNormalStrength": 1.0,
+    "_RimShadeBlur": 1.0,
+    "_RimShadeBorder": 0.5,
+    "_RimShadeFresnelPower": 1.0,
+    "_RimShadeNormalStrength": 1.0,
+    "_RimShadowMask": 0.0,
+    "_RimVRParallaxStrength": 1.0,
+    "_Shadow2ndBlur": 0.3,
+    "_Shadow2ndBorder": 0.45,
+    "_Shadow2ndNormalStrength": 1.0,
+    "_Shadow2ndReceive": 0.0,
+    "_Shadow3rdBlur": 0.1,
+    "_Shadow3rdBorder": 0.25,
+    "_Shadow3rdNormalStrength": 1.0,
+    "_Shadow3rdReceive": 0.0,
+    "_ShadowBlur": 0.1,
+    "_ShadowBlurMaskLOD": 0.0,
+    "_ShadowBorder": 0.5,
+    "_ShadowBorderMaskLOD": 0.0016000001,
+    "_ShadowBorderRange": 0.0,
+    "_ShadowColorType": 0.0,
+    "_ShadowEnvStrength": 0.0,
+    "_ShadowFlatBlur": 1.0,
+    "_ShadowFlatBorder": 1.0,
+    "_ShadowMainStrength": 0.0,
+    "_ShadowMaskType": 0.0,
+    "_ShadowNormalStrength": 1.0,
+    "_ShadowPostAO": 1.0,
+    "_ShadowReceive": 1.0,
+    "_ShadowStrength": 1.0,
+    "_ShadowStrengthMaskLOD": 0.0,
+    "_ShiftBackfaceUV": 0.0,
+    "_Smoothness": 0.454,
+    "_SpecularBlur": 0.809,
+    "_SpecularBorder": 0.485,
+    "_SpecularNormalStrength": 1.0,
+    "_SpecularToon": 1.0,
+    "_SrcBlend": 1.0,
+    "_SrcBlendAlpha": 1.0,
+    "_SrcBlendAlphaFA": 0.0,
+    "_SrcBlendFA": 1.0,
+    "_StencilComp": 8.0,
+    "_StencilFail": 0.0,
+    "_StencilPass": 0.0,
+    "_StencilReadMask": 255.0,
+    "_StencilRef": 0.0,
+    "_StencilWriteMask": 255.0,
+    "_StencilZFail": 0.0,
+    "_SubpassCutoff": 0.5,
+    "_TessEdge": 10.0,
+    "_TessFactorMax": 3.0,
+    "_TessShrink": 0.0,
+    "_TessStrength": 0.5,
+    "_TransparentMode": 0.0,
+    "_UDIMDiscardCompile": 0.0,
+    "_UDIMDiscardMode": 0.0,
+    "_UDIMDiscardRow0_0": 0.0,
+    "_UDIMDiscardRow0_1": 0.0,
+    "_UDIMDiscardRow0_2": 0.0,
+    "_UDIMDiscardRow0_3": 0.0,
+    "_UDIMDiscardRow1_0": 0.0,
+    "_UDIMDiscardRow1_1": 0.0,
+    "_UDIMDiscardRow1_2": 0.0,
+    "_UDIMDiscardRow1_3": 0.0,
+    "_UDIMDiscardRow2_0": 0.0,
+    "_UDIMDiscardRow2_1": 0.0,
+    "_UDIMDiscardRow2_2": 0.0,
+    "_UDIMDiscardRow2_3": 0.0,
+    "_UDIMDiscardRow3_0": 0.0,
+    "_UDIMDiscardRow3_1": 0.0,
+    "_UDIMDiscardRow3_2": 0.0,
+    "_UDIMDiscardRow3_3": 0.0,
+    "_UDIMDiscardUV": 0.0,
+    "_UseAnisotropy": 0.0,
+    "_UseAudioLink": 0.0,
+    "_UseBacklight": 0.0,
+    "_UseBump2ndMap": 0.0,
+    "_UseBumpMap": 0.0,
+    "_UseClippingCanceller": 0.0,
+    "_UseDither": 0.0,
+    "_UseEmission": 1.0,
+    "_UseEmission2nd": 0.0,
+    "_UseGlitter": 0.0,
+    "_UseMain2ndTex": 0.0,
+    "_UseMain3rdTex": 0.0,
+    "_UseMatCap": 0.0,
+    "_UseMatCap2nd": 0.0,
+    "_UseOutline": 0.0,
+    "_UsePOM": 0.0,
+    "_UseParallax": 0.0,
+    "_UseReflection": 0.0,
+    "_UseRim": 0.0,
+    "_UseRimShade": 0.0,
+    "_UseShadow": 1.0,
+    "_VertexLightStrength": 0.0,
+    "_ZClip": 1.0,
+    "_ZTest": 4.0,
+    "_ZWrite": 1.0,
+    "_e2gai": 2.0,
+    "_e2gci": 2.0,
+    "_egai": 2.0,
+    "_egci": 2.0,
+    "_lilDirectionalLightStrength": 1.0,
+    "_lilShadowCasterBias": 0.0,
+    "_lilToonVersion": 44.0
+   },
+   "colors": {
+    "_AudioLinkDefaultValue": [
+     0.0,
+     0.0,
+     2.0,
+     0.75
+    ],
+    "_AudioLinkLocalMapParams": [
+     120.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_AudioLinkVertexStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkVertexStrength": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_AudioLinkVertexUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_BackfaceColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_BacklightColor": [
+     0.85,
+     0.8,
+     0.7,
+     1.0
+    ],
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color2nd": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color3rd": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_DissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_DistanceFadeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_DistanceFadeRimColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_Emission2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Emission2ndMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlink": [
+     0.0,
+     0.0,
+     0.62831855,
+     3.1415927
+    ],
+    "_EmissionColor": [
+     1.7887735,
+     1.9186846,
+     2.1185474,
+     0.16
+    ],
+    "_EmissionMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterAtras": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterColor": [
+     47.937252,
+     47.937252,
+     47.937252,
+     1.0
+    ],
+    "_GlitterParams1": [
+     256.0,
+     256.0,
+     1.0,
+     44.444443
+    ],
+    "_GlitterParams2": [
+     0.25,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Keys": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_LightDirectionOverride": [
+     0.0,
+     0.001,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main2ndDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main2ndDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main2ndTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main2ndTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main2ndTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main3rdDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main3rdDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main3rdTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main3rdTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main3rdTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MainTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MainTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MatCapBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCapColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineColor": [
+     0.6792453,
+     0.41331434,
+     0.44957763,
+     1.0
+    ],
+    "_OutlineLitColor": [
+     1.0,
+     0.19999996,
+     0.0,
+     0.0
+    ],
+    "_OutlineTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ReflectionColor": [
+     5.4339714,
+     5.4339714,
+     5.4339714,
+     0.029
+    ],
+    "_ReflectionCubeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_RimColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_RimIndirColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_RimShadeColor": [
+     0.5,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "_Shadow2ndColor": [
+     0.9622641,
+     0.9123354,
+     0.949125,
+     1.0
+    ],
+    "_Shadow3rdColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ShadowAOShift": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowAOShift2": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowBorderColor": [
+     1.0,
+     0.7882353,
+     0.85423166,
+     1.0
+    ],
+    "_ShadowColor": [
+     1.0,
+     0.9103774,
+     0.9189129,
+     1.0
+    ],
+    "_e2ga0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_e2ga2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2gc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_e2gc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_ega0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_ega2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_egc0": [
+     0.0,
+     0.589277,
+     0.7924528,
+     0.0
+    ],
+    "_egc1": [
+     0.49056596,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_egc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ]
+   },
+   "textures": {
+    "_AlphaMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyShiftNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyTangentMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkLocalMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BacklightColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseColorMap": {
+     "asset": "tex/Shinano_face.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseMap": {
+     "asset": "tex/Shinano_face.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DitherTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionBlendMask": {
+     "asset": "tex/Shinano_face_emission_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterShapeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndTex": {
+     "asset": "tex/Shinano_face_makeup1.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdTex": {
+     "asset": "tex/Shinano_face_makeup2.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainColorAdjustMask": {
+     "asset": "tex/Shinano_face_color_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainGradationTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainTex": {
+     "asset": "tex/Shinano_face.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MetallicGlossMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineVectorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineWidthMask": {
+     "asset": "tex/Shinano_face_outline_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ParallaxMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionCubeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimShadeMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow2ndColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow3rdColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBlurMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBorderMask": {
+     "asset": "tex/Shinano_face_Shadow_mask1.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowStrengthMask": {
+     "asset": "tex/Shinano_face_Shadow_mask2.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_SmoothnessTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "name": "Shinano_face",
+   "asset": "Shinano_face.mat",
+   "shader": "Hidden/lilToonOutline",
+   "renderQueue": 2000
+  },
+  {
+   "floats": {
+    "_AAStrength": 1.0,
+    "_AlphaBoostFA": 10.0,
+    "_AlphaMaskMode": 1.0,
+    "_AlphaMaskScale": 1.0,
+    "_AlphaMaskValue": -0.01,
+    "_AlphaToMask": 0.0,
+    "_Anisotropy2MatCap": 0.0,
+    "_Anisotropy2MatCap2nd": 0.0,
+    "_Anisotropy2Reflection": 0.0,
+    "_Anisotropy2ndBitangentWidth": 1.0,
+    "_Anisotropy2ndShift": 0.0,
+    "_Anisotropy2ndShiftNoiseScale": 0.0,
+    "_Anisotropy2ndSpecularStrength": 0.0,
+    "_Anisotropy2ndTangentWidth": 1.0,
+    "_AnisotropyBitangentWidth": 1.0,
+    "_AnisotropyScale": 1.0,
+    "_AnisotropyShift": 0.0,
+    "_AnisotropyShiftNoiseScale": 0.0,
+    "_AnisotropySpecularStrength": 1.0,
+    "_AnisotropyTangentWidth": 1.0,
+    "_ApplyReflection": 0.0,
+    "_ApplySpecular": 1.0,
+    "_ApplySpecularFA": 1.0,
+    "_AsOverlay": 0.0,
+    "_AsUnlit": 0.0,
+    "_AudioLink2Emission": 0.0,
+    "_AudioLink2Emission2nd": 0.0,
+    "_AudioLink2Emission2ndGrad": 0.0,
+    "_AudioLink2EmissionGrad": 0.0,
+    "_AudioLink2Main2nd": 0.0,
+    "_AudioLink2Main3rd": 0.0,
+    "_AudioLink2Vertex": 0.0,
+    "_AudioLinkAsLocal": 0.0,
+    "_AudioLinkMask_UVMode": 0.0,
+    "_AudioLinkUVMode": 1.0,
+    "_AudioLinkVertexUVMode": 1.0,
+    "_BackfaceForceShadow": 0.0,
+    "_BacklightBackfaceMask": 1.0,
+    "_BacklightBlur": 0.05,
+    "_BacklightBorder": 0.35,
+    "_BacklightDirectivity": 5.0,
+    "_BacklightMainStrength": 0.0,
+    "_BacklightNormalStrength": 1.0,
+    "_BacklightReceiveShadow": 1.0,
+    "_BacklightViewStrength": 1.0,
+    "_BeforeExposureLimit": 10000.0,
+    "_BitKey0": 0.0,
+    "_BitKey1": 0.0,
+    "_BitKey10": 0.0,
+    "_BitKey11": 0.0,
+    "_BitKey12": 0.0,
+    "_BitKey13": 0.0,
+    "_BitKey14": 0.0,
+    "_BitKey15": 0.0,
+    "_BitKey16": 0.0,
+    "_BitKey17": 0.0,
+    "_BitKey18": 0.0,
+    "_BitKey19": 0.0,
+    "_BitKey2": 0.0,
+    "_BitKey20": 0.0,
+    "_BitKey21": 0.0,
+    "_BitKey22": 0.0,
+    "_BitKey23": 0.0,
+    "_BitKey24": 0.0,
+    "_BitKey25": 0.0,
+    "_BitKey26": 0.0,
+    "_BitKey27": 0.0,
+    "_BitKey28": 0.0,
+    "_BitKey29": 0.0,
+    "_BitKey3": 0.0,
+    "_BitKey30": 0.0,
+    "_BitKey31": 0.0,
+    "_BitKey4": 0.0,
+    "_BitKey5": 0.0,
+    "_BitKey6": 0.0,
+    "_BitKey7": 0.0,
+    "_BitKey8": 0.0,
+    "_BitKey9": 0.0,
+    "_BlendOp": 0.0,
+    "_BlendOpAlpha": 0.0,
+    "_BlendOpAlphaFA": 4.0,
+    "_BlendOpFA": 4.0,
+    "_Bump2ndMap_UVMode": 0.0,
+    "_Bump2ndScale": 1.0,
+    "_BumpScale": 1.0,
+    "_ColorMask": 15.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.001,
+    "_DissolveNoiseStrength": 0.1,
+    "_DistanceFadeMode": 0.0,
+    "_DistanceFadeRimFresnelPower": 5.0,
+    "_DitherMaxValue": 255.0,
+    "_DstBlend": 10.0,
+    "_DstBlendAlpha": 10.0,
+    "_DstBlendAlphaFA": 1.0,
+    "_DstBlendFA": 1.0,
+    "_DummyProperty": 0.0,
+    "_Emission2ndBlend": 1.0,
+    "_Emission2ndBlendMode": 1.0,
+    "_Emission2ndFluorescence": 0.0,
+    "_Emission2ndGradSpeed": 1.0,
+    "_Emission2ndMainStrength": 0.0,
+    "_Emission2ndMap_UVMode": 0.0,
+    "_Emission2ndParallaxDepth": 0.0,
+    "_Emission2ndUseGrad": 0.0,
+    "_EmissionBlend": 1.0,
+    "_EmissionBlendMode": 1.0,
+    "_EmissionFluorescence": 0.0,
+    "_EmissionGradSpeed": 1.0,
+    "_EmissionMainStrength": 1.0,
+    "_EmissionMap_UVMode": 0.0,
+    "_EmissionParallaxDepth": 0.0,
+    "_EmissionUseGrad": 0.0,
+    "_FlipNormal": 0.0,
+    "_GSAAStrength": 0.0,
+    "_GlitterAngleRandomize": 0.0,
+    "_GlitterApplyShape": 0.0,
+    "_GlitterApplyTransparency": 1.0,
+    "_GlitterBackfaceMask": 0.0,
+    "_GlitterColorTex_UVMode": 0.0,
+    "_GlitterEnableLighting": 1.0,
+    "_GlitterMainStrength": 0.0,
+    "_GlitterNormalStrength": 1.0,
+    "_GlitterPostContrast": 1.0,
+    "_GlitterScaleRandomize": 0.0,
+    "_GlitterSensitivity": 0.25,
+    "_GlitterShadowMask": 0.0,
+    "_GlitterUVMode": 0.0,
+    "_GlitterVRParallaxStrength": 1.0,
+    "_IDMask1": 0.0,
+    "_IDMask2": 0.0,
+    "_IDMask3": 0.0,
+    "_IDMask4": 0.0,
+    "_IDMask5": 0.0,
+    "_IDMask6": 0.0,
+    "_IDMask7": 0.0,
+    "_IDMask8": 0.0,
+    "_IDMaskCompile": 0.0,
+    "_IDMaskControlsDissolve": 0.0,
+    "_IDMaskFrom": 8.0,
+    "_IDMaskIndex1": 0.0,
+    "_IDMaskIndex2": 0.0,
+    "_IDMaskIndex3": 0.0,
+    "_IDMaskIndex4": 0.0,
+    "_IDMaskIndex5": 0.0,
+    "_IDMaskIndex6": 0.0,
+    "_IDMaskIndex7": 0.0,
+    "_IDMaskIndex8": 0.0,
+    "_IDMaskIsBitmap": 0.0,
+    "_IDMaskPrior1": 0.0,
+    "_IDMaskPrior2": 0.0,
+    "_IDMaskPrior3": 0.0,
+    "_IDMaskPrior4": 0.0,
+    "_IDMaskPrior5": 0.0,
+    "_IDMaskPrior6": 0.0,
+    "_IDMaskPrior7": 0.0,
+    "_IDMaskPrior8": 0.0,
+    "_IgnoreEncryption": 0.0,
+    "_Invisible": 0.0,
+    "_LightMaxLimit": 1.0,
+    "_LightMinLimit": 0.05,
+    "_Main2ndDissolveNoiseStrength": 0.1,
+    "_Main2ndEnableLighting": 1.0,
+    "_Main2ndTexAlphaMode": 0.0,
+    "_Main2ndTexAngle": 0.0,
+    "_Main2ndTexBlendMode": 0.0,
+    "_Main2ndTexIsDecal": 0.0,
+    "_Main2ndTexIsLeftOnly": 0.0,
+    "_Main2ndTexIsMSDF": 0.0,
+    "_Main2ndTexIsRightOnly": 0.0,
+    "_Main2ndTexShouldCopy": 0.0,
+    "_Main2ndTexShouldFlipCopy": 0.0,
+    "_Main2ndTexShouldFlipMirror": 0.0,
+    "_Main2ndTex_Cull": 0.0,
+    "_Main2ndTex_UVMode": 0.0,
+    "_Main3rdDissolveNoiseStrength": 0.1,
+    "_Main3rdEnableLighting": 1.0,
+    "_Main3rdTexAlphaMode": 0.0,
+    "_Main3rdTexAngle": 0.0,
+    "_Main3rdTexBlendMode": 0.0,
+    "_Main3rdTexIsDecal": 0.0,
+    "_Main3rdTexIsLeftOnly": 0.0,
+    "_Main3rdTexIsMSDF": 0.0,
+    "_Main3rdTexIsRightOnly": 0.0,
+    "_Main3rdTexShouldCopy": 0.0,
+    "_Main3rdTexShouldFlipCopy": 0.0,
+    "_Main3rdTexShouldFlipMirror": 0.0,
+    "_Main3rdTex_Cull": 0.0,
+    "_Main3rdTex_UVMode": 0.0,
+    "_MainGradationStrength": 0.0,
+    "_MatCap2ndApplyTransparency": 1.0,
+    "_MatCap2ndBackfaceMask": 0.0,
+    "_MatCap2ndBlend": 1.0,
+    "_MatCap2ndBlendMode": 1.0,
+    "_MatCap2ndBumpScale": 1.0,
+    "_MatCap2ndCustomNormal": 0.0,
+    "_MatCap2ndEnableLighting": 1.0,
+    "_MatCap2ndLod": 0.0,
+    "_MatCap2ndMainStrength": 0.0,
+    "_MatCap2ndNormalStrength": 1.0,
+    "_MatCap2ndPerspective": 1.0,
+    "_MatCap2ndShadowMask": 0.0,
+    "_MatCap2ndVRParallaxStrength": 1.0,
+    "_MatCap2ndZRotCancel": 1.0,
+    "_MatCapApplyTransparency": 1.0,
+    "_MatCapBackfaceMask": 0.0,
+    "_MatCapBlend": 1.0,
+    "_MatCapBlendMode": 1.0,
+    "_MatCapBumpScale": 1.0,
+    "_MatCapCustomNormal": 0.0,
+    "_MatCapEnableLighting": 1.0,
+    "_MatCapLod": 0.0,
+    "_MatCapMainStrength": 0.0,
+    "_MatCapNormalStrength": 1.0,
+    "_MatCapPerspective": 1.0,
+    "_MatCapShadowMask": 0.0,
+    "_MatCapVRParallaxStrength": 1.0,
+    "_MatCapZRotCancel": 1.0,
+    "_Metallic": 0.0,
+    "_MonochromeLighting": 0.0,
+    "_OffsetFactor": 0.0,
+    "_OffsetUnits": 0.0,
+    "_OutlineAlphaToMask": 0.0,
+    "_OutlineBlendOp": 0.0,
+    "_OutlineBlendOpAlpha": 0.0,
+    "_OutlineBlendOpAlphaFA": 4.0,
+    "_OutlineBlendOpFA": 4.0,
+    "_OutlineColorMask": 15.0,
+    "_OutlineCull": 1.0,
+    "_OutlineDeleteMesh": 0.0,
+    "_OutlineDisableInVR": 0.0,
+    "_OutlineDstBlend": 10.0,
+    "_OutlineDstBlendAlpha": 10.0,
+    "_OutlineDstBlendAlphaFA": 1.0,
+    "_OutlineDstBlendFA": 1.0,
+    "_OutlineEnableLighting": 1.0,
+    "_OutlineFixWidth": 0.0,
+    "_OutlineLitApplyTex": 0.0,
+    "_OutlineLitOffset": -8.0,
+    "_OutlineLitScale": 10.0,
+    "_OutlineLitShadowReceive": 0.0,
+    "_OutlineOffsetFactor": 0.0,
+    "_OutlineOffsetUnits": 0.0,
+    "_OutlineSrcBlend": 5.0,
+    "_OutlineSrcBlendAlpha": 1.0,
+    "_OutlineSrcBlendAlphaFA": 0.0,
+    "_OutlineSrcBlendFA": 1.0,
+    "_OutlineStencilComp": 8.0,
+    "_OutlineStencilFail": 0.0,
+    "_OutlineStencilPass": 0.0,
+    "_OutlineStencilReadMask": 255.0,
+    "_OutlineStencilRef": 0.0,
+    "_OutlineStencilWriteMask": 255.0,
+    "_OutlineStencilZFail": 0.0,
+    "_OutlineVectorScale": 1.0,
+    "_OutlineVectorUVMode": 0.0,
+    "_OutlineVertexR2Width": 0.0,
+    "_OutlineWidth": 0.06,
+    "_OutlineZBias": 0.0,
+    "_OutlineZClip": 1.0,
+    "_OutlineZTest": 2.0,
+    "_OutlineZWrite": 1.0,
+    "_Parallax": 0.02,
+    "_ParallaxOffset": 0.5,
+    "_PreAlphaToMask": 0.0,
+    "_PreBlendOp": 0.0,
+    "_PreBlendOpAlpha": 0.0,
+    "_PreBlendOpAlphaFA": 4.0,
+    "_PreBlendOpFA": 4.0,
+    "_PreColorMask": 15.0,
+    "_PreCull": 2.0,
+    "_PreCutoff": 0.5,
+    "_PreDstBlend": 10.0,
+    "_PreDstBlendAlpha": 10.0,
+    "_PreDstBlendAlphaFA": 1.0,
+    "_PreDstBlendFA": 1.0,
+    "_PreOffsetFactor": 0.0,
+    "_PreOffsetUnits": 0.0,
+    "_PreOutType": 0.0,
+    "_PreSrcBlend": 1.0,
+    "_PreSrcBlendAlpha": 1.0,
+    "_PreSrcBlendAlphaFA": 0.0,
+    "_PreSrcBlendFA": 1.0,
+    "_PreStencilComp": 8.0,
+    "_PreStencilFail": 0.0,
+    "_PreStencilPass": 0.0,
+    "_PreStencilReadMask": 255.0,
+    "_PreStencilRef": 0.0,
+    "_PreStencilWriteMask": 255.0,
+    "_PreStencilZFail": 0.0,
+    "_PreZClip": 1.0,
+    "_PreZTest": 4.0,
+    "_PreZWrite": 1.0,
+    "_Reflectance": 0.04,
+    "_ReflectionApplyTransparency": 1.0,
+    "_ReflectionBlendMode": 1.0,
+    "_ReflectionCubeEnableLighting": 1.0,
+    "_ReflectionCubeOverride": 0.0,
+    "_ReflectionNormalStrength": 1.0,
+    "_RimApplyTransparency": 1.0,
+    "_RimBackfaceMask": 0.0,
+    "_RimBlendMode": 1.0,
+    "_RimBlur": 0.1,
+    "_RimBorder": 0.5,
+    "_RimDirRange": 0.0,
+    "_RimDirStrength": 0.0,
+    "_RimEnableLighting": 1.0,
+    "_RimFresnelPower": 3.0,
+    "_RimIndirBlur": 0.1,
+    "_RimIndirBorder": 0.5,
+    "_RimIndirRange": 0.0,
+    "_RimMainStrength": 0.0,
+    "_RimNormalStrength": 1.0,
+    "_RimShadeBlur": 1.0,
+    "_RimShadeBorder": 0.5,
+    "_RimShadeFresnelPower": 1.0,
+    "_RimShadeNormalStrength": 1.0,
+    "_RimShadowMask": 0.0,
+    "_RimVRParallaxStrength": 1.0,
+    "_Shadow2ndBlur": 0.3,
+    "_Shadow2ndBorder": 0.45,
+    "_Shadow2ndNormalStrength": 1.0,
+    "_Shadow2ndReceive": 0.0,
+    "_Shadow3rdBlur": 0.1,
+    "_Shadow3rdBorder": 0.25,
+    "_Shadow3rdNormalStrength": 1.0,
+    "_Shadow3rdReceive": 0.0,
+    "_ShadowBlur": 0.1,
+    "_ShadowBlurMaskLOD": 0.0,
+    "_ShadowBorder": 0.5,
+    "_ShadowBorderMaskLOD": 0.0,
+    "_ShadowBorderRange": 0.0,
+    "_ShadowColorType": 0.0,
+    "_ShadowEnvStrength": 0.0,
+    "_ShadowFlatBlur": 1.0,
+    "_ShadowFlatBorder": 1.0,
+    "_ShadowMainStrength": 0.0,
+    "_ShadowMaskType": 0.0,
+    "_ShadowNormalStrength": 1.0,
+    "_ShadowPostAO": 0.0,
+    "_ShadowReceive": 1.0,
+    "_ShadowStrength": 1.0,
+    "_ShadowStrengthMaskLOD": 0.0,
+    "_ShiftBackfaceUV": 0.0,
+    "_Smoothness": 1.0,
+    "_SpecularBlur": 0.0,
+    "_SpecularBorder": 0.5,
+    "_SpecularNormalStrength": 1.0,
+    "_SpecularToon": 1.0,
+    "_SrcBlend": 1.0,
+    "_SrcBlendAlpha": 1.0,
+    "_SrcBlendAlphaFA": 0.0,
+    "_SrcBlendFA": 1.0,
+    "_StencilComp": 8.0,
+    "_StencilFail": 0.0,
+    "_StencilPass": 0.0,
+    "_StencilReadMask": 255.0,
+    "_StencilRef": 0.0,
+    "_StencilWriteMask": 255.0,
+    "_StencilZFail": 0.0,
+    "_SubpassCutoff": 0.5,
+    "_TessEdge": 10.0,
+    "_TessFactorMax": 3.0,
+    "_TessShrink": 0.0,
+    "_TessStrength": 0.5,
+    "_TransparentMode": 0.0,
+    "_UDIMDiscardCompile": 0.0,
+    "_UDIMDiscardMode": 0.0,
+    "_UDIMDiscardRow0_0": 0.0,
+    "_UDIMDiscardRow0_1": 0.0,
+    "_UDIMDiscardRow0_2": 0.0,
+    "_UDIMDiscardRow0_3": 0.0,
+    "_UDIMDiscardRow1_0": 0.0,
+    "_UDIMDiscardRow1_1": 0.0,
+    "_UDIMDiscardRow1_2": 0.0,
+    "_UDIMDiscardRow1_3": 0.0,
+    "_UDIMDiscardRow2_0": 0.0,
+    "_UDIMDiscardRow2_1": 0.0,
+    "_UDIMDiscardRow2_2": 0.0,
+    "_UDIMDiscardRow2_3": 0.0,
+    "_UDIMDiscardRow3_0": 0.0,
+    "_UDIMDiscardRow3_1": 0.0,
+    "_UDIMDiscardRow3_2": 0.0,
+    "_UDIMDiscardRow3_3": 0.0,
+    "_UDIMDiscardUV": 0.0,
+    "_UseAnisotropy": 0.0,
+    "_UseAudioLink": 0.0,
+    "_UseBacklight": 0.0,
+    "_UseBump2ndMap": 0.0,
+    "_UseBumpMap": 0.0,
+    "_UseClippingCanceller": 0.0,
+    "_UseDither": 0.0,
+    "_UseEmission": 0.0,
+    "_UseEmission2nd": 0.0,
+    "_UseGlitter": 0.0,
+    "_UseMain2ndTex": 0.0,
+    "_UseMain3rdTex": 0.0,
+    "_UseMatCap": 0.0,
+    "_UseMatCap2nd": 0.0,
+    "_UseOutline": 0.0,
+    "_UsePOM": 0.0,
+    "_UseParallax": 0.0,
+    "_UseReflection": 0.0,
+    "_UseRim": 0.0,
+    "_UseRimShade": 0.0,
+    "_UseShadow": 1.0,
+    "_VertexLightStrength": 0.0,
+    "_ZClip": 1.0,
+    "_ZTest": 4.0,
+    "_ZWrite": 1.0,
+    "_e2gai": 2.0,
+    "_e2gci": 2.0,
+    "_egai": 2.0,
+    "_egci": 2.0,
+    "_lilDirectionalLightStrength": 1.0,
+    "_lilShadowCasterBias": 0.0,
+    "_lilToonVersion": 44.0
+   },
+   "colors": {
+    "_AudioLinkDefaultValue": [
+     0.0,
+     0.0,
+     2.0,
+     0.75
+    ],
+    "_AudioLinkLocalMapParams": [
+     120.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_AudioLinkVertexStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkVertexStrength": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_AudioLinkVertexUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_BackfaceColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_BacklightColor": [
+     0.85,
+     0.8,
+     0.7,
+     1.0
+    ],
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color2nd": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color3rd": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_DissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_DistanceFadeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_DistanceFadeRimColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_Emission2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Emission2ndMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_EmissionColor": [
+     0.5566038,
+     0.5566038,
+     0.5566038,
+     0.75
+    ],
+    "_EmissionMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterAtras": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_GlitterParams1": [
+     256.0,
+     256.0,
+     0.16,
+     50.0
+    ],
+    "_GlitterParams2": [
+     0.25,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Keys": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_LightDirectionOverride": [
+     0.0,
+     0.001,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main2ndDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main2ndDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main2ndTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main2ndTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main2ndTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main3rdDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main3rdDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main3rdTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main3rdTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main3rdTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MainTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MainTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MatCapBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCapColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineColor": [
+     0.6792453,
+     0.41331434,
+     0.44957763,
+     1.0
+    ],
+    "_OutlineLitColor": [
+     1.0,
+     0.19999996,
+     0.0,
+     0.0
+    ],
+    "_OutlineTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_PreColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_ReflectionColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_ReflectionCubeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_RimColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_RimIndirColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_RimShadeColor": [
+     0.5,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "_Shadow2ndColor": [
+     0.9622641,
+     0.9123354,
+     0.949125,
+     1.0
+    ],
+    "_Shadow3rdColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ShadowAOShift": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowAOShift2": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowBorderColor": [
+     1.0,
+     0.7882353,
+     0.85423166,
+     1.0
+    ],
+    "_ShadowColor": [
+     1.0,
+     0.9103774,
+     0.9189129,
+     1.0
+    ],
+    "_e2ga0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_e2ga2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2gc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_e2gc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_ega0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_ega2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_egc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_egc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ]
+   },
+   "textures": {
+    "_AlphaMask": {
+     "asset": "tex/Shinano_face_alpha_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyShiftNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyTangentMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkLocalMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BacklightColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseColorMap": {
+     "asset": "tex/Shinano_face.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseMap": {
+     "asset": "tex/Shinano_face.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DitherTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterShapeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainColorAdjustMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainGradationTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainTex": {
+     "asset": "tex/Shinano_face.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MetallicGlossMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineVectorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineWidthMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ParallaxMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionCubeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimShadeMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow2ndColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow3rdColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBlurMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBorderMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowStrengthMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_SmoothnessTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "name": "Shinano_face_alpha",
+   "asset": "Shinano_face_alpha.mat",
+   "shader": "Hidden/lilToonTransparent",
+   "renderQueue": 2460
+  },
+  {
+   "floats": {
+    "_AAStrength": 1.0,
+    "_AlphaBoostFA": 10.0,
+    "_AlphaMaskMode": 1.0,
+    "_AlphaMaskScale": 1.0,
+    "_AlphaMaskValue": 0.0,
+    "_AlphaToMask": 0.0,
+    "_Anisotropy2MatCap": 0.0,
+    "_Anisotropy2MatCap2nd": 0.0,
+    "_Anisotropy2Reflection": 0.0,
+    "_Anisotropy2ndBitangentWidth": 1.0,
+    "_Anisotropy2ndShift": 0.0,
+    "_Anisotropy2ndShiftNoiseScale": 0.0,
+    "_Anisotropy2ndSpecularStrength": 0.0,
+    "_Anisotropy2ndTangentWidth": 1.0,
+    "_AnisotropyBitangentWidth": 1.0,
+    "_AnisotropyScale": 1.0,
+    "_AnisotropyShift": 0.0,
+    "_AnisotropyShiftNoiseScale": 0.0,
+    "_AnisotropySpecularStrength": 1.0,
+    "_AnisotropyTangentWidth": 1.0,
+    "_ApplyReflection": 0.0,
+    "_ApplySpecular": 1.0,
+    "_ApplySpecularFA": 1.0,
+    "_AsOverlay": 0.0,
+    "_AsUnlit": 0.0,
+    "_AudioLink2Emission": 0.0,
+    "_AudioLink2Emission2nd": 0.0,
+    "_AudioLink2Emission2ndGrad": 0.0,
+    "_AudioLink2EmissionGrad": 0.0,
+    "_AudioLink2Main2nd": 0.0,
+    "_AudioLink2Main3rd": 0.0,
+    "_AudioLink2Vertex": 0.0,
+    "_AudioLinkAsLocal": 0.0,
+    "_AudioLinkMask_UVMode": 0.0,
+    "_AudioLinkUVMode": 1.0,
+    "_AudioLinkVertexUVMode": 1.0,
+    "_BackfaceForceShadow": 1.0,
+    "_BacklightBackfaceMask": 1.0,
+    "_BacklightBlur": 0.2,
+    "_BacklightBorder": 0.6,
+    "_BacklightDirectivity": 10.0,
+    "_BacklightMainStrength": 0.5,
+    "_BacklightNormalStrength": 0.7,
+    "_BacklightReceiveShadow": 1.0,
+    "_BacklightViewStrength": 1.0,
+    "_BeforeExposureLimit": 10000.0,
+    "_BitKey0": 0.0,
+    "_BitKey1": 0.0,
+    "_BitKey10": 0.0,
+    "_BitKey11": 0.0,
+    "_BitKey12": 0.0,
+    "_BitKey13": 0.0,
+    "_BitKey14": 0.0,
+    "_BitKey15": 0.0,
+    "_BitKey16": 0.0,
+    "_BitKey17": 0.0,
+    "_BitKey18": 0.0,
+    "_BitKey19": 0.0,
+    "_BitKey2": 0.0,
+    "_BitKey20": 0.0,
+    "_BitKey21": 0.0,
+    "_BitKey22": 0.0,
+    "_BitKey23": 0.0,
+    "_BitKey24": 0.0,
+    "_BitKey25": 0.0,
+    "_BitKey26": 0.0,
+    "_BitKey27": 0.0,
+    "_BitKey28": 0.0,
+    "_BitKey29": 0.0,
+    "_BitKey3": 0.0,
+    "_BitKey30": 0.0,
+    "_BitKey31": 0.0,
+    "_BitKey4": 0.0,
+    "_BitKey5": 0.0,
+    "_BitKey6": 0.0,
+    "_BitKey7": 0.0,
+    "_BitKey8": 0.0,
+    "_BitKey9": 0.0,
+    "_BlendOp": 0.0,
+    "_BlendOpAlpha": 0.0,
+    "_BlendOpAlphaFA": 4.0,
+    "_BlendOpFA": 4.0,
+    "_Bump2ndMap_UVMode": 0.0,
+    "_Bump2ndScale": 1.0,
+    "_BumpScale": 0.5,
+    "_ColorMask": 15.0,
+    "_Cull": 2.0,
+    "_Cutoff": 0.0,
+    "_DissolveNoiseStrength": 0.1,
+    "_DistanceFadeMode": 0.0,
+    "_DistanceFadeRimFresnelPower": 5.0,
+    "_DitherMaxValue": 255.0,
+    "_DstBlend": 0.0,
+    "_DstBlendAlpha": 10.0,
+    "_DstBlendAlphaFA": 1.0,
+    "_DstBlendFA": 1.0,
+    "_DummyProperty": 0.0,
+    "_Emission2ndBlend": 1.0,
+    "_Emission2ndBlendMode": 1.0,
+    "_Emission2ndFluorescence": 0.0,
+    "_Emission2ndGradSpeed": 1.0,
+    "_Emission2ndMainStrength": 0.0,
+    "_Emission2ndMap_UVMode": 0.0,
+    "_Emission2ndParallaxDepth": 0.0,
+    "_Emission2ndUseGrad": 0.0,
+    "_EmissionBlend": 1.0,
+    "_EmissionBlendMode": 1.0,
+    "_EmissionFluorescence": 0.0,
+    "_EmissionGradSpeed": 1.0,
+    "_EmissionMainStrength": 0.0,
+    "_EmissionMap_UVMode": 0.0,
+    "_EmissionParallaxDepth": 0.0,
+    "_EmissionUseGrad": 0.0,
+    "_FlipNormal": 1.0,
+    "_GSAAStrength": 0.0,
+    "_GlitterAngleRandomize": 0.0,
+    "_GlitterApplyShape": 0.0,
+    "_GlitterApplyTransparency": 1.0,
+    "_GlitterBackfaceMask": 0.0,
+    "_GlitterColorTex_UVMode": 0.0,
+    "_GlitterEnableLighting": 1.0,
+    "_GlitterMainStrength": 0.0,
+    "_GlitterNormalStrength": 1.0,
+    "_GlitterPostContrast": 1.0,
+    "_GlitterScaleRandomize": 0.0,
+    "_GlitterSensitivity": 0.25,
+    "_GlitterShadowMask": 0.0,
+    "_GlitterUVMode": 0.0,
+    "_GlitterVRParallaxStrength": 0.0,
+    "_IDMask1": 0.0,
+    "_IDMask2": 0.0,
+    "_IDMask3": 0.0,
+    "_IDMask4": 0.0,
+    "_IDMask5": 0.0,
+    "_IDMask6": 0.0,
+    "_IDMask7": 0.0,
+    "_IDMask8": 0.0,
+    "_IDMaskCompile": 0.0,
+    "_IDMaskControlsDissolve": 0.0,
+    "_IDMaskFrom": 8.0,
+    "_IDMaskIndex1": 0.0,
+    "_IDMaskIndex2": 0.0,
+    "_IDMaskIndex3": 0.0,
+    "_IDMaskIndex4": 0.0,
+    "_IDMaskIndex5": 0.0,
+    "_IDMaskIndex6": 0.0,
+    "_IDMaskIndex7": 0.0,
+    "_IDMaskIndex8": 0.0,
+    "_IDMaskIsBitmap": 0.0,
+    "_IDMaskPrior1": 0.0,
+    "_IDMaskPrior2": 0.0,
+    "_IDMaskPrior3": 0.0,
+    "_IDMaskPrior4": 0.0,
+    "_IDMaskPrior5": 0.0,
+    "_IDMaskPrior6": 0.0,
+    "_IDMaskPrior7": 0.0,
+    "_IDMaskPrior8": 0.0,
+    "_IgnoreEncryption": 0.0,
+    "_Invisible": 0.0,
+    "_LightMaxLimit": 1.0,
+    "_LightMinLimit": 0.05,
+    "_Main2ndDissolveNoiseStrength": 0.1,
+    "_Main2ndEnableLighting": 1.0,
+    "_Main2ndTexAlphaMode": 0.0,
+    "_Main2ndTexAngle": 0.0,
+    "_Main2ndTexBlendMode": 0.0,
+    "_Main2ndTexIsDecal": 0.0,
+    "_Main2ndTexIsLeftOnly": 0.0,
+    "_Main2ndTexIsMSDF": 0.0,
+    "_Main2ndTexIsRightOnly": 0.0,
+    "_Main2ndTexShouldCopy": 0.0,
+    "_Main2ndTexShouldFlipCopy": 0.0,
+    "_Main2ndTexShouldFlipMirror": 0.0,
+    "_Main2ndTex_Cull": 0.0,
+    "_Main2ndTex_UVMode": 0.0,
+    "_Main3rdDissolveNoiseStrength": 0.1,
+    "_Main3rdEnableLighting": 1.0,
+    "_Main3rdTexAlphaMode": 0.0,
+    "_Main3rdTexAngle": 0.0,
+    "_Main3rdTexBlendMode": 0.0,
+    "_Main3rdTexIsDecal": 0.0,
+    "_Main3rdTexIsLeftOnly": 0.0,
+    "_Main3rdTexIsMSDF": 0.0,
+    "_Main3rdTexIsRightOnly": 0.0,
+    "_Main3rdTexShouldCopy": 0.0,
+    "_Main3rdTexShouldFlipCopy": 0.0,
+    "_Main3rdTexShouldFlipMirror": 0.0,
+    "_Main3rdTex_Cull": 0.0,
+    "_Main3rdTex_UVMode": 0.0,
+    "_MainGradationStrength": 0.0,
+    "_MatCap2ndApplyTransparency": 1.0,
+    "_MatCap2ndBackfaceMask": 0.0,
+    "_MatCap2ndBlend": 1.0,
+    "_MatCap2ndBlendMode": 1.0,
+    "_MatCap2ndBumpScale": 1.0,
+    "_MatCap2ndCustomNormal": 0.0,
+    "_MatCap2ndEnableLighting": 1.0,
+    "_MatCap2ndLod": 0.0,
+    "_MatCap2ndMainStrength": 0.0,
+    "_MatCap2ndNormalStrength": 1.0,
+    "_MatCap2ndPerspective": 1.0,
+    "_MatCap2ndShadowMask": 0.0,
+    "_MatCap2ndVRParallaxStrength": 1.0,
+    "_MatCap2ndZRotCancel": 1.0,
+    "_MatCapApplyTransparency": 1.0,
+    "_MatCapBackfaceMask": 1.0,
+    "_MatCapBlend": 1.0,
+    "_MatCapBlendMode": 1.0,
+    "_MatCapBumpScale": 1.0,
+    "_MatCapCustomNormal": 0.0,
+    "_MatCapEnableLighting": 1.0,
+    "_MatCapLod": 0.0,
+    "_MatCapMainStrength": 0.0,
+    "_MatCapNormalStrength": 0.7,
+    "_MatCapPerspective": 1.0,
+    "_MatCapShadowMask": 1.0,
+    "_MatCapVRParallaxStrength": 1.0,
+    "_MatCapZRotCancel": 1.0,
+    "_Metallic": 0.0,
+    "_MonochromeLighting": 0.0,
+    "_OffsetFactor": 0.0,
+    "_OffsetUnits": 0.0,
+    "_OutlineAlphaToMask": 0.0,
+    "_OutlineBlendOp": 0.0,
+    "_OutlineBlendOpAlpha": 0.0,
+    "_OutlineBlendOpAlphaFA": 4.0,
+    "_OutlineBlendOpFA": 4.0,
+    "_OutlineColorMask": 15.0,
+    "_OutlineCull": 1.0,
+    "_OutlineDeleteMesh": 0.0,
+    "_OutlineDisableInVR": 0.0,
+    "_OutlineDstBlend": 0.0,
+    "_OutlineDstBlendAlpha": 10.0,
+    "_OutlineDstBlendAlphaFA": 1.0,
+    "_OutlineDstBlendFA": 1.0,
+    "_OutlineEnableLighting": 1.0,
+    "_OutlineFixWidth": 0.0,
+    "_OutlineLitApplyTex": 0.0,
+    "_OutlineLitOffset": -8.0,
+    "_OutlineLitScale": 10.0,
+    "_OutlineLitShadowReceive": 0.0,
+    "_OutlineOffsetFactor": 0.0,
+    "_OutlineOffsetUnits": 0.0,
+    "_OutlineSrcBlend": 1.0,
+    "_OutlineSrcBlendAlpha": 1.0,
+    "_OutlineSrcBlendAlphaFA": 0.0,
+    "_OutlineSrcBlendFA": 1.0,
+    "_OutlineStencilComp": 8.0,
+    "_OutlineStencilFail": 0.0,
+    "_OutlineStencilPass": 0.0,
+    "_OutlineStencilReadMask": 255.0,
+    "_OutlineStencilRef": 0.0,
+    "_OutlineStencilWriteMask": 255.0,
+    "_OutlineStencilZFail": 0.0,
+    "_OutlineVectorScale": 1.0,
+    "_OutlineVectorUVMode": 0.0,
+    "_OutlineVertexR2Width": 0.0,
+    "_OutlineWidth": 0.035,
+    "_OutlineZBias": 0.0,
+    "_OutlineZClip": 1.0,
+    "_OutlineZTest": 2.0,
+    "_OutlineZWrite": 1.0,
+    "_Parallax": 0.02,
+    "_ParallaxOffset": 0.5,
+    "_Reflectance": 1.0,
+    "_ReflectionApplyTransparency": 1.0,
+    "_ReflectionBlendMode": 1.0,
+    "_ReflectionCubeEnableLighting": 1.0,
+    "_ReflectionCubeOverride": 0.0,
+    "_ReflectionNormalStrength": 1.0,
+    "_RimApplyTransparency": 1.0,
+    "_RimBackfaceMask": 1.0,
+    "_RimBlendMode": 1.0,
+    "_RimBlur": 0.05,
+    "_RimBorder": 0.65,
+    "_RimDirRange": 0.0,
+    "_RimDirStrength": 0.0,
+    "_RimEnableLighting": 1.0,
+    "_RimFresnelPower": 1.0,
+    "_RimIndirBlur": 0.1,
+    "_RimIndirBorder": 0.5,
+    "_RimIndirRange": 0.0,
+    "_RimMainStrength": 0.0,
+    "_RimNormalStrength": 0.7,
+    "_RimShadeBlur": 1.0,
+    "_RimShadeBorder": 0.5,
+    "_RimShadeFresnelPower": 1.0,
+    "_RimShadeNormalStrength": 1.0,
+    "_RimShadowMask": 1.0,
+    "_RimVRParallaxStrength": 1.0,
+    "_Shadow2ndBlur": 0.7,
+    "_Shadow2ndBorder": 0.45,
+    "_Shadow2ndNormalStrength": 1.0,
+    "_Shadow2ndReceive": 0.0,
+    "_Shadow3rdBlur": 0.1,
+    "_Shadow3rdBorder": 0.25,
+    "_Shadow3rdNormalStrength": 1.0,
+    "_Shadow3rdReceive": 0.0,
+    "_ShadowBlur": 0.17,
+    "_ShadowBlurMaskLOD": 0.0,
+    "_ShadowBorder": 0.5,
+    "_ShadowBorderMaskLOD": 0.0,
+    "_ShadowBorderRange": 0.0,
+    "_ShadowColorType": 0.0,
+    "_ShadowEnvStrength": 0.0,
+    "_ShadowFlatBlur": 1.0,
+    "_ShadowFlatBorder": 1.0,
+    "_ShadowMainStrength": 0.0,
+    "_ShadowMaskType": 0.0,
+    "_ShadowNormalStrength": 0.7,
+    "_ShadowPostAO": 0.0,
+    "_ShadowReceive": 1.0,
+    "_ShadowStrength": 1.0,
+    "_ShadowStrengthMaskLOD": 0.0,
+    "_ShiftBackfaceUV": 0.0,
+    "_Smoothness": 0.132,
+    "_SpecularBlur": 0.0,
+    "_SpecularBorder": 0.989,
+    "_SpecularNormalStrength": 1.0,
+    "_SpecularToon": 0.0,
+    "_SrcBlend": 1.0,
+    "_SrcBlendAlpha": 1.0,
+    "_SrcBlendAlphaFA": 0.0,
+    "_SrcBlendFA": 1.0,
+    "_StencilComp": 8.0,
+    "_StencilFail": 0.0,
+    "_StencilPass": 0.0,
+    "_StencilReadMask": 255.0,
+    "_StencilRef": 0.0,
+    "_StencilWriteMask": 255.0,
+    "_StencilZFail": 0.0,
+    "_SubpassCutoff": 0.5,
+    "_TessEdge": 10.0,
+    "_TessFactorMax": 3.0,
+    "_TessShrink": 0.0,
+    "_TessStrength": 0.5,
+    "_TransparentMode": 0.0,
+    "_UDIMDiscardCompile": 0.0,
+    "_UDIMDiscardMode": 0.0,
+    "_UDIMDiscardRow0_0": 0.0,
+    "_UDIMDiscardRow0_1": 0.0,
+    "_UDIMDiscardRow0_2": 0.0,
+    "_UDIMDiscardRow0_3": 0.0,
+    "_UDIMDiscardRow1_0": 0.0,
+    "_UDIMDiscardRow1_1": 0.0,
+    "_UDIMDiscardRow1_2": 0.0,
+    "_UDIMDiscardRow1_3": 0.0,
+    "_UDIMDiscardRow2_0": 0.0,
+    "_UDIMDiscardRow2_1": 0.0,
+    "_UDIMDiscardRow2_2": 0.0,
+    "_UDIMDiscardRow2_3": 0.0,
+    "_UDIMDiscardRow3_0": 0.0,
+    "_UDIMDiscardRow3_1": 0.0,
+    "_UDIMDiscardRow3_2": 0.0,
+    "_UDIMDiscardRow3_3": 0.0,
+    "_UDIMDiscardUV": 0.0,
+    "_UseAnisotropy": 0.0,
+    "_UseAudioLink": 0.0,
+    "_UseBacklight": 1.0,
+    "_UseBump2ndMap": 0.0,
+    "_UseBumpMap": 1.0,
+    "_UseClippingCanceller": 0.0,
+    "_UseDither": 0.0,
+    "_UseEmission": 0.0,
+    "_UseEmission2nd": 0.0,
+    "_UseGlitter": 0.0,
+    "_UseMain2ndTex": 0.0,
+    "_UseMain3rdTex": 0.0,
+    "_UseMatCap": 1.0,
+    "_UseMatCap2nd": 0.0,
+    "_UseOutline": 0.0,
+    "_UsePOM": 0.0,
+    "_UseParallax": 0.0,
+    "_UseReflection": 0.0,
+    "_UseRim": 1.0,
+    "_UseRimShade": 0.0,
+    "_UseShadow": 1.0,
+    "_VertexLightStrength": 0.0,
+    "_ZClip": 1.0,
+    "_ZTest": 4.0,
+    "_ZWrite": 1.0,
+    "_e2gai": 2.0,
+    "_e2gci": 2.0,
+    "_egai": 2.0,
+    "_egci": 2.0,
+    "_lilDirectionalLightStrength": 1.0,
+    "_lilShadowCasterBias": 0.0,
+    "_lilToonVersion": 44.0
+   },
+   "colors": {
+    "_AudioLinkDefaultValue": [
+     0.0,
+     0.0,
+     2.0,
+     0.75
+    ],
+    "_AudioLinkLocalMapParams": [
+     120.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_AudioLinkVertexStart": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_AudioLinkVertexStrength": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_AudioLinkVertexUVParams": [
+     0.25,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "_BackfaceColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_BacklightColor": [
+     16.948376,
+     16.948376,
+     16.948376,
+     1.0
+    ],
+    "_BaseColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Color2nd": [
+     0.24056602,
+     0.9781404,
+     1.0,
+     1.0
+    ],
+    "_Color3rd": [
+     0.2422812,
+     0.98225087,
+     1.0,
+     1.0
+    ],
+    "_DissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_DissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_DissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_DistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_DistanceFadeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_DistanceFadeRimColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Emission2ndBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_Emission2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Emission2ndMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlendMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_EmissionBlink": [
+     0.0,
+     0.0,
+     3.141593,
+     0.0
+    ],
+    "_EmissionColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_EmissionMap_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterAtras": [
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "_GlitterColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_GlitterParams1": [
+     256.0,
+     256.0,
+     0.16,
+     50.0
+    ],
+    "_GlitterParams2": [
+     0.25,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Keys": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_LightDirectionOverride": [
+     0.0,
+     0.001,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main2ndDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main2ndDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main2ndDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main2ndTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main2ndTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main2ndTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_Main3rdDissolveNoiseMask_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDissolveParams": [
+     0.0,
+     0.0,
+     0.5,
+     0.1
+    ],
+    "_Main3rdDissolvePos": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_Main3rdDistanceFade": [
+     0.1,
+     0.01,
+     0.0,
+     0.0
+    ],
+    "_Main3rdTexDecalAnimation": [
+     1.0,
+     1.0,
+     1.0,
+     30.0
+    ],
+    "_Main3rdTexDecalSubParam": [
+     1.0,
+     1.0,
+     0.0,
+     1.0
+    ],
+    "_Main3rdTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MainTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MainTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCap2ndColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_MatCapBlendUV1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_MatCapColor": [
+     2.1185477,
+     1.8951524,
+     1.7887738,
+     1.0
+    ],
+    "_OutlineColor": [
+     0.3254717,
+     0.3429077,
+     0.4339623,
+     1.0
+    ],
+    "_OutlineLitColor": [
+     1.0,
+     0.19999996,
+     0.0,
+     0.0
+    ],
+    "_OutlineTexHSVG": [
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_OutlineTex_ScrollRotate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ReflectionColor": [
+     5.992157,
+     5.992157,
+     5.992157,
+     1.0
+    ],
+    "_ReflectionCubeColor": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_RimColor": [
+     0.74901944,
+     0.74901944,
+     0.74901944,
+     1.0
+    ],
+    "_RimIndirColor": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_RimShadeColor": [
+     0.5,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "_Shadow2ndColor": [
+     0.7885814,
+     0.8721754,
+     0.9339623,
+     1.0
+    ],
+    "_Shadow3rdColor": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ShadowAOShift": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowAOShift2": [
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "_ShadowBorderColor": [
+     1.0,
+     0.41037738,
+     0.41037738,
+     1.0
+    ],
+    "_ShadowColor": [
+     0.75371706,
+     0.6799573,
+     0.754717,
+     1.0
+    ],
+    "_e2ga0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_e2ga2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2ga7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_e2gc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_e2gc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_e2gc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_ega0": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega1": [
+     1.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "_ega2": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega3": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega4": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega5": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega6": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_ega7": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "_egc0": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "_egc2": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc3": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc4": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc5": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc6": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ],
+    "_egc7": [
+     1.0,
+     1.0,
+     1.0,
+     0.0
+    ]
+   },
+   "textures": {
+    "_AlphaMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyShiftNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AnisotropyTangentMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkLocalMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_AudioLinkMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BacklightColorTex": {
+     "asset": "tex/Shinano_hair_lim_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseColorMap": {
+     "asset": "tex/Shinano_hair.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BaseMap": {
+     "asset": "tex/Shinano_hair.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Bump2ndScaleMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_BumpMap": {
+     "asset": "tex/Shinano_hair_normal.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_DitherTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Emission2ndMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionGradTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_EmissionMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_GlitterShapeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndBlendMask": {
+     "asset": "tex/Shinano_hair_mesh_mask1.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main2ndTex": {
+     "asset": "tex/Shinano_hair_white.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdBlendMask": {
+     "asset": "tex/Shinano_hair_mesh_mask3.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdDissolveNoiseMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Main3rdTex": {
+     "asset": "tex/Shinano_hair.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainColorAdjustMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainGradationTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MainTex": {
+     "asset": "tex/Shinano_hair.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBlendMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCap2ndTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBlendMask": {
+     "asset": "tex/Shinano_hair_emission_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapBumpMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MatCapTex": {
+     "asset": "tex/Matcap.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_MetallicGlossMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineTex": {
+     "asset": "tex/Shinano_hair.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineVectorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_OutlineWidthMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ParallaxMap": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ReflectionCubeTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimColorTex": {
+     "asset": "tex/Shinano_hair_lim_mask.png",
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_RimShadeMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow2ndColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_Shadow3rdColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBlurMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowBorderMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowColorTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_ShadowStrengthMask": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    },
+    "_SmoothnessTex": {
+     "asset": null,
+     "scale": [
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "name": "Shinano_hair",
+   "asset": "Shinano_hair.mat",
+   "shader": "Hidden/lilToonOutline",
+   "renderQueue": 2000
+  }
+ ]
+}

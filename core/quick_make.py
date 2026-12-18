@@ -1287,10 +1287,70 @@ def missing_materials(context, profile, mesh_col):
     return [m for m, re_name in _re_names(mesh_col).items() if re_name not in have]
 
 
-def generate_quick_materials(context, profile, mesh_col, base_path, natives_root, mode, toon):
+def _fixed_base(cls, base_path):
+    base = base_path.strip().strip("/\\")
+    if cls._path_fixed_prefix:
+        base = cls._path_fixed_prefix.strip("/") + "/" + base
+    return base
+
+
+def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, natives_root, sources, prefab):
+    """lilToon mode: every Blender material with a lilToon .mat in *sources* is (re)made on
+    the game's v2 lilToon template.  Returns the RE names made; the rest is left to the
+    generic generator.  Problems are reported on *op*; a fatal one raises LilToonError."""
+    from .liltoon import pipeline as lp
+    from .mdf_generator_base import generator_for, import_read_preset_json
+    from .mdf_tex_processor_base import _import_tex_utils
+    from .slot_resolver import write_slot_tex
+
+    def report(level, key, **kw):
+        if op is not None:
+            op.report({level}, T(key).format(**kw))
+
+    def names(items):
+        items = list(items)
+        return ", ".join(items[:6]) + (" …" if len(items) > 6 else "")
+
+    if not sources:
+        raise lp.LilToonError(T("core.liltoon.no_sources"))
+    cls = generator_for(profile.game_code)
+    read_preset = import_read_preset_json()
+    if read_preset is None:
+        raise lp.LilToonError(T("core.mdf_generator_base.cannot_load_preset_tool"))
+    src = lp.open_sources(sources)
+    re_names = _re_names(mesh_col)
+    pairs, rep = lp.pair(list(re_names), src, bpy.path.abspath(prefab) if prefab.strip() else None)
+    unresolved = lp.check_references(src, pairs)
+    if rep["ambiguous"]:
+        report('WARNING', "core.liltoon.ambiguous", n=len(rep["ambiguous"]), names=names(rep["ambiguous"]))
+    fallback = rep["unmatched"] + rep["not_liltoon"]
+    if fallback:
+        report('INFO', "core.liltoon.fallback", n=len(fallback), names=names(fallback))
+    if unresolved:
+        report('INFO', "core.liltoon.unresolved", n=len(unresolved))
+    if not pairs:
+        return []
+    image_to_dds, dds_to_tex = _import_tex_utils()
+    result = lp.convert(profile.game_code, pairs, re_names, mdf_col, natives_root, _fixed_base(cls, base_path),
+                        tex_version=cls._tex_version, use_art_prefix=cls._use_art_prefix,
+                        read_preset=read_preset, image_to_dds=image_to_dds, dds_to_tex=dds_to_tex,
+                        write_slot_tex=write_slot_tex)
+    lacking = sorted({f for fs in result["not_converted"].values() for f in fs})
+    if lacking:
+        report('INFO', "core.liltoon.not_converted", names=names(lacking))
+    report('INFO', "core.liltoon.done", n=len(result["materials"]))
+    return result["materials"]
+
+
+def generate_quick_materials(context, profile, mesh_col, base_path, natives_root, mode, toon,
+                             liltoon_sources=(), liltoon_prefab="", op=None):
     """For every Blender material in the mesh collection without an mdf2 yet, generate
     the mdf2 material and textures from the bundled preset, then split meshes by material
-    and give them RE names.  Returns (mdf collection, ok, failed, unresolved channels)."""
+    and give them RE names.  Returns (mdf collection, ok, failed, unresolved channels).
+
+    *mode* 'LILTOON' first (re)makes every material that has a lilToon .mat in
+    *liltoon_sources* on the v2 lilToon template (``core/liltoon``); the others go
+    through the generic preset as in 'STANDARD'.  Its reports go to *op*."""
     from .mdf_generator_base import (
         generator_for, generate_materials, QuickEntry, MdfGenProcessBase,
         _separate_mesh_by_material)
@@ -1298,6 +1358,17 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
     gen_settings = getattr(context.scene, profile.gen_settings_attr)
     mdf_col = MdfGenProcessBase._get_or_create_mdf_collection(
         None, context, mesh_col, gen_settings)
+    lil_made = 0
+    if mode == 'LILTOON':
+        from .liltoon.pipeline import LilToonError
+        try:
+            lil_made = len(_generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, natives_root,
+                                             liltoon_sources, liltoon_prefab))
+        except LilToonError as e:
+            if op is not None:
+                op.report({'ERROR'}, T("core.liltoon.failed").format(msg=e))
+            return mdf_col, 0, 1, []
+        mode = 'STANDARD'
     have = _mdf_names(mdf_col)
     re_names = _re_names(mesh_col)
     entries = []
@@ -1314,13 +1385,11 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
     ok = failed = 0
     unresolved = []
     if entries:
-        base = base_path.strip().strip("/\\")
-        if cls._path_fixed_prefix:
-            base = cls._path_fixed_prefix.strip("/") + "/" + base
         ok, failed, unresolved = generate_materials(
-            context, cls, entries, gen_settings, mesh_col, mdf_col, natives_root, base)
+            context, cls, entries, gen_settings, mesh_col, mdf_col, natives_root, _fixed_base(cls, base_path))
+    if entries or lil_made:
         _separate_mesh_by_material(context, mesh_col)
-    return mdf_col, ok, failed, unresolved
+    return mdf_col, ok + lil_made, failed, unresolved
 
 
 def seed_generator(context, profile, mesh_col, mode, toon):
@@ -1640,14 +1709,24 @@ def draw_mod_box(layout, ws, profile=None):
     box.prop(ws, "description", text=T("mhws.quick.ws_description"))
 
 
-def draw_material_box(layout, ws, profile=None):
+def draw_material_box(layout, ws, profile=None, ws_attr=""):
+    from .liltoon import pipeline as liltoon
     box = layout.box()
     box.label(text=T("mhws.quick.section_material"), icon='MATERIAL')
     row = box.row(align=True)
     row.prop_enum(ws, "material_mode", 'STANDARD', text=T("mhws.quick.mode_standard"))
     row.prop_enum(ws, "material_mode", 'AUTO', text=T("mhws.quick.mode_auto"))
+    lil = profile is not None and liltoon.supported(profile.game_code) and ws_attr
+    if lil:
+        row.prop_enum(ws, "material_mode", 'LILTOON', text=T("core.liltoon.mode"))
     hint = box.row()
     hint.active = False
+    if ws.material_mode == 'LILTOON':
+        hint.label(text=T("core.liltoon.mode_hint"))
+        if lil:
+            from .liltoon.ops import draw_sources
+            draw_sources(box, ws, ws_attr)
+        return box
     hint.label(text=tr(profile, "mhws.quick.material_mode_hint_auto" if ws.material_mode == 'AUTO'
                        else "mhws.quick.material_mode_hint_standard"))
     box.prop(ws, "toon", text=T("mhws.quick.opt_toon"))
