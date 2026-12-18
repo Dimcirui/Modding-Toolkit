@@ -169,15 +169,16 @@ def _quick_shape_keys(game_code):
               props={'game': game_code, 'quick': True})
 
 
-def _vrchat(ws_attr):
-    """Visibility test: the game's quick-make workspace is set to a VRChat source."""
+def _source_is(ws_attr, kind):
+    """Visibility test: the game's quick-make workspace is set to source type *kind*
+    (a type the game locks reads as Other)."""
     def test():
         scene = getattr(getattr(bpy, "context", None), "scene", None)
         ws = getattr(scene, ws_attr, None)
         if ws is None:
             return False
-        from ..core.quick_make import is_vrchat
-        return is_vrchat(ws)
+        from ..core.quick_make import source_kind
+        return source_kind(ws) == kind
     return test
 
 
@@ -190,12 +191,13 @@ def _when(entry, test):
 
 
 def _quick_entries(game_code, convert_text):
-    """Quick make for one game: the VRChat path (Make Mod, or Model + Physics then
-    materials and export), else the step-by-step list for MMD and other models."""
+    """Quick make for one game: the VRChat and MMD paths (Make Mod, or Model + Physics
+    then materials and export), else the step-by-step list for other models."""
     g = game_code.lower()
     ws_attr = f"{g}_quick_ws"
-    vrc = _vrchat(ws_attr)
-    other = lambda: not vrc()                       # noqa: E731
+    vrc = _source_is(ws_attr, 'VRCHAT')
+    mmd = _source_is(ws_attr, 'MMD')
+    other = lambda: not vrc() and not mmd()         # noqa: E731
     return [
         # First: fill in everything later steps would ask for, once.
         op(f"{g}.quick_workspace", "ui.game_sections.btn_quick_workspace", 'FILE_FOLDER'),
@@ -204,6 +206,11 @@ def _quick_entries(game_code, convert_text):
                  needs='re_mesh', props={'game': game_code}), vrc),
         _when(op("mt.unity_model", "ui.game_sections.btn_unity_model", 'ARMATURE_DATA',
                  needs='re_chain', props={'game': game_code}), vrc),
+        # MMD: the same two, importing the PMX through mmd_tools.
+        _when(op("mt.mmd_make_mod", "ui.game_sections.btn_unity_make_mod", 'PLAY',
+                 needs='re_mesh', props={'game': game_code}), mmd),
+        _when(op("mt.mmd_model", "ui.game_sections.btn_unity_model", 'ARMATURE_DATA',
+                 needs='re_chain', props={'game': game_code}), mmd),
         # Other models: the one checkpoint a person makes is the T-pose, then the rest.
         _when(op(f"{g}.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'), other),
         _when(op(f"{g}.quick_convert", convert_text, 'ARMATURE_DATA'), other),

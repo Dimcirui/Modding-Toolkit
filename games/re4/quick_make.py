@@ -383,6 +383,7 @@ class RE4QuickWorkspace(bpy.types.PropertyGroup):
         default='STANDARD')
     liltoon_sources: bpy.props.CollectionProperty(type=LilToonSource)
     liltoon_prefab: bpy.props.StringProperty(subtype='FILE_PATH')
+    mmd_pmx: bpy.props.StringProperty(subtype='FILE_PATH')
     unity_outfits: bpy.props.CollectionProperty(type=LilToonSource)
     unity_meshes: bpy.props.CollectionProperty(type=UnityMeshToggle)
     unity_cull_chains: bpy.props.BoolProperty(default=True)

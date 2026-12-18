@@ -11,6 +11,7 @@ installed (core/optional_editors.py):
 
     REE JCNS Editor     jcns      (export through its wd_api.export_bytes)
     RE GPUC Editor      ree_gpuc  (likewise)
+    mmd_tools           mmd_tools (quick make's MMD path: PMX import)
 
 and reaches past their operators into three private module paths, one function
 symbol each, plus one scene property on MHW Model Editor's PropertyGroup. None
@@ -73,6 +74,10 @@ EXTERNAL = {
     # installed id first, then the source checkout's folder name.
     "jcns":      ("ree_jcns_editor", "RE-JCNS-Editor"),
     "ree_gpuc":  ("ree_gpuc_editor", "ree-gpuc-editor"),
+    # Quick make's MMD path imports the PMX through it (core/mmd_flow.py) and reads
+    # the physics objects it builds by their mmd_rigid / mmd_joint properties
+    # (core/mmd_physics.py, getattr-guarded).
+    "mmd_tools": ("mmd_tools",),
 }
 
 #: Private module paths reached with importlib, and the symbol pulled from each.

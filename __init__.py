@@ -38,6 +38,7 @@ from .core import pose_check_ops
 from .core.liltoon import ops as liltoon_ops
 from .core.unity import import_ops as unity_import_ops
 from .core.unity import quick_flow as unity_quick_flow
+from .core import mmd_flow
 from .core import mhwi_batch_port_ops
 from .core import pre_export_check_ops
 from .core import pre_export_fix_ops
@@ -194,6 +195,7 @@ modules = [
     liltoon_ops,
     unity_import_ops,
     unity_quick_flow,
+    mmd_flow,
     ref_model_ops,
     stale_cleanup_ops,
     reference_pack_ops,

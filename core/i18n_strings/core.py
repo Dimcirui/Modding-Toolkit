@@ -3445,6 +3445,34 @@ STRINGS = {
     "core.unity_flow.chains": {"EN": "Physics", "ZH": "物理"},
     "core.unity_flow.materials": {"EN": "Materials", "ZH": "材质"},
     "core.unity_flow.export": {"EN": "Export", "ZH": "导出"},
+    "core.unity_flow.colliders": {"EN": "Colliders", "ZH": "碰撞体"},
+    "core.unity_flow.prepare": {"EN": "Split by Material", "ZH": "按材质分离"},
+    # ── core/mmd_flow.py ──────────────────────────────────────────────────
+    "core.mmd_flow.pmx": {"EN": "PMX File", "ZH": "PMX 文件"},
+    "core.mmd_flow.import_desc": {
+        "EN": "Import the workspace's PMX with mmd_tools, physics included",
+        "ZH": "用 mmd_tools 导入工作区里的 PMX，包含物理"},
+    "core.mmd_flow.model_desc": {
+        "EN": "Import the PMX (mmd_tools), merge materials that share a texture and split the mesh by material, "
+              "T-pose, convert, then chains from the MMD physics and body colliders. Steps already done are skipped",
+        "ZH": "导入 PMX（mmd_tools），合并用同一张贴图的材质并按材质分离网格，转 T-pose、转换，"
+              "再按 MMD 物理建链并加身体碰撞体。已完成的步骤会跳过"},
+    "core.mmd_flow.make_desc": {
+        "EN": "Fill in the workspace, then import, convert, physics, materials, shape keys and export in one go",
+        "ZH": "填好工作区后，一次完成导入、转换、物理、材质、形态键和导出"},
+    "core.mmd_flow.no_mmd_tools": {
+        "EN": "The MMD path needs the mmd_tools add-on enabled",
+        "ZH": "MMD 路径需要启用 mmd_tools 插件"},
+    "core.mmd_flow.need_pmx": {
+        "EN": "Pick the PMX file in the workspace first", "ZH": "先在工作区里选择 PMX 文件"},
+    "core.mmd_flow.pmx_missing": {
+        "EN": "Not a PMX / PMD file: {path}", "ZH": "不是 PMX / PMD 文件：{path}"},
+    "core.mmd_flow.no_armature": {
+        "EN": "mmd_tools imported no armature", "ZH": "mmd_tools 没有导入骨架"},
+    "core.mmd_flow.imported": {"EN": "Imported {name}", "ZH": "已导入 {name}"},
+    "core.mmd_flow.prepared": {
+        "EN": "{folded} materials merged into one sharing their texture; {n} meshes, one per material",
+        "ZH": "{folded} 个材质并入了同贴图的材质；分成 {n} 个网格，每个一个材质"},
     "core.liltoon.sources_hint": {"EN": "Uses the Unity sources of the source section",
                                   "ZH": "使用「来源」一栏的 Unity 素材"},
 }
