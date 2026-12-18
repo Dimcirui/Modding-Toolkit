@@ -88,8 +88,9 @@ class MODDER_OT_FitColliders(bpy.types.Operator):
         arm = context.active_object
         chain = cf.chain_bone_names(arm)
         self.meshes.clear()
-        for obj in sorted(cf.deformed_meshes(arm), key=lambda o: o.name):
-            share = cf.mesh_chain_share(obj, arm, chain)
+        shares = [(cf.mesh_chain_share(obj, arm, chain), obj) for obj in cf.deformed_meshes(arm)]
+        # least chain-bone share first: the body and close layers lead, cloth trails
+        for share, obj in sorted(shares, key=lambda so: (so[0], so[1].name)):
             item = self.meshes.add()
             item.name = obj.name
             item.share = share
