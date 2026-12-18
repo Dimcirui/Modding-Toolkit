@@ -20,6 +20,16 @@ def source_paths(ws):
     return [s.path for s in ws.liltoon_sources if s.path.strip()]
 
 
+def fill_from_source(ws, path):
+    """The first source names the project: its folder becomes the project folder and
+    its name (without .unitypackage) the mod name."""
+    ws.mods_dir = os.path.dirname(path)
+    name = os.path.basename(path)
+    if name.lower().endswith(".unitypackage"):
+        name = name[:-len(".unitypackage")]
+    ws.mod_name = name
+
+
 class MT_OT_LilToonAddSource(bpy.types.Operator):
     bl_idname = "mt.liltoon_add_source"
     bl_label = "Add Source"
@@ -49,6 +59,8 @@ class MT_OT_LilToonAddSource(bpy.types.Operator):
         if not os.path.exists(path):
             return {'CANCELLED'}
         if path not in source_paths(ws):
+            if not source_paths(ws):
+                fill_from_source(ws, path)
             ws.liltoon_sources.add().path = path
         from ..quick_make import locked_kinds
         if getattr(ws, "source_kind", 'VRCHAT') != 'VRCHAT' and 'VRCHAT' not in locked_kinds(ws):
