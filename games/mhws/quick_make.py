@@ -268,13 +268,13 @@ def apply_workspace(context):
     return root
 
 
-def draw_workspace(layout, context):
+def draw_workspace(layout, context, make_mod=False):
     from .batch_export_ui import _get_armor_label
     from .batch_export import _PART_LABEL_KEYS
     ws = context.scene.mhws_quick_ws
     settings = context.scene.mhw_suite_settings
 
-    qm.draw_source_box(layout, context, ws, PROFILE)
+    qm.draw_source_box(layout, context, ws, PROFILE, make_mod)
     qm.draw_mod_box(layout, ws, PROFILE)
 
     box = layout.box()

@@ -456,10 +456,10 @@ def apply_workspace(context):
     return root
 
 
-def draw_workspace(layout, context):
+def draw_workspace(layout, context, make_mod=False):
     ws = context.scene.re4_quick_ws
     src, ref = qm.find_pair(context)
-    qm.draw_source_box(layout, context, ws, PROFILE)
+    qm.draw_source_box(layout, context, ws, PROFILE, make_mod)
     # 角色决定参考骨架与导出方案：转换之后以参考骨架上记的为准
     box = layout.box()
     col = box.column()

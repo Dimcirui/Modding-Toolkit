@@ -243,9 +243,17 @@ def is_vrchat(ws):
     return source_kind(ws) == 'VRCHAT'
 
 
-def source_kind_changed(ws, _context):
-    """VRChat materials go through lilToon (the rest falls back to the game's presets);
-    other sources have no lilToon .mat to read."""
+#: The bone preset each fast-path source type starts with (still changeable after).
+KIND_PRESETS = {'MMD': "MMD.json", 'VRCHAT': "VRChat.json"}
+
+
+def source_kind_changed(ws, context):
+    """MMD and VRChat set the source preset to their own; VRChat materials go through
+    lilToon (the rest falls back to the game's presets), other sources have no lilToon
+    .mat to read."""
+    preset = KIND_PRESETS.get(source_kind(ws))
+    if preset and any(i[0] == preset for i in source_items(ws, context)):
+        ws.source_preset = preset
     if is_vrchat(ws):
         ws.material_mode = 'LILTOON'
     elif ws.material_mode == 'LILTOON':
@@ -1738,7 +1746,8 @@ def guess_mod_name(context):
     return guess or bpy.path.display_name_from_filepath(bpy.data.filepath)
 
 
-def draw_source_box(layout, context, ws, profile):
+def draw_source_box(layout, context, ws, profile, make_mod=False):
+    """*make_mod*: drawn in Make Mod's dialog, which only the fast-path types have."""
     box = layout.box()
     box.label(text=T("mhws.quick.ws_section_source"), icon='ARMATURE_DATA')
     ws_attr = getattr(profile, "ws_attr", "")
@@ -1749,7 +1758,7 @@ def draw_source_box(layout, context, ws, profile):
         for kind, key in (('MMD', "core.quick_make.kind_mmd"), ('VRCHAT', "core.quick_make.kind_vrchat"),
                           ('OTHER', "core.quick_make.kind_other")):
             cell = row.row(align=True)
-            cell.enabled = kind not in locked
+            cell.enabled = kind not in locked and not (make_mod and kind == 'OTHER')
             cell.prop_enum(ws, "source_kind", kind, text=T(key))
     box.prop(ws, "source_preset", text=T("mhws.quick.source_label"))
     src = source_of(context)

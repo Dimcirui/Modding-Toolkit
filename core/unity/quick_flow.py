@@ -197,7 +197,7 @@ class MakeModStep:
         return context.window_manager.invoke_props_dialog(self, width=480, title=T(_K + "make_title"))
 
     def draw(self, context):
-        _game_module(self.game).draw_workspace(self.layout, context)
+        _game_module(self.game).draw_workspace(self.layout, context, make_mod=True)
 
     def execute(self, context):
         game = self.game.upper()
@@ -212,7 +212,9 @@ class MakeModStep:
         wm = context.window_manager
         wm.progress_begin(0, 4)
         try:
-            ref = run_model(self, context, game, self.KIND)
+            # the dialog may have switched between MMD and VRChat
+            kind = qm.source_kind(_ws(context, game))
+            ref = run_model(self, context, game, kind if kind in qm.KIND_PRESETS else self.KIND)
             if not ref:
                 return {'CANCELLED'}
             wm.progress_update(1)
