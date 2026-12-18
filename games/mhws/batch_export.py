@@ -760,6 +760,8 @@ class MHWS_OT_BatchExport(bpy.types.Operator):
                 self.report({'WARNING'}, msg)
                 fail_count += 1
 
+        from ...core import export_filter
+        export_filter.note_failures(fail_count)
         if fail_count > 0:
             self.report({'WARNING'}, T("mhws.batch_export.done_with_fail").format(
                 export=export_count, fail=fail_count, skip=skip_count))

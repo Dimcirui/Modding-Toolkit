@@ -310,6 +310,12 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
             rep["merged"].append(r)
             names_map[path] = r["names"]
     _record_source(body, avatar, primary, outfits, names_map)
+    from . import preview_materials
+    from ..liltoon.pipeline import LilToonError
+    try:
+        rep["preview"] = preview_materials.apply(list(objects.values()), sources, [avatar] + list(outfits))
+    except LilToonError as e:                       # the material step reports the same clash
+        notes["preview: " + str(e).splitlines()[0]] = 1
     if cull:
         rep["culled"] = _cull(context, body, primary, scopes, owner_of, names_map)
     return rep
@@ -445,6 +451,15 @@ class MT_OT_UnityImport(bpy.types.Operator):
             self.report({'INFO'}, T("core.unity.culled").format(chains=len(roots), bones=n))
         if kept:
             self.report({'INFO'}, T("core.unity.cull_kept").format(names=", ".join(kept)))
+        pv = rep.get("preview")
+        if pv is not None:
+            self.report({'INFO'}, T("core.unity.preview_done").format(n=pv["made"]))
+            if pv["untextured"]:
+                self.report({'WARNING'}, T("core.unity.preview_untextured").format(
+                    n=len(pv["untextured"]), names=", ".join(pv["untextured"][:8])))
+            if pv["unpaired"]:
+                self.report({'WARNING'}, T("core.unity.preview_unpaired").format(
+                    n=len(pv["unpaired"]), names=", ".join(pv["unpaired"][:8])))
         body = rep["armature"]
         if body is not None:
             for ob in context.selected_objects:

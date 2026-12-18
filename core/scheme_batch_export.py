@@ -1161,6 +1161,8 @@ class SchemeExporter:
             if export_filter.allowed("skeleton"):
                 self.export_scheme_fbxskel(op, context, scene, settings, natives_root, scheme, run)
 
+        from . import export_filter as _ef
+        _ef.note_failures(fail_count)
         if fail_count > 0:
             op.report({'WARNING'}, T("core.export.done_with_fail").format(
                 exported=export_count, failed=fail_count, skipped=skip_count))

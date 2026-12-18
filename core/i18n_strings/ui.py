@@ -252,6 +252,8 @@ STRINGS = {
     "ui.game_sections.group_quick":    {"EN": "Quick Make",               "ZH": "快速制作"},
     "ui.game_sections.btn_quick_workspace": {"EN": "Set Up Mod Workspace", "ZH": "设定 Mod 工作区"},
     "ui.game_sections.btn_unity_import": {"EN": "Import from Unity Sources", "ZH": "从 Unity 素材导入"},
+    "ui.game_sections.btn_unity_make_mod": {"EN": "Make Mod in One Go", "ZH": "直出 Mod"},
+    "ui.game_sections.btn_unity_model": {"EN": "Model + Physics", "ZH": "模型 + 物理"},
     "ui.game_sections.btn_quick_tpose":   {"EN": "Convert to T-Pose",        "ZH": "转为 T-pose"},
     "ui.game_sections.btn_quick_convert": {"EN": "One-Click Convert Wilds Model", "ZH": "一键转换荒野模型"},
     "ui.game_sections.btn_quick_convert_re4": {"EN": "One-Click Convert RE4 Model", "ZH": "一键转换 RE4 模型"},

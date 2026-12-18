@@ -169,6 +169,60 @@ def _quick_shape_keys(game_code):
               props={'game': game_code, 'quick': True})
 
 
+def _vrchat(ws_attr):
+    """Visibility test: the game's quick-make workspace is set to a VRChat source."""
+    def test():
+        scene = getattr(getattr(bpy, "context", None), "scene", None)
+        ws = getattr(scene, ws_attr, None)
+        if ws is None:
+            return False
+        from ..core.quick_make import is_vrchat
+        return is_vrchat(ws)
+    return test
+
+
+def _when(entry, test):
+    """*entry* (or every half of a pair) drawn only while *test* holds."""
+    for e in entry if isinstance(entry, list) else [entry]:
+        prev = e['only_if']
+        e['only_if'] = test if prev is None else (lambda p=prev, t=test: p() and t())
+    return entry
+
+
+def _quick_entries(game_code, convert_text):
+    """Quick make for one game: the VRChat path (Make Mod, or Model + Physics then
+    materials and export), else the step-by-step list for MMD and other models."""
+    g = game_code.lower()
+    ws_attr = f"{g}_quick_ws"
+    vrc = _vrchat(ws_attr)
+    other = lambda: not vrc()                       # noqa: E731
+    return [
+        # First: fill in everything later steps would ask for, once.
+        op(f"{g}.quick_workspace", "ui.game_sections.btn_quick_workspace", 'FILE_FOLDER'),
+        # VRChat: everything in one go, or the same steps in three.
+        _when(op("mt.unity_make_mod", "ui.game_sections.btn_unity_make_mod", 'PLAY',
+                 needs='re_mesh', props={'game': game_code}), vrc),
+        _when(op("mt.unity_model", "ui.game_sections.btn_unity_model", 'ARMATURE_DATA',
+                 needs='re_chain', props={'game': game_code}), vrc),
+        # Other models: the one checkpoint a person makes is the T-pose, then the rest.
+        _when(op(f"{g}.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'), other),
+        _when(op(f"{g}.quick_convert", convert_text, 'ARMATURE_DATA'), other),
+        _pose_check(game_code),
+        # No facial bones: the quick flow does expressions as shape keys (SKS).
+        # Chains first, then colliders: fitting them shrinks the nodes they touch.
+        # (VRChat: both come from the PhysBones, inside Model + Physics.)
+        _when(_quick_chain(game_code), other),
+        _when(_fit_colliders(game_code), other),
+        # Last: materials from the bundled presets (the slow step, on its own),
+        # then batch export.
+        op(f"{g}.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
+           needs='re_mesh'),
+        _quick_shape_keys(game_code),
+        op(f"{g}.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
+           needs='re_mesh'),
+    ]
+
+
 def _batch_export(prefix, label_key, needs='re_mesh'):
     return op(f"{prefix}.batch_export_dialog", label_key, 'EXPORT', needs=needs)
 
@@ -396,30 +450,7 @@ OWN_ENTRIES = {
         # 快速制作: MMD / VRChat -> Wilds in workflow order (games/mhws/quick_make.py),
         # then the one-click tools that follow it.  Those keep their place in their
         # own groups too.  The old import-and-align is folded into the convert.
-        'quick': [
-            # First: fill in everything later steps would ask for, once.
-            op("mhws.quick_workspace", "ui.game_sections.btn_quick_workspace",
-               'FILE_FOLDER'),
-            # The one checkpoint a person makes: the T-pose, then everything else.
-            # Unity models: import what the avatar prefab shows (core/unity).
-            op("mt.unity_import", "ui.game_sections.btn_unity_import", 'IMPORT',
-               props={'ws_attr': "mhws_quick_ws"}),
-            op("mhws.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
-            op("mhws.quick_convert", "ui.game_sections.btn_quick_convert",
-               'ARMATURE_DATA'),
-            _pose_check('MHWS'),
-            # No facial bones: the quick flow does expressions as shape keys (SKS).
-            # Chains first, then colliders: fitting them shrinks the nodes they touch.
-            _quick_chain('MHWS'),
-            _fit_colliders('MHWS'),
-            # Last: materials from the bundled presets (the slow step, on its own),
-            # then batch export.
-            op("mhws.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
-               needs='re_mesh'),
-            _quick_shape_keys('MHWS'),
-            op("mhws.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
-               needs='re_mesh'),
-        ],
+        'quick': _quick_entries('MHWS', "ui.game_sections.btn_quick_convert"),
         'rig': [
             op("mhws.optimize_skeleton", "ui.main_panel.btn_mhws_optimize_skeleton",
                'MOD_ARMATURE'),
@@ -430,24 +461,7 @@ OWN_ENTRIES = {
     'RE4': {
         # 快速制作: MMD / VRChat / Endfield -> RE4 (games/re4/quick_make.py), same
         # order as Wilds.
-        'quick': [
-            op("re4.quick_workspace", "ui.game_sections.btn_quick_workspace",
-               'FILE_FOLDER'),
-            # Unity models: import what the avatar prefab shows (core/unity).
-            op("mt.unity_import", "ui.game_sections.btn_unity_import", 'IMPORT',
-               props={'ws_attr': "re4_quick_ws"}),
-            op("re4.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
-            op("re4.quick_convert", "ui.game_sections.btn_quick_convert_re4",
-               'ARMATURE_DATA'),
-            _pose_check('RE4'),
-            _quick_chain('RE4'),
-            _fit_colliders('RE4'),
-            op("re4.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
-               needs='re_mesh'),
-            _quick_shape_keys('RE4'),
-            op("re4.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
-               needs='re_mesh'),
-        ],
+        'quick': _quick_entries('RE4', "ui.game_sections.btn_quick_convert_re4"),
         'rig': [op("re4.fakebone_one_click", "ui.main_panel.btn_gen_fakebone",
                    'ARMATURE_DATA', needs='re_fbxskel')],
     },

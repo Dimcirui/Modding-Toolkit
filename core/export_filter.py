@@ -55,3 +55,14 @@ def only(units):
         yield
     finally:
         _only = prev
+
+
+#: Files that failed in the last batch export (None before any).  The exporters
+#: report failures and still finish; a caller that runs them unattended (quick
+#: make's Make Mod) reads this to know the mod is incomplete.
+last_failures = None
+
+
+def note_failures(n):
+    global last_failures
+    last_failures = n

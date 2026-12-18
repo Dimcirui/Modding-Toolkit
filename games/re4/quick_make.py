@@ -368,6 +368,9 @@ FAKEBONE_SUFFIX = " - FakeBone"
 
 
 class RE4QuickWorkspace(bpy.types.PropertyGroup):
+    #: MMD and VRChat fast paths not opened for RE4 yet: greyed out, like RE6 in the game picker
+    LOCKED_KINDS = frozenset({'MMD', 'VRCHAT'})
+    source_kind: bpy.props.EnumProperty(items=qm.SOURCE_KINDS, default='OTHER', update=qm.source_kind_changed)
     source_preset: stable_enum("source_preset", qm.source_items)
     character: bpy.props.EnumProperty(items=_CHARACTERS, default="leon")
     mods_dir: bpy.props.StringProperty(subtype='DIR_PATH', update=qm.mods_dir_changed)

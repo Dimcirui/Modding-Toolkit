@@ -196,6 +196,37 @@ _ARM_SLOTS = ("upperarm_L", "upperarm_R", "forearm_L", "forearm_R", "hand_L", "h
 _source_item_cache = []
 
 
+#: The workspace's source type.  MMD and VRChat are the sources with a fast path of
+#: their own (VRChat: import from the Unity sources, PhysBone physics, lilToon
+#: materials, its own buttons); Other is everything else, kept to the right.
+SOURCE_KINDS = (('MMD', "MMD", ""), ('VRCHAT', "VRChat", ""), ('OTHER', "Other", ""))
+
+
+def locked_kinds(ws):
+    """Source types this game's quick make does not offer yet (drawn greyed out);
+    a workspace class lists them in ``LOCKED_KINDS``."""
+    return getattr(type(ws), "LOCKED_KINDS", frozenset())
+
+
+def source_kind(ws):
+    """The workspace's source type, Other when the stored one is locked for this game."""
+    kind = getattr(ws, "source_kind", 'OTHER')
+    return 'OTHER' if kind in locked_kinds(ws) else kind
+
+
+def is_vrchat(ws):
+    return source_kind(ws) == 'VRCHAT'
+
+
+def source_kind_changed(ws, _context):
+    """VRChat materials go through lilToon (the rest falls back to the game's presets);
+    other sources have no lilToon .mat to read."""
+    if is_vrchat(ws):
+        ws.material_mode = 'LILTOON'
+    elif ws.material_mode == 'LILTOON':
+        ws.material_mode = 'STANDARD'
+
+
 def source_items(self, context):
     """Workspace source preset: auto-detect, or any bone preset."""
     from .bone_mapper import _list_preset_files
@@ -1685,6 +1716,16 @@ def guess_mod_name(context):
 def draw_source_box(layout, context, ws, profile):
     box = layout.box()
     box.label(text=T("mhws.quick.ws_section_source"), icon='ARMATURE_DATA')
+    ws_attr = getattr(profile, "ws_attr", "")
+    if hasattr(ws, "source_kind"):
+        row = box.row(align=True)
+        row.label(text=T("core.quick_make.source_kind"))
+        locked = locked_kinds(ws)
+        for kind, key in (('MMD', "core.quick_make.kind_mmd"), ('VRCHAT', "core.quick_make.kind_vrchat"),
+                          ('OTHER', "core.quick_make.kind_other")):
+            cell = row.row(align=True)
+            cell.enabled = kind not in locked
+            cell.prop_enum(ws, "source_kind", kind, text=T(key))
     box.prop(ws, "source_preset", text=T("mhws.quick.source_label"))
     src = source_of(context)
     if src is not None and ws.source_preset == 'AUTO':
@@ -1693,8 +1734,7 @@ def draw_source_box(layout, context, ws, profile):
         found = resolve_source_preset(context, src, profile)
         hint.label(text=T("mhws.quick.source_detected").format(preset=found) if found
                    else T("mhws.quick.no_source_preset"))
-    ws_attr = getattr(profile, "ws_attr", "")
-    if ws_attr and hasattr(ws, "liltoon_sources"):
+    if ws_attr and hasattr(ws, "liltoon_sources") and is_vrchat(ws):
         from .liltoon.ops import draw_sources
         draw_sources(box, ws, ws_attr)
 
@@ -1718,15 +1758,14 @@ def draw_material_box(layout, ws, profile=None, ws_attr=""):
     from .liltoon import pipeline as liltoon
     box = layout.box()
     box.label(text=T("mhws.quick.section_material"), icon='MATERIAL')
-    row = box.row(align=True)
-    row.prop_enum(ws, "material_mode", 'STANDARD', text=T("mhws.quick.mode_standard"))
-    row.prop_enum(ws, "material_mode", 'AUTO', text=T("mhws.quick.mode_auto"))
     lil = profile is not None and liltoon.supported(profile.game_code) and ws_attr
-    if lil:
-        row.prop_enum(ws, "material_mode", 'LILTOON', text=T("core.liltoon.mode"))
+    if not (lil and is_vrchat(ws)):
+        row = box.row(align=True)
+        row.prop_enum(ws, "material_mode", 'STANDARD', text=T("mhws.quick.mode_standard"))
+        row.prop_enum(ws, "material_mode", 'AUTO', text=T("mhws.quick.mode_auto"))
     hint = box.row()
     hint.active = False
-    if ws.material_mode == 'LILTOON':
+    if lil and ws.material_mode == 'LILTOON':
         hint.label(text=T("core.liltoon.mode_hint"))
         hint = box.row()
         hint.active = False

@@ -50,6 +50,9 @@ class MT_OT_LilToonAddSource(bpy.types.Operator):
             return {'CANCELLED'}
         if path not in source_paths(ws):
             ws.liltoon_sources.add().path = path
+        from ..quick_make import locked_kinds
+        if getattr(ws, "source_kind", 'VRCHAT') != 'VRCHAT' and 'VRCHAT' not in locked_kinds(ws):
+            ws.source_kind = 'VRCHAT'                # adding a Unity source says what this is
         return {'FINISHED'}
 
 
