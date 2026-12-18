@@ -3239,6 +3239,18 @@ STRINGS = {
     "core.quick_chain_ops.unity_done": {
         "EN": "{groups} chain groups from {chains} PhysBones, {colliders} colliders, {limits} angle limits, into {col}",
         "ZH": "按 {chains} 个 PhysBone 建了 {groups} 条链，{colliders} 个碰撞体，{limits} 个角度限制，放入 {col}"},
+    "core.quick_chain_ops.mmd_done": {
+        "EN": "{groups} chain groups from the MMD physics, {limits} angle limits from its joints ({kept} locked or free joints kept the ramp), {settings} Chain Settings tuned, into {col}",
+        "ZH": "按 MMD 物理建了 {groups} 条链，{limits} 个角度限制取自 joint（{kept} 个锁死或不限的 joint 沿用坡度），调整了 {settings} 个 Chain Settings，放入 {col}"},
+    "core.quick_chain_ops.mmd_failed": {
+        "EN": "Building chains from the MMD physics failed: {err}",
+        "ZH": "按 MMD 物理建链失败：{err}"},
+    "core.quick_chain_ops.mmd_none": {
+        "EN": "The MMD model has no physics body on bones this skeleton still has",
+        "ZH": "MMD 模型里没有落在这具骨架现有骨骼上的物理刚体"},
+    "core.quick_chain_ops.mmd_links": {
+        "EN": "{n} joints tie neighbouring strands together (skirt rings); they are not carried over",
+        "ZH": "有 {n} 个 joint 把相邻的链横向连在一起（裙摆环），没有转过来"},
     "core.quick_chain_ops.unity_failed": {
         "EN": "Could not read the Unity physics: {err}", "ZH": "读取 Unity 物理失败：{err}"},
     "core.quick_chain_ops.unity_none": {

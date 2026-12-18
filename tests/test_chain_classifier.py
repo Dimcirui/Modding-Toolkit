@@ -57,6 +57,11 @@ def run():
         "耳环_R": "accessory_bouncy", "Ahoge_00": "hair_ahoge", "呆毛": "hair_ahoge",
         "Fur_Neck_00": "fur_dense", "Tail_00": "fur_tail", "Ponytail_00": "hair_twintail",
         "Skirt_F_00": "cloth_skirt", "LongSkirt_B_00": "cloth_skirt_long",
+        # MMD (Japanese) names
+        "スカート_0_0": "cloth_skirt", "しっぽ1": "fur_tail", "アホ毛1": "hair_ahoge",
+        "前髪A1": "hair_front_bangs", "もみあげ1": "hair_medium", "左耳1": "ear",
+        "耳横髪": "hair_medium", "左耳飾り": "accessory_bouncy", "左リボン1": "accessory_ribbon",
+        "マント1": "cloth_cape", "フード": "cloth_hood", "L_tits": "body_jiggle",
         "长裙_后": "cloth_skirt_long", "Dress_L_00": "cloth_skirt_long",
         "Cuff_L_00": "cloth_cuff", "袖口_L": "cloth_cuff", "Sleeve_L_00": "cloth_sleeves",
         "Cape_00": "cloth_cape", "Hood_00": "cloth_hood", "Coat_B_00": "cloth_coat",

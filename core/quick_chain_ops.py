@@ -104,6 +104,10 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
             from .unity import import_ops
             if import_ops.read_source(src) is not None:
                 return self._from_physbones(context, game, src, arm)
+            from . import mmd_physics
+            model = mmd_physics.gather(src)
+            if model is not None:
+                return self._from_mmd(context, game, src, arm, model)
         has_markers = any(pb.get("chain_role") in ("head", "branch_head") for pb in arm.pose.bones)
 
         if context.object is not None and context.object.mode != 'OBJECT':
@@ -164,6 +168,31 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
         self.report({'INFO'}, T(_K + "unity_done").format(
             chains=rep["chains"], groups=rep["groups"], colliders=rep["colliders"],
             limits=rep["limits"], col=col))
+        return {'FINISHED'}
+
+
+    def _from_mmd(self, context, game, src, arm, model):
+        """An MMD model: its physics bodies say where the chains go and how loose they are."""
+        from . import mmd_physics
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        try:
+            rep = mmd_physics.build(context, game, src, arm, model, _collection_stem(context, arm, game))
+        except ValueError as e:
+            self.report({'ERROR'}, T(_K + "mmd_failed").format(err=e))
+            return {'CANCELLED'}
+        finally:
+            if context.object is not None and context.object.mode != 'OBJECT':
+                bpy.ops.object.mode_set(mode='OBJECT')
+            qm.select_only(context, (arm,), arm)
+        if not rep["groups"]:
+            self.report({'WARNING'}, T(_K + "mmd_none"))
+            return {'CANCELLED'}
+        if rep["links"]:
+            self.report({'INFO'}, T(_K + "mmd_links").format(n=rep["links"]))
+        self.report({'INFO'}, T(_K + "mmd_done").format(
+            groups=rep["groups"], limits=rep["limits"], kept=rep["locked"] + rep["free"],
+            settings=rep["settings"], col=rep["collection"]))
         return {'FINISHED'}
 
 
