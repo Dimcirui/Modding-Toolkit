@@ -605,12 +605,20 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
             for src_mains, src_auxs, tgt_name in conversion_rules:
                 # 步骤 A: 确定当前网格上实际存在哪个”源主顶点组”
                 # (X预设里 main 可能有多个候选，如 [“UpperArm_L”, “Left Arm”]，我们要找 Mesh 上有的那个)
+                # 后面再命中的候选并进它，与 BoneMapManager.get_matches_for_standard 的
+                # 抢占约定一致：只改名第一个、不管其余的，其余的就作为没有骨骼的顶点组
+                # 留到导出，被导出器写到不相干的骨上（VRChat 的 Elbow_support.L 落在
+                # Neck_1_HJ_00，肘部一半权重跟着脖子动）
                 real_src_main = None
+                extra_mains = []
                 for candidate in src_mains:
                     actual = find_vg(candidate)
-                    if actual:
+                    if not actual:
+                        continue
+                    if real_src_main is None:
                         real_src_main = actual
-                        break
+                    elif actual != real_src_main and actual not in extra_mains:
+                        extra_mains.append(actual)
 
                 # 确定权重的去向：
                 # 有 源主组 -> 合并到源主组 (稍后改名)
@@ -619,7 +627,8 @@ class MODDER_OT_DirectConvert(bpy.types.Operator):
 
                 # 步骤 B: 合并辅助权重
                 # 找出当前网格上实际存在的辅助组（模糊匹配）
-                real_auxs = [find_vg(aux) for aux in src_auxs if find_vg(aux)]
+                real_auxs = extra_mains + [find_vg(aux) for aux in src_auxs
+                                           if find_vg(aux) and find_vg(aux) not in extra_mains]
                 if real_auxs:
                     weight_utils.merge_vgroups_multi(mesh_obj, real_auxs, target_vg)
                     mesh_updated = True
