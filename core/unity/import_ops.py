@@ -274,8 +274,6 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
     body = (arms.get(primary) or [None])[0]
     if body is None:
         return rep
-    body[KEY_SOURCE] = json.dumps({"prefab": avatar, "fbx": primary, "outfits": list(outfits)},
-                                  ensure_ascii=False)
     rep["armature"] = body
     # Blendshape Sync: outfit shape keys follow the body's
     body_meshes = {node: ob for (path, node), ob in objects.items() if path == primary}
@@ -311,9 +309,32 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
                 r = armature_merge.merge(context, body, x, mode="near", tag=tag)
             rep["merged"].append(r)
             names_map[path] = r["names"]
+    _record_source(body, avatar, primary, outfits, names_map)
     if cull:
         rep["culled"] = _cull(context, body, primary, scopes, owner_of, names_map)
     return rep
+
+
+def _record_source(body, avatar, primary, outfits, names_map):
+    """Where the armature came from, for the steps after the import: the prefabs, the
+    outfit bones' names in the body (merging renames some), and the height of the
+    highest bone head as imported (the physics step's scale reference)."""
+    top = max(body.data.bones, key=lambda b: (body.matrix_world @ b.head_local).z, default=None)
+    body[KEY_SOURCE] = json.dumps({
+        "prefab": avatar, "fbx": primary, "outfits": list(outfits),
+        "names": {os.path.normcase(p): m for p, m in names_map.items()},
+        "ref_bone": top.name if top else "",
+        "ref_z": (body.matrix_world @ top.head_local).z if top else 0.0,
+    }, ensure_ascii=False)
+
+
+def read_source(arm):
+    """The armature's ``mtk_unity_source`` record, or None."""
+    raw = arm.get(KEY_SOURCE) if arm is not None else None
+    try:
+        return json.loads(raw) if raw else None
+    except ValueError:
+        return None
 
 
 def _cull(context, body, primary, scopes, owner_of, names_map):

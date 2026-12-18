@@ -30,6 +30,9 @@ class REChainConfig:
     game: str | None = None
     # 文件头调校没写进去的字段（由 _apply_header_tuning 填）
     tuning_failed: list | None = None
+    # 给定的链：[(链首骨名, [骨名, ...])]，代替 chain_role 标记与分解（Unity PhysBone）。
+    # 目标集合里已有、或与已收路径共用骨骼的路径跳过。
+    explicit_paths: list | None = None
 
 
 def _patch_chain_cleanup():
@@ -1128,6 +1131,14 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
     from .chain_convert import chain_file_type_for
     toolpanel.chainFileType = chain_file_type_for(col.name) or config.chain_file_type
 
+    if config.explicit_paths is not None:
+        chain_heads, physics_bones, all_entries = _explicit_entries(armature, config.explicit_paths, col)
+        if not all_entries:
+            toolpanel.chainFileType = saved_file_type
+            return {'CANCELLED'}
+        return _build_entries(context, armature, config, report, col, toolpanel, saved_file_type,
+                              chain_heads, physics_bones, all_entries)
+
     chain_heads = [pb for pb in armature.pose.bones if pb.get("chain_role") in ("head", "branch_head")]
     if not chain_heads:
         toolpanel.chainFileType = saved_file_type
@@ -1169,6 +1180,30 @@ def auto_create_re_chains(context, armature, config: REChainConfig, report=None)
           f"({len(chain_heads)} heads -> {len(all_entries)} paths, "
           f"{dup} duplicate(s) skipped)", file=sys.stderr)
 
+    return _build_entries(context, armature, config, report, col, toolpanel, saved_file_type,
+                          chain_heads, physics_bones, all_entries)
+
+
+def _explicit_entries(armature, explicit, col):
+    """``(chain_heads, physics_bones, entries)`` for ``REChainConfig.explicit_paths``."""
+    pose = armature.pose.bones
+    used = {b for p in _existing_chain_paths(col) for b in p}
+    heads, entries = [], []
+    for head, path in explicit:
+        if head not in pose or len(path) < 2 or any(n not in pose for n in path) or used & set(path):
+            continue
+        used.update(path)
+        if pose[head] not in heads:
+            heads.append(pose[head])
+        entries.append((pose[head], None, list(path)))
+    return heads, {n for _h, _p, path in entries for n in path}, entries
+
+
+def _build_entries(context, armature, config, report, col, toolpanel, saved_file_type,
+                   chain_heads, physics_bones, all_entries):
+    """Build *all_entries* into *col*: settings per guessed type, then the shared
+    post-processing (collider filter, self collision, node shapes, Exe Order, rest
+    clearance, angle ramp, as *config* asks)."""
     # .chain / .chain2 store their group and settings counts as ubyte (RE Chain
     # Editor's file_re_chain header): past 255 its exporter dies on a bare
     # struct.error long after this has built everything.  SEPARATE makes one

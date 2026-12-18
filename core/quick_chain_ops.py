@@ -99,6 +99,11 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
         fmt = chain_ext(game)
         kind = fmt.lstrip(".")
         target = _own_collection(arm, kind)
+        if target is None:
+            src = qm.armature(qm.obj_prop(arm, qm.KEY_SRC)) or arm
+            from .unity import import_ops
+            if import_ops.read_source(src) is not None:
+                return self._from_physbones(context, game, src, arm)
         has_markers = any(pb.get("chain_role") in ("head", "branch_head") for pb in arm.pose.bones)
 
         if context.object is not None and context.object.mode != 'OBJECT':
@@ -125,6 +130,40 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
         col = target or (toolpanel.chainCollection if toolpanel is not None else None)
         if col is not None:
             self.report({'INFO'}, T(_K + "done").format(arm=arm.name, col=col.name))
+        return {'FINISHED'}
+
+
+    def _from_physbones(self, context, game, src, arm):
+        """A Unity avatar: its PhysBones and colliders say where the chains go."""
+        from .unity import import_ops, physics
+        ws = getattr(context.scene, f"{game.lower()}_quick_ws", None)
+        if context.object is not None and context.object.mode != 'OBJECT':
+            bpy.ops.object.mode_set(mode='OBJECT')
+        try:
+            rep = physics.build(context, game, src, arm, import_ops.sources_of(ws),
+                                _collection_stem(context, arm, game))
+        except (ValueError, OSError) as e:
+            self.report({'ERROR'}, T(_K + "unity_failed").format(err=e))
+            return {'CANCELLED'}
+        finally:
+            if context.object is not None and context.object.mode != 'OBJECT':
+                bpy.ops.object.mode_set(mode='OBJECT')
+            qm.select_only(context, (arm,), arm)
+        if not rep["groups"]:
+            self.report({'WARNING'}, T(_K + "unity_none"))
+            return {'CANCELLED'}
+        for key, msg in (("missing_roots", "unity_missing_roots"), ("collider_failed", "unity_collider_failed"),
+                         ("planes_skipped", "unity_planes_skipped")):
+            if rep[key]:
+                self.report({'WARNING'}, T(_K + msg).format(n=len(rep[key]), names=", ".join(rep[key][:8])))
+        if rep["too_many"]:
+            self.report({'WARNING'}, T(_K + "unity_too_many").format(n=rep["too_many"]))
+        if rep["skipped"]:
+            self.report({'WARNING'}, T(_K + "unity_skipped").format(n=rep["skipped"]))
+        col = rep["collection"] + (" / " + rep["clsp"] if rep["clsp"] else "")
+        self.report({'INFO'}, T(_K + "unity_done").format(
+            chains=rep["chains"], groups=rep["groups"], colliders=rep["colliders"],
+            limits=rep["limits"], col=col))
         return {'FINISHED'}
 
 

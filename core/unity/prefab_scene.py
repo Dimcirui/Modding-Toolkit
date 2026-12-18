@@ -33,7 +33,7 @@ _WEIGHT = re.compile(r"m_BlendShapeWeights\.Array\.data\[(\d+)\]$")
 
 
 class GameObject:
-    __slots__ = ("name", "active", "parent", "removed", "fbx", "node", "comps")
+    __slots__ = ("name", "active", "parent", "removed", "fbx", "node", "comps", "tf")
 
     def __init__(self, name="", active=True):
         self.name, self.active = name, active
@@ -42,6 +42,7 @@ class GameObject:
         self.fbx = None          # Model of the instance it comes from
         self.node = -1           # node index in that model (-1: the model root)
         self.comps = []
+        self.tf = None           # the prefab's own object: (position, rotation xyzw, scale), Unity local
 
     def live(self):
         """Active in the hierarchy and not removed."""
@@ -107,6 +108,17 @@ def _field(doc, key):
 def _value(doc, key):
     m = re.search(r"(?m)^  " + key + r":[ \t]*([^\n]*)$", doc)
     return m.group(1).strip() if m else ""
+
+
+def _xyz(doc, key, default):
+    m = re.search(r"(?m)^  " + key + r": \{([^}]*)\}", doc)
+    if not m:
+        return default
+    vals = dict(re.findall(r"(\w+): (-?[0-9.]+(?:[eE][-+]?\d+)?)", m.group(1)))
+    try:
+        return tuple(float(vals[k]) for k in "xyzw"[:len(default)])
+    except KeyError:
+        return default
 
 
 def _weights(doc):
@@ -266,6 +278,9 @@ class Reader:
                 if owner is not None:
                     scope.objects[ident] = owner
                     own_tf[ident] = (owner, _ref(_field(doc, "m_Father"))[0])
+                    owner.tf = (_xyz(doc, "m_LocalPosition", (0.0, 0.0, 0.0)),
+                                _xyz(doc, "m_LocalRotation", (0.0, 0.0, 0.0, 1.0)),
+                                _xyz(doc, "m_LocalScale", (1.0, 1.0, 1.0)))
                 continue
             c = Component(kind, owner)
             c.enabled = _value(doc, "m_Enabled") != "0"

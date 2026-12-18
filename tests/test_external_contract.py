@@ -66,9 +66,9 @@ EXTERNAL = {
     "re_mesh":   "RE-Mesh-Editor",
     # RE Chain Editor and its MHWilds fork both register these under the same
     # names; either satisfies the contract.
-    "re_chain":  ("RE-Chain-Editor", "MHWilds_Chain_Editor-main"),
-    "re_chain2": ("RE-Chain-Editor", "MHWilds_Chain_Editor-main"),
-    "re_clsp":   ("RE-Chain-Editor", "MHWilds_Chain_Editor-main"),
+    "re_chain":  ("RE-Chain-Editor", "RE-Chain-Editor-DimFork", "MHWilds_Chain_Editor-main"),
+    "re_chain2": ("RE-Chain-Editor", "RE-Chain-Editor-DimFork", "MHWilds_Chain_Editor-main"),
+    "re_clsp":   ("RE-Chain-Editor", "RE-Chain-Editor-DimFork", "MHWilds_Chain_Editor-main"),
     # Optional editors (core/optional_editors.py), Blender extensions: the
     # installed id first, then the source checkout's folder name.
     "jcns":      ("ree_jcns_editor", "RE-JCNS-Editor"),

@@ -3236,6 +3236,27 @@ STRINGS = {
         "EN": "Needs RE Chain Editor", "ZH": "需要 RE Chain Editor"},
     "core.quick_chain_ops.done": {
         "EN": "Chains built on {arm} into {col}", "ZH": "已在 {arm} 上创建物理链，放入 {col}"},
+    "core.quick_chain_ops.unity_done": {
+        "EN": "{groups} chain groups from {chains} PhysBones, {colliders} colliders, {limits} angle limits, into {col}",
+        "ZH": "按 {chains} 个 PhysBone 建了 {groups} 条链，{colliders} 个碰撞体，{limits} 个角度限制，放入 {col}"},
+    "core.quick_chain_ops.unity_failed": {
+        "EN": "Could not read the Unity physics: {err}", "ZH": "读取 Unity 物理失败：{err}"},
+    "core.quick_chain_ops.unity_none": {
+        "EN": "The Unity avatar has no PhysBone on bones this skeleton still has",
+        "ZH": "Unity 模型里没有落在这具骨架现有骨骼上的 PhysBone"},
+    "core.quick_chain_ops.unity_missing_roots": {
+        "EN": "{n} PhysBone roots are not on the game skeleton: {names}",
+        "ZH": "{n} 个 PhysBone 根骨不在游戏骨架上：{names}"},
+    "core.quick_chain_ops.unity_collider_failed": {
+        "EN": "{n} colliders could not be placed: {names}", "ZH": "{n} 个碰撞体没能生成：{names}"},
+    "core.quick_chain_ops.unity_planes_skipped": {
+        "EN": "{n} plane colliders skipped (needs RE-Chain-Editor-DimFork): {names}",
+        "ZH": "跳过 {n} 个平面碰撞体（需要 RE-Chain-Editor-DimFork）：{names}"},
+    "core.quick_chain_ops.unity_too_many": {
+        "EN": "{n} colliders over the limit of 32 were left out", "ZH": "超出 32 个上限，{n} 个碰撞体未生成"},
+    "core.quick_chain_ops.unity_skipped": {
+        "EN": "{n} PhysBones skipped: their bones were not imported or were removed",
+        "ZH": "跳过 {n} 个 PhysBone：它们的骨骼没有导入或已被剔除"},
     # ── core/collider_fit_ops.py ──────────────────────────────────────────
     "core.collider_fit_ops.desc": {
         "EN": "Create a full body collider set (hip, spine, arms, hands, head, legs and feet) on the armature's own bones: RE Chain Editor's full body CLSP rebuilt on this skeleton, or, with Fit to the model's shape, fitted to the ticked meshes' skin (limbs become tapered capsules). It goes into a new CLSP or an existing CLSP / chain2 collection; in RE4, MH Rise and DMC5 into an existing chain collection. Colliders the target already has on the same bones are reshaped, not doubled",
