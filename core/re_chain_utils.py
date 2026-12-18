@@ -793,6 +793,38 @@ def _settings_attr_for(value, chain2, game):
     return chain_convert.own_collider_settings_attr(value)
 
 
+#: The group attribute switches that make a chain collide, by name (the bits
+#: differ between .chain and .chain2).  Collision from Setting is not one: it
+#: only says where the switches are read from.
+_COLLISION_FLAG_NAMES = ("CollisionSelf", "CollisionModel", "CollisionVGround",
+                         "CollisionCollider", "CollisionGroup", "CollisionCharacter")
+
+
+def _collision_bits(chain2):
+    from . import chain_convert
+    table = chain_convert.GROUP_ATTR_FLAGS_CHAIN2 if chain2 else chain_convert.GROUP_ATTR_FLAGS_CHAIN
+    bits = 0
+    for name in _COLLISION_FLAG_NAMES:
+        bits |= table[name]
+    return bits
+
+
+def group_attr_for_settings(group_attr, settings_attr, chain2):
+    """A new group's attrFlags given its settings' groupDefaultAttr.
+
+    RE Chain Editor seeds every group with its own default switches, Chain
+    Collisions on, and without Collision from Setting the game reads only the
+    group's.  A settings whose preset turns every collision off (breasts,
+    flesh, floating parts: groupDefaultAttr 0) was therefore ignored, and the
+    breast nodes, inside the chest collider at rest, were pushed out of it.
+    Such a group loses its collision switches too; any other is left as it is.
+    """
+    bits = _collision_bits(chain2)
+    if int(settings_attr) & bits:
+        return int(group_attr)
+    return int(group_attr) & ~bits
+
+
 def _apply_params_to_cs(cs_obj, params, chain2=True, game=None):
     """把物理参数写入 ChainSettings 对象的 PropertyGroup，返回未能写入的字段名列表。
 
@@ -987,6 +1019,23 @@ def _create_chains_guess(armature, toolpanel, col, all_entries, chain_heads, phy
                 grp_created += 1
             else:
                 skipped += 1
+        cs = _find_new_settings(col, before) if type_key is not None else None
+        spg = getattr(cs, "re_chain_chainsettings", None)
+        if spg is not None and hasattr(spg, "groupDefaultAttr"):
+            silenced = 0
+            for o in col.all_objects:
+                if o.name in before or o.get("TYPE") != "RE_CHAIN_CHAINGROUP":
+                    continue
+                g = getattr(o, "re_chain_chaingroup", None)
+                if g is None:
+                    continue
+                new_attr = group_attr_for_settings(g.attrFlags, spg.groupDefaultAttr, chain2)
+                if new_attr != int(g.attrFlags):
+                    g.attrFlags = new_attr
+                    silenced += 1
+            if silenced:
+                print(f"[ChainGen GUESS] {label}: collision off on {silenced} groups "
+                      f"(settings collide with nothing)", file=sys.stderr)
         print(f"[ChainGen GUESS] group={label:24s} chains={grp_created}/{len(entries)}",
               file=sys.stderr)
 

@@ -219,6 +219,22 @@ def existing_paths():
     print("  已有链的读法                     OK -> 子组、frame、jiggle 都不混进序列")
 
 
+def guess_group_attr():
+    """猜测分组：Settings 全不碰撞（groupDefaultAttr 0）时组自己的碰撞开关也关掉，
+    其余组不动；Collision from Setting 不算碰撞开关。"""
+    rcu = sys.modules["mtk.core.re_chain_utils"]
+    f = rcu.group_attr_for_settings
+    # .chain：RE Chain 默认 33971 = 1|2|16|32|128|1024|32768
+    assert f(33971, 0, False) == 1 | 2 | 1024 | 32768
+    assert f(33971, 32, False) == 33971                # 碰撞体照常
+    assert f(33971 | 8, 8, False) == (1 | 2 | 8 | 1024 | 32768)
+    # .chain2：CollisionCharacter 是 65536
+    assert f(99339, 65536, True) == 99339
+    assert f(99339, 0, True) & rcu._collision_bits(True) == 0
+    print("  猜测分组的组级碰撞开关           OK -> 不碰撞的类型清掉，其余不动")
+
+
 if __name__ == "__main__":
     run()
     existing_paths()
+    guess_group_attr()
