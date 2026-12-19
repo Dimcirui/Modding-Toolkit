@@ -1,11 +1,12 @@
 """The Model node tree of a binary FBX: names, parents, which nodes are meshes.
 
-Reads only ``Objects/Model`` and ``Connections``; geometry, arrays and every other
-record are skipped by offset.  ASCII FBX raises ``FbxError`` (Blender's importer
-does not take it either).
+Reads Model, Material and Connections. Only the material index array is
+needed from Geometry, to recover the order of Unity submeshes. Blender's
+importer and this reader both require a binary FBX.
 """
 
 import struct
+import zlib
 
 MAGIC = b"Kaydara FBX Binary  \x00"
 
@@ -15,10 +16,12 @@ class FbxError(Exception):
 
 
 class Node:
-    __slots__ = ("uid", "name", "kind", "parent")
+    __slots__ = ("uid", "name", "kind", "parent", "materials", "material_order")
 
     def __init__(self, uid, name, kind):
         self.uid, self.name, self.kind, self.parent = uid, name, kind, -1
+        self.material_order = ()
+        self.materials = []  # FBX slot order is connection order, not object order
 
     @property
     def is_mesh(self):
@@ -75,6 +78,28 @@ def _name(raw):
     return raw.split(b"\x00\x01")[0].decode("utf-8", "replace")
 
 
+def _material_order(data, start, end, wide):
+    """Unity creates submeshes on first use, omitting unused FBX slots."""
+    for name, _, _, child, stop in _records(data, start, end, wide):
+        if name != b"LayerElementMaterial":
+            continue
+        for key, pos, _, _, limit in _records(data, child, stop, wide):
+            if key != b"Materials" or data[pos:pos + 1] != b"i":
+                continue
+            count, enc, length = struct.unpack_from("<III", data, pos + 1)
+            if not count or count > 16_000_000 or pos + 13 + length > limit:
+                return ()
+            raw = data[pos + 13:pos + 13 + length]
+            if enc:
+                try:
+                    raw = zlib.decompressobj().decompress(raw, count * 4 + 1)
+                except zlib.error:
+                    return ()
+            if len(raw) == count * 4:
+                return tuple(dict.fromkeys(i for i, in struct.iter_unpack("<i", raw) if i >= 0))
+    return ()
+
+
 def read_tree(path):
     """Model nodes of *path*, parents before children."""
     with open(path, "rb") as f:
@@ -83,11 +108,18 @@ def read_tree(path):
         raise FbxError("not a binary FBX: " + path)
     (version,) = struct.unpack_from("<I", data, 23)
     wide = version >= 7500
-    models, links = {}, []
+    models, materials, orders, links = {}, {}, {}, []
     for name, pstart, nprops, cstart, end in _records(data, 27, len(data), wide):
         if name == b"Objects":
-            for sub, sp, sn, sc, _se in _records(data, cstart, end, wide):
-                if sub == b"Model":
+            for sub, sp, sn, sc, se in _records(data, cstart, end, wide):
+                if sub == b"Geometry" and sn >= 3:
+                    props, _ = _props(data, sp, 3)
+                    if props[2] == b"Mesh":
+                        orders[props[0]] = _material_order(data, sc, se, wide)
+                elif sub == b"Material" and sn >= 2:
+                    props, _ = _props(data, sp, 2)
+                    materials[props[0]] = _name(props[1])
+                elif sub == b"Model":
                     props, _ = _props(data, sp, sn)
                     if len(props) >= 3:
                         uid = props[0]
@@ -98,6 +130,11 @@ def read_tree(path):
                     props, _ = _props(data, sp, sn)
                     if len(props) >= 3 and props[0] == b"OO":
                         links.append((props[1], props[2]))
+    for child, parent in links:
+        if child in materials and parent in models:
+            models[parent].materials.append(materials[child])
+        elif child in orders and parent in models:
+            models[parent].material_order = orders[child]
     parent_of = {c: p for c, p in links if c in models and p in models}
     order, index = [], {}
 

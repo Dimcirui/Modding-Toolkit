@@ -163,6 +163,7 @@ def run():
                 "--- !u!1 &20\nGameObject:\n  m_Name: Dress\n  m_IsActive: 1\n"
                 "--- !u!4 &21\nTransform:\n  m_GameObject: {fileID: 20}\n  m_Father: {fileID: 11}\n"
                 "--- !u!137 &22\nSkinnedMeshRenderer:\n  m_GameObject: {fileID: 20}\n  m_Enabled: 1\n"
+                "  m_Materials:\n  - {fileID: 2100000, guid: " + GUID_PROP + ", type: 2}\n  - {fileID: 0}\n"
                 "  m_Mesh: {fileID: %d, guid: %s, type: 3}\n  m_BlendShapeWeights:\n  - 0\n  - 50\n"
                 "--- !u!1 &30\nGameObject:\n  m_Name: Armature.1\n  m_IsActive: 1\n"
                 "--- !u!4 &31\nTransform:\n  m_GameObject: {fileID: 30}\n  m_Father: {fileID: 11}\n"
@@ -176,6 +177,16 @@ def run():
     sc = reader.read(outfit)
     live = [(os.path.basename(pth), node, c.weights) for pth, node, c in scene.live_meshes(sc, reader)]
     assert live == [("Body.fbx", "Under", {0: 0.0, 1: 50.0})], live
+    assert sc.comps[22].materials == {0: GUID_PROP, 1: ""}
+    variant = os.path.join(tmp, "Variant.prefab")
+    table[GUID_NEST] = outfit
+    with open(variant, "w", encoding="utf-8") as f:
+        mods = [(22, "m_Materials.Array.data[0]", ""), (22, "m_Materials.Array.size", "1")]
+        f.write(_pi(500, GUID_NEST, 0, mods).replace(
+            "objectReference: {fileID: 0}", "objectReference: {fileID: 2100000, guid: " + GUID_BODY + "}", 1))
+    override = reader.read(variant)
+    assert override.comps[500 ^ 22].materials == {0: GUID_BODY}
+    assert sc.comps[22].materials == {0: GUID_PROP, 1: ""}
     ma = [(o.name, t, pre, suf) for o, t, pre, suf in scene.merge_armatures(sc)]
     assert ma == [("Armature.1", "Armature", "", "_o")], ma
     sync = [(o.name, b) for o, b in scene.blendshape_syncs(sc)]

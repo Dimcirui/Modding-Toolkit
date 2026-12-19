@@ -6,7 +6,7 @@ The steps of REE-lilToon's ``lil_convert.py``, with the parts that leave Python
 1. ``open_sources``: unitypackages are unpacked into a cache (by md5), folders
    used as they are; every .mat is read and the lilToon ones kept (FakeShadow
    is not a material of its own in the game: skipped).
-2. ``pair``: each Blender material finds its .mat by name (Blender's ``.001``
+2. ``pair``: renderer slots precede importer remaps and names (Blender's ``.001``
    suffix ignored, then case, then the ASCII slug); a prefab, when given, limits
    the candidates to the materials it uses.
 3. ``convert``: the vendored ``lil_base_textures`` / ``lil_mdf_params`` write the
@@ -25,6 +25,7 @@ import os
 import re
 import shutil
 import tempfile
+import threading
 from pathlib import Path
 
 from .vendor import install_image
@@ -72,12 +73,16 @@ def _md5(path):
     return h.hexdigest()
 
 
+_unpack_lock = threading.Lock()
+
+
 def _unpacked(pkg):
     """Folder holding *pkg* unpacked; unpacks once per package content."""
-    from pathlib import Path
     dest = os.path.join(cache_root(), _md5(pkg))
     done = os.path.join(dest, ".done")
-    if not os.path.isfile(done):
+    with _unpack_lock:
+        if os.path.isfile(done):
+            return dest
         shutil.rmtree(dest, ignore_errors=True)
         unpack(Path(pkg), Path(dest))
         with open(done, "w", encoding="utf-8") as f:
@@ -91,14 +96,38 @@ class Sources:
     def __init__(self, roots):
         self.roots = roots
         self.guids = guid_map(roots)
+        # A leftover .meta is not an asset. Do not let it satisfy a dependency.
+        orphaned = {g for g, hit in self.guids.items()
+                    if not os.path.exists(hit[0] if isinstance(hit, tuple) else hit)}
+        for guid in orphaned:
+            del self.guids[guid]
+        # guid_map keeps the first identical copy. Its file may be gone
+        # while a later package still supplies the same GUID.
+        for root in roots[1:]:
+            if not orphaned:
+                break
+            candidates = guid_map([root])
+            for guid in orphaned.intersection(candidates):
+                hit = candidates[guid]
+                if os.path.isfile(hit[0] if isinstance(hit, tuple) else hit):
+                    self.guids[guid] = hit
+                    orphaned.remove(guid)
         shaders = shader_names(roots)
         self.missing = []
+        self.missing_by_mat = {}
+        self.unreadable = []
+        self._model_materials = {}
         self.lil, self.other, self.fake_shadow = [], [], []
         for p in find_mats(roots):
             try:
-                m = read_mat(p, self.guids, shaders, self.missing)
+                missing = []
+                m = read_mat(p, self.guids, shaders, missing)
             except (OSError, ValueError, UnicodeError):
+                self.unreadable.append(str(p))
                 continue
+            if missing:
+                self.missing.extend(missing)
+                self.missing_by_mat[os.path.normcase(str(p))] = missing
             shader = m["shader"] or ""
             if "FakeShadow" in shader:
                 self.fake_shadow.append(m)
@@ -121,6 +150,39 @@ class Sources:
                 paths.add(os.path.normcase(hit[0] if isinstance(hit, tuple) else hit))
         return paths, notes
 
+    def renderer_remaps(self, prefabs):
+        """Recover overrides for older imports without per-material provenance."""
+        from ..unity import prefab_scene
+
+        def asset(guid):
+            hit = self.guids.get(guid)
+            return hit[0] if isinstance(hit, tuple) else hit
+
+        reader = prefab_scene.Reader(asset)
+        result = {}
+        for prefab in prefabs:
+            try:
+                scene = reader.read(str(prefab))
+            except (OSError, ValueError):
+                continue
+            for _, _, live, slots in prefab_scene.material_slots(scene, reader):
+                if not live:
+                    continue
+                for _, name, guid in slots:
+                    if guid and (guid in self.guids.conflicts or (asset(guid) or "").lower().endswith(".mat")):
+                        result.setdefault(name, set()).add(guid)
+        return result
+
+    def model_materials(self, path):
+        """Importer remaps of this FBX only, before any renderer overrides."""
+        if path not in self._model_materials:
+            try:
+                text = Path(str(path) + ".meta").read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                text = ""
+            self._model_materials[path] = {n.strip(): g for n, g in _REMAP.findall(text)}
+        return self._model_materials[path]
+
     def model_remaps(self, prefabs=()):
         """``{FBX material name: {.mat path}}`` from the models' importer remaps
         (``externalObjects`` in the .fbx.meta): which .mat Unity draws an FBX material
@@ -136,11 +198,7 @@ class Sources:
                       for f in fs if f.lower().endswith(".fbx")}
         out = {}
         for model in models:
-            try:
-                text = open(model + ".meta", encoding="utf-8", errors="ignore").read()
-            except OSError:
-                continue
-            for name, g in _REMAP.findall(text):
+            for name, g in self.model_materials(model).items():
                 hit = self.guids.get(g)
                 if hit is not None:
                     path = hit[0] if isinstance(hit, tuple) else hit
@@ -154,9 +212,13 @@ class Sources:
 
 
 def open_sources(paths):
+    return open_resolved_sources([os.path.abspath(bpy_path(p)) for p in paths])
+
+
+def open_resolved_sources(paths):
+    """Absolute paths only. Safe for the panel worker, which must never access bpy."""
     roots = []
     for p in paths:
-        p = os.path.abspath(bpy_path(p))
         if os.path.isfile(p) and p.lower().endswith(".unitypackage"):
             roots.append(_unpacked(p))
         elif os.path.isdir(p):
@@ -188,13 +250,22 @@ def _slug(name):
     return re.sub(r"[^A-Za-z0-9_]+", "_", name).strip("_").lower()
 
 
-def pair(blender_names, sources, prefab=None):
+SLOT_GUID = "mtk_unity_material_guid"
+
+
+def slot_guids(materials):
+    return {m.name: m[SLOT_GUID] for m in materials if m.get(SLOT_GUID)}
+
+
+def pair(blender_names, sources, prefab=None, bindings=None):
     """``{blender material: .mat dict}`` plus a report.  *prefab*: a path or a list of
     paths (the avatar and its outfits); their materials are the candidates.
 
     report keys: ``unmatched`` (no lilToon .mat of that name), ``ambiguous``
     (several, name -> paths), ``not_liltoon`` (a .mat of that name exists but
     uses another shader), ``prefab_notes``."""
+    blender_names = list(blender_names)
+    bindings = bindings or {}
     pool = sources.lil
     report = dict(unmatched=[], ambiguous={}, not_liltoon=[], prefab_notes={})
     prefabs = [prefab] if isinstance(prefab, str) else [p for p in (prefab or ()) if p]
@@ -206,13 +277,40 @@ def pair(blender_names, sources, prefab=None):
             report["prefab_notes"].update(notes)
         pool = [m for m in pool if os.path.normcase(m["asset"]) in scope]
     other_names = {m["name"].casefold() for m in sources.other + sources.fake_shadow}
+    overrides = sources.renderer_remaps(prefabs) if prefabs and any(
+        name not in bindings for name in blender_names) else {}
     remaps = sources.model_remaps(prefabs)
     by_path = {os.path.normcase(m["asset"]): m for m in sources.lil}
     others = {os.path.normcase(m["asset"]) for m in sources.other + sources.fake_shadow}
     out = {}
     for bl in blender_names:
-        base = _SUFFIX.sub("", bl)
-        # the importer remap is what Unity draws the FBX material with (Body -> lilToon_Body)
+        base = bl if bl in remaps or bl in overrides else _SUFFIX.sub("", bl)
+        # An imported slot is authoritative even for a hidden mesh manually selected.
+        # Legacy imports can only use unambiguous FBX-name -> renderer mappings.
+        ids = {bindings[bl]} if bl in bindings else overrides.get(base, set())
+        if ids:
+            clashes = ids & sources.guids.conflicts.keys()
+            if clashes:
+                raise LilToonError("\n".join(conflict_lines(sources.guids, clashes)))
+            paths = set()
+            for guid in ids:
+                hit = sources.guids.get(guid)
+                if hit:
+                    paths.add(os.path.normcase(hit[0] if isinstance(hit, tuple) else hit))
+            if len(ids) > 1:
+                report["ambiguous"][bl] = sorted(paths)
+            elif not paths:
+                report["unmatched"].append(bl)
+            else:
+                path = next(iter(paths))
+                if path in by_path:
+                    out[bl] = by_path[path]
+                elif path in others:
+                    report["not_liltoon"].append(bl)
+                else:
+                    report["unmatched"].append(bl)
+            continue
+        # No renderer override: use the FBX importer's remap.
         mapped = remaps.get(base) or next((v for k, v in remaps.items() if k.casefold() == base.casefold()), None)
         if mapped and len(mapped) == 1:
             path = next(iter(mapped))
@@ -222,7 +320,9 @@ def pair(blender_names, sources, prefab=None):
             if path in others:
                 report["not_liltoon"].append(bl)
                 continue
-        hits = [m for m in pool if m["name"] == base]
+        hits = [m for m in pool if m["name"] == bl]
+        if not hits:
+            hits = [m for m in pool if m["name"] == base]
         if not hits:
             hits = [m for m in pool if m["name"].casefold() == base.casefold()]
         if not hits:
@@ -242,8 +342,8 @@ def pair(blender_names, sources, prefab=None):
 def check_references(sources, pairs):
     """Texture references of the paired materials: raises on a GUID whose files differ
     between the sources; returns the ones that resolved nowhere as (mat file, property)."""
-    files = {os.path.basename(m["asset"]) for m in pairs.values()}
-    hits = [x for x in sources.missing if x[0] in files]
+    files = {os.path.normcase(m["asset"]) for m in pairs.values()}
+    hits = [hit for p in files for hit in sources.missing_by_mat.get(p, ())]
     clashes = {x[2] for x in hits if x[2] in sources.guids.conflicts}
     if clashes:
         raise LilToonError("\n".join(conflict_lines(sources.guids, clashes)))

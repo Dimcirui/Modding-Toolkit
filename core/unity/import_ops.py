@@ -313,6 +313,7 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
     from . import preview_materials
     from ..liltoon.pipeline import LilToonError
     try:
+        preview_materials.bind_slots(objects, wanted, sources)
         rep["preview"] = preview_materials.apply(list(objects.values()), sources, [avatar] + list(outfits))
     except LilToonError as e:                       # the material step reports the same clash
         notes["preview: " + str(e).splitlines()[0]] = 1

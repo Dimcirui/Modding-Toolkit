@@ -1365,6 +1365,24 @@ def _fixed_base(cls, base_path):
     return base
 
 
+def _missing_image_input(tree):
+    """Check connected file textures only. Packed and generated images need no disk file."""
+    pending = [n for n in tree.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output]
+    seen = set()
+    while pending:
+        node = pending.pop()
+        if node in seen:
+            continue
+        seen.add(node)
+        if node.type == 'TEX_IMAGE' and not node.mute:
+            image = node.image
+            if image and image.source == 'FILE' and not image.packed_file and image.filepath:
+                if not os.path.isfile(bpy.path.abspath(image.filepath, library=image.library)):
+                    return True
+        pending.extend(link.from_node for socket in node.inputs for link in socket.links)
+    return False
+
+
 def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, natives_root, sources, prefab):
     """lilToon mode: every Blender material with a lilToon .mat in *sources* is (re)made on
     the game's v2 lilToon template.  Returns the RE names made; the rest is left to the
@@ -1391,11 +1409,21 @@ def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, native
     src = lp.open_sources(sources)
     re_names = _re_names(mesh_col)
     prefabs = [prefab] if isinstance(prefab, str) else list(prefab or ())
-    pairs, rep = lp.pair(list(re_names), src, [bpy.path.abspath(p) for p in prefabs if p.strip()])
+    pairs, rep = lp.pair(list(re_names), src, [bpy.path.abspath(p) for p in prefabs if p.strip()],
+                         lp.slot_guids(_used_materials(mesh_col)))
     unresolved = lp.check_references(src, pairs)
     if rep["ambiguous"]:
         report('WARNING', "core.liltoon.ambiguous", n=len(rep["ambiguous"]), names=names(rep["ambiguous"]))
+    # An unpaired FBX can still point at the author's machine. Baking that
+    # broken image would permanently put Blender's magenta into the ALBD.
     fallback = rep["unmatched"] + rep["not_liltoon"]
+    broken = []
+    for name in fallback + list(rep["ambiguous"]):
+        mat = bpy.data.materials.get(name)
+        if mat and mat.node_tree and _missing_image_input(mat.node_tree):
+            broken.append(name)
+    if broken:
+        raise lp.LilToonError(T("core.liltoon.missing_fallback_image").format(names=names(broken)))
     if fallback:
         report('INFO', "core.liltoon.fallback", n=len(fallback), names=names(fallback))
     if unresolved:

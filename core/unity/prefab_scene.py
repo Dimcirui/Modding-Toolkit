@@ -29,6 +29,8 @@ _DOC = re.compile(r"^--- !u!(\d+) &(-?\d+)( stripped)?[^\n]*\n", re.M)
 _REF = re.compile(r"\{fileID: (-?\d+)(?:, guid: ([0-9a-fA-F]{32}))?[^}]*\}")
 _MOD = re.compile(r"(?m)^    - target: (\{[^}]*\})\s*\n\s+propertyPath: ([^\n]*)\n\s+value: ?([^\n]*)\n"
                   r"\s+objectReference: (\{[^}]*\})")
+_SLOT = re.compile(r"m_Materials\.Array\.data\[(\d+)\]$")
+_SLOTS = re.compile(r"(?m)^  m_Materials:[ \t]*(\[[^\n]*\]|(?:\n  -[ \t]+\{[^}]*\})*)")
 _WEIGHT = re.compile(r"m_BlendShapeWeights\.Array\.data\[(\d+)\]$")
 
 
@@ -64,11 +66,12 @@ class GameObject:
 
 
 class Component:
-    __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text", "mesh")
+    __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text", "mesh", "materials")
 
     def __init__(self, kind, owner=None):
         self.kind, self.owner = kind, owner
         self.enabled, self.removed = True, False
+        self.materials = {}      # slot -> GUID, empty string for an explicit null
         self.weights = {}        # blend shape index -> weight (0..100), overrides only
         self.script = None       # MonoBehaviour: (fileID, guid)
         self.text = ""
@@ -257,6 +260,7 @@ class Reader:
             scope.roots += child.roots
         # stripped stand-ins and the file's own objects
         own_tf = {}
+        mesh_filters = {}
         for cls, ident, stripped, kind, doc in docs:
             if kind == "PrefabInstance":
                 continue
@@ -285,14 +289,23 @@ class Reader:
             c = Component(kind, owner)
             c.enabled = _value(doc, "m_Enabled") != "0"
             if kind.endswith("Renderer"):
+                slots = _SLOTS.search(doc)
+                if slots:
+                    c.materials = {i: g.lower() if int(fid) else ""
+                                   for i, (fid, g) in enumerate(_REF.findall(slots[1]))}
                 c.weights = _weights(doc)
                 c.mesh = _ref(_field(doc, "m_Mesh"))
+            elif kind == "MeshFilter":
+                mesh_filters[owner] = _ref(_field(doc, "m_Mesh"))
             elif kind == "MonoBehaviour":
                 c.script = _ref(_field(doc, "m_Script"))
                 c.text = doc
             if owner is not None:
                 owner.comps.append(c)
             scope.comps[ident] = c
+        for c in scope.comps.values():
+            if c.kind == "MeshRenderer" and c.owner in mesh_filters:
+                c.mesh = mesh_filters[c.owner]
         for owner, father in own_tf.values():
             owner.parent = scope.objects.get(father) if father else None
             if owner.parent is None:
@@ -303,6 +316,7 @@ class Reader:
         return scope
 
     def _apply(self, child, doc):
+        sizes = {}
         for target, prop, value, ref in _MOD.findall(doc):
             fid = _ref(target)[0]
             prop = prop.strip().strip('"')
@@ -316,12 +330,20 @@ class Reader:
             elif prop == "m_Enabled" and c is not None:
                 c.enabled = value.strip() != "0"
             elif c is not None:
+                slot = _SLOT.fullmatch(prop)
+                if slot:
+                    file_id, guid = _ref(ref)
+                    c.materials[int(slot[1])] = guid if file_id else ""
+                elif prop == "m_Materials.Array.size" and value.strip().isdigit():
+                    sizes[c] = int(value)
                 m = _WEIGHT.match(prop)
                 if m:
                     try:
                         c.weights[int(m.group(1))] = float(value)
                     except ValueError:
                         pass
+        for c, size in sizes.items():
+            c.materials = {i: g for i, g in c.materials.items() if i < size}
         for key in ("m_RemovedComponents", "m_RemovedGameObjects"):
             m = re.search(r"(?m)^    " + key + r":[ \t]*(?:\[\])?((?:\n    -[ \t]*\{[^}]*\})*)", doc)
             for ref in re.findall(r"\{[^}]*\}", m.group(1)) if m else ():
@@ -372,6 +394,22 @@ def all_meshes(scope, reader):
         elif live and not out[at[key]][3]:
             out[at[key]] = (key[0], key[1], c, live)
     return out
+
+
+def material_slots(scope, reader):
+    """Yield mesh identity, renderer and (FBX slot, name, override GUID) in Unity order."""
+    for path, name, renderer, live in all_meshes(scope, reader):
+        owner = renderer.owner
+        if owner.fbx is not None and owner.node >= 0:
+            node = owner.fbx.nodes[owner.node]
+        else:
+            node = next((n for n in reader._load(path)[0] if n.is_mesh and n.name == name), None)
+        if node is None:
+            continue
+        order = node.material_order or range(len(node.materials))
+        slots = [(i, node.materials[i], renderer.materials.get(j))
+                 for j, i in enumerate(order) if i < len(node.materials)]
+        yield path, name, live, slots
 
 
 def live_meshes(scope, reader):

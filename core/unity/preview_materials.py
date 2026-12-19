@@ -13,6 +13,7 @@ so the generator copies it instead of baking).
 """
 
 import os
+import re
 
 import bpy
 
@@ -109,9 +110,64 @@ def build(mat, mat_dict):
     return True
 
 
+def _variant_name(mat, used):
+    """Two renderer variants must not export to one RE name (.001 is stripped)."""
+    base = re.sub(r"\.\d+$", "", mat.name)
+    if base in used:
+        stem = base.encode("utf8")[:46].decode("utf8", "ignore")
+        number = 1
+        while f"{stem}_slot{number}" in used or bpy.data.materials.get(f"{stem}_slot{number}"):
+            number += 1
+        base = mat.name = f"{stem}_slot{number}"
+    used.add(base)
+
+
+def bind_slots(objects, wanted, sources):
+    """Keep renderer overrides on the materials through mesh joining and splitting.
+
+    A shared FBX material may be overridden differently on two meshes. Split
+    only those users, before building any nodes. Ignore unused FBX slots.
+    """
+    from ..liltoon.pipeline import SLOT_GUID, _SUFFIX
+    variants = {}
+    used_names = set()
+    for (path, node), ob in objects.items():
+        renderer = wanted[path][node]
+        if not ob.material_slots:
+            continue
+        # Only used material indices become Unity submeshes, in first-face order.
+        order = dict.fromkeys(face.material_index for face in ob.data.polygons)
+        remaps = sources.model_materials(path)
+        for index, slot_index in enumerate(order):
+            if slot_index >= len(ob.material_slots):
+                continue
+            slot = ob.material_slots[slot_index]
+            mat = slot.material
+            if mat is None:
+                continue
+            guid = renderer.materials.get(index)
+            hit = sources.guids.get(guid) if guid else None
+            if hit and not (hit[1] if isinstance(hit, tuple) else hit).lower().endswith(".mat"):
+                guid = None  # embedded FBX material
+            if not guid:
+                guid = remaps.get(mat.name) or remaps.get(_SUFFIX.sub("", mat.name))
+            users = variants.setdefault(mat, {})
+            if guid not in users:
+                target = mat.copy() if users else mat
+                if guid or users:
+                    _variant_name(target, used_names)
+                if guid:
+                    target[SLOT_GUID] = guid
+                elif SLOT_GUID in target:
+                    del target[SLOT_GUID]
+                users[guid] = target
+            if users[guid] != mat:
+                slot.material = users[guid]
+
+
 def apply(objects, sources, prefabs):
     """Preview materials on *objects*' materials.  Returns {made, untextured, unpaired}."""
-    from ..liltoon.pipeline import pair, _SUFFIX
+    from ..liltoon.pipeline import pair, slot_guids, _SUFFIX
     mats = []
     for ob in objects:
         for slot in getattr(ob, "material_slots", ()):
@@ -120,10 +176,15 @@ def apply(objects, sources, prefabs):
     rep = dict(made=0, untextured=[], unpaired=[])
     if not mats:
         return rep
-    pairs, report = pair([m.name for m in mats], sources, list(prefabs))
+    bindings = slot_guids(mats)
+    pairs, report = pair([m.name for m in mats], sources, list(prefabs), bindings)
     for m in mats:
         d = pairs.get(m.name)
-        if d is None and (m.name in report["not_liltoon"] or m.name in report["unmatched"]):
+        if d is None and m.name in bindings:
+            hit = sources.guids.get(bindings[m.name])
+            path = hit[0] if isinstance(hit, tuple) else hit
+            d = next((v for v in sources.other if v["asset"] == path), None)
+        elif d is None and (m.name in report["not_liltoon"] or m.name in report["unmatched"]):
             d = _find_other(_SUFFIX.sub("", m.name), sources)
         if d is None:
             rep["unpaired"].append(m.name)
