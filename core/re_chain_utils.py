@@ -33,6 +33,7 @@ class REChainConfig:
     # 给定的链：[(链首骨名, [骨名, ...])]，代替 chain_role 标记与分解（Unity PhysBone）。
     # 目标集合里已有、或与已收路径共用骨骼的路径跳过。
     explicit_paths: list | None = None
+    created_collections: list | None = None  # optional rollback log for callers
 
 
 def _patch_chain_cleanup():
@@ -743,6 +744,8 @@ def _auto_create_chain_collection(config: REChainConfig):
         if col is None:
             return None, None, f"Collection not found: {full_name}"
 
+        if config.created_collections is not None:
+            config.created_collections.append(col.name)
         header = next(
             (o for o in col.all_objects if o.get("TYPE") == "RE_CHAIN_HEADER"),
             None

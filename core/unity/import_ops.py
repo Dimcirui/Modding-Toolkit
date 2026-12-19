@@ -22,6 +22,7 @@ The armature records where it came from (``mtk_unity_source``) for later steps.
 import json
 import os
 import re
+from contextlib import contextmanager
 
 import bpy
 
@@ -114,6 +115,33 @@ def _layer_of(layer, collection):
     return None
 
 
+@contextmanager
+def _preserve_skin_roots(path):
+    """Adapt just this import, keeping Blender's normal paths and FBX settings."""
+    try:
+        from io_scene_fbx import parse_fbx
+    except ImportError:  # another implementation of the import operator
+        yield
+        return
+
+    # The legacy operator parses internally, with no tree callback. Limit the
+    # hook to this path and restore it even on cancellation or an import error.
+    original = parse_fbx.parse
+    expected = os.path.normcase(os.path.abspath(path))
+
+    def parse(filepath, *args, **kwargs):
+        root, version = original(filepath, *args, **kwargs)
+        if os.path.normcase(os.path.abspath(filepath)) == expected:
+            fbx_tree.restore_skin_roots(root)
+        return root, version
+
+    parse_fbx.parse = parse
+    try:
+        yield
+    finally:
+        parse_fbx.parse = original
+
+
 def _import_fbx(context, path, collection):
     """Objects the importer made, imported into *collection*."""
     view = context.view_layer
@@ -123,11 +151,15 @@ def _import_fbx(context, path, collection):
     if layer is not None:
         view.active_layer_collection = layer
     try:
-        bpy.ops.import_scene.fbx(filepath=path, automatic_bone_orientation=False,
-                                 ignore_leaf_bones=False)
+        with _preserve_skin_roots(path):
+            result = bpy.ops.import_scene.fbx(filepath=path, automatic_bone_orientation=False,
+                                              ignore_leaf_bones=False)
     finally:
         view.active_layer_collection = prev
-    return [o for o in bpy.data.objects if o not in before]
+    made = [o for o in bpy.data.objects if o not in before]
+    if 'FINISHED' not in result or not made:
+        raise ValueError(T("core.unity.fbx_failed").format(path=path))
+    return made
 
 
 def _by_node(objects, nodes):
@@ -165,6 +197,19 @@ def _remove(ob):
     bpy.data.objects.remove(ob, do_unlink=True)
     if data is not None and data.users == 0:
         bpy.data.meshes.remove(data)
+
+
+def _unused_outfit_bones(arm, scope):
+    """Bones whose entire subtree is absent from the unpacked prefab and skin."""
+    present = {go.name for go in scope.objects.values()}
+    absent = set(arm.data.bones.keys()) - present
+    if absent:
+        present.update(chain_cull.weighted_bones(arm))
+        for bone in arm.data.bones:
+            if bone.name in present:
+                absent.discard(bone.name)
+                absent.difference_update(p.name for p in bone.parent_recursive)
+    return absent
 
 
 def mesh_key(path, node):
@@ -220,15 +265,40 @@ def refresh_mesh_list(op, ws):
         op.report({'WARNING'}, str(e))
 
 
-def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
+def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, require_armature=False):
     """Import the meshes of *avatar* and *outfits* (prefab paths) that are ticked:
     *ticks* maps ``mesh_key`` to a bool; a mesh it does not list (or no *ticks*)
     follows its default.  *cull*: remove the physics chains left without weight.
     Returns a report dict."""
-    notes = {}
+    rep = dict(models=[], unticked=[], weights=0, synced=0, ambiguous=[], ascii=[], notes={},
+               merged=[], armature=None, collection=None, culled=([], 0, []))
+    # An error can occur even after the body received its source record.
+    # Do not let a retry resume a half-imported avatar.
+    before = set(bpy.data.objects)
+    selected, active = list(context.selected_objects), context.view_layer.objects.active
+    try:
+        _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep)
+        if require_armature and rep["models"] and rep["armature"] is None:
+            raise ValueError(T("core.unity_flow.no_armature"))
+    except Exception:
+        coll = rep["collection"]
+        if coll is not None:
+            if context.mode != 'OBJECT':
+                bpy.ops.object.mode_set(mode='OBJECT')
+            for ob in list(coll.all_objects):
+                if ob not in before:
+                    bpy.data.objects.remove(ob, do_unlink=True)
+            bpy.data.collections.remove(coll)
+            for ob in selected:
+                ob.select_set(True)
+            context.view_layer.objects.active = active
+        raise
+    return rep
+
+
+def _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep):
+    notes = rep["notes"]
     reader = prefab_scene.Reader(_asset_path(sources.guids), notes)
-    rep = dict(models=[], unticked=[], weights=0, synced=0, ambiguous=[], ascii=[], notes=notes,
-               merged=[], armature=None, culled=([], 0, []))
     scopes = [(avatar, reader.read(avatar))]
     for p in outfits:
         scopes.append((p, reader.read(p)))
@@ -246,11 +316,15 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
             owner_of.setdefault(path, k)
     av_paths = [p for p in wanted if owner_of[p] == 0]
     if not av_paths:
-        return rep
+        return
+    if require_armature:
+        ascii_files = [os.path.basename(p) for p in wanted if not fbx_tree.is_binary_fbx(p)]
+        if ascii_files:
+            raise ValueError(T("core.unity.ascii_fbx").format(names=", ".join(ascii_files)))
     root_models = {o.fbx.path for o in scopes[0][1].roots if o.fbx is not None}
     primary = max(av_paths, key=lambda p: (p in root_models, len(wanted[p])))
     root = scopes[0][1].roots[0].name if scopes[0][1].roots else os.path.splitext(os.path.basename(avatar))[0]
-    coll = bpy.data.collections.new(root)
+    coll = rep["collection"] = bpy.data.collections.new(root)
     context.scene.collection.children.link(coll)
     objects, arms = {}, {}                          # (path, node) -> mesh object; path -> armatures
     for path in sorted(wanted, key=lambda p: (p != primary, owner_of[p])):
@@ -276,13 +350,23 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
     # consider actual skeletons from the avatar, never an added outfit.
     candidates = [(p, arm) for p in av_paths for arm in arms.get(p, ()) if arm.data.bones]
     if not candidates:
-        return rep
+        return
+
+    # Resolve rules before choosing the body. In an unpacked avatar a coat
+    # can have the same humanoid joints as the body plus many more bones.
+    renderers, rules = {}, {}
+    for path, found in arms.items():
+        k = owner_of[path]
+        for arm in found:
+            renderers[arm] = [c for node, c in wanted[path].items()
+                              if (ob := objects.get((path, node))) is not None and ob.find_armature() == arm]
+            rules[arm] = prefab_scene.merge_armature_for(scopes[k][1], renderers[arm], outfit=k > 0)
 
     def rank(item):
         path, arm = item
         names = {b.name.casefold() for b in arm.data.bones}
         core = len(names.intersection(("hips", "spine", "chest", "neck", "head")))
-        return path in root_models, core, len(names), len(wanted[path])
+        return path in root_models, core, rules[arm] is None, len(names), len(wanted[path])
 
     primary, body = max(candidates, key=rank)
     rep["armature"] = body
@@ -302,25 +386,53 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
                     kb.slider_max = max(kb.slider_max, skb.value)
                     kb.value = skb.value
                     rep["synced"] += 1
-    # every other armature into the body's
+    # Reserve names in stable FBX order, without changing the user's prefab
+    # order or the scope IDs used by the PhysBone and collider references.
+    options = {}
+    for path in sorted(arms, key=os.path.normcase):
+        k = owner_of[path]
+        sc = scopes[k][1]
+        tag = sc.roots[0].name if k and sc.roots else os.path.splitext(os.path.basename(path))[0]
+        for x in arms[path]:
+            if x == body:
+                continue
+            ma = rules[x]
+            opts = options[x] = dict(tag=tag)
+            if ma is not None:
+                opts.update(mode="ma", target=ma[1].rsplit("/", 1)[-1], prefix=ma[2], suffix=ma[3])
+            elif not k and path != primary:
+                parents = {b.name: b.parent.name if b.parent else None for b in x.data.bones}
+                opts["attach"] = prefab_scene.skin_attachment(sc, renderers[x], primary, parents)
+    plans = armature_merge.plan_merges(body, options)
+
     names_map = {}                                  # FBX path -> {its bone: body bone}
+    merge_roots = {}
+    attachments = {}
+    unused_branches = set()
     for path, found in arms.items():
         for x in found:
             if x == body:
                 continue
-            sc = scopes[owner_of[path]][1]
-            tag = sc.roots[0].name if owner_of[path] > 0 and sc.roots else ""
-            mas = prefab_scene.merge_armatures(sc)
-            ma = next((m for m in mas if m[0].fbx is not None and m[0].fbx.path == path), None) or \
-                (mas[0] if mas and owner_of[path] > 0 else None)
+            ma = rules[x]
+            unused = set()
+            if ma is not None and ma[0].fbx is None:
+                sc = scopes[owner_of[path]][1]
+                fid = next(fid for fid, go in sc.objects.items() if go is ma[0])
+                merge_roots.setdefault(path, []).append(fid)
+                unused = _unused_outfit_bones(x, sc)
+            r = armature_merge.merge(context, body, x, plan=plans[x])
+            # Only whole newly attached branches, never individual
+            # zero-weight tips or the body's own joints.
+            unused_branches.update(r["names"][n] for n in r["branches"] if n in unused)
             if ma is not None:
-                r = armature_merge.merge(context, body, x, mode="ma", target=ma[1].rsplit("/", 1)[-1],
-                                         prefix=ma[2], suffix=ma[3], tag=tag)
-            else:
-                r = armature_merge.merge(context, body, x, mode="near", tag=tag)
+                for name in r["branches"]:
+                    attachments.setdefault(name, {})[r["names"][name]] = os.path.normcase(path)
             rep["merged"].append(r)
-            names_map[path] = r["names"]
-    _record_source(body, avatar, primary, outfits, names_map)
+            names_map.setdefault(path, {}).update(r["names"])
+    # A PhysBone on a shared parent must not acquire both outfits' private
+    # extensions just because its Blender subtree now contains both.
+    private = {n: p for copies in attachments.values() if len(copies) > 1 for n, p in copies.items()}
+    _record_source(body, avatar, primary, outfits, names_map, owner_of, merge_roots, unused_branches, private)
     from . import preview_materials
     from ..liltoon.pipeline import LilToonError
     try:
@@ -329,11 +441,10 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
     except LilToonError as e:                       # the material step reports the same clash
         notes["preview: " + str(e).splitlines()[0]] = 1
     if cull:
-        rep["culled"] = _cull(context, body, primary, scopes, owner_of, names_map)
-    return rep
+        rep["culled"] = _cull(context, body, scopes)
 
 
-def _record_source(body, avatar, primary, outfits, names_map):
+def _record_source(body, avatar, primary, outfits, names_map, owner_of, merge_roots, unused_branches, private):
     """Where the armature came from, for the steps after the import: the prefabs, the
     outfit bones' names in the body (merging renames some), and the height of the
     highest bone head as imported (the physics step's scale reference)."""
@@ -341,6 +452,10 @@ def _record_source(body, avatar, primary, outfits, names_map):
     body[KEY_SOURCE] = json.dumps({
         "prefab": avatar, "fbx": primary, "outfits": list(outfits),
         "names": {os.path.normcase(p): m for p, m in names_map.items()},
+        "owners": {os.path.normcase(p): k for p, k in owner_of.items()},
+        "merge_roots": {os.path.normcase(p): ids for p, ids in merge_roots.items()},
+        "private_branches": private,
+        "unused_branches": sorted(unused_branches),
         "ref_bone": top.name if top else "",
         "ref_z": (body.matrix_world @ top.head_local).z if top else 0.0,
     }, ensure_ascii=False)
@@ -350,36 +465,120 @@ def read_source(arm):
     """The armature's ``mtk_unity_source`` record, or None."""
     raw = arm.get(KEY_SOURCE) if arm is not None else None
     try:
-        return json.loads(raw) if raw else None
-    except ValueError:
+        record = json.loads(raw) if raw else None
+    except (TypeError, ValueError):
         return None
+    if (not isinstance(record, dict) or not isinstance(record.get("prefab"), str)
+            or not record["prefab"].strip() or not isinstance(record.get("fbx", ""), str)):
+        return None
+    outfits = record.get("outfits", [])
+    if not isinstance(outfits, list) or not all(isinstance(p, str) and p.strip() for p in outfits):
+        return None
+    owners, names = record.get("owners", {}), record.get("names", {})
+    if not isinstance(owners, dict) or not isinstance(names, dict):
+        return None
+    if any(not isinstance(m, dict) or not all(isinstance(v, str) for v in m.values())
+           for m in names.values()):
+        return None
+    roots = record.get("merge_roots", {})
+    if not isinstance(roots, dict) or any(not isinstance(ids, list) or not all(isinstance(i, int) for i in ids)
+                                          for ids in roots.values()):
+        return None
+    unused = record.get("unused_branches", [])
+    if not isinstance(unused, list) or not all(isinstance(n, str) for n in unused):
+        return None
+    private = record.get("private_branches", {})
+    if not isinstance(private, dict) or not all(isinstance(p, str) for p in private.values()):
+        return None
+    return record
 
 
-def _cull(context, body, primary, scopes, owner_of, names_map):
-    """``chain_cull.cull`` on the PhysBone chains of every prefab, named as in *body*."""
-    bones = body.data.bones
-    paths_of = {}
-    for path, k in owner_of.items():
-        paths_of.setdefault(k, []).append(path)
+def _merge_owners(record, k, scope):
+    """Prefab-local IDs identify the owner of an unpacked armature."""
+    branches = {}
+    for path, ids in record.get("merge_roots", {}).items():
+        if record.get("owners", {}).get(path) == k:
+            for fid in ids:
+                if fid in scope.objects:
+                    branches.setdefault(scope.objects[fid], set()).add(path)
+    return branches
 
-    def bone_of(go, k):
+
+def foreign_branches(record, k, scope, root):
+    """Exclude other outfits' duplicated branches when walking a shared bone."""
+    private = record.get("private_branches")
+    if not private:
+        return set()
+    branches = _merge_owners(record, k, scope)
+    for go in prefab_scene.ancestors(root):
+        if go in branches:
+            own = branches[go]
+            break
+        if go.fbx is not None:
+            own = {os.path.normcase(go.fbx.path)}
+            break
+    else:
+        own = {p for p, owner in record.get("owners", {}).items() if owner == k} if k else set()
+    return {name for name, path in private.items() if path not in own}
+
+
+def bone_resolver(record, k, scope, bones):
+    """Same FBX/merged-name lookup for both culling and PhysBone planning."""
+    primary = os.path.normcase(record.get("fbx", ""))
+    names = record.get("names", {})
+    if "owners" in record:
+        own = [p for p, owner in record["owners"].items() if owner == k]
+    else:  # scenes saved before the owning prefab was recorded
+        paths = {os.path.normcase(m.path) for m in scope.models}
+        own = [p for p in names if p in paths] or list(names)
+        if not k:
+            own.insert(0, primary)
+
+    # Prefab-local IDs disambiguate two unpacked outfits with the same bone
+    # names. Keep legacy name lookup outside those branches and for old files.
+    branches = _merge_owners(record, k, scope)
+
+    def resolve(go):
         if go.fbx is not None and go.node >= 0:
-            path, name = go.fbx.path, go.fbx.nodes[go.node].name
-            return name if path == primary else names_map.get(path, {}).get(name)
-        name = go.name                              # an unpacked prefab's own object: named as the bone
-        for path in paths_of.get(k, ()):
-            hit = name if path == primary else names_map.get(path, {}).get(name)
-            if hit is not None:
+            p, n = os.path.normcase(go.fbx.path), go.fbx.nodes[go.node].name
+            hit = n if p == primary else names.get(p, {}).get(n)
+            return hit if hit in bones else None
+        if branches:
+            for parent in prefab_scene.ancestors(go):
+                if parent in branches:
+                    hits = {names.get(p, {}).get(go.name) for p in branches[parent]} & bones
+                    return next(iter(hits)) if len(hits) == 1 else None
+        for p in own:  # unpacked prefab, named as its bone
+            hit = go.name if p == primary else names.get(p, {}).get(go.name)
+            if hit in bones:
                 return hit
-        return name if name in bones else None
+        return go.name if go.name in bones else None
 
+    return resolve
+
+
+def _cull(context, body, scopes):
+    """Protect the nearest imported anchor, including non-bone collider offsets."""
+    record = read_source(body)
     chains, protected = [], set()
+    bones = set(body.data.bones.keys())
     for k, (_p, sc) in enumerate(scopes):
+        bone_of = bone_resolver(record, k, sc, bones)
         for root, ignored in prefab_scene.physbones(sc):
-            r = bone_of(root, k)
+            r = bone_of(root)
             if r is not None:
-                chains.append((r, {n for n in (bone_of(i, k) for i in ignored) if n}))
-        protected |= {n for n in (bone_of(c, k) for c in prefab_scene.colliders(sc)) if n}
+                skip = {n for n in (bone_of(i) for i in ignored) if n}
+                skip.update(foreign_branches(record, k, sc, root))
+                chains.append((r, skip))
+        for go in prefab_scene.colliders(sc):
+            seen = set()
+            while go is not None and go not in seen:
+                seen.add(go)
+                n = bone_of(go)
+                if n:
+                    protected.add(n)
+                    break
+                go = go.parent
     return chain_cull.cull(context, body, chains, protected)
 
 
@@ -399,6 +598,7 @@ class MT_OT_UnityImport(bpy.types.Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     ws_attr: bpy.props.StringProperty(options={'HIDDEN'})
+    require_armature: bpy.props.BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -436,8 +636,9 @@ class MT_OT_UnityImport(bpy.types.Operator):
                 return {'CANCELLED'}
         ticks = {m.key: m.keep for m in ws.unity_meshes} or None
         try:
-            rep = import_unity(context, sources, prefab, outfits, ticks, cull=ws.unity_cull_chains)
-        except (OSError, ValueError, fbx_tree.FbxError) as e:
+            rep = import_unity(context, sources, prefab, outfits, ticks, cull=ws.unity_cull_chains,
+                               require_armature=self.require_armature)
+        except (OSError, ValueError, RuntimeError, fbx_tree.FbxError) as e:
             self.report({'ERROR'}, str(e))
             return {'CANCELLED'}
         for msg in rep["notes"]:
@@ -456,8 +657,12 @@ class MT_OT_UnityImport(bpy.types.Operator):
             self.report({'INFO'}, T("core.unity.merged").format(
                 name=r["armature"], merged=r["merged"], added=r["added"]))
             if r["renamed"]:
+                pairs = list(r["renamed"].items())
+                summary = ", ".join("%s -> %s" % kv for kv in pairs[:6])
+                if len(pairs) > 6:
+                    summary += " … (+%d)" % (len(pairs) - 6)
                 self.report({'WARNING'}, T("core.unity.renamed").format(
-                    names=", ".join("%s -> %s" % kv for kv in r["renamed"].items())))
+                    names=summary))
         roots, n, kept = rep["culled"]
         if n:
             self.report({'INFO'}, T("core.unity.culled").format(chains=len(roots), bones=n))

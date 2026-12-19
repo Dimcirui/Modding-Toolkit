@@ -45,6 +45,22 @@ def test_stretch_rate_shortens_capsule():
     _close(float(seg[1][0]), 0.18)
 
 
+def test_wilds_capsule_contacts():
+    # Two thin capsules cross between sample points.
+    seg = rc.node_segment((0, 0, 0), (1, 0, 0), "2", wilds=True)
+    thin = ((.06, -.1, 0), (.06, .1, 0), .001, .001)
+    _close(rc.clearance(seg, .002, thin, wilds=True), -.003)
+    # Parallel segments and closest endpoints.
+    parallel = ((.3, .01, 0), (.6, .01, 0), .002, .002)
+    _close(rc.clearance(seg, .001, parallel, wilds=True), .007)
+    # A short axis becomes its first point. A collapsed stretch range is skipped.
+    tiny = ((0, .008, 0), (0, 0, 0), .001, .001)
+    _close(rc.clearance(seg, .002, tiny, wilds=True), .005)
+    a, b = rc.node_segment(*tiny[:2], "2", wilds=True)
+    assert np.array_equal(a, b) and a[1] == .008
+    assert rc.node_segment(*thin[:2], "2", .5, .5, wilds=True) is None
+
+
 def test_shrink():
     assert rc.shrunk_radius(0.03, [0.01]) == 0.03                  # clear: untouched
     _close(rc.shrunk_radius(0.03, [-0.01, -0.02]), 0.03 - 0.02 - rc.GAP)

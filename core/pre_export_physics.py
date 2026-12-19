@@ -746,9 +746,11 @@ def value_problems(col, header_values=None, arm=None):
             out.append((grp, 'none_radius', {}))
         if len(shapes) > 1 and shapes[-1] == _NODE_CAPSULE:
             out.append((grp, 'last_capsule', {}))
-        if (int(getattr(g, "clspFlags0", 0)) == 0 and all(s == _NODE_NONE for s in shapes)
-                and not any(w in terminal_ref(nodes).lower() for w in _CHEST_WORDS)):
-            out.append((grp, 'no_collision', {}))
+        if int(getattr(g, "clspFlags0", 0)) == 0 and all(s == _NODE_NONE for s in shapes):
+            terminal = terminal_ref(nodes)
+            if (grp.get("mtk_unity_no_colliders") != terminal
+                    and not any(w in terminal.lower() for w in _CHEST_WORDS)):
+                out.append((grp, 'no_collision', {}))
     return out
 
 

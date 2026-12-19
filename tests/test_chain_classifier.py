@@ -18,6 +18,10 @@ import _harness
 def run():
     _harness.setup(version=(4, 3, 0))
     cc = _harness.load_standalone("chain_classifier", "core/chain_classifier.py")
+    chest = types.SimpleNamespace(name="Chest", parent=None)
+    heads = {n: types.SimpleNamespace(name=n, parent=chest, children=[]) for n in ("XYZ", "Bust_L")}
+    assert cc.classify_heads(heads, set(heads))["XYZ"] == "body_jiggle"
+    assert cc.classify_heads(heads, set(heads), region_defaults=False) == {"XYZ": None, "Bust_L": "body_jiggle"}
     with open(os.path.join(_harness.ROOT, "assets/presets/physics/physics_presets.json"),
               encoding="utf-8") as f:
         presets = json.load(f)["types"]

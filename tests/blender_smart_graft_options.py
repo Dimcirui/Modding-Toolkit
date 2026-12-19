@@ -185,6 +185,17 @@ def main():
         else:
             check(f"{game}: no MHWI slot items", plan.items == [], plan.items)
 
+    # Unity supplies the explicit dependencies of its own physics plan.
+    src, tgt = build("mhws.json")
+    settings = bpy.context.scene.mhw_suite_settings
+    settings.import_preset_enum = settings.target_preset_enum = "mhws.json"
+    result = bpy.ops.modder.smart_graft(
+        "EXEC_DEFAULT", drop_helpers=True, add_end=False, resolve_forks=False, decimate=True,
+        preserve_bones=json.dumps(["IK_dummy"] + [f"Hair_{i}" for i in range(5)]))
+    check("Unity: zero-weight anchor preserved", result == {"FINISHED"} and "IK_dummy" in tgt.data.bones)
+    check("Unity: planned chain survives decimation", all(f"Hair_{i}" in tgt.data.bones for i in range(5)))
+    check("Unity: no heuristic tail", "Hair_4_End" not in tgt.data.bones)
+
 
 class Stub:
     calls = []

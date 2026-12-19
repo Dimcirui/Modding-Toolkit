@@ -20,7 +20,7 @@ class Obj:
             setattr(self, k, types.SimpleNamespace(**v))
 
     def get(self, key, default=None):
-        return self._type if key == "TYPE" else default
+        return self._type if key == "TYPE" else getattr(self, key, default)
 
 
 class Col:
@@ -158,6 +158,10 @@ def run():
     assert ("T_hair", "zero_segment") in got          # H1 and H2 share a head
     assert ("T_branch", "branch_exe") in got          # B0 hangs off H1, same Exe Order
     assert ("T_ear", "no_collision") in got
+    bare.mtk_unity_no_colliders = "B1"
+    assert not any(c == "no_collision" for _, c, _ in pp.value_problems(Col([bare]), None, arm))
+    bare.mtk_unity_no_colliders = "Other"
+    assert any(c == "no_collision" for _, c, _ in pp.value_problems(Col([bare]), None, arm))
     assert ("S0", "link_collision_off") in got
     assert "link_collision_off" in pp.VALUE_ERRORS and "angle_limit" not in pp.VALUE_ERRORS
     st.re_chain_chainsettings.groupDefaultAttr = 0x10000

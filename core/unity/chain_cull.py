@@ -50,7 +50,12 @@ def cull(context, arm, chains, protected=()):
     drop, roots, kept, keep = set(), [], [], set()
     for root, ignored in chains:
         bones = chain_bones(arm, root, set(ignored))
-        if not bones or bones & weighted:
+        if bones & weighted:
+            # An overlapping unweighted component must not remove a real
+            # unweighted tip belonging to a retained chain.
+            keep |= bones
+            continue
+        if not bones:
             continue
         if bones & protected:
             if root not in kept:
@@ -61,6 +66,7 @@ def cull(context, arm, chains, protected=()):
             roots.append(root)
         drop |= bones
     drop -= keep
+    roots = [n for n in roots if n in drop]
     if not drop:
         return [], 0, kept
     if context.mode != 'OBJECT':

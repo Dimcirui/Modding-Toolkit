@@ -103,6 +103,7 @@ def read_physbone(text):
 def read_collider(text):
     f = {"shapeType": int(_scalar(text, "shapeType") or 0),
          "insideBounds": int(_scalar(text, "insideBounds") or 0),
+         "bonesAsSpheres": int(_scalar(text, "bonesAsSpheres") or 0),
          "radius": _scalar(text, "radius") or 0.0,
          "height": _scalar(text, "height") or 0.0,
          "position": _vec(text, "position") or (0.0, 0.0, 0.0),
@@ -114,3 +115,46 @@ def collider_refs(text):
     """fileIDs of the PhysBone's ``colliders:`` list (0 for an empty slot)."""
     m = re.search(r"(?m)^  colliders:[ \t]*(?:\[\])?((?:\n  -[ \t]*\{[^}]*\})*)", text)
     return [int(x) for x in re.findall(r"fileID: (-?\d+)", m.group(1))] if m else []
+
+
+def apply_override(fields, refs, prop, value, ref):
+    """Apply a PrefabInstance modification to the parsed component, not its base YAML.
+
+    Reference overrides are already IDs in the enclosing instance. Scalar/curve
+    changes are applied from the innermost prefab out, just like enable flags.
+    """
+    if prop == "rootTransform":
+        refs[prop] = [ref]
+        return
+    array = re.fullmatch(r"(ignoreTransforms|colliders)\.Array\.(size|data\[(\d+)\])", prop)
+    curve = re.fullmatch(r"(\w+)\.m_Curve\.Array\.(size|data\[(\d+)\]\.(time|value|inSlope|outSlope))", prop)
+    try:
+        if array or (curve and curve[1] in CURVES):
+            m = array or curve
+            seq = (refs if array else fields).setdefault(m[1], [])
+            size = int(value) if m[2] == "size" else int(m[3]) + 1
+            if not 0 <= size <= 65536:
+                return
+            if len(seq) < size:
+                seq.extend([0 if array else (0., 0., 0., 0.)] * (size - len(seq)))
+            if m[2] == "size":
+                del seq[size:]
+            elif array:
+                seq[size - 1] = ref
+            else:
+                key = list(seq[size - 1])
+                key[("time", "value", "inSlope", "outSlope").index(m[4])] = float(value)
+                seq[size - 1] = tuple(key)
+        elif prop in FLOATS or prop == "height":
+            fields[prop] = float(value)
+        elif prop in INTS or prop in ("insideBounds", "shapeType", "bonesAsSpheres"):
+            fields[prop] = int(value)
+        else:
+            name, _, axis = prop.partition(".")
+            v = fields.get(name)
+            if isinstance(v, tuple) and axis in tuple("xyzw"[:len(v)]):
+                vec = list(v)
+                vec["xyzw".index(axis)] = float(value)
+                fields[name] = tuple(vec)
+    except (ValueError, OverflowError):
+        return  # invalid serialized value: leave the base value in place

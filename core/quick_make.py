@@ -38,6 +38,8 @@ KEY_TPOSED = "mt_quick_tposed"
 KEY_ALIGNED = "mt_quick_aligned"
 #: Source-specific import preparation done
 KEY_PREPARED = "mt_quick_prepared"
+# A converted pair must not be resumed through another game's workspace.
+KEY_GAME = "mt_quick_game"
 
 _ADDON_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -120,6 +122,10 @@ def find_pair(context):
         src = armature(obj_prop(active, KEY_SRC))
         if src is not None:
             return src, active
+        # A newly imported Unity source has no reference yet. Do not borrow
+        # the only other converted pair in the scene for T-pose or grafting.
+        if active.get("mtk_unity_source") and active.select_get() and len(context.selected_objects) == 1:
+            return None, None
     arms = [o for o in context.selected_objects if o.type == 'ARMATURE']
     if active is not None and len(arms) == 2 and active in arms:
         other = arms[0] if arms[1] == active else arms[1]
@@ -710,21 +716,29 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
     # bone).  The scale compares world arm heights, so ground first, then scale about
     # the ground.
     bpy.ops.object.mode_set(mode='OBJECT')
-    if ground_to_mesh:
-        drop_to_ground(context, src)
+    ground_shift = drop_to_ground(context, src) if ground_to_mesh else 0.0
 
     scale = calc_arm_scale(src, ref, detected, profile.ref_arm_bones)
     bpy.ops.object.select_all(action='DESELECT')
     src.select_set(True)
     context.view_layer.objects.active = src
-    loc = src.matrix_world.translation
+    loc = src.matrix_world.translation.copy()
     bpy.ops.transform.resize(value=(scale, scale, scale),
                              center_override=(loc.x, loc.y, 0.0))
     bpy.ops.object.transform_apply(scale=True)
+    if src.get("mtk_unity_source"):
+        # Absolute height also changes when grounding or culling the top bone.
+        src["mtk_unity_port_scale"] = scale
 
     # 4. Y offset
     context.view_layer.update()
     dy = calc_y_offset(src, ref, detected, profile.ref_arm_bones)
+    if src.get("mtk_unity_source"):
+        # The FBX scene origin is not a bone. Carry it through grounding,
+        # scaling about (loc.x, loc.y, 0) and the applied alignment offset.
+        offset = dy if abs(dy) > 1e-4 or ground_to_mesh else 0.0
+        src["mtk_unity_port_origin"] = (loc.x * (1 - scale), loc.y * (1 - scale) + offset,
+                                        ground_shift * scale)
     # grounding moved the armature: apply the location too, or it stays in the transform
     if abs(dy) > 1e-4 or ground_to_mesh:
         src.location.y += dy
@@ -747,6 +761,7 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
     col = ref_model_ops.move_into_mesh_collection([ref], os.path.splitext(ref_file)[0])
 
     link_pair(src, ref, keep_twist=keep_twist)
+    ref[KEY_GAME] = profile.game_code
 
     # 5 + 6. snap, then the game's fixups on the aligned rig.  The aux-bone step needs the
     # meshes bound to the reference, so it runs in convert.
@@ -1096,6 +1111,9 @@ def draw_convert(op, context, profile):
                       ("add_end", "core.standard_ops.graft_add_end"),
                       ("resolve_forks", "core.standard_ops.graft_resolve_forks"),
                       ("decimate", "core.standard_ops.graft_decimate")):
+        if prop == "resolve_forks" and src is not None and src.get("mtk_unity_source"):
+            col.label(text=T("core.quick_chain_ops.unity_topology"), icon='INFO')
+            continue
         sub = col.row()
         sub.separator(factor=2.0)
         sub.enabled = op.graft
@@ -1172,6 +1190,23 @@ def run_convert(op, context, profile):
         op.report({'WARNING'}, T("mhws.quick.unweighted_left").format(
             n=len(left), names=", ".join(left[:6]) + (" ..." if len(left) > 6 else "")))
 
+    # Only a Unity quick conversion owns a PhysBone plan. Keep source members
+    # through the automatic merges; manual grafts and MMD retain their defaults.
+    unity_plan = None
+    protected = set()
+    if op.graft and src.get("mtk_unity_source"):
+        from .unity import import_ops, physics
+        from .liltoon.pipeline import LilToonError
+        ws = getattr(context.scene, profile.ws_attr, None)
+        try:
+            unity_plan = physics.prepare_graft(src, import_ops.sources_of(ws), op.add_end)
+        except (ValueError, OSError, LilToonError) as e:
+            op.report({'ERROR'}, T("core.quick_chain_ops.unity_failed").format(err=e))
+            return {'CANCELLED'}
+        if unity_plan.chains:
+            protected = unity_plan.protected()
+            merge_names = [n for n in merge_names if n not in protected]
+
     # 1. selected bones (helpers, facial) merge into parents with their weights.
     #    Expressions go through shape keys (SKS): no facial weights are kept
     if merge_names:
@@ -1186,10 +1221,21 @@ def run_convert(op, context, profile):
     # 3. graft the physics bones
     if op.graft:
         select_only(context, (src, ref), ref)
-        bpy.ops.modder.smart_graft('EXEC_DEFAULT', drop_helpers=op.drop_helpers,
-                                   add_end=op.add_end,
-                                   resolve_forks=op.resolve_forks,
-                                   decimate=op.decimate)
+        graft_options = dict(drop_helpers=op.drop_helpers, add_end=op.add_end,
+                             resolve_forks=op.resolve_forks, decimate=op.decimate)
+        if unity_plan is not None and unity_plan.chains:
+            graft_options.update(add_end=False, resolve_forks=False,
+                                 preserve_bones=json.dumps(sorted(protected), ensure_ascii=False))
+        grafted = bpy.ops.modder.smart_graft('EXEC_DEFAULT', **graft_options)
+        if unity_plan is not None and unity_plan.chains and 'FINISHED' not in grafted:
+            op.report({'ERROR'}, T("core.unity_flow.graft_failed"))
+            return {'CANCELLED'}
+        if unity_plan is not None:
+            try:
+                physics.finish_graft(context, src, ref, unity_plan)
+            except ValueError as e:
+                op.report({'ERROR'}, T("core.quick_chain_ops.unity_failed").format(err=e))
+                return {'CANCELLED'}
 
     meshes = pose_bake.attached_meshes(src)
     if not meshes:
@@ -1229,6 +1275,7 @@ def run_convert(op, context, profile):
     if op.hide_source and op.rebind:
         src.hide_set(True)
     if op.rebind:
+        ref[KEY_GAME] = profile.game_code
         ref[KEY_DONE] = True
         src[KEY_DONE_SRC] = True
 

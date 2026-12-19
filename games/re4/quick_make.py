@@ -800,7 +800,17 @@ class RE4_OT_QuickExport(bpy.types.Operator):
         # 1. 绑定：整模进身体组；骨架文件一律由原生骨架对齐到模型得出（物理骨不能进
         #    .skeleton.5，df9851d），主体不带假骨
         settings.re4_export_scheme = sfile
-        chain_col = single_chain_collection() if ws.bind_physics else None
+        chain_col = None
+        if ws.bind_physics:
+            if src.get("mtk_unity_source"):
+                from ...core.quick_chain_ops import _own_collection
+                try:
+                    chain_col = _own_collection(ref, "chain", scene=scene)
+                except ValueError as e:
+                    self.report({'ERROR'}, str(e))
+                    return {'CANCELLED'}
+            else:
+                chain_col = single_chain_collection()
         bind_scheme(scene, scheme, mesh_col, mdf_col, chain_col)
         settings.re4_use_body_arm = True
         settings.re4_use_fakebone = False

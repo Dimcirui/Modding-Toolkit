@@ -3237,8 +3237,8 @@ STRINGS = {
     "core.quick_chain_ops.done": {
         "EN": "Chains built on {arm} into {col}", "ZH": "已在 {arm} 上创建物理链，放入 {col}"},
     "core.quick_chain_ops.unity_done": {
-        "EN": "{groups} chain groups from {chains} PhysBones, {colliders} colliders, {limits} angle limits, into {col}",
-        "ZH": "按 {chains} 个 PhysBone 建了 {groups} 条链，{colliders} 个碰撞体，{limits} 个角度限制，放入 {col}"},
+        "EN": "{groups} chain groups from {chains} PhysBones, {colliders} colliders on {slots} bits, {limits} angle limits, into {col}",
+        "ZH": "按 {chains} 个 PhysBone 建了 {groups} 条链，{colliders} 个碰撞体共用 {slots} 个过滤位，{limits} 个角度限制，放入 {col}"},
     "core.quick_chain_ops.mmd_done": {
         "EN": "{groups} chain groups from the MMD physics, {limits} angle limits from its joints ({kept} locked or free joints kept the ramp), {settings} Chain Settings tuned, into {col}",
         "ZH": "按 MMD 物理建了 {groups} 条链，{limits} 个角度限制取自 joint（{kept} 个锁死或不限的 joint 沿用坡度），调整了 {settings} 个 Chain Settings，放入 {col}"},
@@ -3253,19 +3253,50 @@ STRINGS = {
         "ZH": "有 {n} 个 joint 把相邻的链横向连在一起（裙摆环），没有转过来"},
     "core.quick_chain_ops.unity_failed": {
         "EN": "Could not read the Unity physics: {err}", "ZH": "读取 Unity 物理失败：{err}"},
+    "core.quick_chain_ops.unity_topology": {
+        "EN": "PhysBone controls branches and protects simulated bones from simplification",
+        "ZH": "按 PhysBone 拆分支链，精简时保留模拟骨骼"},
+    "core.quick_chain_ops.unity_plan_notes": {
+        "EN": "PhysBone conversion notes ({n}): {names}",
+        "ZH": "PhysBone 转换提示（{n}）：{names}"},
+    "core.quick_chain_ops.unity_existing": {
+        "EN": "Using the existing Unity chains in {col}.",
+        "ZH": "已复用 {col} 中现有的 Unity 物理链。"},
     "core.quick_chain_ops.unity_none": {
         "EN": "The Unity avatar has no PhysBone on bones this skeleton still has",
         "ZH": "Unity 模型里没有落在这具骨架现有骨骼上的 PhysBone"},
     "core.quick_chain_ops.unity_missing_roots": {
-        "EN": "{n} PhysBone roots are not on the game skeleton: {names}",
-        "ZH": "{n} 个 PhysBone 根骨不在游戏骨架上：{names}"},
+        "EN": "Skipped {n} PhysBones with missing or culled source roots: {names}",
+        "ZH": "跳过 {n} 个缺少源根骨或根骨已被剔除的 PhysBone：{names}"},
     "core.quick_chain_ops.unity_collider_failed": {
         "EN": "{n} colliders could not be placed: {names}", "ZH": "{n} 个碰撞体没能生成：{names}"},
     "core.quick_chain_ops.unity_planes_skipped": {
         "EN": "{n} plane colliders skipped (needs RE-Chain-Editor-DimFork): {names}",
         "ZH": "跳过 {n} 个平面碰撞体（需要 RE-Chain-Editor-DimFork）：{names}"},
     "core.quick_chain_ops.unity_too_many": {
-        "EN": "{n} colliders over the limit of 32 were left out", "ZH": "超出 32 个上限，{n} 个碰撞体未生成"},
+        "EN": "Skipped {n} colliders beyond the mask or file capacity: {names}",
+        "ZH": "过滤位或文件容量不足，跳过 {n} 个碰撞体：{names}"},
+    "core.quick_chain_ops.unity_inside": {
+        "EN": "Skipped {n} inward constraints to avoid pushing bones outward: {names}",
+        "ZH": "为避免反向推开骨骼，跳过 {n} 个内部约束（insideBounds）：{names}"},
+    "core.quick_chain_ops.unity_body": {
+        "EN": "Body jiggle kept collision off on {n} groups with explicit colliders: {names}",
+        "ZH": "按身体抖动规则保留无碰撞设置，涉及 {n} 条指定了碰撞体的链：{names}"},
+    "core.quick_chain_ops.unity_plane_sides": {
+        "EN": "Rest nodes on both sides of {n} planes, kept original normals: {names}",
+        "ZH": "{n} 个平面两侧都有静止节点，已保留原法线：{names}"},
+    "core.quick_chain_ops.unity_flipped": {
+        "EN": "Oriented {n} planes toward their nodes at rest",
+        "ZH": "已将 {n} 个平面的法线转向静止节点所在侧"},
+    "core.quick_chain_ops.unity_spheres": {
+        "EN": "Mixed Bones As Spheres settings, used spheres for {n} groups: {names}",
+        "ZH": "同一条链引用的碰撞体对节点形状要求不同，{n} 条链统一使用球形节点：{names}"},
+    "core.quick_chain_ops.unity_slot_conflicts": {
+        "EN": "Not enough free CLSP bits. Filters overlap {n} existing collections and may cause cross-part collisions: {names}",
+        "ZH": "CLSP 空闲过滤位不足，与 {n} 个已有集合共用过滤位，可能产生跨部件碰撞：{names}"},
+    "core.quick_chain_ops.unity_contacts": {
+        "EN": "{n} nodes overlap colliders at rest. Original radii kept: {names}",
+        "ZH": "{n} 个节点在静止时与碰撞体重叠，保留原始半径：{names}"},
     "core.quick_chain_ops.unity_skipped": {
         "EN": "{n} PhysBones skipped: their bones were not imported or were removed",
         "ZH": "跳过 {n} 个 PhysBone：它们的骨骼没有导入或已被剔除"},
@@ -3390,6 +3421,7 @@ STRINGS = {
                                "ZH": "找到 {n} 个 avatar prefab，请在 Mod 工作区指定 prefab：{names}"},
     "core.unity.no_prefab": {"EN": "Prefab not found: {path}", "ZH": "找不到 prefab：{path}"},
     "core.unity.no_models": {"EN": "The prefab shows no model", "ZH": "该 prefab 没有显示任何模型"},
+    "core.unity.fbx_failed": {"EN": "FBX import failed: {path}", "ZH": "FBX 导入失败：{path}"},
     "core.unity.ascii_fbx": {"EN": "ASCII FBX cannot be imported, re-export as binary: {names}",
                              "ZH": "ASCII FBX 无法导入，请另存为二进制：{names}"},
     "core.unity.ambiguous": {"EN": "Several FBX nodes share these names, default state not applied: {names}",
@@ -3453,6 +3485,29 @@ STRINGS = {
         "ZH": "{n} 个文件导出失败，Mod 不完整（原因见系统控制台）"},
     "core.unity_flow.stopped": {"EN": "Stopped at {stage}. {err}", "ZH": "停在「{stage}」这一步。{err}"},
     "core.unity_flow.no_armature": {"EN": "No imported armature found", "ZH": "找不到导入的骨架"},
+    "core.unity_flow.multiple_sources": {
+        "EN": "Several Unity rigs match. Select the source or its game skeleton and retry.",
+        "ZH": "找到多具匹配的 Unity 骨架，请选中要使用的源骨架或目标骨架再重试。"},
+    "core.unity_flow.different_prefab": {
+        "EN": "The avatar or outfits differ from the import. Restore the original selection or import in a new scene.",
+        "ZH": "本体或服装与导入记录不同。请恢复原来的选择，或在新场景中导入。"},
+    "core.unity_flow.different_game": {
+        "EN": "This rig belongs to {game}. Switch back or import in a new scene.",
+        "ZH": "此骨架已用于 {game}。请切回对应游戏，或在新场景中导入。"},
+    "core.unity_flow.bad_source": {"EN": "Invalid Unity source record", "ZH": "Unity 导入记录损坏"},
+    "core.unity_flow.bone_limit": {
+        "EN": "{game} mesh has {n} weighted bones (limit {limit}). Reduce the weighted bones or split the mesh "
+              "before exporting. Material generation has not started.",
+        "ZH": "{game} 网格有 {n} 根带权重骨骼，上限为 {limit}。请减少带权重骨骼或拆分部件后再导出。尚未生成材质。"},
+    "core.unity_flow.ambiguous_physics": {
+        "EN": "Cannot pick a unique {kind} for {arm}. Check collection bindings: {names}",
+        "ZH": "无法为 {arm} 唯一确定 {kind}，请检查集合绑定：{names}"},
+    "core.unity_flow.bad_pair": {"EN": "Check the link between the source and game skeletons.",
+                                 "ZH": "源骨架与目标骨架配对不一致，请检查骨架。"},
+    "core.unity_flow.graft_failed": {"EN": "Bone graft cancelled. Conversion stopped.",
+                                     "ZH": "骨骼接枝已取消，转换已停止。"},
+    "core.unity_flow.no_physics": {"EN": "No active PhysBones. Skipped physics.",
+                                   "ZH": "没有启用的 PhysBone，已跳过物理步骤。"},
     "core.unity_flow.shape_keys_skipped": {"EN": "Shape keys not set up: {err}", "ZH": "未设置形态键：{err}"},
     "core.unity_flow.import": {"EN": "Import", "ZH": "导入"},
     "core.unity_flow.tpose": {"EN": "T-Pose", "ZH": "转 T-pose"},

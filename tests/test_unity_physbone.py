@@ -65,6 +65,7 @@ MonoBehaviour:
   rootTransform: {fileID: 0}
   shapeType: 1
   insideBounds: 0
+  bonesAsSpheres: 1
   radius: 0.08
   height: 0.4
   position: {x: 0, y: 0.1, z: 0}
@@ -88,6 +89,9 @@ def run():
 
     c = pb.read_collider(COLLIDER)
     assert c["shapeType"] == 1 and c["insideBounds"] == 0 and c["radius"] == 0.08 and c["height"] == 0.4
+    assert c["bonesAsSpheres"] == 1
+    pb.apply_override(c, {}, "bonesAsSpheres", "0", None)
+    assert c["bonesAsSpheres"] == 0
     assert c["position"] == (0.0, 0.1, 0.0) and abs(c["rotation"][3] - 0.7071068) < 1e-9
     print("  read_collider               OK")
 

@@ -18,7 +18,7 @@ Positions are taken from the rest frames, so a posed rig reads the same.
 
 import numpy as np
 
-from .collider_fit import read_colliders, surface_distance, arm_scale
+from .collider_fit import read_colliders, segment_distance, surface_distance, arm_scale
 
 #: Left between a shrunk node and the collider.
 GAP = 0.001
@@ -41,7 +41,12 @@ def clsp_mask(a, b):
 
 # ── geometry ────────────────────────────────────────────────────────────────
 
-def node_segment(p, p_next, shape, rate0=1.0, rate1=1.0):
+def _wilds_segment(a, b):
+    # Wilds treats a capsule shorter than 1 cm as a sphere at its start.
+    return (a, a) if (b - a) @ (b - a) < 1e-4 else (a, b)
+
+
+def node_segment(p, p_next, shape, rate0=1.0, rate1=1.0, *, wilds=False):
     """The node's collision core as a segment (start == end for a sphere), or
     None when it does not collide (a capsule on the last node)."""
     p = np.asarray(p, float)
@@ -49,13 +54,35 @@ def node_segment(p, p_next, shape, rate0=1.0, rate1=1.0):
         return p, p
     if shape == _NODE_CAPSULE and p_next is not None:
         q = np.asarray(p_next, float)
-        return q + rate0 * (p - q), p + rate1 * (q - p)
+        ends = q + rate0 * (p - q), p + rate1 * (q - p)
+        if wilds:
+            return _wilds_segment(*ends) if rate0 + rate1 > 1.0 else None
+        return ends
     return None
 
 
-def clearance(segment, radius, collider):
+def _axis_distance(a, b, c, d):
+    """Closest points on two segments are interior, or at least one is an endpoint."""
+    u, v, w = b - a, d - c, a - c
+    uu, uv, vv = u @ u, u @ v, v @ v
+    if not uu:
+        return segment_distance(a[None, :], c, d)[0][0]
+    det = uu * vv - uv * uv
+    if det > 0:
+        s = (uv * (v @ w) - vv * (u @ w)) / det
+        t = (uu * (v @ w) - uv * (u @ w)) / det
+        if 0 <= s <= 1 and 0 <= t <= 1:
+            return np.linalg.norm(w + s * u - t * v)
+    return min(segment_distance(np.array([a, b]), c, d)[0].min(),
+               segment_distance(np.array([c, d]), a, b)[0].min())
+
+
+def clearance(segment, radius, collider, *, wilds=False):
     """Gap between a node's surface and a collider's surface (negative: overlap)."""
     a, b = segment
+    if wilds and collider[2] == collider[3]:
+        c, d = _wilds_segment(np.asarray(collider[0], float), np.asarray(collider[1], float))
+        return float(_axis_distance(a, b, c, d)) - collider[2] - radius
     t = np.linspace(0.0, 1.0, _SAMPLES if np.any(a != b) else 1)
     pts = a + t[:, None] * (b - a)
     return float(np.min(surface_distance(pts, collider))) - radius
@@ -143,20 +170,25 @@ def _nodes(group_obj):
     return [c for c in group_obj.children_recursive if c.get("TYPE") == "RE_CHAIN_NODE"]
 
 
-def check(chain_col, arm, clsp_cols, groups=None):
+def check(chain_col, arm, clsp_cols, groups=None, planes=(), *, wilds=False):
     """``[contact]`` for every node of *chain_col* touching a collider it meets.
 
     A contact is a dict: ``node``, ``group``, ``colliders`` (names), ``radius``
     (the node's current one), ``new_radius`` (None: shrinking cannot clear it).
     *groups* limits the check to those group objects (one-click: the new ones).
+    *planes* supplies (object, world point, unit normal) for generated planes,
+    which read_colliders omits. The minimum signed distance is at an endpoint.
+    *wilds* applies the game's capsule cutoffs and exact untapered axis distances.
     """
     file_type = _file_type(chain_col)
     has_clsp = _has_clsp(chain_col, file_type)
     own = read_colliders(chain_col, arm)
     external = [c for col in clsp_cols for c in read_colliders(col, arm)]
+    for obj, point, normal in planes:
+        (external if file_type == "chain2" else own).append(
+            {"obj": obj, "plane": (np.asarray(point, float), np.asarray(normal, float))})
     if not own and not external:
         return []
-    shapes = {id(c): c["shape"] for c in own + external}
     s = arm_scale(arm)
     head = {b.name: np.array(arm.matrix_world @ b.head_local) for b in arm.data.bones}
     out = []
@@ -171,13 +203,17 @@ def check(chain_col, arm, clsp_cols, groups=None):
             nxt = _next_node(node)
             q = head.get(_node_bone(nxt)) if nxt is not None else None
             seg = node_segment(p, q, npg.collisionShape,
-                               npg.capsuleStretchRate0, npg.capsuleStretchRate1)
+                               npg.capsuleStretchRate0, npg.capsuleStretchRate1, wilds=wilds)
             if seg is None:
                 continue
             r = npg.collisionRadius * s
             hits = []
             for c in met_colliders(g, node, file_type, has_clsp, own, external):
-                gap = clearance(seg, r, shapes[id(c)])
+                if "plane" in c:
+                    point, normal = c["plane"]
+                    gap = min(float((end - point) @ normal) for end in seg) - r
+                else:
+                    gap = clearance(seg, r, c["shape"], wilds=wilds)
                 if gap < 0:
                     hits.append((c["obj"].name, gap))
             if not hits:

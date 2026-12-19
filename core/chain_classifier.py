@@ -321,7 +321,7 @@ def measure_chain_depth(head_data_bone, physics_bones):
     return best[0]
 
 
-def classify_heads(heads, physics_bones):
+def classify_heads(heads, physics_bones, *, region_defaults=True):
     """对链首分类。
 
     heads: dict {bone_name: data_bone}
@@ -331,7 +331,7 @@ def classify_heads(heads, physics_bones):
       1. 按骨骼名 + 链深度推测类型
       2. 身体父级区域二次筛选：丢弃解剖上不可能的猜测（如头部出现尾/裙）
       3. 变体传播：同基名未匹配者继承已匹配兄弟
-      4. 区域兜底：仍无匹配的，用身体父级区域给默认类型
+      4. 区域兜底：仍无匹配的，用身体父级区域给默认类型（region_defaults 可关）
     返回 {bone_name: type_key | None}。
     """
     # info[name] = [type_or_None, region, depth]
@@ -357,7 +357,7 @@ def classify_heads(heads, physics_bones):
 
     # 区域兜底：仍为 None 的，按身体父级区域给默认
     for rec in info.values():
-        if rec[0] is None and rec[1] is not None:
+        if region_defaults and rec[0] is None and rec[1] is not None:
             default = _REGION_DEFAULT.get(rec[1])
             if default == "hair":
                 rec[0] = _generic_hair()

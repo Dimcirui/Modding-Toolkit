@@ -36,6 +36,35 @@ def is_binary_fbx(path):
         return f.read(len(MAGIC)) == MAGIC
 
 
+def restore_skin_roots(root):
+    """Mark weighted Root models as bones in Blender's in-memory FBX tree.
+
+    The legacy importer treats Root like Null even when a skin uses it as
+    a joint. Only follow Model -> Cluster -> Skin -> mesh Geometry links.
+    A scene root or an empty cluster is not evidence of a deforming bone.
+    """
+    objects = next((e.elems for e in root.elems if e.id == b"Objects"), ())
+    models = {e.props[0]: e for e in objects
+              if e.id == b"Model" and len(e.props) >= 3 and e.props[2] == b"Root"}
+    if not models:
+        return
+    connections = next((e.elems for e in root.elems if e.id == b"Connections"), ())
+    links = [(e.props[1], e.props[2]) for e in connections
+             if e.id == b"C" and len(e.props) >= 3 and e.props[0] == b"OO"]
+    meshes = {e.props[0] for e in objects
+              if e.id == b"Geometry" and len(e.props) >= 3 and e.props[2] == b"Mesh"}
+    deformers = {e.props[0]: e for e in objects if e.id == b"Deformer" and len(e.props) >= 3}
+    skins = {c for c, p in links if p in meshes and c in deformers and deformers[c].props[2] == b"Skin"}
+    clusters = {c for c, p in links if p in skins and c in deformers and deformers[c].props[2] == b"Cluster"}
+    for model, cluster in links:
+        if model not in models or cluster not in clusters:
+            continue
+        arrays = {e.id: e.props[0] for e in deformers[cluster].elems if e.props}
+        indices, weights = arrays.get(b"Indexes", ()), arrays.get(b"Weights", ())
+        if len(indices) == len(weights) and any(i >= 0 and w > 0 for i, w in zip(indices, weights)):
+            models[model].props[2] = b"LimbNode"
+
+
 def _props(data, pos, count):
     out = []
     for _ in range(count):

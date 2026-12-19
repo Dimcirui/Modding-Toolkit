@@ -929,7 +929,7 @@ def _graft_masses(physics, mesh_objects):
 
 
 def _plan_graft_simplify(source_arm, physics, mesh_objects, src_mapper, opts, is_mhwi,
-                         masses=_NO_MASSES):
+                         masses=_NO_MASSES, preserve=()):
     """*opts* 是 :class:`GraftOptions`。*masses* 可以传 :func:`_graft_masses` 算好的
     （弹窗里每换一种勾选组合都要重新规划，权重量不必每次重算）。"""
     plan = _GraftSimplifyPlan()
@@ -947,7 +947,8 @@ def _plan_graft_simplify(source_arm, physics, mesh_objects, src_mapper, opts, is
     weighted = {n for n, m in (masses or {}).items() if m > 1e-6}
     # 没有网格就不知道谁有权重：辅助骨、中央链都无从判断，一律不动
     if opts.drop_helpers and masses is not None:
-        plan.helpers = physics_simplify.helper_bones(physics, children_of, weighted)
+        # Keep the ancestors of source-defined endpoints and anchors, even at zero weight.
+        plan.helpers = physics_simplify.helper_bones(physics, children_of, weighted.union(preserve))
     phys = set(physics) - plan.helpers
     params = _fork_params(opts.resolve_forks, is_mhwi)
     nodes, res = _resolve_graft_forks(source_arm, phys, mesh_objects, masses, params)
@@ -996,6 +997,7 @@ def _plan_graft_simplify(source_arm, physics, mesh_objects, src_mapper, opts, is
 
     if opts.decimate:
         protected = {f.bone for f in res.forks} | set(res.continues)
+        protected.update(preserve)
         protected.update(c.nodes[0] for c in res.chains)
         for root in res.skipped:
             protected.update(fork_resolver.subtree(nodes, root))
@@ -1173,6 +1175,8 @@ class MODDER_OT_SmartGraftBones(bpy.types.Operator):
         name="Add Tail Bones", default=True,
         description="Add an _End bone at the tip of each chain")
 
+    preserve_bones: bpy.props.StringProperty(default="", options={'HIDDEN', 'SKIP_SAVE'})
+
     def _options(self, is_mhwi):
         return GraftOptions(self.drop_helpers, self.dissolve_centre and is_mhwi,
                             self.decimate, self.resolve_forks, self.add_end)
@@ -1248,6 +1252,10 @@ class MODDER_OT_SmartGraftBones(bpy.types.Operator):
         # 全ての親 / センター / 足IK 在这里被当成物理骨移植过去，到拆分时又不算物理骨。
         # src_to_std 仍只收 main / aux：被排除的骨在目标上没有对应，父级重建时越过它们。
         all_preset_bones_src = _build_fuzzy_preset_bones(src_mapper, source_arm)
+        preserve = set(json.loads(getattr(self, "preserve_bones", "") or "[]"))
+        # An explicit dependency beats a heuristic exclusion, never a mapped
+        # skeleton bone: those still go through their normal target slots.
+        all_preset_bones_src -= preserve.difference(src_to_std)
         physics_bones_names = [b.name for b in source_arm.data.bones if b.name not in all_preset_bones_src]
         physics_bones_set = set(physics_bones_names) # 用于快速查找
 
@@ -1263,7 +1271,7 @@ class MODDER_OT_SmartGraftBones(bpy.types.Operator):
                     src_mapper=src_mapper, tgt_mapper=tgt_mapper,
                     src_to_std=src_to_std, std_to_tgt_bone=std_to_tgt_bone,
                     all_preset_bones_src=all_preset_bones_src,
-                    physics_bones_names=physics_bones_names,
+                    physics_bones_names=physics_bones_names, preserve=preserve,
                     mesh_objects=mesh_objects,
                     is_mhwi=tgt_mapper.preset_info.get("game_code") == "MHWI")
 
@@ -1370,7 +1378,7 @@ class MODDER_OT_SmartGraftBones(bpy.types.Operator):
         # 去找的是同一根，所以并完以后结点跟着它原来跟随的身体部位走，行为不变。
         excluded_merge = {}
         for name in g["src_mapper"].exclude_matches(b.name for b in source_arm.data.bones):
-            if name in src_to_std:
+            if name in src_to_std or name in g["preserve"]:
                 continue
             anc = source_arm.data.bones[name].parent
             while anc is not None and anc.name not in src_to_std:
@@ -1406,7 +1414,8 @@ class MODDER_OT_SmartGraftBones(bpy.types.Operator):
         dropped, auto_continue, skipped_set, promoted_heads = {}, set(), set(), set()
         collapsed = {}      # 抽稀删掉的骨 -> 它的父骨（父级重建时越过它）
         plan = _plan_graft_simplify(source_arm, physics_bones_set, mesh_objects,
-                                    g["src_mapper"], opts, is_mhwi)
+                                    g["src_mapper"], opts, is_mhwi,
+                                    preserve=g["preserve"])
         bones = source_arm.data.bones
         mw = source_arm.matrix_world
         if plan.centres:

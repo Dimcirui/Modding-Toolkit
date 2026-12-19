@@ -48,17 +48,22 @@ def _collection_stem(context, arm, game):
     return qm.ascii_slug(name, arm.name) if name else arm.name
 
 
-def _own_collection(arm, kind):
-    """The collection of *kind* whose nodes already follow *arm*, if exactly one."""
+def _own_collection(arm, kind, *, scene=None):
+    """Find a bound chain or CLSP. Unity retries and exports pass the scene:
+    ambiguity must not look like absence and cause a third chain to be built."""
     from .collider_fit import collection_kind
     mine = []
-    for col in bpy.data.collections:
+    collections = bpy.data.collections if scene is None else scene.collection.children_recursive
+    for col in collections:
         if collection_kind(col) != kind:
             continue
         bound = {getattr(o.constraints.get("BoneName"), "target", None)
-                 for o in col.all_objects if o.get("TYPE") == "RE_CHAIN_NODE"}
+                 for o in col.all_objects if kind == "clsp" or o.get("TYPE") == "RE_CHAIN_NODE"}
         if arm in bound:
             mine.append(col)
+            if scene is not None and (len(mine) > 1 or bound - {None, arm}):
+                raise ValueError(T("core.unity_flow.ambiguous_physics").format(
+                    arm=arm.name, kind=kind, names=", ".join(c.name for c in mine)))
     return mine[0] if len(mine) == 1 else None
 
 
@@ -94,11 +99,31 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
             return {'CANCELLED'}
         fmt = chain_ext(game)
         kind = fmt.lstrip(".")
-        target = _own_collection(arm, kind)
+        src = qm.armature(qm.obj_prop(arm, qm.KEY_SRC)) or arm
+        from .unity import import_ops
+        unity = import_ops.KEY_SOURCE in src
+        try:
+            if unity:
+                if import_ops.read_source(src) is None:
+                    raise ValueError(T("core.unity_flow.bad_source"))
+                if arm.get(qm.KEY_GAME, game) != game:
+                    raise ValueError(T("core.unity_flow.different_game").format(game=arm[qm.KEY_GAME]))
+                if qm.obj_prop(src, qm.KEY_REF) != arm or qm.obj_prop(arm, qm.KEY_SRC) != src:
+                    raise ValueError(T("core.unity_flow.bad_pair"))
+            target = _own_collection(arm, kind, scene=context.scene if unity else None)
+            if unity and target is not None:
+                # Never append guessed chains to explicit prefab paths on a retry.
+                from .unity import physics
+                if physics.KEY_PLAN in arm:
+                    plan = physics.Plan.load(arm[physics.KEY_PLAN])
+                    physics._bound_groups(target, arm, plan.paths, allow_extra=True)
+                self.report({'INFO'}, T(_K + "unity_existing").format(col=target.name))
+                return {'FINISHED'}
+        except ValueError as e:
+            self.report({'ERROR'}, str(e))
+            return {'CANCELLED'}
         if target is None:
-            src = qm.armature(qm.obj_prop(arm, qm.KEY_SRC)) or arm
-            from .unity import import_ops
-            if import_ops.read_source(src) is not None:
+            if unity:
                 return self._from_physbones(context, game, src, arm)
             from . import mmd_physics
             model = mmd_physics.gather(src)
@@ -136,33 +161,45 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
     def _from_physbones(self, context, game, src, arm):
         """A Unity avatar: its PhysBones and colliders say where the chains go."""
         from .unity import import_ops, physics
+        from .liltoon.pipeline import LilToonError
         ws = getattr(context.scene, f"{game.lower()}_quick_ws", None)
         if context.object is not None and context.object.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
         try:
-            rep = physics.build(context, game, src, arm, import_ops.sources_of(ws),
+            sources = None if arm.get(physics.KEY_PLAN) else import_ops.sources_of(ws)
+            rep = physics.build(context, game, src, arm, sources,
                                 _collection_stem(context, arm, game))
-        except (ValueError, OSError) as e:
+        except (ValueError, OSError, RuntimeError, LilToonError) as e:
             self.report({'ERROR'}, T(_K + "unity_failed").format(err=e))
             return {'CANCELLED'}
         finally:
             if context.object is not None and context.object.mode != 'OBJECT':
                 bpy.ops.object.mode_set(mode='OBJECT')
             qm.select_only(context, (arm,), arm)
+        if rep["notes"]:
+            self.report({'WARNING'}, T(_K + "unity_plan_notes").format(
+                n=len(rep["notes"]), names="; ".join(rep["notes"][:4])))
+        if rep["missing_roots"]:
+            self.report({'WARNING'}, T(_K + "unity_missing_roots").format(
+                n=len(rep["missing_roots"]), names=", ".join(rep["missing_roots"][:8])))
+        elif rep["skipped"]:
+            self.report({'WARNING'}, T(_K + "unity_skipped").format(n=rep["skipped"]))
         if not rep["groups"]:
             self.report({'WARNING'}, T(_K + "unity_none"))
             return {'CANCELLED'}
-        for key, msg in (("missing_roots", "unity_missing_roots"), ("collider_failed", "unity_collider_failed"),
-                         ("planes_skipped", "unity_planes_skipped")):
+        for key, msg in (("collider_failed", "unity_collider_failed"),
+                         ("planes_skipped", "unity_planes_skipped"), ("overflow", "unity_too_many"),
+                         ("inside_skipped", "unity_inside"), ("body_skipped", "unity_body"),
+                         ("planes_mixed", "unity_plane_sides"), ("mixed_spheres", "unity_spheres"),
+                         ("slot_conflicts", "unity_slot_conflicts"),
+                         ("contacts", "unity_contacts")):
             if rep[key]:
                 self.report({'WARNING'}, T(_K + msg).format(n=len(rep[key]), names=", ".join(rep[key][:8])))
-        if rep["too_many"]:
-            self.report({'WARNING'}, T(_K + "unity_too_many").format(n=rep["too_many"]))
-        if rep["skipped"]:
-            self.report({'WARNING'}, T(_K + "unity_skipped").format(n=rep["skipped"]))
+        if rep["planes_flipped"]:
+            self.report({'INFO'}, T(_K + "unity_flipped").format(n=len(rep["planes_flipped"])))
         col = rep["collection"] + (" / " + rep["clsp"] if rep["clsp"] else "")
         self.report({'INFO'}, T(_K + "unity_done").format(
-            chains=rep["chains"], groups=rep["groups"], colliders=rep["colliders"],
+            chains=rep["chains"], groups=rep["groups"], colliders=rep["colliders"], slots=rep["slots"],
             limits=rep["limits"], col=col))
         return {'FINISHED'}
 

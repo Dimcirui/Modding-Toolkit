@@ -20,7 +20,7 @@ Rules (REE-Modding-Skill ``sources/vrchat/01-data.md`` section 5):
 import os
 import re
 
-from . import fbx_ids, fbx_tree
+from . import fbx_ids, fbx_tree, physbone
 
 MASK = 0x7FFFFFFFFFFFFFFF
 MODEL_EXT = (".fbx",)
@@ -32,16 +32,18 @@ _MOD = re.compile(r"(?m)^    - target: (\{[^}]*\})\s*\n\s+propertyPath: ([^\n]*)
 _SLOT = re.compile(r"m_Materials\.Array\.data\[(\d+)\]$")
 _SLOTS = re.compile(r"(?m)^  m_Materials:[ \t]*(\[[^\n]*\]|(?:\n  -[ \t]+\{[^}]*\})*)")
 _WEIGHT = re.compile(r"m_BlendShapeWeights\.Array\.data\[(\d+)\]$")
+_BONES = re.compile(r"m_Bones\.Array\.(size|data\[(\d+)\])$")
 
 
 class GameObject:
-    __slots__ = ("name", "active", "parent", "removed", "fbx", "node", "comps", "tf")
+    __slots__ = ("name", "active", "parent", "removed", "fbx", "node", "comps", "tf", "order")
 
     def __init__(self, name="", active=True):
         self.name, self.active = name, active
         self.parent = None
         self.removed = False
         self.fbx = None          # Model of the instance it comes from
+        self.order = None
         self.node = -1           # node index in that model (-1: the model root)
         self.comps = []
         self.tf = None           # the prefab's own object: (position, rotation xyzw, scale), Unity local
@@ -66,7 +68,8 @@ class GameObject:
 
 
 class Component:
-    __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text", "mesh", "materials")
+    __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text", "mesh", "materials",
+                 "physics", "refs", "merge")
 
     def __init__(self, kind, owner=None):
         self.kind, self.owner = kind, owner
@@ -75,6 +78,9 @@ class Component:
         self.weights = {}        # blend shape index -> weight (0..100), overrides only
         self.script = None       # MonoBehaviour: (fileID, guid)
         self.text = ""
+        self.physics = None
+        self.refs = {}
+        self.merge = None
         self.mesh = (0, "")      # renderer of the prefab's own: m_Mesh (fileID, guid)
 
     def live(self):
@@ -195,7 +201,7 @@ class Reader:
             o = model.objects.get(k)
             if o is None:
                 o = model.objects[k] = GameObject(stem if k < 0 else nodes[k].name)
-                o.fbx, o.node = model, k
+                o.fbx, o.node, o.order = model, k, k
             if t in fbx_ids.NODE_TYPES:
                 scope.objects[fid] = o
                 continue
@@ -247,6 +253,12 @@ class Reader:
             except (OSError, ValueError, fbx_tree.FbxError) as e:
                 self.note(str(e))
                 continue
+            # A stripped alias and the instance ID may refer to the very same
+            # component. Rebase inherited references once before applying
+            # overrides, whose references use the enclosing file's IDs.
+            for c in dict.fromkeys(child.comps.values()):
+                for key, ids in c.refs.items():
+                    c.refs[key] = [(ident ^ i) & MASK if i else 0 for i in ids]
             self._apply(child, doc)
             insts[ident] = child
             for k, o in child.objects.items():
@@ -260,6 +272,7 @@ class Reader:
             scope.roots += child.roots
         # stripped stand-ins and the file's own objects
         own_tf = {}
+        child_orders = {}
         mesh_filters = {}
         for cls, ident, stripped, kind, doc in docs:
             if kind == "PrefabInstance":
@@ -282,6 +295,7 @@ class Reader:
                 if owner is not None:
                     scope.objects[ident] = owner
                     own_tf[ident] = (owner, _ref(_field(doc, "m_Father"))[0])
+                    child_orders.update({fid: i for i, fid in enumerate(_list_ids(doc, "m_Children"))})
                     owner.tf = (_xyz(doc, "m_LocalPosition", (0.0, 0.0, 0.0)),
                                 _xyz(doc, "m_LocalRotation", (0.0, 0.0, 0.0, 1.0)),
                                 _xyz(doc, "m_LocalScale", (1.0, 1.0, 1.0)))
@@ -295,17 +309,35 @@ class Reader:
                                    for i, (fid, g) in enumerate(_REF.findall(slots[1]))}
                 c.weights = _weights(doc)
                 c.mesh = _ref(_field(doc, "m_Mesh"))
+                if kind == "SkinnedMeshRenderer":
+                    c.refs["m_RootBone"] = [_ref(_field(doc, "m_RootBone"))[0]]
+                    c.refs["m_Bones"] = _list_ids(doc, "m_Bones")
             elif kind == "MeshFilter":
                 mesh_filters[owner] = _ref(_field(doc, "m_Mesh"))
             elif kind == "MonoBehaviour":
                 c.script = _ref(_field(doc, "m_Script"))
                 c.text = doc
+                if "\n  mergeTarget:" in doc:
+                    c.merge = {"mergeTarget.referencePath": _ref_path(doc, "mergeTarget") or "",
+                               "prefix": _value(doc, "prefix"), "suffix": _value(doc, "suffix")}
+                    c.refs["mergeTarget.targetObject"] = [_ref(_field(doc, "targetObject"))[0]]
+                if physbone.is_physbone(doc):
+                    c.physics = physbone.read_physbone(doc)
+                    c.refs["ignoreTransforms"] = _list_ids(doc, "ignoreTransforms")
+                    c.refs["colliders"] = physbone.collider_refs(doc)
+                elif physbone.is_collider(doc):
+                    c.physics = physbone.read_collider(doc)
+                if c.physics is not None:
+                    c.refs["rootTransform"] = [_ref(_field(doc, "rootTransform"))[0]]
             if owner is not None:
                 owner.comps.append(c)
             scope.comps[ident] = c
         for c in scope.comps.values():
             if c.kind == "MeshRenderer" and c.owner in mesh_filters:
                 c.mesh = mesh_filters[c.owner]
+        for fid, order in child_orders.items():
+            if fid in scope.objects:
+                scope.objects[fid].order = order
         for owner, father in own_tf.values():
             owner.parent = scope.objects.get(father) if father else None
             if owner.parent is None:
@@ -329,7 +361,44 @@ class Reader:
                 o.name = value.strip()
             elif prop == "m_Enabled" and c is not None:
                 c.enabled = value.strip() != "0"
+            elif c is not None and c.physics is not None:
+                physbone.apply_override(c.physics, c.refs, prop, value.strip(), _ref(ref)[0])
+            elif prop == "m_RootOrder" and o is not None and value.strip().isdigit():
+                o.order = int(value)
+            elif o is not None and o.tf is not None:
+                # Only prefab-owned transforms have a full base TRS here.
+                key, _, axis = prop.partition(".")
+                index = {"m_LocalPosition": 0, "m_LocalRotation": 1, "m_LocalScale": 2}.get(key)
+                if index is not None and len(axis) == 1 and axis in "xyzw"[:len(o.tf[index])]:
+                    tf = list(o.tf)
+                    v = list(tf[index])
+                    try:
+                        v["xyzw".index(axis)] = float(value)
+                    except ValueError:
+                        continue
+                    tf[index] = tuple(v)
+                    o.tf = tuple(tf)
             elif c is not None:
+                if c.merge is not None and prop in c.merge:
+                    c.merge[prop] = value.strip()
+                    continue
+                if prop in ("m_RootBone", "mergeTarget.targetObject"):
+                    c.refs[prop] = [_ref(ref)[0]]
+                    continue
+                bones = _BONES.fullmatch(prop)
+                if bones:
+                    try:
+                        size = int(bones[2]) + 1 if bones[2] else int(value)
+                    except ValueError:
+                        continue
+                    if 0 <= size <= 65536:
+                        seq = c.refs.setdefault("m_Bones", [])
+                        seq.extend([0] * (size - len(seq)))
+                        if bones[2]:
+                            seq[size - 1] = _ref(ref)[0]
+                        else:
+                            del seq[size:]
+                    continue
                 slot = _SLOT.fullmatch(prop)
                 if slot:
                     file_id, guid = _ref(ref)
@@ -427,12 +496,104 @@ def merge_armatures(scope):
 
     Recognized by their fields, not their script GUID."""
     out = []
-    for c in scope.comps.values():
-        if c.kind != "MonoBehaviour" or not c.live() or "\n  mergeTarget:" not in c.text:
+    for c in dict.fromkeys(scope.comps.values()):
+        if c.merge is None or not c.live():
             continue
-        target = _ref_path(c.text, "mergeTarget")
-        out.append((c.owner, target or "", _value(c.text, "prefix"), _value(c.text, "suffix")))
+        target = c.merge["mergeTarget.referencePath"]
+        obj = scope.objects.get(c.refs["mergeTarget.targetObject"][0])
+        if obj is not None:
+            target = obj.fbx.nodes[obj.node].name if obj.fbx and obj.node >= 0 else obj.name
+        out.append((c.owner, target, c.merge["prefix"], c.merge["suffix"]))
     return out
+
+
+def ancestors(go):
+    """The object itself and its parents, at most once each."""
+    seen = set()
+    while go is not None and go not in seen:
+        seen.add(go)
+        yield go
+        go = go.parent
+
+
+def merge_armature_for(scope, renderers, *, outfit=False):
+    """Find one live Merge Armature for the retained meshes of an armature.
+
+    Unpacking a model removes the FBX identity from its GameObjects. Its
+    skinned renderers still point at the actual transforms. The bounds root
+    can be shared by the whole avatar, so prefer the skin's bone references.
+    """
+    rules = merge_armatures(scope)
+    if not rules:
+        return None
+    owners = {m[0] for m in rules}
+
+    def referenced(ids):
+        matches = set()
+        for fid in set(ids):
+            for go in ancestors(scope.objects.get(fid)):
+                if go in owners:
+                    matches.add(go)
+                    break
+        return matches
+
+    selected = set()
+    for c in renderers:
+        bones = c.refs.get("m_Bones", ())
+        hits = referenced(bones)
+        if not hits and c.owner.fbx is not None:
+            hits = {o for o in owners if o.fbx is c.owner.fbx}
+        if not hits and any(fid in scope.objects for fid in bones):
+            # A known skin outside the live merge branches must not borrow
+            # an unrelated sibling's rule (e.g. its own component is off).
+            continue
+        if not hits:
+            hits = referenced(c.refs.get("m_RootBone", ()))
+        if not hits and c.owner.fbx is None:
+            # Old unpacked outfits can lack bone references. Accept siblings
+            # inside an outfit, never the avatar root shared by all outfits.
+            for parent in ancestors(c.owner):
+                if parent in scope.roots and not outfit:
+                    break
+                hits = {o for o in owners if o.fbx is None and (o is parent or o.parent is parent)}
+                if hits:
+                    break
+        selected.update(hits)
+    matches = [m for m in rules if m[0] in selected]
+    return matches[0] if len(matches) == 1 else None
+
+
+def skin_attachment(scope, renderers, primary, parents):
+    """An unpacked skin may graft a single joint subtree under its namesake
+    in the body, with placement transforms in between. Require the complete
+    skin to agree with the secondary FBX hierarchy and an explicit body anchor.
+    """
+    joints = {}
+    for c in renderers:
+        ids = c.refs.get("m_Bones")
+        if not ids or c.owner.fbx is not None:
+            return None
+        for fid in ids:
+            go = scope.objects.get(fid)
+            if go is None or go.fbx is not None or go.name not in parents:
+                return None
+            if joints.setdefault(go.name, go) is not go:
+                return None
+    roots = []
+    for name, go in joints.items():
+        parent = joints.get(parents[name])
+        if parent is None:
+            roots.append(go)
+        elif go.parent is not parent:
+            return None
+    if len(roots) != 1:
+        return None
+    root = roots[0]
+    anchor = next((o for o in ancestors(root.parent) if o.fbx is not None), None)
+    if (anchor and anchor.fbx.path == primary and anchor.node >= 0
+            and anchor.fbx.nodes[anchor.node].name == root.name):
+        return root.name
+    return None
 
 
 def blendshape_syncs(scope):
@@ -448,41 +609,36 @@ def blendshape_syncs(scope):
     return out
 
 
-def _refs(scope, text, key):
-    """GameObjects a component's list field (``key:`` then ``- {fileID: ..}`` lines) points at."""
+def _list_ids(text, key):
     m = re.search(r"(?m)^  " + key + r":[ \t]*(?:\[\])?((?:\n  -[ \t]*\{[^}]*\})*)", text)
-    out = []
-    for ref in re.findall(r"\{[^}]*\}", m.group(1)) if m else ():
-        o = scope.objects.get(_ref(ref)[0])
-        if o is not None:
-            out.append(o)
-    return out
+    return [_ref(ref)[0] for ref in re.findall(r"\{[^}]*\}", m.group(1))] if m else []
+
+
+def ignored_objects(scope, c):
+    return [scope.objects[i] for i in c.refs["ignoreTransforms"] if i in scope.objects]
 
 
 def _root(scope, c):
-    fid = _ref(_field(c.text, "rootTransform"))[0]
+    fid = c.refs["rootTransform"][0]
     return scope.objects.get(fid) if fid else c.owner
 
 
 def physbones(scope):
-    """VRC PhysBones that are on: ``[(root GameObject, [ignored GameObjects])]``.
-    The chain is the root and every descendant, minus the ignored ones and theirs.
-    Recognized by their fields, not their script."""
+    """Enabled PhysBones, each with its root and ignored subtrees."""
     out = []
-    for c in scope.comps.values():
-        if c.kind == "MonoBehaviour" and c.live() and "\n  rootTransform:" in c.text \
-                and "\n  endpointPosition:" in c.text:
+    for c in dict.fromkeys(scope.comps.values()):
+        if "ignoreTransforms" in c.refs and c.live():
             root = _root(scope, c)
             if root is not None:
-                out.append((root, _refs(scope, c.text, "ignoreTransforms")))
+                out.append((root, ignored_objects(scope, c)))
     return out
 
 
 def colliders(scope):
-    """GameObjects VRC PhysBone colliders sit on (their root transform)."""
+    """Active PhysBone collider roots, once per instance."""
     out = []
-    for c in scope.comps.values():
-        if c.kind == "MonoBehaviour" and "\n  shapeType:" in c.text and "\n  insideBounds:" in c.text:
+    for c in dict.fromkeys(scope.comps.values()):
+        if c.physics is not None and "shapeType" in c.physics and c.live():
             root = _root(scope, c)
             if root is not None:
                 out.append(root)

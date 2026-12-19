@@ -476,13 +476,24 @@ class MHWS_OT_QuickExport(bpy.types.Operator):
 
         # 1. 绑定到所选部位
         variant = settings.mhws_armor_variant
+        physics = {}
+        if ws.bind_physics:
+            if src.get("mtk_unity_source"):
+                from ...core.quick_chain_ops import _own_collection
+                try:
+                    physics = {kind: _own_collection(ref, kind, scene=scene) for kind in ("chain2", "clsp")}
+                except ValueError as e:
+                    self.report({'ERROR'}, str(e))
+                    return {'CANCELLED'}
+            else:
+                for kind, tag in (("chain2", "RE_CHAIN_COLLECTION"), ("clsp", "RE_CLSP_COLLECTION")):
+                    col = qm.single_collection(tag)
+                    if col is not None:
+                        physics[kind] = col
         set_binding(scene, armor_id, variant, ws.part, "mesh", mesh_col.name)
         set_binding(scene, armor_id, variant, ws.part, "mdf2", mdf_col.name)
-        if ws.bind_physics:
-            for filetype, tag in (("chain2", "RE_CHAIN_COLLECTION"), ("clsp", "RE_CLSP_COLLECTION")):
-                col = qm.single_collection(tag)
-                if col is not None:
-                    set_binding(scene, armor_id, variant, ws.part, filetype, col.name)
+        for kind, col in physics.items():
+            set_binding(scene, armor_id, variant, ws.part, kind, col.name if col else "")
         if ws.use_bonesystem:
             settings.mhws_bs_armature = ref
 
