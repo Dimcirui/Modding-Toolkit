@@ -247,7 +247,8 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
     av_paths = [p for p in wanted if owner_of[p] == 0]
     if not av_paths:
         return rep
-    primary = max(av_paths, key=lambda p: len(wanted[p]))
+    root_models = {o.fbx.path for o in scopes[0][1].roots if o.fbx is not None}
+    primary = max(av_paths, key=lambda p: (p in root_models, len(wanted[p])))
     root = scopes[0][1].roots[0].name if scopes[0][1].roots else os.path.splitext(os.path.basename(avatar))[0]
     coll = bpy.data.collections.new(root)
     context.scene.collection.children.link(coll)
@@ -271,9 +272,19 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False):
             if rend.weights:
                 rep["weights"] += _set_weights(ob, rend.weights)
         arms[path] = [o for o in made if _alive(o) and o.type == 'ARMATURE']
-    body = (arms.get(primary) or [None])[0]
-    if body is None:
+    # A multi-part prop can outnumber the avatar's visible meshes. Only
+    # consider actual skeletons from the avatar, never an added outfit.
+    candidates = [(p, arm) for p in av_paths for arm in arms.get(p, ()) if arm.data.bones]
+    if not candidates:
         return rep
+
+    def rank(item):
+        path, arm = item
+        names = {b.name.casefold() for b in arm.data.bones}
+        core = len(names.intersection(("hips", "spine", "chest", "neck", "head")))
+        return path in root_models, core, len(names), len(wanted[path])
+
+    primary, body = max(candidates, key=rank)
     rep["armature"] = body
     # Blendshape Sync: outfit shape keys follow the body's
     body_meshes = {node: ob for (path, node), ob in objects.items() if path == primary}

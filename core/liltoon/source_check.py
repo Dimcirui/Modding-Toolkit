@@ -1,9 +1,12 @@
 """Read-only dependency check for the combined Unity sources. No Blender API."""
 
 import os
+import re
+import tarfile
+import zlib
 from pathlib import Path
 
-from .pipeline import open_resolved_sources
+from .pipeline import open_resolved_sources, source_root
 from .vendor.lil_sources import prefab_materials
 
 # lilToon serializes old slot assignments even with their feature disabled.
@@ -93,4 +96,99 @@ def check_sources(paths, selected=()):
             if guid in src.guids.conflicts:
                 kind = "conflict"
             add(kind, guid, f"{mat['name']} · {slot}")
+    return issues
+
+
+# Suggestions are optional. Bound the work so an unrelated large sibling
+# cannot indefinitely block subsequent checks on the single worker.
+_TEXTURES = {".png", ".jpeg", ".jpg", ".psd", ".tga", ".bmp", ".tif", ".tiff",
+             ".exr", ".hdr", ".dds", ".webp"}
+
+
+def _package_matches(path, wanted):
+    assets, names = set(), set()
+    try:
+        with tarfile.open(path, "r|gz") as archive:
+            for member in archive:
+                guid, _, part = member.name.lstrip("./").partition("/")
+                if guid not in wanted or not member.isfile() or not member.size:
+                    continue
+                if part == "asset":
+                    assets.add(guid)
+                elif part == "pathname" and member.size <= 4096:
+                    name = archive.extractfile(member).read().decode("utf8", "replace")
+                    if Path(name).suffix.lower() in wanted[guid]:
+                        names.add(guid)
+                if len(names) == len(assets) == len(wanted):
+                    break
+    except (OSError, EOFError, tarfile.TarError, zlib.error):
+        return set()
+    return assets & names
+
+
+def _candidate_dir(path, roots, loose):
+    if path in roots or path.name.startswith(".") or path.is_symlink():
+        return False
+    if hasattr(os.path, "isjunction") and os.path.isjunction(path):
+        return False
+    if path.name.lower() in ("library", "packages", "projectsettings", "temp", "logs"):
+        return False
+    # Outside Assets the parent can be a general downloads folder.
+    return not loose or re.search(r"mat|tex|image|mask|材质|素材|贴图|マテリアル|テクスチャ", path.name, re.I)
+
+
+def _nearby(paths, wanted):
+    roots = {Path(source_root(p)) for p in paths}
+    parents = {p.parent for p in roots if p.name.lower() != "assets" and p.parent != p.parent.parent}
+    hits = {}
+    budget = 20000
+    package_bytes = 512 * 1024 * 1024
+    for parent in sorted(parents):
+        if parent in roots or any(p in roots for p in parent.parents):
+            continue
+        in_assets = any(p.name.lower() == "assets" for p in (parent, *parent.parents))
+        for folder, dirs, files in os.walk(parent):
+            here = Path(folder)
+            budget -= 1 + len(files)
+            if budget < 0:
+                break
+            dirs[:] = [d for d in dirs if _candidate_dir(here / d, roots, not in_assets and here == parent)]
+            for filename in files:
+                path = here / filename
+                try:
+                    if here == parent and path.suffix.lower() == ".unitypackage" and path not in roots:
+                        size = path.stat().st_size
+                        if size <= package_bytes and not path.is_symlink():
+                            package_bytes -= size
+                            found = _package_matches(path, wanted)
+                            if found:
+                                hits[path] = found
+                        continue
+                    if here == parent and not in_assets:
+                        continue
+                    if path.suffix.lower() != ".meta" or path.is_symlink():
+                        continue
+                    asset = path.with_suffix("")
+                    ext = asset.suffix.lower()
+                    if ext != ".mat" and ext not in _TEXTURES:
+                        continue
+                    with path.open("rb") as stream:
+                        m = re.search(rb"^guid: ([0-9a-f]{32})", stream.read(4096), re.M)
+                    if m and ext in wanted.get(m[1].decode(), ()) and asset.is_file():
+                        target = parent if here == parent else parent / here.relative_to(parent).parts[0]
+                        hits.setdefault(target, set()).add(m[1].decode())
+                except OSError:
+                    continue
+    return {str(p): len(hits[p]) for p in sorted(hits, key=lambda p: (-len(hits[p]), p))}
+
+
+def check_with_hints(paths, selected=()):
+    issues = check_sources(paths, selected)
+    wanted = {g: {".mat"} for g in issues.get("material", ())}
+    for kind in ("main", "aux"):
+        wanted.update({g: _TEXTURES for g in issues.get(kind, ())})
+    if wanted:
+        matches = _nearby(paths, wanted)
+        if matches:
+            issues["suggestions"] = matches
     return issues

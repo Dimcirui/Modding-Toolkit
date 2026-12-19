@@ -165,6 +165,31 @@ def bind_slots(objects, wanted, sources):
                 slot.material = users[guid]
 
 
+def _restore_images(mat, sources, cache):
+    """An embedded FBX material may still reference the author's old folder."""
+    if not mat.node_tree:
+        return
+    for node in mat.node_tree.nodes:
+        image = node.image if node.type == 'TEX_IMAGE' else None
+        if not image or image.source != 'FILE' or image.packed_file or not image.filepath:
+            continue
+        if image.size[0] or os.path.isfile(bpy.path.abspath(image.filepath)):
+            continue
+        name = image.filepath.replace("\\", "/").rsplit("/", 1)[-1].casefold()
+        if name not in cache:
+            paths = {}
+            for hit in sources.guids.values():
+                path, label = hit if isinstance(hit, tuple) else (hit, hit)
+                if os.path.basename(label).casefold() == name and os.path.isfile(path):
+                    paths[os.path.normcase(path)] = path
+            conflicts = getattr(sources.guids, "conflicts", {})
+            ambiguous = any(name in p.casefold() for group in conflicts.values() for p in group)
+            cache[name] = _load(next(iter(paths.values()))) if len(paths) == 1 and not ambiguous else None
+        restored = cache[name]
+        if restored and restored.size[0]:
+            node.image = restored
+
+
 def apply(objects, sources, prefabs):
     """Preview materials on *objects*' materials.  Returns {made, untextured, unpaired}."""
     from ..liltoon.pipeline import pair, slot_guids, _SUFFIX
@@ -178,6 +203,7 @@ def apply(objects, sources, prefabs):
         return rep
     bindings = slot_guids(mats)
     pairs, report = pair([m.name for m in mats], sources, list(prefabs), bindings)
+    recovered = {}
     for m in mats:
         d = pairs.get(m.name)
         if d is None and m.name in bindings:
@@ -187,6 +213,8 @@ def apply(objects, sources, prefabs):
         elif d is None and (m.name in report["not_liltoon"] or m.name in report["unmatched"]):
             d = _find_other(_SUFFIX.sub("", m.name), sources)
         if d is None:
+            if m.name not in bindings and m.name in report["unmatched"]:
+                _restore_images(m, sources, recovered)
             rep["unpaired"].append(m.name)
             continue
         if build(m, d):

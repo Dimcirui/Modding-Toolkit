@@ -73,11 +73,11 @@ def _check(ws, ws_attr, refresh=False):
     if not paths:
         _checks.pop(owner, None)
         return {}
-    from .source_check import check_sources
+    from .source_check import check_with_hints
     if _pool is None:
         from concurrent.futures import ThreadPoolExecutor
         _pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="UnitySources")
-    _checks[owner] = (key, _pool.submit(check_sources, *key), None)
+    _checks[owner] = (key, _pool.submit(check_with_hints, *key), None)
     if not bpy.app.timers.is_registered(_poll_checks):
         bpy.app.timers.register(_poll_checks, first_interval=0.2, persistent=True)
     return None
@@ -133,6 +133,13 @@ def _draw_check(col, ws, ws_attr):
             box.label(text=T("core.liltoon.add_material_pack"), icon='INFO')
         if "main" in result or "aux" in result:
             box.label(text=T("core.liltoon.add_texture_pack"), icon='INFO')
+        for path, count in result.get("suggestions", {}).items():
+            row = box.row()
+            row.operator_context = 'EXEC_DEFAULT'
+            name = os.path.join(os.path.basename(os.path.dirname(path)), os.path.basename(path))
+            label = T("core.liltoon.add_match").format(name=name, n=count)
+            op = row.operator("mt.liltoon_add_source", text=label, icon='ADD')
+            op.ws_attr, op.filepath = ws_attr, path
 
 
 class MT_OT_LilToonAddSource(bpy.types.Operator):
@@ -158,15 +165,21 @@ class MT_OT_LilToonAddSource(bpy.types.Operator):
         if ws is None:
             return {'CANCELLED'}
         path = bpy.path.abspath(self.filepath)
-        if not os.path.isfile(path):                    # a folder picked, no file selected
+        if not os.path.isfile(path) and self.directory:  # a folder picked, no file selected
             path = bpy.path.abspath(self.directory)
+        if not path:
+            return {'CANCELLED'}
         path = os.path.normpath(path)
         if not os.path.exists(path):
             return {'CANCELLED'}
-        if path not in source_paths(ws):
+        from .pipeline import source_root
+        root = source_root(path)
+        existing = {os.path.normcase(source_root(os.path.normpath(bpy.path.abspath(p))))
+                    for p in source_paths(ws)}
+        if os.path.normcase(root) not in existing:
             if not source_paths(ws):
                 fill_from_source(ws, path)
-            ws.liltoon_sources.add().path = path
+            ws.liltoon_sources.add().path = root
             _check(ws, self.ws_attr)
         from ..quick_make import locked_kinds
         if getattr(ws, "source_kind", 'VRCHAT') != 'VRCHAT' and 'VRCHAT' not in locked_kinds(ws):
@@ -208,7 +221,12 @@ def draw_sources(layout, ws, ws_attr):
         row.label(text=T("core.liltoon.no_sources"))
     for i, s in enumerate(ws.liltoon_sources):
         row = col.row(align=True)
-        row.label(text=os.path.basename(s.path.rstrip("/\\")) or s.path, icon='PACKAGE')
+        path = os.path.normpath(s.path)
+        name = os.path.basename(path)
+        if name.lower() == "assets" or sum(os.path.basename(os.path.normpath(p)) == name
+                                           for p in source_paths(ws)) > 1:
+            name = os.path.join(os.path.basename(os.path.dirname(path)), name)
+        row.label(text=name or s.path, icon='PACKAGE')
         op = row.operator("mt.liltoon_remove_source", text="", icon='X')
         op.ws_attr, op.index = ws_attr, i
     col.operator("mt.liltoon_add_source", text=T("core.liltoon.add_source"), icon='ADD').ws_attr = ws_attr

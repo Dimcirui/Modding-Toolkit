@@ -215,19 +215,32 @@ def open_sources(paths):
     return open_resolved_sources([os.path.abspath(bpy_path(p)) for p in paths])
 
 
+def source_root(path):
+    """Keep loose folders intact, but exclude Unity's generated project files."""
+    assets = os.path.join(path, "Assets")
+    if os.path.isdir(assets) and (os.path.isdir(os.path.join(path, "ProjectSettings"))
+                                  or os.path.isfile(os.path.join(path, "Packages", "manifest.json"))):
+        return assets
+    return path
+
+
 def open_resolved_sources(paths):
     """Absolute paths only. Safe for the panel worker, which must never access bpy."""
     roots = []
     for p in paths:
         if os.path.isfile(p) and p.lower().endswith(".unitypackage"):
-            roots.append(_unpacked(p))
+            root = _unpacked(p)
         elif os.path.isdir(p):
-            roots.append(p)
+            root = source_root(os.path.normpath(p))
         else:
             raise LilToonError("not a unitypackage or folder: " + p)
+        if os.path.normcase(root) not in map(os.path.normcase, roots):
+            roots.append(root)
     if not roots:
         raise LilToonError("no Unity source given")
-    return Sources(roots)
+    # Adding a parent as a suggestion also covers the original subfolder.
+    selected = set(map(Path, roots))
+    return Sources([r for r in roots if selected.isdisjoint(Path(r).parents)])
 
 
 def bpy_path(p):

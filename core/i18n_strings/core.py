@@ -3357,6 +3357,7 @@ STRINGS = {
     "core.liltoon.check_unreadable": {"EN": "Unreadable materials or prefabs · {n}", "ZH": "材质或预制体无法读取 · {n} 项"},
     "core.liltoon.check_incomplete": {"EN": "Partially resolved prefabs · {n}", "ZH": "预制体引用未完全解析 · {n} 项"},
     "core.liltoon.check_failed": {"EN": "Unity source check failed", "ZH": "Unity 素材检查失败"},
+    "core.liltoon.add_match": {"EN": "Add {name} ({n} matches)", "ZH": "添加 {name}（匹配 {n} 项）"},
     "core.liltoon.add_material_pack": {"EN": "Add the material pack or its folder", "ZH": "请补充材质包或对应文件夹"},
     "core.liltoon.add_texture_pack": {"EN": "Add the texture pack or its folder", "ZH": "请补充贴图包或对应文件夹"},
     "core.liltoon.no_sources": {"EN": "No Unity source added", "ZH": "还没有添加 Unity 素材"},
