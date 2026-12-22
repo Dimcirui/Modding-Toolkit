@@ -95,18 +95,18 @@ def norm(name):
 _LOD_SUFFIX = re.compile(r"_[Ll][Oo][Dd]\d+$")
 
 
-def keys(channel_name):
-    """Normalised lookup keys for one mesh channel, most specific first: the full
+def raw_keys(channel_name):
+    """Lookup names for one mesh channel as written, most specific first: the full
     name, after the first dot, after the last dot, each also without _LODn."""
     out = []
 
     def add(s):
         if not s:
             return
-        out.append(norm(s))
+        out.append(s)
         base = _LOD_SUFFIX.sub("", s)
         if base != s:
-            out.append(norm(base))
+            out.append(base)
 
     add(channel_name)
     m = re.match(r"^[^.]+\.(.+)$", channel_name, re.S)
@@ -119,6 +119,11 @@ def keys(channel_name):
     return out
 
 
+def keys(channel_name):
+    """:func:`raw_keys`, normalised."""
+    return [norm(s) for s in raw_keys(channel_name)]
+
+
 def key_of(channel_name):
     """The sculpt key a channel belongs to: after the last dot, minus _LODn.
     Same-named channels of different parts / LODs share one sculpt key."""
@@ -127,11 +132,14 @@ def key_of(channel_name):
 
 
 class _Index:
-    __slots__ = ("slot", "rank", "ranked", "unless")
+    __slots__ = ("slot", "exact", "rank", "ranked", "unless")
 
     def __init__(self):
         self.slot = {}      # norm(name) -> slot
-        self.rank = {}      # norm(any name) -> rank, 1-based (the channel name is 0)
+        # "exact" channels, by the name as written: Mizuki's Anger is a brow key
+        # and her anger an eyelid key.
+        self.exact = {}
+        self.rank = {}      # (slot, "any" name) -> rank, 1-based (the channel name is 0)
         self.ranked = set()
         self.unless = {}    # slot -> [slots]
 
@@ -139,15 +147,20 @@ class _Index:
 def build_index(channels, alias_set_names, alias_sets):
     idx = _Index()
     for slot, ch in enumerate(channels):
-        idx.slot[norm(ch["name"])] = slot
+        if ch.get("exact") is True:
+            idx.exact[ch["name"]] = slot
+        else:
+            idx.slot[norm(ch["name"])] = slot
     for slot, ch in enumerate(channels):
         if isinstance(ch.get("any"), list):
             idx.ranked.add(slot)
+            exact = ch.get("exact") is True
+            table = idx.exact if exact else idx.slot
             for r, a in enumerate(ch["any"], 1):
-                k = norm(a) if isinstance(a, str) else ""
-                if k and k not in idx.slot:
-                    idx.slot[k] = slot
-                    idx.rank[k] = r
+                k = (a if exact else norm(a)) if isinstance(a, str) else ""
+                if k and k not in table:
+                    table[k] = slot
+                    idx.rank[slot, k] = r
     slot_of = {ch["name"]: slot for slot, ch in enumerate(channels)}
     for slot, ch in enumerate(channels):
         if isinstance(ch.get("unless"), list):
@@ -163,7 +176,10 @@ def build_index(channels, alias_set_names, alias_sets):
 
 
 def match(idx, channel_name):
-    for k in keys(channel_name):
+    for raw in raw_keys(channel_name):
+        if raw in idx.exact:
+            return idx.exact[raw], raw
+        k = norm(raw)
         s = idx.slot.get(k)
         if s is not None:
             return s, k
@@ -178,7 +194,7 @@ def match_part(idx, names):
         s, k = match(idx, cn) if cn else (None, None)
         sel.append(s)
         if s is not None and s in idx.ranked:
-            r = idx.rank.get(k, 0)
+            r = idx.rank.get((s, k), 0)
             rank[i] = r
             if s not in best or r < best[s]:
                 best[s] = r

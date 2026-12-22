@@ -278,6 +278,7 @@ SECTIONS = {
             _face_weights('MHWI'),
             op("mhwi.add_facial_bones", "ui.main_panel.btn_add_facial_bones",
                'SHAPEKEY_DATA'),
+            _configure_shape_keys('MHWI'),
             op("mhwi.set_mesh_display_condition",
                "mhwi.operators.btn_set_display_condition", 'HIDE_OFF'),
         ],

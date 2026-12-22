@@ -103,7 +103,7 @@ VRC_EXPECT = {"airi": "airi", "chocolat": "chocolat", "plum": "chocolat", "lime"
               "kaguya": "kaguya", "karin": "karin", "kipfel": "kipfel", "mafuyu": "mafuyu", "maya": "maya",
               "moko": "moko", "nitco": "nitco", "sairou": "sairou", "milltina": "milltina", "shinano": "shinano",
               "shinano_arkit": "arkit", "manuka": "manuka", "kumaly": "manuka", "rindo": "manuka",
-              "selestia": "manuka"}
+              "selestia": "manuka", "mizuki": "mizuki"}
 for face, want in VRC_EXPECT.items():
     ranked = lib.rank(faces[face])
     # arkit may tie with a profile that extends it (Endfield); SKS gives it the tie

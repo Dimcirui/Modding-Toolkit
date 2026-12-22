@@ -21,6 +21,10 @@ hashes (Rise, Onimusha, RE4) it also writes a names table
 (``mods/names/``) with the exported key names, without which SKS shows a mod's
 own keys as ``#XXXXXXXX``.
 
+MHWI goes through the same settings with another exporter behind them: the
+MHW-Model-Editor-ShapeKeys fork, whose keys and values live inside the .mod3 for
+ShapeKeySystem-World.  What differs is in :mod:`core.shapekey_mod3`.
+
 The batch exporters wrap their run in :func:`session`; the mesh export helpers
 call :func:`filtered` and :func:`export_kwargs`, which do nothing outside one.
 """
@@ -33,7 +37,7 @@ import numpy as np
 from bpy.props import BoolProperty, EnumProperty, StringProperty
 
 from .i18n import T
-from . import sks_profiles
+from . import shapekey_mod3, sks_profiles
 from .re_mesh_compat import get_re_mesh_category
 
 #: game code -> the fork's feature key, the settings attribute on
@@ -41,6 +45,8 @@ from .re_mesh_compat import get_re_mesh_category
 #: folder, how SKS names the model (None = from the export), and whether SKS
 #: reads channel names back from their hashes only (the adapter's
 #: ``hash_names``: no getBlendShapeChannelName), so the mod needs a names table.
+#: ``mod3``: exported by the MHW Model Editor fork, with nothing written for SKS
+#: beside the model.  Its plugin matches the same profiles.
 GAMES = {
     "MHWS": {"feature": "wilds_blendshape_export", "prop": "mhws_shapekeys",
              "sks": "mhwilds", "steam": "MonsterHunterWilds"},
@@ -52,6 +58,7 @@ GAMES = {
     "RE9":  {"feature": "re9_blendshape_export", "prop": "re9_shapekeys"},
     "MHRS": {"feature": "mhrise_blendshape_export", "prop": "mhrs_shapekeys",
              "sks": "mhrise", "steam": "MonsterHunterRise", "hash_names": True},
+    "MHWI": {"mod3": True, "prop": "mhwi_shapekeys", "sks": "mhworld"},
 }
 
 #: The fork's shapeKeyExportMode values offered, with their enum numbers (kept
@@ -88,8 +95,14 @@ def reme_features():
     return {}
 
 
-def has_static_normals():
-    """Whether the installed REME reads Static Normals (``RE_StaticNormals``)."""
+def is_mod3(game):
+    return bool(GAMES.get(game, {}).get("mod3"))
+
+
+def has_static_normals(game=None):
+    """Whether the game's installed exporter reads static-normals flags."""
+    if is_mod3(game):
+        return bool(available_modes(game))
     return reme_features().get("static_normals", 0) >= 1
 
 
@@ -99,13 +112,19 @@ def has_static_normals():
 STATIC_NORMALS_PROP = "RE_StaticNormals"
 
 
-def is_static(k):
+def is_static(k, game=None):
+    if is_mod3(game):
+        return k.name in shapekey_mod3.static_names(k.id_data)
     flagged = k.id_data.get(STATIC_NORMALS_PROP)
     return flagged is not None and k.name in flagged
 
 
-def set_static(k, static):
+def set_static(k, static, game=None):
     keys = k.id_data
+    if is_mod3(game):
+        names = shapekey_mod3.static_names(keys)
+        shapekey_mod3.write_static_names(keys, names | {k.name} if static else names - {k.name})
+        return
     flagged = keys.get(STATIC_NORMALS_PROP)
     if static:
         if flagged is None:
@@ -134,8 +153,10 @@ def _snapshot_static_names():
 
 
 def available_modes(game):
-    """Modes the installed REME takes for *game* (from :data:`MODES`); [] when
-    it exports none or cannot be told not to."""
+    """Modes the installed exporter takes for *game* (from :data:`MODES`); []
+    when it exports none or cannot be told not to."""
+    if is_mod3(game):
+        return shapekey_mod3.available_modes([m for m, _n in MODES])
     if reme_features().get(GAMES[game]["feature"], 0) < 1:
         return []
     cat = get_re_mesh_category()
@@ -174,6 +195,7 @@ def library(game, mod_root=None):
 # Dynamic enum items live at module level: Blender keeps pointers into them, and
 # a local list's strings can be freed while it still reads them (CJK breaks first).
 _MODE_ITEMS = []
+_MOD3_MODE_ITEMS = []
 _FILTER_ITEMS = []
 
 
@@ -192,7 +214,18 @@ _FILTER_LABELS = {
 }
 
 
+_MOD3_MODE_LABELS = {
+    "MODE1": ("core.shapekey_export.mod3_mode1", "core.shapekey_export.mod3_mode1_desc"),
+    "KEEPNORMALS_SURFACE": ("core.shapekey_export.mode_keepnormals_surface",
+                            "core.shapekey_export.mod3_keepnormals_surface_desc"),
+}
+
+
 def _mode_items(self, context):
+    if GAMES["MHWI"]["prop"] in repr(self):
+        _MOD3_MODE_ITEMS[:] = [(m, T(_MOD3_MODE_LABELS[m][0]), T(_MOD3_MODE_LABELS[m][1]), n)
+                               for m, n in MODES]
+        return _MOD3_MODE_ITEMS
     _MODE_ITEMS[:] = [(m, T(_MODE_LABELS[m][0]), T(_MODE_LABELS[m][1]), n) for m, n in MODES]
     return _MODE_ITEMS
 
@@ -398,6 +431,14 @@ def inactive_expression_keys(lib, profile_id, collections):
     return out
 
 
+def resting_expressions(lib, profile_id, collections, key_filter, scoped=False):
+    """Expression keys a mod3 export would send out with a value other than 0,
+    by name: they stay on the face as part of its resting look."""
+    return sorted({k.name for col in collections
+                   for _obj, k, is_expr, out in plan(lib, profile_id, col, key_filter, scoped)
+                   if is_expr and out and not k.mute and abs(k.value) > ZERO})
+
+
 def count_keys(lib, profile_id, collections, key_filter, scoped=False):
     """(exported, expression, used sculpt, unused sculpt) key counts, by name
     per mesh.  A sculpt key is used when it is ticked, unlocked and not 0."""
@@ -472,8 +513,8 @@ def session(context, game, collections=(), mod_root=None):
                 [n for c in collections for n in part_names(c)]))
             scoped = pg.only_expression_meshes
             key_filter = effective_filter(pg.key_filter, profile_id, scoped)
-            empty = pg.empty_as_sections
-        static = bool(profile_id) and pg.static_normals and has_static_normals()
+            empty = pg.empty_as_sections and not is_mod3(game)
+        static = bool(profile_id) and pg.static_normals and has_static_normals(game)
         s = _Session(game, pg, mode, key_filter, profile_id, lib, scoped, empty, static)
         print(f"[{game}] shape keys: mode={mode or 'REME default'} filter={key_filter} "
               f"profile={profile_id or '-'} static_normals={static}")
@@ -485,9 +526,32 @@ def session(context, game, collections=(), mod_root=None):
 
 
 def export_kwargs():
-    """Extra ``exportfile`` kwargs for the current session."""
+    """Extra mesh export kwargs for the current session."""
     s = _ACTIVE
+    if s is not None and is_mod3(s.game):
+        return shapekey_mod3.export_kwargs(s.mode, NO_MODE) if s.mode else {}
     return {"shapeKeyExportMode": s.mode} if s is not None and s.mode else {}
+
+
+@contextmanager
+def _filtered_mod3(s, col):
+    wanted = []
+    n_out = n_all = 0
+    rows = {}
+    for obj, k, is_expr, out in plan(s.lib, s.profile_id, col, s.key_filter, s.scoped):
+        rows.setdefault(obj.name, []).append((k.name, is_expr, out))
+    for obj in _mesh_objects(col):
+        mine = rows.get(obj.name, [])
+        keep = [n for n, _e, out in mine if out]
+        static = [n for n, is_expr, out in mine if out and is_expr] if s.static_normals else []
+        wanted.append((obj, keep, static))
+        n_out += len(keep)
+        n_all += len(mine)
+    s.exported_keys += n_out
+    if n_all:
+        print(f"[{s.game}] {col.name}: {n_out} of {n_all} shape keys exported ({s.key_filter})")
+    with shapekey_mod3.swapped(wanted):
+        yield
 
 
 @contextmanager
@@ -508,6 +572,10 @@ def filtered(collection_name):
     col = bpy.data.collections.get(collection_name) if collection_name else None
     if s is None or col is None or s.mode == NO_MODE:
         yield
+        return
+    if is_mod3(s.game):
+        with _filtered_mod3(s, col):
+            yield
         return
     changed = []        # (key, mute, lock_shape) as they were
     made_static = []    # keys flagged Static Normals for this export only
@@ -565,7 +633,7 @@ def filtered(collection_name):
 
 def writes_sks_files(s):
     """Whether the session writes anything for SKS (a preset or a names table)."""
-    return (s is not None and is_sks_game(s.game) and s.mode not in (None, NO_MODE)
+    return (s is not None and is_sks_game(s.game) and not is_mod3(s.game) and s.mode not in (None, NO_MODE)
             and s.pg.use_sks and (s.pg.write_preset or GAMES[s.game].get("hash_names", False)
                                   or bool(s.sections)))
 
@@ -612,6 +680,14 @@ _inactive_cache = {}    # game -> inactive expression keys from the last draw
 _PROFILE_ITEMS = []
 
 
+def _draw_link(box, key, url, icon='INFO'):
+    row = box.row()
+    row.label(text=T(key), icon=icon)
+    link = row.row()
+    link.alignment = 'RIGHT'
+    link.operator("wm.url_open", text=T("core.liltoon.get_pack"), icon='URL').url = url
+
+
 def draw(layout, scene, game, collections, mod_root=None):
     """The shape-key box of a batch export dialog.  *collections* are the mesh
     collections the export would write."""
@@ -623,17 +699,24 @@ def draw(layout, scene, game, collections, mod_root=None):
     row = box.row(align=True)
     row.enabled = bool(modes)
     row.prop(pg, "export", text=T("core.shapekey_export.export_toggle"), icon='SHAPEKEY_DATA')
+    mod3 = is_mod3(game)
     if not modes:
-        box.label(text=T("core.shapekey_export.need_fork"), icon='INFO')
+        if mod3:
+            _draw_link(box, "core.shapekey_export.need_mod3_fork", shapekey_mod3.EDITOR_URL)
+        else:
+            box.label(text=T("core.shapekey_export.need_fork"), icon='INFO')
         return
     if not pg.export:
         return
+    if mod3:
+        _draw_link(box, "core.shapekey_export.mod3_needs_plugin", shapekey_mod3.PLUGIN_URL)
     box.prop(pg, "mode", text=T("core.shapekey_export.mode_label"))
     if pg.mode not in modes:
         box.label(text=T("core.shapekey_export.mode_unsupported"), icon='ERROR')
     if not is_sks_game(game):
         return
-    box.prop(pg, "use_sks", text=T("core.shapekey_export.use_sks"))
+    box.prop(pg, "use_sks", text=T("core.shapekey_export.mod3_use_sks" if mod3
+                                   else "core.shapekey_export.use_sks"))
     if not pg.use_sks:
         return
     box = box.box()     # everything below needs ShapeKeySystem
@@ -684,9 +767,17 @@ def draw(layout, scene, game, collections, mod_root=None):
     elif key_filter == "EXPRESSION" and not profile_id:
         box.label(text=T("core.shapekey_export.expression_no_profile"), icon='ERROR')
 
-    box.prop(pg, "empty_as_sections", text=T("core.shapekey_export.empty_as_sections"))
-    if has_static_normals():
+    if mod3:
+        resting = resting_expressions(lib, profile_id, collections, key_filter, scoped)
+        if resting:
+            box.label(text=T("core.shapekey_export.mod3_resting").format(
+                n=len(resting), names=", ".join(resting[:3])), icon='ERROR')
+    else:
+        box.prop(pg, "empty_as_sections", text=T("core.shapekey_export.empty_as_sections"))
+    if has_static_normals(game):
         box.prop(pg, "static_normals", text=T("core.shapekey_export.static_normals"))
+    if mod3:
+        return      # the values are in the mod3: no preset to write
     row = box.row(align=True)
     row.prop(pg, "write_preset", text=T("core.shapekey_export.write_preset"))
     sub = row.row(align=True)
@@ -907,7 +998,7 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
         return deformed_meshes(arm) if arm is not None else []
 
     def _flags_static(self):
-        return self.static_normals and has_static_normals()
+        return self.static_normals and has_static_normals(self.game)
 
     def _state(self, context):
         lib = configure_library(self.game)
@@ -946,7 +1037,7 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
         col = self.layout.column()
         col.prop(self, "key_filter", text=T("core.shapekey_export.filter_label"))
         col.prop(self, "profile", text=T("core.shapekey_export.profile_label"))
-        if has_static_normals():
+        if has_static_normals(self.game):
             col.prop(self, "static_normals", text=T("core.shapekey_export.static_normals"))
         _lib, groups, profile_id, rows = self._state(context)
         if profile_id is None and self.key_filter in NEEDS_PROFILE:
@@ -985,9 +1076,10 @@ class MT_OT_SKSConfigureShapeKeys(bpy.types.Operator):
         if self._flags_static():
             targets = static_targets(rows)
             for k in targets:
-                set_static(k, True)
+                set_static(k, True, self.game)
             n_static = len(targets)
-            _snapshot_static_names()
+            if not is_mod3(self.game):
+                _snapshot_static_names()
         pg = settings_of(context.scene, self.game) if self.quick else None
         if pg is not None:
             pg.export = True

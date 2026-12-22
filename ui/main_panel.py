@@ -460,6 +460,7 @@ class MHW_PT_SuiteSettings(bpy.types.PropertyGroup):
     re9_shapekeys: bpy.props.PointerProperty(type=MT_ShapeKeyExportSettings)
     mhrs_shapekeys: bpy.props.PointerProperty(type=MT_ShapeKeyExportSettings)
     oni_shapekeys: bpy.props.PointerProperty(type=MT_ShapeKeyExportSettings)
+    mhwi_shapekeys: bpy.props.PointerProperty(type=MT_ShapeKeyExportSettings)
 
     # MHRS batch export
     mhrs_armor_scheme: bpy.props.EnumProperty(

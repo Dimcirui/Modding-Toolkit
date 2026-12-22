@@ -1,6 +1,7 @@
 import bpy
 from .profile import PROFILE
 from ...core.i18n import T
+from ...core import shapekey_export
 from .batch_export import (
     MHWI_PARTS, HELM_PART,
     SP_FACE_FILE_TYPES, SP_HAIR_FILE_TYPES,
@@ -8,6 +9,7 @@ from .batch_export import (
     get_binding, set_binding,
     get_blank, set_blank,
     get_export_ccl, set_export_ccl,
+    export_mod3_collections,
     get_mhwi_hr_armor_callback, get_mhwi_mr_armor_callback, get_mhwi_sp_armor_callback,
 )
 from .weapon_data import (
@@ -415,6 +417,8 @@ class MHWI_OT_BatchExportDialog(bpy.types.Operator):
         watermark_on = settings.mhwi_watermark_before_export
         row.operator("mhwi.watermark_toggle", text=T("ui.prop.watermark"),
                      icon='CHECKBOX_HLT' if watermark_on else 'CHECKBOX_DEHLT', depress=watermark_on)
+
+        shapekey_export.draw(layout, scene, 'MHWI', export_mod3_collections(scene, armor_entry))
 
     def _draw_weapon_mode(self, layout, context, scene, settings):
         # ── 预设组 ──

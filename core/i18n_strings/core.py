@@ -3038,6 +3038,23 @@ STRINGS = {
         "ZH": "保存每个形态键的法线，只随表面转动（RE Mesh Editor 默认）"},
     "core.shapekey_export.need_fork": {
         "EN": "Needs RE-Mesh-Editor-BlendShape", "ZH": "需要 RE-Mesh-Editor-BlendShape"},
+    "core.shapekey_export.need_mod3_fork": {
+        "EN": "Needs MHW Model Editor - ShapeKeys", "ZH": "需要 MHW Model Editor 形态键版"},
+    "core.shapekey_export.mod3_needs_plugin": {
+        "EN": "The game needs ShapeKeySystem-World", "ZH": "游戏中需装形态键系统世界版"},
+    "core.shapekey_export.mod3_use_sks": {
+        "EN": "Sort Keys by Expression Profile", "ZH": "按表情方案区分形态键"},
+    "core.shapekey_export.mod3_mode1": {
+        "EN": "Export, Blender's Normals", "ZH": "导出并使用 Blender 法线"},
+    "core.shapekey_export.mod3_mode1_desc": {
+        "EN": "Store the normals Blender shows with each key applied",
+        "ZH": "保存每个形态键在 Blender 中显示的法线"},
+    "core.shapekey_export.mod3_keepnormals_surface_desc": {
+        "EN": "Store each key's normals, turned only with the surface",
+        "ZH": "保存每个形态键的法线，只随表面转动"},
+    "core.shapekey_export.mod3_resting": {
+        "EN": "{n} expression keys are not at 0 and stay on the face: {names}",
+        "ZH": "有 {n} 个表情键的数值不为 0，会一直留在脸上：{names}"},
     "core.shapekey_export.mode_unsupported": {
         "EN": "The installed RE Mesh Editor lacks this mode; its own default is used",
         "ZH": "当前 RE Mesh Editor 不支持这个模式，导出时用它自己的默认值"},

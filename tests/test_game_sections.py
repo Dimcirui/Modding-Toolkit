@@ -85,9 +85,9 @@ ADDED_ALL_GAMES_REF = {"modder.import_reference_model"}
 ADDED_ALL_GAMES = {"mtk.convert_to_packed_shader"}
 
 #: Shape-key configuration: under every game the batch export's shape-key
-#: filters exist for (the RE-Mesh-Editor-BlendShape games), last among the
+#: filters exist for (the BlendShape / ShapeKeys fork games), last among the
 #: rig group's shared buttons.  RE9 was left out at first and added later.
-ADDED_SHAPEKEY_GAMES = ("mhws", "re4", "mhrs", "re9", "oni")
+ADDED_SHAPEKEY_GAMES = ("mhws", "re4", "mhrs", "re9", "oni", "mhwi")
 ADDED_SHAPEKEY = {"mt.sks_configure_shape_keys"}
 
 #: Buttons deliberately moved out of the per-game sections. The texture

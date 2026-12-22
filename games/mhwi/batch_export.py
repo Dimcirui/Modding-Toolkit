@@ -8,6 +8,7 @@ from ...core.compat import op_available
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core import console_export
 from ...core import export_autofix
+from ...core import shapekey_export
 from ...core.export_verify import checked
 from .weapon_data import (
     WEAPON_FILE_TYPES,
@@ -298,10 +299,13 @@ def _do_export_mod3(filepath, collection_name):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     col = bpy.data.collections.get(collection_name)
     bpy.context.scene.mhw_mod3_toolpanel.exportMod3Collection = col
-    checked(filepath, lambda: bpy.ops.mhw_mod3.export_mhw_mod3(
-        filepath=filepath,
-        **MOD3_EXPORT_SETTINGS,
-    ))
+    # Shape-key mode and key filter of the batch export running, if any.
+    with shapekey_export.filtered(collection_name):
+        checked(filepath, lambda: bpy.ops.mhw_mod3.export_mhw_mod3(
+            filepath=filepath,
+            **MOD3_EXPORT_SETTINGS,
+            **shapekey_export.export_kwargs(),
+        ))
 
 def _do_export_mrl3(filepath, collection_name):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
@@ -328,6 +332,22 @@ _EXPORT_FUNCS = {
 
 
 # ── 核心导出逻辑 ──────────────────────────────────────────────────
+
+def export_mod3_collections(scene, armor_entry):
+    """本次装备导出会写出的 mod3 集合（去重，不含空模部位），供形态键设置使用。"""
+    model_id = armor_entry["id"]
+    mask = [c == '1' for c in armor_entry.get("mask", "11111").ljust(5, '0')]
+    slots = [(model_id, part) for part, _name, i in MHWI_PARTS
+             if mask[i] and not get_blank(scene, model_id, part)]
+    slots += [(armor_entry[key], part) for key, part in (("face_id", "face"), ("hair_id", "hair"))
+              if armor_entry.get(key)]
+    out = []
+    for owner, part in slots:
+        col = bpy.data.collections.get(get_binding(scene, owner, part, "mod3") or "")
+        if col is not None and col not in out:
+            out.append(col)
+    return out
+
 
 def _export_gender(context, settings, armor_entry, gender, natives_root):
     """为单个性别执行导出，返回 (export_count, fail_count, skip_count)"""
@@ -874,15 +894,16 @@ class MHWI_OT_BatchExport(bpy.types.Operator):
 
         try:
             total_export = total_fail = total_skip = 0
-            if rank == 'SP':
-                total_export, total_fail, total_skip = _export_sp(context, armor_entry, natives_root)
-            else:
-                genders = _resolve_genders(settings.mhwi_gender)
-                for gender in genders:
-                    e, f, s = _export_gender(context, settings, armor_entry, gender, natives_root)
-                    total_export += e
-                    total_fail   += f
-                    total_skip   += s
+            with shapekey_export.session(context, 'MHWI', export_mod3_collections(scene, armor_entry)):
+                if rank == 'SP':
+                    total_export, total_fail, total_skip = _export_sp(context, armor_entry, natives_root)
+                else:
+                    genders = _resolve_genders(settings.mhwi_gender)
+                    for gender in genders:
+                        e, f, s = _export_gender(context, settings, armor_entry, gender, natives_root)
+                        total_export += e
+                        total_fail   += f
+                        total_skip   += s
         finally:
             if injected or temp_collections:
                 _cleanup_confuse(injected, temp_collections)
