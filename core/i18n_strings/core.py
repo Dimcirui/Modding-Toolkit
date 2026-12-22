@@ -3399,6 +3399,7 @@ STRINGS = {
     "core.liltoon.remove_source_desc": {"EN": "Remove this source", "ZH": "移除此素材"},
     "core.liltoon.needs_pack": {"EN": "The game needs the lilToon shader pack and its light script",
                                 "ZH": "游戏中需装 lilToon 着色器包与光向脚本"},
+    "core.liltoon.get_pack": {"EN": "Download", "ZH": "下载"},
     "core.liltoon.done": {"EN": "{n} lilToon materials generated", "ZH": "已生成 {n} 个 lilToon 材质"},
     "core.liltoon.missing_fallback_image": {
         "EN": "Missing image files on fallback materials. Check Unity sources and reimport before baking. {names}",

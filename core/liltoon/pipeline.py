@@ -51,6 +51,10 @@ class LilToonError(Exception):
     """A problem the user has to fix (shown as the operator's error)."""
 
 
+#: Release page of the author's shader packs, all games on the one page.
+PACK_URL = "https://ifdian.net/album/03f13586fa5711f18ea252540083324c/11246bccdfe211f1ae6d5254001e7c00"
+
+
 def supported(game_code):
     return game_code in GAMES
 

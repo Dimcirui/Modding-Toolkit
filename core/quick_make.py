@@ -1888,9 +1888,14 @@ def draw_material_box(layout, ws, profile=None, ws_attr=""):
         hint = box.row()
         hint.active = False
         hint.label(text=T("core.liltoon.sources_hint"), icon='INFO')
-        hint = box.row()
+        row = box.row()
+        hint = row.row()
         hint.active = False
         hint.label(text=T("core.liltoon.needs_pack"), icon='INFO')
+        link = row.row()
+        link.alignment = 'RIGHT'
+        link.operator("wm.url_open", text=T("core.liltoon.get_pack"),
+                      icon='URL').url = liltoon.PACK_URL
         return box
     hint.label(text=tr(profile, "mhws.quick.material_mode_hint_auto" if ws.material_mode == 'AUTO'
                        else "mhws.quick.material_mode_hint_standard"))
