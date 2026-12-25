@@ -19,9 +19,14 @@ from ...core import poll_msg
 from ...core import quick_make as qm
 from ...core.liltoon.ops import LilToonSource
 from ...core.mhwi_port import SOLE_OFFSET_Z
+from ...core.unity import quick_flow
 from ...core.unity.import_ops import UnityMeshToggle
 
 _WORLD_PRESET = "mhwi_world.json"
+
+#: mod3 集合上：双 MatCap 材质生成时的设置，和写出的贴图
+KEY_MATERIALS = "mt_mhwi_matcap_made"
+KEY_TEXTURES = "mt_mhwi_matcap_files"
 
 #: 参考骨架本来就在顶层的骨（MhBone_000 之外）
 _NATIVE_ROOTS = tuple(f"MhBone_{i}" for i in range(249, 254))
@@ -204,11 +209,11 @@ def draw_matcap_note(layout):
     row.operator("wm.url_open", text=T("mhwi.matcap.get_shader"), icon='URL').url = SHADER_URL
 
 
-def draw_workspace(layout, context):
+def draw_workspace(layout, context, make_mod=False):
     from .batch_export_ui import _get_armor_label
     ws = context.scene.mhwi_quick_ws
     settings = context.scene.mhw_suite_settings
-    qm.draw_source_box(layout, context, ws, PROFILE)
+    qm.draw_source_box(layout, context, ws, PROFILE, make_mod)
     if qm.is_vrchat(ws):
         draw_matcap_note(layout)
     qm.draw_mod_box(layout, ws, PROFILE)
@@ -231,6 +236,28 @@ def draw_workspace(layout, context):
     hint = box.row()
     hint.active = False
     hint.label(text=T("mhwi.quick.ws_derived").format(tex=qm.texture_base(ws)))
+
+
+def _materials_signature(ws, mesh_col):
+    """上次生成材质时的输出位置和各材质类别：相同就不必重新压一遍贴图。"""
+    import json
+    from ...core.liltoon.matcap import guess_kind
+    kinds = {r.name: r.kind for r in ws.matcap_materials}
+    names = {s.material.name for col in part_collections(mesh_col).values() for o in col.all_objects
+             if o.type == 'MESH' for s in o.material_slots if s.material is not None}
+    return json.dumps([qm.mod_folder(ws), qm.texture_base(ws),
+                       {n: kinds.get(n) or guess_kind(n) for n in names}], ensure_ascii=False, sort_keys=True)
+
+
+def materials_made(ws, mesh_col):
+    """材质和贴图都还在，且工作区没改过。"""
+    import os
+    col = bpy.data.collections.get(mesh_col.name.replace(".mod3", ".mrl3"))
+    if col is None or mesh_col.get(KEY_MATERIALS) != _materials_signature(ws, mesh_col):
+        return False
+    if not any(o.get("~TYPE") == "MHW_MRL3_MATERIAL" for o in col.all_objects):
+        return False
+    return all(os.path.isfile(p) for p in mesh_col.get(KEY_TEXTURES, "").split("|") if p)
 
 
 # ── 导出绑定 ──────────────────────────────────────────────────────────────────
@@ -508,6 +535,9 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
         except (LilToonError, OSError) as e:
             self.report({'ERROR'}, T("core.liltoon.failed").format(msg=e))
             return {'CANCELLED'}
+        if made["materials"] and not made["failed"]:
+            mesh_col[KEY_MATERIALS] = _materials_signature(ws, mesh_col)
+            mesh_col[KEY_TEXTURES] = "|".join(made["textures"])
         if unresolved:
             self.report({'WARNING'}, T("core.liltoon.unresolved").format(n=len(unresolved)))
         note('WARNING', "core.liltoon.ambiguous", list(rep["ambiguous"]))
@@ -653,8 +683,65 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
         return result
 
 
+class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
+    """直出 Mod：导入、T-pose、转换、材质、拆分物理骨、物理、形态键、导出；做过的步骤跳过。"""
+    bl_idname = "mhwi.make_mod"
+    DESC = "mhwi.quick.make_desc"
+
+    @classmethod
+    def poll(cls, context):
+        return poll_msg.addon(cls, 'mhw_ctc', 'create_ctc_collection', "MHW Model Editor")
+
+    def make(self, context, game):
+        ws = context.scene.mhwi_quick_ws
+        wm = context.window_manager
+        if not qm.is_vrchat(ws):
+            self.report({'ERROR'}, T("mhwi.quick.make_vrchat_only"))
+            return False
+        # 追加服装还不支持 MHWI：物理骨拆分改名后，新服装接不回去
+        try:
+            src = quick_flow.unity_armature(context, ws)
+            record = quick_flow.import_ops.read_source(src) if src is not None else None
+            if record and quick_flow.workspace.additions(record, ws):
+                raise ValueError(T("core.unity_flow.different_prefab"))
+        except ValueError as e:
+            self.report({'ERROR'}, T("core.unity_flow.stopped").format(stage=T("core.unity_flow.import"), err=e))
+            return False
+        ref = quick_flow.run_model(self, context, game, model_only=True)
+        if not ref:
+            return False
+        mesh_col = qm.mesh_collection_of(ref)
+        wm.progress_update(1)
+
+        # 材质要在拆分之前做，这时全部材质还在一个集合里
+        if not materials_made(ws, mesh_col):
+            qm.select_only(context, (ref,), ref)
+            if not quick_flow._call(self, "materials", bpy.ops.mhwi.quick_materials, 'EXEC_DEFAULT'):
+                return False
+        wm.progress_update(2)
+
+        if unnumbered_bones([ref]):
+            qm.select_only(context, (ref,), ref)
+            if not quick_flow._call(self, "split", bpy.ops.mhwi.split_physics_bones, 'EXEC_DEFAULT'):
+                return False
+        if ws.bind_physics and not self._physics(context, ref, mesh_col):
+            return False
+        return self.export(context, game, ref)
+
+    def _physics(self, context, ref, mesh_col):
+        from ...core.unity import physics
+        plan = physics.Plan.load(ref[physics.KEY_PLAN]) if physics.KEY_PLAN in ref else None
+        if plan is None or not plan.paths:
+            self.report({'INFO'}, T("core.unity_flow.no_physics"))
+            return True
+        if any(ctc_bound(_armature_in(col)) for col in part_collections(mesh_col).values()):
+            return True
+        qm.select_only(context, (ref,), ref)
+        return quick_flow._call(self, "chains", bpy.ops.mhwi.quick_physics)
+
+
 classes = [MatCapMaterial, MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
-           MHWI_OT_QuickMaterials, MHWI_OT_QuickExport]
+           MHWI_OT_QuickMaterials, MHWI_OT_QuickExport, MHWI_OT_MakeMod]
 
 
 def register():

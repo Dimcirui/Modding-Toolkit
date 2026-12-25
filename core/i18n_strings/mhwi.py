@@ -638,6 +638,12 @@ STRINGS = {
     "mhwi.quick.physics_desc": {
         "EN": "Create CTC chains and CCL colliders from the avatar's PhysBones, one collection per part",
         "ZH": "按模型的 PhysBone 创建 CTC 物理链和 CCL 碰撞体，每个部位各一个集合"},
+    "mhwi.quick.make_desc": {
+        "EN": "Fill in the mod's details, then import the VRChat avatar, convert it, generate materials, build "
+              "physics and export with no further questions. Steps already done are skipped",
+        "ZH": "填好 Mod 基础信息后，一次完成 VRChat 模型的导入、转换、材质生成、物理和导出，中间不再询问。已经做过的步骤会跳过"},
+    "mhwi.quick.make_vrchat_only": {"EN": "Make Mod only supports VRChat sources here. Set the source type to VRChat.",
+                                    "ZH": "世界的直出只支持 VRChat 来源，请把来源类型改为 VRChat。"},
     "mhwi.quick.no_plan": {
         "EN": "The converted model carries no PhysBones: import it from the Unity sources, then convert it",
         "ZH": "转换后的模型没有 PhysBone 数据：请从 Unity 素材导入模型，再转换"},

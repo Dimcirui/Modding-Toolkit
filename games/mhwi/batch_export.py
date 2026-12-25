@@ -8,6 +8,7 @@ from ...core.compat import op_available
 from ...core.re_mesh_compat import call_re_mesh_op, re_mesh_op_available
 from ...core import console_export
 from ...core import export_autofix
+from ...core import export_filter
 from ...core import shapekey_export
 from ...core.export_verify import checked
 from .weapon_data import (
@@ -910,6 +911,7 @@ class MHWI_OT_BatchExport(bpy.types.Operator):
             if injected or temp_collections:
                 _cleanup_confuse(injected, temp_collections)
 
+        export_filter.note_failures(total_fail)
         if total_fail > 0:
             self.report({'WARNING'},
                 T("core.export_prep.export_done_with_fail").format(

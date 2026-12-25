@@ -3561,6 +3561,7 @@ STRINGS = {
     "core.unity_flow.tpose": {"EN": "T-Pose", "ZH": "转 T-pose"},
     "core.unity_flow.convert": {"EN": "Convert", "ZH": "转换"},
     "core.unity_flow.chains": {"EN": "Physics", "ZH": "物理"},
+    "core.unity_flow.split": {"EN": "Split Physics Bones", "ZH": "拆分物理骨"},
     "core.unity_flow.materials": {"EN": "Materials", "ZH": "材质"},
     "core.unity_flow.export": {"EN": "Export", "ZH": "导出"},
     "core.unity_flow.colliders": {"EN": "Colliders", "ZH": "碰撞体"},

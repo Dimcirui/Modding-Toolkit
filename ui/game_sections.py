@@ -271,6 +271,9 @@ SECTIONS = {
         # physics steps are the physics group's own buttons.
         'quick': [
             op("mhwi.quick_workspace", "ui.game_sections.btn_quick_workspace", 'FILE_FOLDER'),
+            _when(op("mhwi.make_mod", "ui.game_sections.btn_unity_make_mod", 'PLAY',
+                     needs='mhw_model', props={'game': 'MHWI'}),
+                  _source_is("mhwi_quick_ws", 'VRCHAT')),
             _when(op("mt.unity_import", "ui.game_sections.btn_unity_import", 'IMPORT',
                      props={'ws_attr': "mhwi_quick_ws", 'require_armature': True}),
                   _source_is("mhwi_quick_ws", 'VRCHAT')),

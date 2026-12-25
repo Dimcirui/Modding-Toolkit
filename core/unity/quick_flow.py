@@ -388,7 +388,6 @@ class MakeModStep:
 
     def execute(self, context):
         game = self.game.upper()
-        g = game.lower()
         mod = _game_module(game)
         missing = mod.workspace_missing(context)
         if missing:
@@ -396,44 +395,54 @@ class MakeModStep:
                 self.report({'WARNING'}, T(key))
             return {'CANCELLED'}
         mod.apply_workspace(context)
-        wm = context.window_manager
-        wm.progress_begin(0, 4)
+        context.window_manager.progress_begin(0, 4)
         try:
-            # the dialog may have switched between MMD and VRChat
-            kind = qm.source_kind(_ws(context, game))
-            kind = kind if kind in qm.KIND_PRESETS else self.KIND
-            ref = run_model(self, context, game, kind)
-            if not ref:
-                return {'CANCELLED'}
-            if kind == 'VRCHAT':
-                error = _bone_budget_error(ref, game)
-                if error:
-                    self.report({'ERROR'}, error)
-                    return {'CANCELLED'}
-            wm.progress_update(1)
-            # each step leaves its own selection; the quick-make steps want the skeleton
-            _select(context, ref)
-            if not _call(self, "materials", getattr(bpy.ops, g).quick_materials, 'EXEC_DEFAULT'):
-                return {'CANCELLED'}
-            wm.progress_update(2)
-            # shape keys: a model without any, or without a matching profile, still exports
-            try:
-                bpy.ops.mt.sks_configure_shape_keys('EXEC_DEFAULT', game=game, quick=True)
-            except RuntimeError as e:
-                self.report({'WARNING'}, T(_K + "shape_keys_skipped").format(err=str(e).strip()))
-            wm.progress_update(3)
-            from .. import export_filter
-            export_filter.last_failures = None
-            _select(context, ref)
-            if not _call(self, "export", getattr(bpy.ops, g).quick_export, 'EXEC_DEFAULT'):
-                return {'CANCELLED'}
-            if export_filter.last_failures:
-                self.report({'ERROR'}, T(_K + "export_failed").format(n=export_filter.last_failures))
+            if not self.make(context, game):
                 return {'CANCELLED'}
         finally:
-            wm.progress_end()
+            context.window_manager.progress_end()
         self.report({'INFO'}, T(_K + "make_done"))
         return {'FINISHED'}
+
+    def make(self, context, game):
+        """The steps up to the exported mod; False once one has failed and reported."""
+        # the dialog may have switched between MMD and VRChat
+        g, wm = game.lower(), context.window_manager
+        kind = qm.source_kind(_ws(context, game))
+        kind = kind if kind in qm.KIND_PRESETS else self.KIND
+        ref = run_model(self, context, game, kind)
+        if not ref:
+            return False
+        if kind == 'VRCHAT':
+            error = _bone_budget_error(ref, game)
+            if error:
+                self.report({'ERROR'}, error)
+                return False
+        wm.progress_update(1)
+        # each step leaves its own selection; the quick-make steps want the skeleton
+        _select(context, ref)
+        if not _call(self, "materials", getattr(bpy.ops, g).quick_materials, 'EXEC_DEFAULT'):
+            return False
+        wm.progress_update(2)
+        return self.export(context, game, ref)
+
+    def export(self, context, game, ref):
+        """Shape keys, then the export; False when any file failed."""
+        # a model without shape keys, or without a matching profile, still exports
+        try:
+            bpy.ops.mt.sks_configure_shape_keys('EXEC_DEFAULT', game=game, quick=True)
+        except RuntimeError as e:
+            self.report({'WARNING'}, T(_K + "shape_keys_skipped").format(err=str(e).strip()))
+        context.window_manager.progress_update(3)
+        from .. import export_filter
+        export_filter.last_failures = None
+        _select(context, ref)
+        if not _call(self, "export", getattr(bpy.ops, game.lower()).quick_export, 'EXEC_DEFAULT'):
+            return False
+        if export_filter.last_failures:
+            self.report({'ERROR'}, T(_K + "export_failed").format(n=export_filter.last_failures))
+            return False
+        return True
 
 
 class MT_OT_UnityMakeMod(MakeModStep, bpy.types.Operator):
