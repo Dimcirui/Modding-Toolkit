@@ -1,0 +1,7 @@
+dicts.json, Cloth.json, Skin.json and Hair.json come from MHWI MatCap 1.1.1 by Anforthy
+(https://github.com/Anforthy/MHWI-MatCap), licensed GPL-3.0-or-later: its field tables for
+the PL_Mt_*Dual materials and its three presets, unchanged apart from being repacked.
+The conversion in core/liltoon/matcap.py follows the parameter layout of the same extension.
+
+The materials need the shader package from https://github.com/Anforthy/MHWI-MatCap-Runtime,
+which is not part of this addon.

@@ -19,6 +19,7 @@ from .weapon_data import (
     get_selected_weapon,
 )
 from ...core import json_cache
+from . import matcap_editor
 
 
 # 部位定义：(代码, 显示名 i18n key, mask索引)  mask顺序：手腿铠头腰
@@ -311,6 +312,7 @@ def _do_export_mrl3(filepath, collection_name):
     os.makedirs(os.path.dirname(filepath), exist_ok=True)
     col = bpy.data.collections.get(collection_name)
     bpy.context.scene.mhw_mrl3_toolpanel.exportMrl3Collection = col
+    matcap_editor.ensure()
     checked(filepath, lambda: bpy.ops.mhw_mrl3.export_mhw_mrl3(
         filepath=filepath,
     ))

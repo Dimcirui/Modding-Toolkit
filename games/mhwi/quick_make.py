@@ -135,6 +135,11 @@ PROFILE = qm.QuickProfile(
 # ── Mod 工作区 ────────────────────────────────────────────────────────────────
 # 装备、位阶、性别直接用批量导出的设置，两边看到的是同一份。
 
+class MatCapMaterial(bpy.types.PropertyGroup):
+    """name = Blender 材质名；kind = 双 MatCap 的材质类别。"""
+    kind: bpy.props.EnumProperty(items=[(k, k, "") for k in ("Cloth", "Skin", "Hair")])
+
+
 class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     LOCKED_KINDS = frozenset({'MMD'})
     source_kind: bpy.props.EnumProperty(items=qm.SOURCE_KINDS, default='OTHER', update=qm.source_kind_changed)
@@ -149,6 +154,7 @@ class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     unity_outfits: bpy.props.CollectionProperty(type=LilToonSource)
     unity_meshes: bpy.props.CollectionProperty(type=UnityMeshToggle)
     unity_cull_chains: bpy.props.BoolProperty(default=True)
+    matcap_materials: bpy.props.CollectionProperty(type=MatCapMaterial)
     bind_physics: bpy.props.BoolProperty(default=True)
     use_blank: bpy.props.BoolProperty(default=True)
     write_modinfo: bpy.props.BoolProperty(default=True)
@@ -184,11 +190,27 @@ def apply_workspace(context):
     return root
 
 
+def draw_matcap_note(layout):
+    """双 MatCap 方案的说明和着色器下载链接。"""
+    from .matcap_materials import SHADER_URL
+    box = layout.box()
+    box.label(text=T("mhws.quick.section_material"), icon='MATERIAL')
+    col = box.column(align=True)
+    col.active = False
+    col.label(text=T("mhwi.matcap.mode_hint"))
+    col.label(text=T("mhwi.matcap.needs_shader"), icon='INFO')
+    row = box.row()
+    row.alignment = 'RIGHT'
+    row.operator("wm.url_open", text=T("mhwi.matcap.get_shader"), icon='URL').url = SHADER_URL
+
+
 def draw_workspace(layout, context):
     from .batch_export_ui import _get_armor_label
     ws = context.scene.mhwi_quick_ws
     settings = context.scene.mhw_suite_settings
     qm.draw_source_box(layout, context, ws, PROFILE)
+    if qm.is_vrchat(ws):
+        draw_matcap_note(layout)
     qm.draw_mod_box(layout, ws, PROFILE)
 
     box = layout.box()
@@ -400,6 +422,8 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
     def invoke(self, context, event):
         if workspace_missing(context):
             return bpy.ops.mhwi.quick_workspace('INVOKE_DEFAULT', then_materials=True)
+        if qm.is_vrchat(context.scene.mhwi_quick_ws):
+            return self._list(context)
         if 'FINISHED' not in self.execute(context):
             return {'CANCELLED'}
         return bpy.ops.mhwi.mrl3_generator_dialog('INVOKE_DEFAULT')
@@ -409,7 +433,90 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
         if mesh_col is None or not apply_workspace(context):
             return {'CANCELLED'}
         context.scene.mhwi_mrl3_generator.mesh_collection = mesh_col
+        if qm.is_vrchat(context.scene.mhwi_quick_ws):
+            return self._matcap(context, mesh_col)
         return {'FINISHED'}
+
+    def _pairs(self, context, mesh_col):
+        """matcap_materials.paired 的结果；素材有问题时报告并返回 None。"""
+        from ...core.liltoon.ops import source_paths
+        from ...core.liltoon.pipeline import LilToonError
+        from . import matcap_materials
+        ws = context.scene.mhwi_quick_ws
+        try:
+            if not source_paths(ws):
+                raise LilToonError(T("core.liltoon.no_sources"))
+            return matcap_materials.paired(
+                part_collections(mesh_col).values(), source_paths(ws),
+                [ws.liltoon_prefab] + [o.path for o in ws.unity_outfits])
+        except (LilToonError, OSError) as e:
+            self.report({'ERROR'}, T("core.liltoon.failed").format(msg=e))
+            return None
+
+    def _list(self, context):
+        """列出配到 lilToon 的材质，类别按名字预选；用户改过的保留。"""
+        from ...core.liltoon.matcap import guess_kind
+        _src, _ref, mesh_col = qm.converted_pair(self, context, PROFILE)
+        found = self._pairs(context, mesh_col) if mesh_col is not None else None
+        if found is None:
+            return {'CANCELLED'}
+        rows = context.scene.mhwi_quick_ws.matcap_materials
+        kept = {r.name: r.kind for r in rows}
+        rows.clear()
+        for name in sorted(found[0]):
+            row = rows.add()
+            row.name = name
+            row.kind = kept.get(name) or guess_kind(name)
+        return context.window_manager.invoke_props_dialog(self, width=480, title=T("mhwi.matcap.title"))
+
+    def draw(self, context):
+        draw_matcap_note(self.layout)
+        box = self.layout.box()
+        box.label(text=T("mhwi.matcap.kinds"), icon='PRESET')
+        col = box.column(align=True)
+        for item in context.scene.mhwi_quick_ws.matcap_materials:
+            split = col.split(factor=0.5)
+            split.label(text=item.name)
+            row = split.row(align=True)
+            for kind, key in (('Cloth', "mhwi.matcap.cloth"), ('Skin', "mhwi.matcap.skin"),
+                              ('Hair', "mhwi.matcap.hair")):
+                row.prop_enum(item, "kind", kind, text=T(key))
+
+    def _matcap(self, context, mesh_col):
+        from ...core.liltoon.pipeline import LilToonError, check_references
+        from .mrl3_generator import MHWI_OT_Mrl3GenProcess
+        from . import matcap_materials
+        ws = context.scene.mhwi_quick_ws
+        found = self._pairs(context, mesh_col)
+        if found is None:
+            return {'CANCELLED'}
+        pairs, names, rep, src = found
+
+        def note(level, key, items):
+            if items:
+                shown = ", ".join(sorted(items)[:6]) + (" …" if len(items) > 6 else "")
+                self.report({level}, T(key).format(n=len(items), names=shown))
+        try:
+            unresolved = check_references(src, pairs)
+            if not pairs:
+                raise LilToonError(T("mhwi.matcap.no_pairs"))
+            col = MHWI_OT_Mrl3GenProcess._get_or_create_mrl3_collection(
+                None, context, mesh_col, context.scene.mhwi_mrl3_generator)
+            made = matcap_materials.generate(
+                context, pairs, names, {r.name: r.kind for r in ws.matcap_materials},
+                col, qm.mod_folder(ws), qm.texture_base(ws))
+        except (LilToonError, OSError) as e:
+            self.report({'ERROR'}, T("core.liltoon.failed").format(msg=e))
+            return {'CANCELLED'}
+        if unresolved:
+            self.report({'WARNING'}, T("core.liltoon.unresolved").format(n=len(unresolved)))
+        note('WARNING', "core.liltoon.ambiguous", list(rep["ambiguous"]))
+        note('WARNING', "mhwi.matcap.unpaired", rep["unmatched"] + rep["not_liltoon"])
+        note('WARNING', "mhwi.matcap.failed", made["failed"])
+        note('INFO', "core.liltoon.not_converted", made["lacking"])
+        self.report({'INFO'}, T("mhwi.matcap.done").format(
+            n=len(made["materials"]), tex=len(made["textures"]), col=col.name))
+        return {'FINISHED'} if made["materials"] else {'CANCELLED'}
 
 
 class MHWI_OT_QuickPhysics(bpy.types.Operator):
@@ -546,7 +653,7 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
         return result
 
 
-classes = [MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
+classes = [MatCapMaterial, MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
            MHWI_OT_QuickMaterials, MHWI_OT_QuickExport]
 
 

@@ -656,6 +656,30 @@ STRINGS = {
     "mhwi.quick.physics_done": {
         "EN": "{chains} chains, {nodes} nodes, {colliders} colliders, {limits} angle limits: {cols}",
         "ZH": "已创建 {chains} 条链、{nodes} 个节点、{colliders} 个碰撞体、{limits} 个角度限制：{cols}"},
+    "mhwi.matcap.title": {"EN": "Generate Dual MatCap Materials", "ZH": "生成双 MatCap 材质"},
+    "mhwi.matcap.mode_hint": {
+        "EN": "lilToon materials become dual MatCap materials (by Anforthy)",
+        "ZH": "lilToon 材质转为双 MatCap 材质（Anforthy 制作）"},
+    "mhwi.matcap.needs_shader": {
+        "EN": "Players need the MatCap shader, which replaces ShaderPackage.sdf",
+        "ZH": "玩家需安装 MatCap 着色器，它会替换 ShaderPackage.sdf"},
+    "mhwi.matcap.get_shader": {"EN": "Get the Shader", "ZH": "下载着色器"},
+    "mhwi.matcap.kinds": {"EN": "Material type", "ZH": "材质类别"},
+    "mhwi.matcap.cloth": {"EN": "Cloth", "ZH": "衣服"},
+    "mhwi.matcap.skin": {"EN": "Skin", "ZH": "皮肤"},
+    "mhwi.matcap.hair": {"EN": "Hair", "ZH": "头发"},
+    "mhwi.matcap.no_pairs": {
+        "EN": "no lilToon material matches the model",
+        "ZH": "没有与模型对应的 lilToon 材质"},
+    "mhwi.matcap.unpaired": {
+        "EN": "{n} materials have no lilToon source, make them in the MRL3 generator: {names}",
+        "ZH": "{n} 个材质没有对应的 lilToon 材质，请用 MRL3 生成器制作：{names}"},
+    "mhwi.matcap.failed": {
+        "EN": "{n} materials failed, see the console: {names}",
+        "ZH": "{n} 个材质生成失败，详见控制台：{names}"},
+    "mhwi.matcap.done": {
+        "EN": "{n} materials and {tex} textures: {col}",
+        "ZH": "已生成 {n} 个材质、{tex} 张贴图：{col}"},
     "mhwi.quick.armor_lacks_part": {
         "EN": "The chosen armor has no {parts}: pick another one", "ZH": "所选装备没有{parts}部位，请换一套装备"},
     "mhwi.quick.no_mrl3": {
