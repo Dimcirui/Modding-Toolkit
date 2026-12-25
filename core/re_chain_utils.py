@@ -1263,7 +1263,19 @@ def _build_entries(context, armature, config, report, col, toolpanel, saved_file
         host = _chain_cleanup_host(_patches, 're_chain', 'create_chain_settings')
         if host and created > 0:
             mod, _align, _color = host
-            _align()
+            if config.explicit_paths is not None and not config.auto_create_collection:
+                # alignChains() without an argument resets even manually edited
+                # nodes on other outfits. Limit the pass to this append.
+                groups = [o for o in col.all_objects if o.name not in cs_before
+                          and o.get("TYPE") == "RE_CHAIN_CHAINGROUP"]
+                if hasattr(mod, "alignChainGroups"):
+                    mod.alignChainGroups(groups)
+                else:
+                    import inspect
+                    if inspect.signature(_align).parameters:
+                        _align(groups)
+            else:
+                _align()
             _color(armature)
         toolpanel.experimentalPoseModeOptions = saved_experimental
         toolpanel.chainFileType = saved_file_type

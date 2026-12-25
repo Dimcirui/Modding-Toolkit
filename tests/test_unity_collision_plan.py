@@ -56,6 +56,11 @@ def run():
     assert cp.allocate(users, True, occupied=[-1, first]) == cp.allocate(users, True, occupied=[first])
     assert cp.allocate(users, True, occupied=[0x7fffffff])["a"] == 1 << 31
     assert cp.allocate(users, False, occupied=[1]) == cp.allocate(users, False)
+    for chain2 in (False, True):
+        assert not cp.allocate(users, chain2, reserved=0xffffffff)
+        assert set(cp.allocate(users, chain2, reserved=0xfffffffe).values()) == {1}
+    assert len(cp.allocate(users, False, embedded_count=254)) == 1
+    assert not cp.allocate(users, False, embedded_count=255)
     assert cp.signed32(0x80000000) == -2147483648
     assert cp.signed32(0xffffffff) == -1
     assert cp.plane_side([0, -1, 1e-9]) == -1

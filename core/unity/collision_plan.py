@@ -18,7 +18,7 @@ def signed32(mask):
     return (mask & 0x7fffffff) - (mask & 0x80000000)
 
 
-def allocate(users, chain2, *, occupied=()):
+def allocate(users, chain2, *, occupied=(), reserved=0, embedded_count=0):
     """Return {shape: single bit} in input order. users maps shapes to group IDs.
 
     Equal sets of consumers share one bit. If the budget is exceeded, first
@@ -32,18 +32,20 @@ def allocate(users, chain2, *, occupied=()):
     for shape, groups in users.items():
         if groups:
             buckets[frozenset(groups)].append(shape)
-    bits = WILDS_BITS if chain2 else range(32)
+    # Already-authored channels in this file are off limits, even when
+    # there are too few remaining bits for the incoming outfit.
+    bits = [i for i in (WILDS_BITS if chain2 else range(32)) if not reserved & (1 << i)]
     if chain2 and occupied:
         # A wildcard on one object must not hide conflicts on the others.
         masks = tuple(occupied)
         bits = sorted(bits, key=lambda i: sum(bool(m & (1 << i)) for m in masks))
     # RE4's chainModelCollisionCount is a byte. Wilds has a separate CLSP.
     count = sum(map(len, buckets.values()))
-    budget = count if chain2 else 255
+    budget = count if chain2 else max(0, 255 - embedded_count)
     # A Wilds group with all 32 A bits set would also hit every other
     # equipped part's A slots. The toolkit rejects that at pre-export.
     if (len(buckets) <= len(bits) and count <= budget and
-            not (chain2 and len(buckets) == len(bits) and frozenset.intersection(*buckets))):
+            not (chain2 and len(buckets) == 32 and frozenset.intersection(*buckets))):
         masks = {group_set: 1 << bit for group_set, bit in zip(buckets, bits)}
         return {s: masks[frozenset(g)] for s, g in users.items() if g}
 
@@ -53,7 +55,7 @@ def allocate(users, chain2, *, occupied=()):
         if not remaining or not budget:
             break
         candidates = remaining
-        if chain2 and bit == bits[-1]:
+        if chain2 and len(bits) == 32 and bit == bits[-1]:
             candidates = [g for g in remaining if common.isdisjoint(g)]
             if not candidates:
                 break

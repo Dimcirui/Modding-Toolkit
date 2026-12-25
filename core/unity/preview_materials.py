@@ -130,10 +130,13 @@ def bind_slots(objects, wanted, sources):
     """
     from ..liltoon.pipeline import SLOT_GUID, _SUFFIX
     variants = {}
+    slotless = []
     used_names = set()
     for (path, node), ob in objects.items():
         renderer = wanted[path][node]
         if not ob.material_slots:
+            if ob.data.polygons and renderer.materials.get(0):
+                slotless.append((ob, renderer.materials[0]))
             continue
         # Only used material indices become Unity submeshes, in first-face order.
         order = dict.fromkeys(face.material_index for face in ob.data.polygons)
@@ -163,6 +166,22 @@ def bind_slots(objects, wanted, sources):
                 users[guid] = target
             if users[guid] != mat:
                 slot.material = users[guid]
+    # A mesh exported without a material has one Unity submesh. Its
+    # renderer can still supply a .mat. Prefer an existing variant even if
+    # the slotless mesh came first in FBX order.
+    by_guid = {guid: mat for variants_by_guid in variants.values()
+               for guid, mat in variants_by_guid.items() if guid}
+    for ob, guid in slotless:
+        if guid not in by_guid:
+            hit = sources.guids.get(guid)
+            path = hit[1] if isinstance(hit, tuple) else hit
+            if not path or not path.lower().endswith(".mat"):
+                continue
+            mat = bpy.data.materials.new(os.path.splitext(os.path.basename(path))[0])
+            _variant_name(mat, used_names)
+            mat[SLOT_GUID] = guid
+            by_guid[guid] = mat
+        ob.data.materials.append(by_guid[guid])
 
 
 def _restore_images(mat, sources, cache):

@@ -43,8 +43,8 @@ ADDED_SINCE = {
              "modder.fit_colliders", "modder.pose_check",
              "mhws.quick_workspace", "mhws.quick_tpose", "mhws.quick_convert",
              "mhws.quick_materials", "mhws.quick_export", "modder.quick_create_chains",
-             # VRChat (core/unity/quick_flow.py): make the mod in one go, or model + physics.
-             "mt.unity_make_mod", "mt.unity_model",
+             # VRChat uses the same saved pair for all three stages.
+             "mt.unity_make_mod", "mt.unity_model_only", "mt.unity_materials", "mt.unity_physics",
              # MMD (core/mmd_flow.py): the same two, from a PMX.
              "mt.mmd_make_mod", "mt.mmd_model"},
     # MHRS got the same batch importer MHWS already had -- same engine, same
@@ -56,7 +56,8 @@ ADDED_SINCE = {
     "re4": {"re4.mdf_convert_material_dialog", "re4.batch_import_dialog", "modder.pose_check",
             "modder.fit_colliders", "re4.quick_workspace", "re4.quick_tpose", "re4.quick_convert",
             "re4.quick_materials", "re4.quick_export", "modder.quick_create_chains",
-            "mt.unity_make_mod", "mt.unity_model", "mt.mmd_make_mod", "mt.mmd_model"},
+            "mt.unity_make_mod", "mt.unity_model_only", "mt.unity_materials", "mt.unity_physics",
+            "mt.mmd_make_mod", "mt.mmd_model"},
     "re9": {"re9.mdf_convert_material_dialog", "re9.batch_import_dialog",
             "modder.fit_colliders", "modder.pose_check"},
     # The scheme batch import (core/scheme_batch_import.py), for the games whose
@@ -118,7 +119,8 @@ EXPECTED_REE = {
     'mhws': {
         # Quick Make: import-and-align moved here from rig; the rest also stay in
         # their own groups.
-        'quick': ["mhws.quick_workspace", "mt.unity_make_mod", "mt.unity_model", "mt.mmd_make_mod", "mt.mmd_model", "mhws.quick_tpose", "mhws.quick_convert",
+        'quick': ["mhws.quick_workspace", "mt.unity_make_mod", "mt.unity_model_only", "mt.unity_materials",
+                  "mt.unity_physics", "mt.mmd_make_mod", "mt.mmd_model", "mhws.quick_tpose", "mhws.quick_convert",
                   "modder.pose_check", "modder.quick_create_chains",
                   "modder.fit_colliders", "mhws.quick_materials",
                   "mt.sks_configure_shape_keys", "mhws.quick_export"],
@@ -133,7 +135,8 @@ EXPECTED_REE = {
                  "modder.port_mdf_material_cross_game"],
     },
     're4': {
-        'quick': ["re4.quick_workspace", "mt.unity_make_mod", "mt.unity_model", "mt.mmd_make_mod", "mt.mmd_model", "re4.quick_tpose", "re4.quick_convert",
+        'quick': ["re4.quick_workspace", "mt.unity_make_mod", "mt.unity_model_only", "mt.unity_materials",
+                  "mt.unity_physics", "mt.mmd_make_mod", "mt.mmd_model", "re4.quick_tpose", "re4.quick_convert",
                   "modder.pose_check", "modder.pose_check", "modder.quick_create_chains",
                   "modder.fit_colliders", "re4.quick_materials",
                   "mt.sks_configure_shape_keys", "re4.quick_export"],

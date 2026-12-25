@@ -2436,7 +2436,7 @@ def _find_meshes_by_material(collection, material_name):
     return matched
 
 
-def _separate_mesh_by_material(context, mesh_col):
+def _separate_mesh_by_material(context, mesh_col, *, only=None):
     """
     Separate every multi-material mesh in the collection by material, then
     rename the resulting objects to RE Engine format: Group_0_Sub_N__MatName
@@ -2448,6 +2448,8 @@ def _separate_mesh_by_material(context, mesh_col):
     """
     # Snapshot — the list grows during separation
     initial = [o for o in mesh_col.all_objects if o.type == 'MESH']
+    excluded = set(initial) - only if only is not None else set()
+    initial = [o for o in initial if o not in excluded]
 
     for obj in context.scene.objects:
         obj.select_set(False)
@@ -2475,7 +2477,7 @@ def _separate_mesh_by_material(context, mesh_col):
     for obj in all_mesh_objs:
         if _parse_group_sub_name(obj.name) is not None:
             used_subs.add(int(_GROUP_SUB_RE.match(obj.name).group(2)))
-        else:
+        elif obj not in excluded:
             to_rename.append(obj)
 
     name_map = re_name_map({o.data.materials[0].name for o in to_rename

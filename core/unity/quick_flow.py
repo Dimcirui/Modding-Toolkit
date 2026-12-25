@@ -1,12 +1,8 @@
-"""Quick make's VRChat path: the steps that need no decision, run as one.
+"""VRChat quick make: model, materials and physics on the same saved pair.
 
-Two ways through it, sharing the same steps:
-
-* **Model + Physics** -- import from the Unity sources, T-pose, convert, chains and
-  colliders from the PhysBones.  The model can then be looked over (the import
-  gives it preview materials) before the materials are generated;
-* **Make Mod** -- the workspace form, then Model + Physics, materials, shape keys
-  and export, with nothing to answer in between.
+The model stage captures the PhysBone plan. Either downstream stage can
+then run first. Make Mod and the legacy Model + Physics operator compose
+these steps, without changing the MMD operator.
 
 Each step that is already done is skipped, so a run that stopped (a missing
 texture, a full slot) is picked up again from either button.  The steps are the
@@ -17,13 +13,12 @@ and since its physics brings no colliders, the body colliders follow the chains.
 """
 
 import importlib
-import os
 
 import bpy
 
 from ..i18n import T
 from .. import quick_make as qm
-from . import import_ops
+from . import import_ops, workspace
 
 _K = "core.unity_flow."
 
@@ -38,7 +33,7 @@ def _ws(context, game):
 
 
 def unity_armature(context, ws=None):
-    """Match the recorded prefab and ordered outfits, then the selected pair.
+    """Prefer the linked pair, then a full match, then a rig that can be extended.
 
     This also works after reopening without access to the Unity package.
     Never import a duplicate or take the first rig on an ambiguous retry.
@@ -47,18 +42,28 @@ def unity_armature(context, ws=None):
     if not rigs:
         return None
 
-    def key(path):
-        return os.path.normcase(os.path.normpath(bpy.path.abspath(path)))
-
     if ws is not None and ws.liltoon_prefab.strip():
-        wanted = [key(ws.liltoon_prefab.strip())] + [key(p) for p in import_ops.outfit_paths(ws)]
-        matches = []
+        matches, extend, legacy = [], [], []
         for rig in rigs:
             record = import_ops.read_source(rig)
-            if record and [key(record["prefab"])] + [key(p) for p in record.get("outfits", ())] == wanted:
+            if not record:
+                continue
+            try:
+                extra = workspace.additions(record, ws)
+            except ValueError:
+                continue
+            if not extra:
                 matches.append(rig)
+            elif record.get("guids"):
+                extend.append(rig)
+            else:
+                legacy.append(rig)
+        bound = ws.get(workspace.RIG)
+        if bound in matches or bound in extend:
+            return bound
+        matches = matches or extend
         if not matches:
-            raise ValueError(T(_K + "different_prefab"))
+            raise ValueError(T(_K + ("no_basis" if legacy else "different_prefab")))
         rigs = matches
     if len(rigs) == 1:
         return rigs[0]
@@ -100,12 +105,12 @@ def _call(op, stage, fn, *args, **kw):
 
 
 def _source(kind, game):
-    """(imported armature finder, import operator, colliders after chains) for *kind*."""
+    """Imported armature finder and import operator for *kind*."""
     if kind == 'MMD':
         from .. import mmd_flow
-        return mmd_flow.mmd_armature, (lambda ws_attr: bpy.ops.mt.mmd_import(ws_attr=ws_attr)), True
+        return mmd_flow.mmd_armature, (lambda ws_attr: bpy.ops.mt.mmd_import(ws_attr=ws_attr))
     return (lambda ctx: unity_armature(ctx, _ws(ctx, game)),
-            lambda ws_attr: bpy.ops.mt.unity_import(ws_attr=ws_attr, require_armature=True), False)
+            lambda ws_attr: bpy.ops.mt.unity_import(ws_attr=ws_attr, require_armature=True))
 
 
 def _prepare(op, context, kind, src):
@@ -161,13 +166,11 @@ def _bone_budget_error(ref, game):
     return None
 
 
-def run_model(op, context, game, kind='VRCHAT'):
+def run_model(op, context, game, kind='VRCHAT', *, model_only=False):
     """Import, T-pose, convert, chains (and for MMD the body colliders): each only if
     not done yet.  The game skeleton when all are done, else None."""
-    from ..chain_convert import chain_ext
-    from ..quick_chain_ops import _own_collection
     g = game.lower()
-    find, do_import, colliders = _source(kind, game)
+    find, do_import = _source(kind, game)
     try:
         src = find(context)
         if src is None:
@@ -206,6 +209,28 @@ def run_model(op, context, game, kind='VRCHAT'):
     if ref is None:
         op.report({'ERROR'}, T(_K + "no_armature"))
         return False
+    if kind == 'VRCHAT':
+        from ..liltoon.pipeline import LilToonError
+        ws = _ws(context, game)
+        try:
+            extra = workspace.additions(import_ops.read_source(src), ws)
+            if extra:
+                workspace.append(op, context, ws, game, src, ref, extra)
+            if src.get(import_ops.KEY_BASIS):
+                ws[workspace.RIG] = src
+        except (ValueError, OSError, RuntimeError, LilToonError, import_ops.fbx_tree.FbxError) as e:
+            op.report({'ERROR'}, T(_K + "stopped").format(stage=T(_K + "import"), err=e))
+            return False
+    if model_only:
+        _select(context, ref)
+        return ref
+    return run_physics(op, context, game, ref, kind)
+
+
+def run_physics(op, context, game, ref, kind='VRCHAT'):
+    from ..chain_convert import chain_ext
+    from ..quick_chain_ops import _own_collection
+    colliders = kind == 'MMD'
     plan = None
     if kind == 'VRCHAT':
         from . import physics
@@ -219,6 +244,7 @@ def run_model(op, context, game, kind='VRCHAT'):
             # A clean empty plan is a valid static avatar. Unresolved roots
             # or failed bindings still need the normal diagnostics below.
             if not (plan.chains or plan.skipped or plan.notes or plan.missing_roots):
+                ref[workspace.PHYSICS] = len(workspace.instances(import_ops.read_source(ref[qm.KEY_SRC])))
                 op.report({'INFO'}, T(_K + "no_physics"))
                 _select(context, ref)
                 return ref
@@ -226,16 +252,19 @@ def run_model(op, context, game, kind='VRCHAT'):
     try:
         existing = _own_collection(ref, chain_ext(game).lstrip("."),
                                    scene=context.scene if kind == 'VRCHAT' else None)
-        if existing is not None and plan is not None and plan.paths:
-            physics._bound_groups(existing, ref, plan.paths, allow_extra=True)
+        pending = False
+        if plan is not None:
+            pending = physics.pending_paths(ref, existing, plan)
     except ValueError as e:
         op.report({'ERROR'}, T(_K + "stopped").format(stage=T(_K + "chains"), err=e))
         return False
-    if existing is None:
+    if existing is None or pending:
         _select(context, ref)
         if not _call(op, "chains", bpy.ops.modder.quick_create_chains, game=game):
             return False
         made = True
+    if kind == 'VRCHAT':
+        ref[workspace.PHYSICS] = len(workspace.instances(import_ops.read_source(ref[qm.KEY_SRC])))
     # A .clsp shows whether they were made; a .chain game keeps them inside the chain
     # file, so there they are made right after the chains only.
     missing = chain_ext(game) == ".chain2" and not _has_colliders(ref, game)
@@ -273,6 +302,61 @@ class ModelStep:
 
 class MT_OT_UnityModel(ModelStep, bpy.types.Operator):
     bl_idname = "mt.unity_model"
+
+
+class MT_OT_UnityModelOnly(ModelStep, bpy.types.Operator):
+    bl_idname = "mt.unity_model_only"
+    bl_label = "Build VRChat Model"
+    DESC = _K + "model_only_desc"
+
+    def execute(self, context):
+        if not run_model(self, context, self.game.upper(), model_only=True):
+            return {'CANCELLED'}
+        self.report({'INFO'}, T(_K + "model_ready"))
+        return {'FINISHED'}
+
+
+class UnityStage(ModelStep):
+    """A standalone downstream step must never run conversion implicitly."""
+    def execute(self, context):
+        game = self.game.upper()
+        ws = _ws(context, game)
+        try:
+            src = unity_armature(context, ws)
+            ref = qm.armature(qm.obj_prop(src, qm.KEY_REF)) if src else None
+            if src and not import_ops.read_source(src):
+                raise ValueError(T(_K + "bad_source"))
+            if not ref or not ref.get(qm.KEY_DONE) or workspace.additions(import_ops.read_source(src), ws):
+                raise ValueError(T(_K + "model_first"))
+            if (ref.get(qm.KEY_GAME) != game or qm.obj_prop(ref, qm.KEY_SRC) != src
+                    or ref.name not in context.scene.objects):
+                raise ValueError(T(_K + "bad_pair"))
+        except ValueError as e:
+            self.report({'ERROR'}, str(e))
+            return {'CANCELLED'}
+        _select(context, ref)
+        return self.run(context, game, ref)
+
+
+class MT_OT_UnityPhysics(UnityStage, bpy.types.Operator):
+    bl_idname = "mt.unity_physics"
+    bl_label = "Build VRChat Physics"
+    DESC = _K + "physics_desc"
+
+    def run(self, context, game, ref):
+        return {'FINISHED'} if run_physics(self, context, game, ref) else {'CANCELLED'}
+
+
+class MT_OT_UnityMaterials(UnityStage, bpy.types.Operator):
+    bl_idname = "mt.unity_materials"
+    bl_label = "Build VRChat Materials"
+    DESC = _K + "materials_desc"
+
+    def run(self, context, game, ref):
+        ops = getattr(bpy.ops, game.lower())
+        if _game_module(game).workspace_missing(context):
+            return ops.quick_workspace('INVOKE_DEFAULT', then_materials=True)
+        return ops.quick_materials('EXEC_DEFAULT')
 
 
 class MakeModStep:
@@ -356,7 +440,7 @@ class MT_OT_UnityMakeMod(MakeModStep, bpy.types.Operator):
     bl_idname = "mt.unity_make_mod"
 
 
-classes = (MT_OT_UnityModel, MT_OT_UnityMakeMod)
+classes = (MT_OT_UnityModel, MT_OT_UnityModelOnly, MT_OT_UnityPhysics, MT_OT_UnityMaterials, MT_OT_UnityMakeMod)
 
 
 def register():

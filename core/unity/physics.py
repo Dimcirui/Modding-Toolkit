@@ -65,10 +65,11 @@ def _ueuler(e):
 # ── the Unity side ──────────────────────────────────────────────────────────
 
 class Collider:
-    __slots__ = ("bone", "chain", "fields", "name")
+    __slots__ = ("bone", "chain", "fields", "name", "key")
 
-    def __init__(self, bone, chain, fields, name):
+    def __init__(self, bone, chain, fields, name, key=""):
         self.bone, self.chain, self.fields, self.name = bone, chain, fields, name
+        self.key = key
 
 
 class Chain:
@@ -87,6 +88,8 @@ def gather(sources, record, bones, missing_roots=None):
     prefabs = [record["prefab"]] + list(record.get("outfits", ()))
     chains, colliders = [], []
     for k, path in enumerate(prefabs):
+        if k < record.get("append_from", 0):
+            continue
         if not os.path.isfile(path):
             # Missing input must not become a saved "no physics" result.
             raise FileNotFoundError(path)
@@ -133,7 +136,7 @@ def gather(sources, record, bones, missing_roots=None):
             resolved = anchor(go, f["shapeType"] == 2)
             if resolved is not None:
                 b, offs = resolved
-                by_comp[c] = Collider(b, offs, f, go.name)
+                by_comp[c] = Collider(b, offs, f, go.name, components[c])
         for c, key in components.items():
             if "ignoreTransforms" not in c.refs:
                 continue
@@ -202,6 +205,7 @@ def collider_world(arm, col, k):
 
 
 KEY_PLAN = "mtk_unity_physics_v1"
+KEY_BONES = "mtk_unity_bones"
 
 
 @dataclass
@@ -227,7 +231,7 @@ class Plan:
         return json.dumps(dict(
             chains={key: [ch.root, ch.fields, [index[c] for c in ch.colliders]]
                     for key, ch in self.chains.items()},
-            colliders=[[c.bone, c.chain, c.fields, c.name] for c in self.colliders],
+            colliders=[[c.bone, c.chain, c.fields, c.name, c.key] for c in self.colliders],
             paths=[asdict(p) for p in self.paths], notes=self.notes, skipped=self.skipped,
             missing_roots=self.missing_roots,
             scale=self.scale), ensure_ascii=False, separators=(",", ":"))
@@ -313,6 +317,10 @@ def finish_graft(context, src, tgt, plan, legacy=False):
         finally:
             bpy.ops.object.mode_set(mode='OBJECT')
     tgt[KEY_PLAN] = plan.dump()
+    if import_ops.KEY_BASIS in src or "mtk_unity_fit" in src:
+        tgt[KEY_BONES] = json.dumps({
+            b.name: mapping.get(b.name, b.name) for b in src.data.bones
+            if mapping.get(b.name, b.name) in tgt.data.bones}, ensure_ascii=False)
 
 
 def limit_frame(src, chain, bone, next_bone, t):
@@ -441,7 +449,7 @@ def _clsp_collection(context, chain_col, stem):
     return col
 
 
-def _collision_inputs(context, src, tgt, plan, groups, chain2, rep, existing):
+def _collision_inputs(context, src, tgt, plan, groups, chain2, rep, existing, reserved=0, embedded_count=0):
     """Resolve just the shapes used by actual RE groups before spending any bits."""
     from ..chain_classifier import classify_heads
     heads = {p.targets[0]: tgt.data.bones[p.targets[0]] for p, _ in groups.values()}
@@ -458,7 +466,8 @@ def _collision_inputs(context, src, tgt, plan, groups, chain2, rep, existing):
             continue
         for c in ch.colliders:
             users[c].add(g)
-    mapping = bone_map(context, src, tgt)
+    # A later physics stage must not depend on the currently selected presets.
+    mapping = json.loads(tgt[KEY_BONES]) if KEY_BONES in tgt else bone_map(context, src, tgt)
     geometry = {}
     plane_factory = "createPlaneCollision" if chain2 else "createChainShapeCollision"
     plane_mod = next((m for k, m in sys.modules.items() if k.endswith("re_chain_shapes")
@@ -503,7 +512,8 @@ def _collision_inputs(context, src, tgt, plan, groups, chain2, rep, existing):
         geometry[c] = (c.name, bone, kind, centre - axis * half, centre + axis * half,
                        max(r, MIN_RADIUS), axis)
     slots = collision_plan.allocate({c: users[c] for c in geometry}, chain2,
-                                    occupied=[mask for _, mask in existing])
+                                    occupied=[mask for _, mask in existing],
+                                    reserved=reserved, embedded_count=embedded_count)
     rep["overflow"] = [c.name for c in geometry if c not in slots]
     return plane_mod, [(c, geometry[c], slots[c], users[c]) for c in slots]
 
@@ -548,6 +558,8 @@ def _make_colliders(context, tgt, col, entries, plane_mod, chain2, rep):
                     continue
                 root.name = "COL_%03d - %s > %s" % (i, bone, name)
             pg = root.re_chain_chaincollision
+            if source.key:
+                root["mtk_unity_collider"] = source.key
             pg.clspBitFlag0, pg.clspBitFlag1 = collision_plan.signed32(bit), 0
             if not chain2:
                 pg.collisionFilterFlags = pg.clspBitFlag0
@@ -598,7 +610,27 @@ def _group_collision(group, nodes, slots, chain2, rep):
             pg.collisionShape = "1"
 
 
-def build(context, game, src, tgt, sources, stem):
+def pending_paths(tgt, col, plan):
+    """Only a recorded append authorizes missing groups. Validate old
+    paths first so broken constraints never get 'repaired' by duplicating."""
+    from .workspace import PHYSICS
+    first = tgt.get(PHYSICS)
+    if first is None:
+        if col is None:
+            return plan.paths
+        built, pending = plan.paths, []
+    else:
+        built, pending = [], []
+        for p in plan.paths:
+            (built if int(p.component.split(":")[0]) < first else pending).append(p)
+    if built:
+        if col is None:
+            raise ValueError(f"Missing RE Chain for {built[0].targets}")
+        _bound_groups(col, tgt, built, allow_extra=True)
+    return pending
+
+
+def build(context, game, src, tgt, sources, stem, *, append_to=None):
     """Chains and colliders on *tgt* (the game skeleton) from the PhysBones of *src*
     (the imported armature).  Returns a report dict, or raises ValueError."""
     raw = tgt.get(KEY_PLAN)
@@ -607,6 +639,22 @@ def build(context, game, src, tgt, sources, stem):
     else:
         plan = prepare_graft(src, sources)
         finish_graft(context, src, tgt, plan, legacy=True)
+    clsp = None
+    if append_to is not None:
+        from ..quick_chain_ops import _own_collection
+        from ..re_chain_utils import _existing_chain_paths
+        from ..i18n import T
+        plan.paths = pending_paths(tgt, append_to, plan)
+        taken = {n for path in _existing_chain_paths(append_to) for n in path}
+        shared = taken.intersection(n for p in plan.paths for n in p.targets)
+        if shared:
+            raise ValueError(T("core.unity_flow.bone_conflict").format(name=min(shared)))
+        active = {p.component for p in plan.paths}
+        plan.chains = {k: c for k, c in plan.chains.items() if k in active}
+        shapes = {c for ch in plan.chains.values() for c in ch.colliders}
+        plan.colliders = [c for c in plan.colliders if c in shapes]
+        if game == "MHWS":
+            clsp = _own_collection(tgt, "clsp", scene=context.scene)
     # Only collections created by this attempt may be rolled back. In
     # particular do not mistake an old, same-named collection for our own.
     created = []
@@ -614,11 +662,15 @@ def build(context, game, src, tgt, sources, stem):
     tool = context.scene.re_chain_toolpanel
     previous = (tool.chainCollection, tool.chainFileType)
     try:
-        return _build(context, game, src, tgt, plan, stem, created)
+        return _build(context, game, src, tgt, plan, stem, created, append_to, clsp)
     except Exception:
         if context.mode != 'OBJECT':
             bpy.ops.object.mode_set(mode='OBJECT')
         tool.chainCollection, tool.chainFileType = previous
+        for col in (append_to, clsp):
+            if col is not None:
+                for obj in set(col.all_objects) - old_objects:
+                    bpy.data.objects.remove(obj, do_unlink=True)
         for name in reversed(created):
             col = bpy.data.collections.get(name)
             if col is not None:
@@ -629,7 +681,7 @@ def build(context, game, src, tgt, sources, stem):
         raise
 
 
-def _build(context, game, src, tgt, plan, stem, created):
+def _build(context, game, src, tgt, plan, stem, created, append_to=None, clsp=None):
     from .. import chain_convert, re_chain_utils
     from . import collision_scene
     rep = dict(chains=0, groups=0, colliders=0, limits=0, planes_skipped=[], collider_failed=[],
@@ -650,11 +702,27 @@ def _build(context, game, src, tgt, plan, stem, created):
     chain2 = chain_convert.is_chain2(game)
     # Snapshot before creating groups, whose temporary defaults include all bits.
     existing = collision_scene.occupied(context.scene, tgt) if game == "MHWS" and plan.colliders else []
+    reserved = embedded_count = 0
+    if append_to is not None:
+        if chain2:
+            for name, mask in existing:
+                if name == append_to.name or (clsp is not None and name == clsp.name):
+                    reserved |= mask
+        else:
+            for ob in append_to.all_objects:
+                if ob.get("TYPE") in {"RE_CHAIN_COLLISION_SINGLE", "RE_CHAIN_COLLISION_CAPSULE_ROOT",
+                                       "RE_CHAIN_COLLISION_PLANE", "RE_CHAIN_COLLISION_BOX"}:
+                    embedded_count += 1
+                    reserved |= ob.re_chain_chaincollision.collisionFilterFlags
+                elif ob.get("TYPE") == "RE_CHAIN_NODE" and ob.re_chain_chainnode.collisionShape != "0":
+                    reserved |= ob.re_chain_chainnode.collisionFilterFlags
     config = re_chain_utils.REChainConfig(
         chain_format=chain_convert.chain_ext(game),
         chain_file_type="chain2" if chain2 else "chain",
-        auto_create_collection=True, collection_name=stem, settings_mode='GUESS',
-        tuning=chain_convert.chain2_header(game), collider_filter_path=chain_convert.collider_filter(game),
+        auto_create_collection=append_to is None, collection_name=stem, settings_mode='GUESS',
+        selected_collection=append_to.name if append_to is not None else "",
+        tuning=chain_convert.chain2_header(game) if append_to is None else None,
+        collider_filter_path=chain_convert.collider_filter(game),
         game=game, explicit_paths=explicit, created_collections=created)
     if context.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
@@ -669,14 +737,16 @@ def _build(context, game, src, tgt, plan, stem, created):
     if status != {'FINISHED'} or col is None:
         raise ValueError("chain creation failed")
     rep["collection"] = col.name
-    groups = _bound_groups(col, tgt, plan.paths)
-    plane_mod, entries = _collision_inputs(context, src, tgt, plan, groups, chain2, rep, existing)
+    groups = _bound_groups(col, tgt, plan.paths, allow_extra=append_to is not None)
+    plane_mod, entries = _collision_inputs(context, src, tgt, plan, groups, chain2, rep, existing,
+                                           reserved, embedded_count)
     # Do not bind an empty CLSP to an equipment slot when the avatar has no
     # external shapes. Embedded RE4 collisions always belong to the chain.
     target = col
     if chain2 and entries:
-        target = _clsp_collection(context, col, stem)
-        created.append(target.name)
+        target = clsp or _clsp_collection(context, col, stem)
+        if clsp is None:
+            created.append(target.name)
     by_group, planes, used = _make_colliders(context, tgt, target, entries, plane_mod, chain2, rep)
     rep["slot_conflicts"] = collision_scene.conflicts(existing, used)
     if chain2 and entries:
@@ -688,12 +758,14 @@ def _build(context, game, src, tgt, plan, stem, created):
         tool = context.scene.re_chain_toolpanel
         tool.chainCollection = col
         try:
-            bpy.ops.re_chain.fix_angle_limit_frames()
+            with context.temp_override(selected_objects=list(groups)):
+                bpy.ops.re_chain.fix_angle_limit_frames()
         except RuntimeError:
             pass
     context.view_layer.update()
     for g, (path, nodes) in groups.items():
         ch = plan.chains[path.component]
+        g["mtk_unity_physbone"] = path.component
         rep["groups"] += 1
         f = ch.fields
         _group_collision(g, nodes, by_group.get(g, {}), chain2, rep)

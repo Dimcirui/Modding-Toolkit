@@ -650,7 +650,8 @@ class RE4_OT_QuickMaterials(bpy.types.Operator):
         _mdf_col, ok, failed, unresolved = qm.generate_quick_materials(
             context, PROFILE, mesh_col, texture_base(ws), natives_root, ws.material_mode, ws.toon,
             liltoon_sources=source_paths(ws),
-            liltoon_prefab=[ws.liltoon_prefab] + [o.path for o in ws.unity_outfits], op=self)
+            liltoon_prefab=[ws.liltoon_prefab] + [o.path for o in ws.unity_outfits], op=self,
+            unity_ref=ref if qm.is_vrchat(ws) and src.get("mtk_unity_source") else None)
         qm.report_materials(self, ok, failed, unresolved)
         self.report({'INFO'}, T("mhws.quick.materials_done").format(n=ok))
         return {'FINISHED'} if not failed else {'CANCELLED'}
@@ -818,7 +819,8 @@ class RE4_OT_QuickExport(bpy.types.Operator):
         # 2. 导出（批量导出自己在脚本调用时跑导出前检查与自动修正）、附加包、modinfo、zip
         qm.select_only(context, (ref,), ref)
         from ...core import export_filter
-        with export_filter.only(units):
+        from ...core.unity.workspace import preserve_mdf_labels
+        with export_filter.only(units), preserve_mdf_labels(ref):
             result = bpy.ops.re4.batch_export('EXEC_DEFAULT')
         if 'FINISHED' not in result:
             return result

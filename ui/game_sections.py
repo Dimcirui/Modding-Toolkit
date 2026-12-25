@@ -191,8 +191,7 @@ def _when(entry, test):
 
 
 def _quick_entries(game_code, convert_text):
-    """Quick make for one game: the VRChat and MMD paths (Make Mod, or Model + Physics
-    then materials and export), else the step-by-step list for other models."""
+    """VRChat's three stages, the combined MMD flow and manual conversion."""
     g = game_code.lower()
     ws_attr = f"{g}_quick_ws"
     vrc = _source_is(ws_attr, 'VRCHAT')
@@ -204,7 +203,11 @@ def _quick_entries(game_code, convert_text):
         # VRChat: everything in one go, or the same steps in three.
         _when(op("mt.unity_make_mod", "ui.game_sections.btn_unity_make_mod", 'PLAY',
                  needs='re_mesh', props={'game': game_code}), vrc),
-        _when(op("mt.unity_model", "ui.game_sections.btn_unity_model", 'ARMATURE_DATA',
+        _when(op("mt.unity_model_only", "ui.game_sections.btn_unity_model_only", 'ARMATURE_DATA',
+                 needs='re_mesh', props={'game': game_code}), vrc),
+        _when(op("mt.unity_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
+                 needs='re_mesh', props={'game': game_code}), vrc),
+        _when(op("mt.unity_physics", "ui.game_sections.btn_unity_physics", 'PHYSICS',
                  needs='re_chain', props={'game': game_code}), vrc),
         # MMD: the same two, importing the PMX through mmd_tools.
         _when(op("mt.mmd_make_mod", "ui.game_sections.btn_unity_make_mod", 'PLAY',
@@ -217,13 +220,13 @@ def _quick_entries(game_code, convert_text):
         _pose_check(game_code),
         # No facial bones: the quick flow does expressions as shape keys (SKS).
         # Chains first, then colliders: fitting them shrinks the nodes they touch.
-        # (VRChat: both come from the PhysBones, inside Model + Physics.)
+        # VRChat builds both from its saved PhysBone plan.
         _when(_quick_chain(game_code), other),
         _when(_fit_colliders(game_code), other),
         # Last: materials from the bundled presets (the slow step, on its own),
         # then batch export.
-        op(f"{g}.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
-           needs='re_mesh'),
+        _when(op(f"{g}.quick_materials", "ui.game_sections.btn_quick_materials", 'MATERIAL',
+                 needs='re_mesh'), lambda: not vrc()),
         _quick_shape_keys(game_code),
         op(f"{g}.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
            needs='re_mesh'),

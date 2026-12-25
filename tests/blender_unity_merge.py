@@ -324,6 +324,36 @@ def check_order(avatar, outfits, sources):
     return imp.read_source(arm)["names"]
 
 
+def check_append(avatar, first, second, sources):
+    """Incremental naming differs from a batch: never rename the first Ribbon."""
+    reset()
+    preview = importlib.import_module(MOD + ".core.unity.preview_materials")
+    qm = importlib.import_module(MOD + ".core.quick_make")
+    with patch.object(preview, "bind_slots"), patch.object(preview, "apply"):
+        initial = imp.import_unity(bpy.context, sources, avatar, [first], require_armature=True)
+        arm, col = initial["armature"], initial["collection"]
+        col["~TYPE"] = "RE_MESH_COLLECTION"
+        arm["mtk_unity_fit"] = [0., 1., 0.]
+        arm[qm.KEY_REF] = arm
+        original = physics.prepare_graft(arm, sources)
+        incoming = imp.import_unity(bpy.context, sources, avatar, [first, second],
+                                    require_armature=True, base=arm)
+    stage = incoming["armature"]
+    delta = physics.prepare_graft(stage, sources)
+    names = incoming["merged"][0]["names"]
+    assert initial["merged"][0]["names"]["Ribbon"] == "Ribbon"
+    assert original.chains["1:201"].root == "Ribbon" and "Ribbon" in arm.data.bones
+    assert len(incoming["models"]) == 1 and names["Spine"] == "Spine"
+    assert names["Ribbon"] == "Ribbon_" + Path(second).stem
+    assert names["Tip"] == "Tip_" + Path(second).stem
+    assert set(delta.chains) == {"2:201", "2:202"}
+    assert delta.chains["2:201"].root == names["Ribbon"]
+    assert delta.colliders[0].key == "2:301" and delta.colliders[0].bone == names["Trim"]
+    assert stage.data.bones[names["Tip"]].parent.name == names["Ribbon"]
+    mesh = bpy.data.objects[incoming["merged"][0]["meshes"][0]]
+    assert mesh.vertex_groups[names["Ribbon"]].weight(3) == 1
+
+
 with tempfile.TemporaryDirectory() as folder:
     guids = {}
     avatar, a, b = [outfit_fixture(Path(folder), guids, n, side)
@@ -332,6 +362,9 @@ with tempfile.TemporaryDirectory() as folder:
     ab = check_order(avatar, [a, b], sources)
     ba = check_order(avatar, [b, a], sources)
     check("ma: A+B and B+A keep independent skins, chains, ignores and colliders", ab == ba)
+    check_append(avatar, a, b, sources)
+    check_append(avatar, b, a, sources)
+    check("ma: appending in either order preserves previous names and isolates new joints", True)
 
 print("[MERGE]", "ALL OK" if ok else "FAILED")
 if not ok:

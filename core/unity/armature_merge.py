@@ -104,7 +104,7 @@ def _tagged_name(name, tag, taken):
         i += 1
 
 
-def plan_merges(src, options):
+def plan_merges(src, options, *, reserved=()):
     """Snapshot body topology and positions before the first edit-mode change.
 
     Resolve all outfits up front. Only independently copied bones compete for
@@ -116,6 +116,8 @@ def plan_merges(src, options):
     # Preset lookup ignores separators and case. An extra UpperLeg_L must
     # never shadow the body's Upper_leg.L during grafting.
     body = {_normalize_bone_name(n) for n in parents}
+    # Appending: these names are taken, but they are NOT attachment targets.
+    body.update(_normalize_bone_name(n) for n in reserved)
     counts = Counter()
     for plan in plans.values():
         counts.update({_normalize_bone_name(n) for n in plan.copies})

@@ -32,6 +32,10 @@ from . import armature_merge, chain_cull, fbx_tree, prefab_scene
 #: VRC Avatar Descriptor's script (SDK3); marks the avatar prefab among the others
 AVATAR_DESCRIPTOR = "67cc4cb7839cd3741b63733d5adf0442"
 KEY_SOURCE = "mtk_unity_source"
+KEY_BASIS = "mtk_unity_basis"
+KEY_OWNER = "mtk_unity_instance"
+KEY_RENDERER = "mtk_unity_renderer"
+KEY_MESH = "mtk_unity_mesh"
 _SUFFIX = re.compile(r"\.\d{3,}$")
 
 
@@ -40,6 +44,7 @@ class UnityMeshToggle(bpy.types.PropertyGroup):
     name: bpy.props.StringProperty()
     key: bpy.props.StringProperty()          # "<FBX path>|<mesh node>"
     source: bpy.props.StringProperty()       # the prefab it comes from, for the list's headings
+    prefab: bpy.props.StringProperty()       # full identity even when two headings match
     keep: bpy.props.BoolProperty(default=True)
 
 
@@ -217,7 +222,7 @@ def mesh_key(path, node):
 
 
 def mesh_entries(sources, avatar, outfits=()):
-    """``[(key, mesh name, prefab name, shown by default)]`` of the avatar's and the outfits' meshes."""
+    """Mesh key, display name, prefab label, default visibility and source prefab."""
     reader = prefab_scene.Reader(_asset_path(sources.guids))
     out, seen = [], set()
     for p in [avatar] + list(outfits):
@@ -227,7 +232,7 @@ def mesh_entries(sources, avatar, outfits=()):
             key = mesh_key(path, node)
             if key not in seen:
                 seen.add(key)
-                out.append((key, node, label, live))
+                out.append((key, node, label, live, p))
     return out
 
 
@@ -251,9 +256,10 @@ def fill_mesh_list(ws, sources):
     avatar = resolve_avatar(ws, sources)
     if avatar is None:
         return
-    for key, name, label, live in mesh_entries(sources, avatar, outfit_paths(ws)):
+    for key, name, label, live, prefab in mesh_entries(sources, avatar, outfit_paths(ws)):
         m = ws.unity_meshes.add()
         m.key, m.name, m.source, m.keep = key, name, label, old.get(key, live)
+        m.prefab = prefab
 
 
 def refresh_mesh_list(op, ws):
@@ -265,7 +271,8 @@ def refresh_mesh_list(op, ws):
         op.report({'WARNING'}, str(e))
 
 
-def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, require_armature=False):
+def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, require_armature=False,
+                 *, base=None):
     """Import the meshes of *avatar* and *outfits* (prefab paths) that are ticked:
     *ticks* maps ``mesh_key`` to a bool; a mesh it does not list (or no *ticks*)
     follows its default.  *cull*: remove the physics chains left without weight.
@@ -277,7 +284,7 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, r
     before = set(bpy.data.objects)
     selected, active = list(context.selected_objects), context.view_layer.objects.active
     try:
-        _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep)
+        _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base)
         if require_armature and rep["models"] and rep["armature"] is None:
             raise ValueError(T("core.unity_flow.no_armature"))
     except Exception:
@@ -296,12 +303,15 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, r
     return rep
 
 
-def _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep):
+def _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base):
     notes = rep["notes"]
     reader = prefab_scene.Reader(_asset_path(sources.guids), notes)
-    scopes = [(avatar, reader.read(avatar))]
-    for p in outfits:
-        scopes.append((p, reader.read(p)))
+    # Scope numbers are permanent instance IDs. On append leave the old
+    # entries in place without reading their prefabs or importing their FBXs.
+    previous = read_source(base)
+    start = 1 + len(previous["outfits"]) if previous else 0
+    scopes = [(p, prefab_scene.Scope() if k < start else reader.read(p))
+              for k, p in enumerate([avatar, *outfits])]
     wanted = {}                                     # FBX path -> {node: renderer}
     owner_of = {}                                   # FBX path -> index in scopes that first showed it
     obj_of = {}                                     # id(renderer) -> (FBX path, node)
@@ -315,18 +325,26 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
             wanted.setdefault(path, {}).setdefault(node, rend)
             owner_of.setdefault(path, k)
     av_paths = [p for p in wanted if owner_of[p] == 0]
-    if not av_paths:
+    if not av_paths and not previous:
         return
+    if previous:
+        for k, (path, _) in enumerate(scopes[start:], start):
+            if k not in owner_of.values():
+                raise ValueError(T("core.unity_flow.empty_outfit").format(path=path))
     if require_armature:
         ascii_files = [os.path.basename(p) for p in wanted if not fbx_tree.is_binary_fbx(p)]
         if ascii_files:
             raise ValueError(T("core.unity.ascii_fbx").format(names=", ".join(ascii_files)))
     root_models = {o.fbx.path for o in scopes[0][1].roots if o.fbx is not None}
-    primary = max(av_paths, key=lambda p: (p in root_models, len(wanted[p])))
+    primary = previous["fbx"] if previous else max(av_paths, key=lambda p: (p in root_models, len(wanted[p])))
     root = scopes[0][1].roots[0].name if scopes[0][1].roots else os.path.splitext(os.path.basename(avatar))[0]
     coll = rep["collection"] = bpy.data.collections.new(root)
     context.scene.collection.children.link(coll)
     objects, arms = {}, {}                          # (path, node) -> mesh object; path -> armatures
+    ids = {}
+    for k, (_, sc) in enumerate(scopes):
+        for fid, comp in sc.comps.items():
+            ids.setdefault(comp, f"{k}:{fid}")
     for path in sorted(wanted, key=lambda p: (p != primary, owner_of[p])):
         if not fbx_tree.is_binary_fbx(path):
             rep["ascii"].append(os.path.basename(path))
@@ -343,13 +361,21 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
                 _remove(ob)
                 continue
             objects[(path, node)] = ob
+            ob[KEY_OWNER] = owner_of[path]
+            ob[KEY_MESH] = mesh_key(path, node)
+            ob[KEY_RENDERER] = ids.get(rend, f"{owner_of[path]}:{ob[KEY_MESH]}")
+            if require_armature and ob.data.polygons and not ob.data.uv_layers:
+                # Some MatCap accessories never had UVs. RE requires UV0
+                # even when the material only samples the view normal.
+                ob.data.uv_layers.new(name="UVMap", do_init=False)
+                notes[T("core.unity_flow.empty_uv").format(name=node)] = 1
             if rend.weights:
                 rep["weights"] += _set_weights(ob, rend.weights)
         arms[path] = [o for o in made if _alive(o) and o.type == 'ARMATURE']
     # A multi-part prop can outnumber the avatar's visible meshes. Only
     # consider actual skeletons from the avatar, never an added outfit.
     candidates = [(p, arm) for p in av_paths for arm in arms.get(p, ()) if arm.data.bones]
-    if not candidates:
+    if not candidates and not previous:
         return
 
     # Resolve rules before choosing the body. In an unpacked avatar a coat
@@ -368,10 +394,33 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
         core = len(names.intersection(("hips", "spine", "chest", "neck", "head")))
         return path in root_models, core, rules[arm] is None, len(names), len(wanted[path])
 
-    primary, body = max(candidates, key=rank)
+    reserved = set()
+    if previous:
+        from mathutils import Matrix
+        from .. import quick_make as qm
+        body = bpy.data.objects.new("Unity outfit", base[KEY_BASIS].copy())
+        coll.objects.link(body)
+        body.matrix_world = Matrix(previous["basis_matrix"])
+        body["mtk_unity_fit"] = list(base["mtk_unity_fit"])
+        reserved.update(base.data.bones.keys())
+        reserved.update(base[qm.KEY_REF].data.bones.keys())
+        context.view_layer.update()
+    else:
+        primary, body = max(candidates, key=rank)
+        if require_armature:
+            # A linked data-block survives save/reopen without adding a second
+            # visible rig. Never use the merged or retargeted rig as a template.
+            body[KEY_BASIS] = body.data.copy()
+            body[KEY_BASIS].name = body.name + " (Unity rest)"
+    basis_matrix = [list(row) for row in body.matrix_world]
     rep["armature"] = body
     # Blendshape Sync: outfit shape keys follow the body's
     body_meshes = {node: ob for (path, node), ob in objects.items() if path == primary}
+    if previous:
+        for ob in qm.mesh_collection_of(base[qm.KEY_REF]).all_objects:
+            key = ob.get(KEY_MESH, "")
+            if key.startswith(mesh_key(primary, "")) and ob.data.shape_keys:
+                body_meshes[key.rsplit("|", 1)[-1]] = ob
     for _p, sc in scopes:
         for owner, binds in prefab_scene.blendshape_syncs(sc):
             rend = next((c for c in owner.comps if c.kind.endswith("Renderer")), None)
@@ -403,7 +452,7 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
             elif not k and path != primary:
                 parents = {b.name: b.parent.name if b.parent else None for b in x.data.bones}
                 opts["attach"] = prefab_scene.skin_attachment(sc, renderers[x], primary, parents)
-    plans = armature_merge.plan_merges(body, options)
+    plans = armature_merge.plan_merges(body, options, reserved=reserved)
 
     names_map = {}                                  # FBX path -> {its bone: body bone}
     merge_roots = {}
@@ -433,11 +482,23 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
     # extensions just because its Blender subtree now contains both.
     private = {n: p for copies in attachments.values() if len(copies) > 1 for n, p in copies.items()}
     _record_source(body, avatar, primary, outfits, names_map, owner_of, merge_roots, unused_branches, private)
+    if require_armature:
+        record = read_source(body)
+        paths = {os.path.normcase(p): k for k, (p, _) in enumerate(scopes)}
+        guids = [""] * len(scopes)
+        for guid, hit in sources.guids.items():
+            index = paths.get(os.path.normcase(hit[0] if isinstance(hit, tuple) else hit))
+            if index is not None:
+                guids[index] = guid
+        record.update(basis_matrix=basis_matrix, guids=guids,
+                      renderers={ob[KEY_RENDERER]: ob[KEY_MESH] for ob in objects.values()},
+                      cull=cull, append_from=start)
+        body[KEY_SOURCE] = json.dumps(record, ensure_ascii=False)
     from . import preview_materials
     from ..liltoon.pipeline import LilToonError
     try:
         preview_materials.bind_slots(objects, wanted, sources)
-        rep["preview"] = preview_materials.apply(list(objects.values()), sources, [avatar] + list(outfits))
+        rep["preview"] = preview_materials.apply(list(objects.values()), sources, [p for p, _ in scopes[start:]])
     except LilToonError as e:                       # the material step reports the same clash
         notes["preview: " + str(e).splitlines()[0]] = 1
     if cull:
@@ -474,6 +535,18 @@ def read_source(arm):
     outfits = record.get("outfits", [])
     if not isinstance(outfits, list) or not all(isinstance(p, str) and p.strip() for p in outfits):
         return None
+    if "guids" in record:
+        guids, matrix = record["guids"], record.get("basis_matrix")
+        first = record.get("append_from", 0)
+        renderers = record.get("renderers")
+        if (not isinstance(guids, list) or len(guids) != len(outfits) + 1
+                or not all(isinstance(guid, str) for guid in guids)
+                or not isinstance(matrix, list) or len(matrix) != 4
+                or not all(isinstance(row, list) and len(row) == 4
+                           and all(isinstance(n, (float, int)) for n in row) for row in matrix)
+                or not isinstance(renderers, dict) or not all(isinstance(v, str) for v in renderers.values())
+                or not isinstance(first, int) or not 0 <= first < len(guids)):
+            return None
     owners, names = record.get("owners", {}), record.get("names", {})
     if not isinstance(owners, dict) or not isinstance(names, dict):
         return None
@@ -757,20 +830,33 @@ class MT_OT_UnityRemoveOutfit(bpy.types.Operator):
 
 def draw_prefabs(layout, ws, ws_attr):
     """Avatar prefab and outfit prefabs, below the source list."""
+    from . import workspace
+    states = workspace.stage_status(bpy.context, ws)
+
+    def progress(row, path):
+        if states:
+            for done in states.get(workspace.key(path), (False,) * 3):
+                row.label(text="", icon='CHECKMARK' if done else 'RADIOBUT_OFF')
+
     col = layout.column(align=True)
+    if states:
+        col.label(text=T("core.unity_flow.stages"), icon='INFO')
     row = col.row(align=True)
     name = os.path.basename(ws.liltoon_prefab) if ws.liltoon_prefab.strip() else T("core.unity.avatar_auto")
     row.label(text=T("core.unity.avatar"))
     op = row.operator("mt.unity_pick_prefab", text=name, icon='OUTLINER_OB_ARMATURE')
     op.ws_attr, op.role = ws_attr, 'AVATAR'
+    progress(row, ws.liltoon_prefab)
     if ws.liltoon_prefab.strip():
         row.operator("mt.unity_clear_avatar", text="", icon='X').ws_attr = ws_attr
     col.label(text=T("core.unity.outfits"))
     for i, o in enumerate(ws.unity_outfits):
         row = col.row(align=True)
         row.label(text=os.path.basename(o.path), icon='MATCLOTH')
-        op = row.operator("mt.unity_remove_outfit", text="", icon='X')
-        op.ws_attr, op.index = ws_attr, i
+        progress(row, o.path)
+        if workspace.key(o.path) not in states:
+            op = row.operator("mt.unity_remove_outfit", text="", icon='X')
+            op.ws_attr, op.index = ws_attr, i
     op = col.operator("mt.unity_pick_prefab", text=T("core.unity.add_outfit"), icon='ADD')
     op.ws_attr, op.role = ws_attr, 'OUTFIT'
     col = layout.column(align=True)
@@ -779,14 +865,16 @@ def draw_prefabs(layout, ws, ws_attr):
     row.operator("mt.unity_list_meshes", text="", icon='FILE_REFRESH').ws_attr = ws_attr
     hint = col.row()
     hint.active = False
-    hint.label(text=T("core.unity.meshes_hint" if ws.unity_meshes else "core.unity.meshes_empty"))
+    hint.label(text=T("core.unity_flow.append_hint" if states else
+                      "core.unity.meshes_hint" if ws.unity_meshes else "core.unity.meshes_empty"))
     col.prop(ws, "unity_cull_chains", text=T("core.unity.cull_chains"))
     grid, source = None, None
     for m in ws.unity_meshes:
-        if m.source != source:
-            source = m.source
-            col.label(text=source, icon='OUTLINER_COLLECTION')
+        if (m.prefab or m.source) != source:
+            source = m.prefab or m.source
+            col.label(text=m.source, icon='OUTLINER_COLLECTION')
             grid = col.grid_flow(columns=2, even_columns=True, align=True)
+            grid.enabled = not m.prefab or workspace.key(m.prefab) not in states
         grid.prop(m, "keep", text=m.name)
 
 

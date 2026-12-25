@@ -70,7 +70,10 @@ def _split_slots(lp):
     wanted = {"file": {"A": SimpleNamespace(materials={0: "a", 1: "b"}),
                        "B": SimpleNamespace(materials={0: "c"})}}
     src = SimpleNamespace(guids={}, model_materials=lambda path: {})
-    preview.bind_slots({("file", "A"): a, ("file", "B"): b}, wanted, src)
+    slotless = SimpleNamespace(material_slots=[], data=SimpleNamespace(polygons=[1], materials=[]))
+    wanted["file"]["Clip"] = SimpleNamespace(materials={0: "a"})
+    preview.bind_slots({("file", "Clip"): slotless, ("file", "A"): a, ("file", "B"): b}, wanted, src)
+    assert slotless.data.materials[0] is mats[1]
     split = b.material_slots[0].material
     assert [m[lp.SLOT_GUID] for m in mats] == ["b", "a"]
     assert split[lp.SLOT_GUID] == "c" and split.name == "UV2_slot1"

@@ -116,7 +116,8 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
                 from .unity import physics
                 if physics.KEY_PLAN in arm:
                     plan = physics.Plan.load(arm[physics.KEY_PLAN])
-                    physics._bound_groups(target, arm, plan.paths, allow_extra=True)
+                    if physics.pending_paths(arm, target, plan):
+                        return self._from_physbones(context, game, src, arm, append_to=target)
                 self.report({'INFO'}, T(_K + "unity_existing").format(col=target.name))
                 return {'FINISHED'}
         except ValueError as e:
@@ -158,7 +159,7 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
         return {'FINISHED'}
 
 
-    def _from_physbones(self, context, game, src, arm):
+    def _from_physbones(self, context, game, src, arm, append_to=None):
         """A Unity avatar: its PhysBones and colliders say where the chains go."""
         from .unity import import_ops, physics
         from .liltoon.pipeline import LilToonError
@@ -168,7 +169,7 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
         try:
             sources = None if arm.get(physics.KEY_PLAN) else import_ops.sources_of(ws)
             rep = physics.build(context, game, src, arm, sources,
-                                _collection_stem(context, arm, game))
+                                _collection_stem(context, arm, game), append_to=append_to)
         except (ValueError, OSError, RuntimeError, LilToonError) as e:
             self.report({'ERROR'}, T(_K + "unity_failed").format(err=e))
             return {'CANCELLED'}
@@ -187,6 +188,8 @@ class MODDER_OT_QuickCreateChains(bpy.types.Operator):
         if not rep["groups"]:
             self.report({'WARNING'}, T(_K + "unity_none"))
             return {'CANCELLED'}
+        from .unity import workspace
+        arm[workspace.PHYSICS] = len(workspace.instances(import_ops.read_source(src)))
         for key, msg in (("collider_failed", "unity_collider_failed"),
                          ("planes_skipped", "unity_planes_skipped"), ("overflow", "unity_too_many"),
                          ("inside_skipped", "unity_inside"), ("body_skipped", "unity_body"),

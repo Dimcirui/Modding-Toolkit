@@ -737,9 +737,16 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
     # bone).  The scale compares world arm heights, so ground first, then scale about
     # the ground.
     bpy.ops.object.mode_set(mode='OBJECT')
-    ground_shift = drop_to_ground(context, src) if ground_to_mesh else 0.0
-
-    scale = calc_arm_scale(src, ref, detected, profile.ref_arm_bones)
+    # A later outfit (especially shoes) must not establish a new ground
+    # plane, scale or offset for a body that was already converted.
+    fit = src.get("mtk_unity_fit")
+    if fit is not None:
+        ground_shift, scale, dy = fit
+        src.location.z += ground_shift
+        context.view_layer.update()
+    else:
+        ground_shift = drop_to_ground(context, src) if ground_to_mesh else 0.0
+        scale = calc_arm_scale(src, ref, detected, profile.ref_arm_bones)
     bpy.ops.object.select_all(action='DESELECT')
     src.select_set(True)
     context.view_layer.objects.active = src
@@ -753,8 +760,10 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
 
     # 4. Y offset
     context.view_layer.update()
-    dy = calc_y_offset(src, ref, detected, profile.ref_arm_bones)
+    if fit is None:
+        dy = calc_y_offset(src, ref, detected, profile.ref_arm_bones)
     if src.get("mtk_unity_source"):
+        src["mtk_unity_fit"] = [ground_shift, scale, dy]
         # The FBX scene origin is not a bone. Carry it through grounding,
         # scaling about (loc.x, loc.y, 0) and the applied alignment offset.
         offset = dy if abs(dy) > 1e-4 or ground_to_mesh else 0.0
@@ -1417,6 +1426,9 @@ def mdf_collection_name(context, profile, mesh_col):
 
 
 def find_mdf_collection(context, profile, mesh_col):
+    linked = mesh_col.get("mtk_unity_mdf")
+    if linked is not None:
+        return linked
     return bpy.data.collections.get(mdf_collection_name(context, profile, mesh_col))
 
 
@@ -1464,7 +1476,8 @@ def _missing_image_input(tree):
     return False
 
 
-def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, natives_root, sources, prefab):
+def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, natives_root, sources, prefab,
+                      include=None):
     """lilToon mode: every Blender material with a lilToon .mat in *sources* is (re)made on
     the game's v2 lilToon template.  Returns the RE names made; the rest is left to the
     generic generator.  Problems are reported on *op*; a fatal one raises LilToonError."""
@@ -1481,6 +1494,8 @@ def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, native
         items = list(items)
         return ", ".join(items[:6]) + (" …" if len(items) > 6 else "")
 
+    if include is not None and not include:
+        return []
     if not sources:
         raise lp.LilToonError(T("core.liltoon.no_sources"))
     cls = generator_for(profile.game_code)
@@ -1489,6 +1504,8 @@ def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, native
         raise lp.LilToonError(T("core.mdf_generator_base.cannot_load_preset_tool"))
     src = lp.open_sources(sources)
     re_names = _re_names(mesh_col)
+    if include is not None:
+        re_names = {k: v for k, v in re_names.items() if k in include}
     prefabs = [prefab] if isinstance(prefab, str) else list(prefab or ())
     pairs, rep = lp.pair(list(re_names), src, [bpy.path.abspath(p) for p in prefabs if p.strip()],
                          lp.slot_guids(_used_materials(mesh_col)))
@@ -1524,27 +1541,36 @@ def _generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, native
 
 
 def generate_quick_materials(context, profile, mesh_col, base_path, natives_root, mode, toon,
-                             liltoon_sources=(), liltoon_prefab="", op=None):
+                             liltoon_sources=(), liltoon_prefab="", op=None, unity_ref=None):
     """For every Blender material in the mesh collection without an mdf2 yet, generate
     the mdf2 material and textures from the bundled preset, then split meshes by material
     and give them RE names.  Returns (mdf collection, ok, failed, unresolved channels).
 
-    *mode* 'LILTOON' first (re)makes every material that has a lilToon .mat in
-    *liltoon_sources* on the v2 lilToon template (``core/liltoon``); the others go
-    through the generic preset as in 'STANDARD'.  Its reports go to *op*."""
+    In a VRChat workspace only pending instances participate. Other callers
+    keep the original lilToon rebuild and generic fallback behavior."""
     from .mdf_generator_base import (
         generator_for, generate_materials, QuickEntry, MdfGenProcessBase,
         _separate_mesh_by_material)
     cls = generator_for(profile.game_code)
     gen_settings = getattr(context.scene, profile.gen_settings_attr)
-    mdf_col = MdfGenProcessBase._get_or_create_mdf_collection(
-        None, context, mesh_col, gen_settings)
+    mdf_col = None
+    if unity_ref:
+        from .unity import workspace
+        mdf_col = unity_ref.get(workspace.MDF)
+    if mdf_col is None:
+        mdf_col = MdfGenProcessBase._get_or_create_mdf_collection(
+            None, context, mesh_col, gen_settings)
+    meshes = include = None
+    if unity_ref:
+        meshes, include = workspace.material_inputs(unity_ref, mesh_col, mdf_col)
+        if not meshes:
+            return mdf_col, 0, 0, []
     lil_made = 0
     if mode == 'LILTOON':
         from .liltoon.pipeline import LilToonError
         try:
             lil_made = len(_generate_liltoon(op, context, profile, mesh_col, mdf_col, base_path, natives_root,
-                                             liltoon_sources, liltoon_prefab))
+                                             liltoon_sources, liltoon_prefab, include))
         except LilToonError as e:
             if op is not None:
                 op.report({'ERROR'}, T("core.liltoon.failed").format(msg=e))
@@ -1554,6 +1580,8 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
     re_names = _re_names(mesh_col)
     entries = []
     for mat in _used_materials(mesh_col):
+        if include is not None and mat.name not in include:
+            continue
         if re_names.get(mat.name) in have:
             continue
         entry = QuickEntry(mat, pick_preset(profile, mat.name, mode))
@@ -1568,8 +1596,10 @@ def generate_quick_materials(context, profile, mesh_col, base_path, natives_root
     if entries:
         ok, failed, unresolved = generate_materials(
             context, cls, entries, gen_settings, mesh_col, mdf_col, natives_root, _fixed_base(cls, base_path))
-    if entries or lil_made:
-        _separate_mesh_by_material(context, mesh_col)
+    if entries or lil_made or meshes:
+        _separate_mesh_by_material(context, mesh_col, only=meshes)
+    if unity_ref and not failed:
+        workspace.bind_materials(unity_ref, mesh_col, mdf_col)
     return mdf_col, ok + lil_made, failed, unresolved
 
 
