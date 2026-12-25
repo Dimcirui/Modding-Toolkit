@@ -68,7 +68,8 @@ def main():
     assert ops_of("AUTO", None, False) == [], "personal tools without the preference"
     assert ops_of("arknights.json", "MHWS", True) == ["mhws.endfield_face_rename",
                                                       "mhws.face_weight_simplify"]
-    assert ops_of("arknights.json", "MHWI", True) == ["mhwi.endfield_face_rename"]
+    assert ops_of("arknights.json", "MHWI", True) == ["mhwi.endfield_face_rename",
+                                                      "mhwi.endfield_tex_dialog"]
     assert ops_of("arknights.json", "RE9", True) == []
     assert ops_of("MMD.json", None, True) == []
     assert st.target_game("AUTO") is None and st.target_game("NONE") is None

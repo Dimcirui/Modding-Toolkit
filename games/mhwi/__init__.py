@@ -1,4 +1,4 @@
-from . import operators, batch_export, batch_export_ui, batch_import, batch_import_ui, mrl3_tex_processor, mrl3_tex_processor_ui, mrl3_generator, mrl3_generator_ui
+from . import operators, batch_export, batch_export_ui, batch_import, batch_import_ui, mrl3_tex_processor, mrl3_tex_processor_ui, mrl3_generator, mrl3_generator_ui, endfield_tex_ui
 
 def register():
     operators.register()
@@ -10,8 +10,10 @@ def register():
     mrl3_tex_processor_ui.register()
     mrl3_generator.register()
     mrl3_generator_ui.register()
+    endfield_tex_ui.register()
 
 def unregister():
+    endfield_tex_ui.unregister()
     mrl3_generator_ui.unregister()
     mrl3_generator.unregister()
     mrl3_tex_processor_ui.unregister()

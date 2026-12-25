@@ -18,6 +18,110 @@ STRINGS = {
         "EN": "assets/facial_maps/endfield_to_mhwi.json is missing or unreadable",
         "ZH": "读不到 assets/facial_maps/endfield_to_mhwi.json"},
 
+    # ── games/mhwi/endfield_tex_ui.py ───────────────────────────────────────
+    "mhwi.endfield_tex_ui.label": {
+        "EN": "Endfield Textures",
+        "ZH": "终末地贴图处理"},
+    "mhwi.endfield_tex_ui.desc": {
+        "EN": "Batch-convert an Endfield character's textures to MHWorld's BML / NM / RMT / EMI, baking in the shadow colour, hair highlight and iris reflection",
+        "ZH": "把终末地角色贴图批量转成 MHWI 的 BML / NM / RMT / EMI，并烘入影色、头发高光和虹膜反光"},
+    "mhwi.endfield_tex_ui.source_dir": {
+        "EN": "Texture Folder",
+        "ZH": "贴图文件夹"},
+    "mhwi.endfield_tex_ui.material_dir": {
+        "EN": "Material JSON",
+        "ZH": "材质 JSON"},
+    "mhwi.endfield_tex_ui.prefix": {
+        "EN": "File Name Prefix",
+        "ZH": "文件名前缀"},
+    "mhwi.endfield_tex_ui.shadow": {
+        "EN": "Shadow Colour",
+        "ZH": "影色强度"},
+    "mhwi.endfield_tex_ui.hair_highlight": {
+        "EN": "Hair Highlight",
+        "ZH": "头发高光强度"},
+    "mhwi.endfield_tex_ui.overwrite": {
+        "EN": "Overwrite Existing Files",
+        "ZH": "覆盖已有文件"},
+    "mhwi.endfield_tex_ui.no_root": {
+        "EN": "Not set",
+        "ZH": "未设置"},
+    "mhwi.endfield_tex_ui.guessed": {
+        "EN": "No material JSON: paired by file name, default parameters used",
+        "ZH": "没有材质 JSON：按文件名配对，参数用默认值"},
+    "mhwi.endfield_tex_ui.nothing_found": {
+        "EN": "No Endfield textures found in this folder",
+        "ZH": "这个文件夹里没有找到终末地贴图"},
+    "mhwi.endfield_tex_ui.missing": {
+        "EN": "Not in the folder, default used: {names}",
+        "ZH": "文件夹里缺少，已用默认值：{names}"},
+    "mhwi.endfield_tex_ui.skipped_missing": {
+        "EN": "{n} material(s) skipped: base texture missing or JSON unreadable",
+        "ZH": "{n} 个材质已跳过：缺底色贴图或 JSON 读不出"},
+    "mhwi.endfield_tex_ui.skipped_other": {
+        "EN": "{n} material(s) not handled (effects, fur, shadow planes)",
+        "ZH": "{n} 个材质不处理（特效、毛皮、阴影片）"},
+    "mhwi.endfield_tex_ui.exists": {
+        "EN": "{n} file(s) already exist in the output folder",
+        "ZH": "输出目录里已有 {n} 个同名文件"},
+    "mhwi.endfield_tex_ui.exists_stop": {
+        "EN": "{n} file(s) already exist. Tick \"Overwrite Existing Files\" to replace them",
+        "ZH": "已有 {n} 个同名文件，勾选“覆盖已有文件”后再执行"},
+    "mhwi.endfield_tex_ui.no_source": {
+        "EN": "Pick a texture folder first",
+        "ZH": "请先选择贴图文件夹"},
+    "mhwi.endfield_tex_ui.bad_base_path": {
+        "EN": "Fill in a base path under nativePC/",
+        "ZH": "请填写 nativePC/ 下的基础路径"},
+    "mhwi.endfield_tex_ui.nothing_selected": {
+        "EN": "No parts to convert",
+        "ZH": "没有可转换的部位"},
+    "mhwi.endfield_tex_ui.done": {
+        "EN": "Wrote {n} texture(s). Material settings are in the text block \"{report}\"",
+        "ZH": "已写出 {n} 张贴图，材质设置见文本块“{report}”"},
+    "mhwi.endfield_tex_ui.partial": {
+        "EN": "Wrote {n} texture(s), failed: {failed}. See the text block \"{report}\"",
+        "ZH": "已写出 {n} 张贴图，失败：{failed}。详见文本块“{report}”"},
+    "mhwi.endfield_tex_ui.report_head": {
+        "EN": "Endfield -> MHWI: texture paths and material settings",
+        "ZH": "终末地 → MHWI：贴图路径与材质设置"},
+    "mhwi.endfield_tex_ui.report_null": {
+        "EN": "(none, keep the null texture)",
+        "ZH": "（无，保留空贴图）"},
+    "mhwi.endfield_tex_ui.report_failed": {
+        "EN": "FAILED: {error}",
+        "ZH": "失败：{error}"},
+    "mhwi.endfield_tex_ui.report_self_lit": {
+        "EN": "Self-lit: EmissiveMap uses the BML",
+        "ZH": "自发光：EmissiveMap 沿用 BML"},
+    "mhwi.endfield_tex_ui.report_emission": {
+        "EN": "Endfield emission brightness: {value}",
+        "ZH": "终末地自发光亮度：{value}"},
+    "mhwi.endfield_tex_ui.report_transparent": {
+        "EN": "Has a transparent or alpha-tested material: opacity is in BML.A",
+        "ZH": "含透明或镂空材质：透明度在 BML.A"},
+    "mhwi.endfield_tex_ui.report_two_sided": {
+        "EN": "Double-sided in Endfield",
+        "ZH": "终末地中为双面显示"},
+    "mhwi.endfield_tex_ui.report_skipped": {
+        "EN": "Skipped materials",
+        "ZH": "跳过的材质"},
+    "mhwi.endfield_tex_ui.skip_unsupported": {
+        "EN": "shader not handled",
+        "ZH": "不处理的着色器"},
+    "mhwi.endfield_tex_ui.skip_fur": {
+        "EN": "fur",
+        "ZH": "毛皮"},
+    "mhwi.endfield_tex_ui.skip_no_base": {
+        "EN": "no base texture",
+        "ZH": "没有底色贴图"},
+    "mhwi.endfield_tex_ui.skip_missing_base": {
+        "EN": "base texture not in the folder",
+        "ZH": "文件夹里缺少底色贴图"},
+    "mhwi.endfield_tex_ui.skip_unreadable": {
+        "EN": "JSON unreadable",
+        "ZH": "JSON 读不出"},
+
 
     # ══════════════════════════════════════════════════════════════════════
     # games/mhwi/operators.py

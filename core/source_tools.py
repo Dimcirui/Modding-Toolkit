@@ -51,6 +51,9 @@ TOOLS = (
          'GROUP_VERTEX', True, "mhws.operators.endfield_face_rename_label"),
     Tool(_ENDFIELD, "MHWI", "mhwi.endfield_face_rename", "ui.personal_tools.to_mhwi",
          'GROUP_VERTEX', True, "mhws.operators.endfield_face_rename_label"),
+    # MHWI only: the other games take Endfield textures through their own shaders.
+    Tool(_ENDFIELD, "MHWI", "mhwi.endfield_tex_dialog", "ui.personal_tools.to_mhwi",
+         'TEXTURE', True, "mhwi.endfield_tex_ui.label"),
     # Its merge groups and 60% split are built on MHWilds' facial bone set, so
     # it is MHWilds-only (assets/facial_maps/README.md).
     Tool(_ENDFIELD, "MHWS", "mhws.face_weight_simplify",
