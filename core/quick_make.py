@@ -270,6 +270,8 @@ def source_kind_changed(ws, context):
     preset = KIND_PRESETS.get(source_kind(ws))
     if preset and any(i[0] == preset for i in source_items(ws, context)):
         ws.source_preset = preset
+    if not hasattr(ws, "material_mode"):          # MHWI: one way to make materials
+        return
     if is_vrchat(ws):
         ws.material_mode = 'LILTOON'
     elif ws.material_mode == 'LILTOON':

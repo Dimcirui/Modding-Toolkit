@@ -263,10 +263,14 @@ def _ref_model(game_code):
 
 SECTIONS = {
     'mhwi': {
-        # The other games' quick make as far as MHWI has it: the physics steps are
-        # the physics group's own buttons.
+        # The other games' quick make as far as MHWI has it.  A VRChat avatar is imported
+        # from its Unity package and its chains come from the PhysBones; for the rest the
+        # physics steps are the physics group's own buttons.
         'quick': [
             op("mhwi.quick_workspace", "ui.game_sections.btn_quick_workspace", 'FILE_FOLDER'),
+            _when(op("mt.unity_import", "ui.game_sections.btn_unity_import", 'IMPORT',
+                     props={'ws_attr': "mhwi_quick_ws", 'require_armature': True}),
+                  _source_is("mhwi_quick_ws", 'VRCHAT')),
             op("mhwi.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
             op("mhwi.quick_convert", "ui.game_sections.btn_quick_convert_mhwi",
                'ARMATURE_DATA', needs='mhw_model'),
@@ -275,8 +279,10 @@ SECTIONS = {
                'MATERIAL', needs='mhw_model'),
             op("mhwi.split_physics_bones", "ui.main_panel.btn_split_physics_bones",
                'BONE_DATA'),
-            op("mhwi.auto_create_chains", "ui.main_panel.btn_create_chain",
-               'LINKED', needs='mhw_ctc'),
+            _when(op("mhwi.quick_physics", "ui.main_panel.btn_create_chain",
+                     'LINKED', needs='mhw_ctc'), _source_is("mhwi_quick_ws", 'VRCHAT')),
+            _when(op("mhwi.auto_create_chains", "ui.main_panel.btn_create_chain",
+                     'LINKED', needs='mhw_ctc'), _source_is("mhwi_quick_ws", 'OTHER')),
             _quick_shape_keys('MHWI'),
             op("mhwi.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
                needs='mhw_model'),

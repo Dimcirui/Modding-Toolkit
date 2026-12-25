@@ -15,8 +15,11 @@ import bpy
 
 from ...core.i18n import T
 from ...core.stable_enum import stable_enum
+from ...core import poll_msg
 from ...core import quick_make as qm
+from ...core.liltoon.ops import LilToonSource
 from ...core.mhwi_port import SOLE_OFFSET_Z
+from ...core.unity.import_ops import UnityMeshToggle
 
 _WORLD_PRESET = "mhwi_world.json"
 
@@ -91,6 +94,9 @@ def renumber_physics(op, context, ref):
 def _finish(op, context, ref, meshes):
     from ...core import export_autofix, pose_bake
     from ...core.mdf_generator_base import _separate_mesh_by_material
+    from ...core.unity import physics_ctc
+    # 改名、拆分之后就对不上 PhysBone 计划里的骨名了
+    physics_ctc.stamp(context, qm.armature(qm.obj_prop(ref, qm.KEY_SRC)), ref)
     _separate_mesh_by_material(context, qm.mesh_collection_of(ref))
     meshes = pose_bake.attached_meshes(ref)
     limit = export_autofix.max_influences('MHWI')
@@ -130,12 +136,19 @@ PROFILE = qm.QuickProfile(
 # 装备、位阶、性别直接用批量导出的设置，两边看到的是同一份。
 
 class MhwiQuickWorkspace(bpy.types.PropertyGroup):
+    LOCKED_KINDS = frozenset({'MMD'})
+    source_kind: bpy.props.EnumProperty(items=qm.SOURCE_KINDS, default='OTHER', update=qm.source_kind_changed)
     source_preset: stable_enum("source_preset", qm.source_items)
     mods_dir: bpy.props.StringProperty(subtype='DIR_PATH', update=qm.mods_dir_changed)
     mod_name: bpy.props.StringProperty()
     author: bpy.props.StringProperty()
     version: bpy.props.StringProperty(default="v1.0.0")
     description: bpy.props.StringProperty()
+    liltoon_sources: bpy.props.CollectionProperty(type=LilToonSource)
+    liltoon_prefab: bpy.props.StringProperty(subtype='FILE_PATH')
+    unity_outfits: bpy.props.CollectionProperty(type=LilToonSource)
+    unity_meshes: bpy.props.CollectionProperty(type=UnityMeshToggle)
+    unity_cull_chains: bpy.props.BoolProperty(default=True)
     bind_physics: bpy.props.BoolProperty(default=True)
     use_blank: bpy.props.BoolProperty(default=True)
     write_modinfo: bpy.props.BoolProperty(default=True)
@@ -224,13 +237,24 @@ def mrl3_collection(mesh_col):
     return qm.single_collection("MHW_MRL3_COLLECTION")
 
 
-def ctc_collection(arm):
-    """节点约束到 *arm* 的 ctc 集合；没有或不止一个时 None。"""
-    from .operators import _is_valid_ctc_collection
-    cols = [c for c in bpy.data.collections if _is_valid_ctc_collection(c)
+def ctc_bound(arm):
+    """节点约束到 *arm* 的全部 ctc 集合。"""
+    # 标题对象直接在 ctc 集合里；create_ctc_collection 还会在外面套一层同名父集合
+    return [c for c in bpy.data.collections
+            if any("MHW_CTC_HEADER" in (o.get("~TYPE"), o.get("TYPE")) for o in c.objects)
             and any(getattr(con, "target", None) == arm
                     for o in c.all_objects for con in o.constraints)]
+
+
+def ctc_collection(arm):
+    """节点约束到 *arm* 的 ctc 集合；没有或不止一个时 None。"""
+    cols = ctc_bound(arm)
     return cols[0] if len(cols) == 1 else None
+
+
+def unnumbered_bones(arms):
+    """还没改成游戏编号的骨名。"""
+    return [b.name for arm in arms for b in arm.data.bones if not b.name.startswith("MhBone_")]
 
 
 def bind_parts(context, armor_entry, mesh_col):
@@ -388,6 +412,75 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class MHWI_OT_QuickPhysics(bpy.types.Operator):
+    bl_idname = "mhwi.quick_physics"
+    bl_label = "Create Chains from PhysBones"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhwi.quick.physics_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return (poll_msg.addon(cls, 'mhw_ctc', 'create_ctc_collection', "MHW Model Editor")
+                and _pair_poll(cls, context))
+
+    def execute(self, context):
+        from ...core.unity import physics_ctc
+        src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
+        if src is None:
+            return {'CANCELLED'}
+        if not physics_ctc.has_plan(ref):
+            self.report({'ERROR'}, T("mhwi.quick.no_plan"))
+            return {'CANCELLED'}
+        parts = [(_armature_in(col), col.name[:-5] if col.name.endswith(".mod3") else col.name)
+                 for col in part_collections(mesh_col).values()]
+        if not self._numbered(arm for arm, _stem in parts):
+            return {'CANCELLED'}
+        existing = [arm.name for arm, _stem in parts if ctc_bound(arm)]
+        if existing:
+            self.report({'WARNING'}, T("mhwi.quick.physics_exists").format(names=", ".join(existing)))
+            return {'CANCELLED'}
+        qm.restore_rest(ref)
+        try:
+            rep = physics_ctc.build(context, src, ref, parts, SOLE_OFFSET_Z)
+        except (ValueError, KeyError, RuntimeError) as e:
+            self.report({'ERROR'}, T("core.quick_chain_ops.unity_failed").format(err=e))
+            return {'CANCELLED'}
+        finally:
+            qm.select_only(context, (ref,), ref)
+        return self._report(rep)
+
+    def _numbered(self, arms):
+        bad = unnumbered_bones(arms)
+        if bad:
+            self.report({'ERROR'}, T("mhwi.quick.split_first").format(
+                n=len(bad), button=T("ui.main_panel.btn_split_physics_bones")))
+        return not bad
+
+    def _report(self, rep):
+        def warn(key, items, n=8):
+            if items:
+                self.report({'WARNING'}, T(key).format(n=len(items), names=", ".join(items[:n])))
+        warn("core.quick_chain_ops.unity_plan_notes", rep["notes"], 4)
+        warn("core.quick_chain_ops.unity_missing_roots", rep["missing_roots"])
+        warn("mhwi.quick.physics_missing", rep["missing"])
+        warn("core.quick_chain_ops.unity_collider_failed", rep["collider_failed"])
+        warn("core.quick_chain_ops.unity_inside", rep["inside_skipped"])
+        warn("mhwi.quick.physics_planes", rep["planes_skipped"])
+        warn("core.quick_chain_ops.unity_contacts", rep["contacts"])
+        if rep["shrunk"] or rep["freed"]:
+            self.report({'INFO'}, T("mhwi.quick.physics_cleared").format(shrunk=rep["shrunk"], freed=rep["freed"]))
+        if not rep["chains"]:
+            self.report({'WARNING'}, T("core.quick_chain_ops.unity_none"))
+            return {'CANCELLED'}
+        self.report({'INFO'}, T("mhwi.quick.physics_done").format(
+            chains=rep["chains"], nodes=rep["nodes"], colliders=rep["colliders"], limits=rep["limits"],
+            cols=", ".join(rep["collections"])))
+        return {'FINISHED'}
+
+
 class MHWI_OT_QuickExport(bpy.types.Operator):
     bl_idname = "mhwi.quick_export"
     bl_label = "Export"
@@ -425,8 +518,7 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
             return {'CANCELLED'}
         parts = part_collections(mesh_col)
         # 还没改成游戏编号的物理骨导不出去（编辑器只认 MhBone_ 名字）
-        bad = [b.name for col in parts.values() for b in _armature_in(col).data.bones
-               if not b.name.startswith("MhBone_")]
+        bad = unnumbered_bones(_armature_in(col) for col in parts.values())
         if bad:
             self.report({'ERROR'}, T("mhwi.quick.split_first").format(
                 n=len(bad), button=T("ui.main_panel.btn_split_physics_bones")))
@@ -454,7 +546,7 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
         return result
 
 
-classes = [MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert,
+classes = [MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
            MHWI_OT_QuickMaterials, MHWI_OT_QuickExport]
 
 

@@ -91,6 +91,12 @@ PRIVATE_MODULES = [
     ("RE-Mesh-Editor",        "modules/mesh/file_re_mesh.py",   "FileHeader"),
     ("RE-Mesh-Editor",        "modules/mesh/file_re_mesh.py",   "MainMeshHeader"),
     ("MHW_Model_Editor-main", "modules/mrl3/mrl3_presets.py",   "readPresetJSON"),
+    # core/unity/physics_ctc.py builds chains and colliders with these.
+    ("MHW_Model_Editor-main", "modules/ctc/file_ctc.py",        "Chain"),
+    ("MHW_Model_Editor-main", "modules/ctc/file_ctc.py",        "Node"),
+    ("MHW_Model_Editor-main", "modules/ctc/ctc_functions.py",   "importChains"),
+    ("MHW_Model_Editor-main", "modules/ccl/file_ccl.py",        "Collision"),
+    ("MHW_Model_Editor-main", "modules/ccl/ccl_functions.py",   "importCollisions"),
 ]
 
 #: Scene property this addon writes through to drive MHW Model Editor's preset

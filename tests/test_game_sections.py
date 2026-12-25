@@ -33,7 +33,9 @@ ADDED_SINCE = {
              "mhwi.preprocess_model",
              # Quick make: workspace, T-pose, convert, materials, export.
              "mhwi.quick_workspace", "mhwi.quick_tpose", "mhwi.quick_convert",
-             "mhwi.quick_materials", "mhwi.quick_export"},
+             "mhwi.quick_materials", "mhwi.quick_export",
+             # A VRChat avatar: import from its package, chains from its PhysBones.
+             "mt.unity_import", "mhwi.quick_physics"},
     # Fit Colliders to Skin: the chain2 games, the ones with a CLSP.
     # Quick Make: the second half of the MMD / VRChat -> Wilds flow; its chain step
     # picks the skeleton itself (modder.quick_create_chains).

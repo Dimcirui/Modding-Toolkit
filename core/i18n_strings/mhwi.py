@@ -635,6 +635,27 @@ STRINGS = {
     "mhwi.quick.split_first": {
         "EN": "{n} bones have no game ID yet: run {button} first",
         "ZH": "还有 {n} 根骨骼没有游戏编号：请先运行「{button}」"},
+    "mhwi.quick.physics_desc": {
+        "EN": "Create CTC chains and CCL colliders from the avatar's PhysBones, one collection per part",
+        "ZH": "按模型的 PhysBone 创建 CTC 物理链和 CCL 碰撞体，每个部位各一个集合"},
+    "mhwi.quick.no_plan": {
+        "EN": "The converted model carries no PhysBones: import it from the Unity sources, then convert it",
+        "ZH": "转换后的模型没有 PhysBone 数据：请从 Unity 素材导入模型，再转换"},
+    "mhwi.quick.physics_exists": {
+        "EN": "Already has CTC chains, delete them to rebuild: {names}",
+        "ZH": "已经有 CTC 物理链，要重建请先删除：{names}"},
+    "mhwi.quick.physics_missing": {
+        "EN": "{n} chains have bones missing from the skeleton: {names}",
+        "ZH": "{n} 条链的骨骼在骨架上找不到：{names}"},
+    "mhwi.quick.physics_planes": {
+        "EN": "Skipped {n} plane colliders, which CCL does not have: {names}",
+        "ZH": "跳过 {n} 个平面碰撞体（CCL 没有平面）：{names}"},
+    "mhwi.quick.physics_cleared": {
+        "EN": "Colliders are shared by the whole part: {shrunk} nodes made smaller, {freed} left without collision",
+        "ZH": "同一部位共用碰撞体：缩小了 {shrunk} 个节点的半径，{freed} 个节点不参与碰撞"},
+    "mhwi.quick.physics_done": {
+        "EN": "{chains} chains, {nodes} nodes, {colliders} colliders, {limits} angle limits: {cols}",
+        "ZH": "已创建 {chains} 条链、{nodes} 个节点、{colliders} 个碰撞体、{limits} 个角度限制：{cols}"},
     "mhwi.quick.armor_lacks_part": {
         "EN": "The chosen armor has no {parts}: pick another one", "ZH": "所选装备没有{parts}部位，请换一套装备"},
     "mhwi.quick.no_mrl3": {
