@@ -199,10 +199,10 @@
         "thigh_L": {
             "main": [
                 "Left leg",
-                "足D.L"
+                "足D.L",
+                "足.L"
             ],
             "aux": [
-                "足.L",
                 "腰キャンセル.L",
                 "_shadow_腰キャンセル.L",
                 "_dummy_腰キャンセル.L",
@@ -216,23 +216,23 @@
         "shin_L": {
             "main": [
                 "Left knee",
-                "ひざD.L"
+                "ひざD.L",
+                "ひざ.L"
             ],
             "aux": [
                 "_dummy_ひざD.L",
-                "_shadow_ひざD.L",
-                "ひざ.L"
+                "_shadow_ひざD.L"
             ]
         },
         "foot_L": {
             "main": [
                 "Left ankle",
-                "足首D.L"
+                "足首D.L",
+                "足首.L"
             ],
             "aux": [
                 "_dummy_足首D.L",
-                "_shadow_足首D.L",
-                "足首.L"
+                "_shadow_足首D.L"
             ]
         },
         "toe_L": {
@@ -277,10 +277,10 @@
         "thigh_R": {
             "main": [
                 "Right leg",
-                "足D.R"
+                "足D.R",
+                "足.R"
             ],
             "aux": [
-                "足.R",
                 "腰キャンセル.R",
                 "_shadow_腰キャンセル.R",
                 "_dummy_腰キャンセル.R",
@@ -294,23 +294,23 @@
         "shin_R": {
             "main": [
                 "Right knee",
-                "ひざD.R"
+                "ひざD.R",
+                "ひざ.R"
             ],
             "aux": [
                 "_dummy_ひざD.R",
-                "_shadow_ひざD.R",
-                "ひざ.R"
+                "_shadow_ひざD.R"
             ]
         },
         "foot_R": {
             "main": [
                 "Right ankle",
-                "足首D.R"
+                "足首D.R",
+                "足首.R"
             ],
             "aux": [
                 "_dummy_足首D.R",
-                "_shadow_足首D.R",
-                "足首.R"
+                "_shadow_足首D.R"
             ]
         },
         "toe_R": {
