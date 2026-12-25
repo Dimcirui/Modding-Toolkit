@@ -263,6 +263,24 @@ def _ref_model(game_code):
 
 SECTIONS = {
     'mhwi': {
+        # The other games' quick make as far as MHWI has it: the physics steps are
+        # the physics group's own buttons.
+        'quick': [
+            op("mhwi.quick_workspace", "ui.game_sections.btn_quick_workspace", 'FILE_FOLDER'),
+            op("mhwi.quick_tpose", "ui.game_sections.btn_quick_tpose", 'POSE_HLT'),
+            op("mhwi.quick_convert", "ui.game_sections.btn_quick_convert_mhwi",
+               'ARMATURE_DATA', needs='mhw_model'),
+            # Before the split, while every material is still in one collection.
+            op("mhwi.quick_materials", "ui.game_sections.btn_quick_materials",
+               'MATERIAL', needs='mhw_model'),
+            op("mhwi.split_physics_bones", "ui.main_panel.btn_split_physics_bones",
+               'BONE_DATA'),
+            op("mhwi.auto_create_chains", "ui.main_panel.btn_create_chain",
+               'LINKED', needs='mhw_ctc'),
+            _quick_shape_keys('MHWI'),
+            op("mhwi.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
+               needs='mhw_model'),
+        ],
         'io': [
             _ref_model('MHWI'),
             op("mhwi.batch_import_dialog", "ui.main_panel.btn_batch_import",

@@ -50,16 +50,26 @@ class QuickProfile:
     game_code: str
     #: Scene attribute holding the game's quick-make workspace (has ``source_preset``)
     ws_attr: str
-    #: (context) -> (reference-skeleton game dir, file name) under assets/reference_skeletons
-    ref_skeleton: Callable
     #: Reference bones whose world heights calibrate the scale, in a fixed order
     ref_arm_bones: tuple
-    #: (ref armature) -> int: strip what the reference brings but the game's skeleton lacks
-    strip_ref: Callable
     #: (ref armature or None) -> target bone preset file name, or None
     target_preset: Callable
     #: (preset) -> message when this source belongs to another port, else None
     route: Callable
+    #: (context) -> (reference-skeleton game dir, file name) under assets/reference_skeletons
+    ref_skeleton: Optional[Callable] = None
+    #: (ref armature) -> int: strip what the reference brings but the game's skeleton lacks
+    strip_ref: Optional[Callable] = None
+    #: (op, context) -> armature or None (reported): used instead of the two above by a
+    #: game whose reference is T-posed and already in its mesh collection
+    import_ref: Optional[Callable] = None
+    #: How far the reference's soles are below its origin (m): both rigs are compared
+    #: standing on the ground, then come down together
+    ref_lift: float = 0.0
+    #: (op, context, ref, meshes) -> meshes: last conversion step; None = nothing
+    finish: Optional[Callable] = None
+    #: Parentless bones the game's own skeleton has besides *root_bone*
+    native_roots: tuple = ()
     #: (context, ref): fixups after the snap ("optimize skeleton"); None = nothing
     post_align: Optional[Callable] = None
     #: (context, ref): aux bones and weights once meshes are bound; None = nothing
@@ -692,19 +702,28 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
 
     # 3. reference skeleton (bundled, A-pose) -> strip -> T-pose.  The T-pose has to come
     # first: scale, offset and snap all assume a T-posed reference.
-    ref_dir, ref_file = profile.ref_skeleton(context)
-    ref = ref_skeleton.import_reference_armature(ref_dir, ref_file)
-    if ref is None:
-        op.report({'ERROR'}, T("mhws.operators.ref_skeleton_import_failed").format(name=ref_file))
-        return None
+    if profile.import_ref is not None:
+        ref = profile.import_ref(op, context)
+        if ref is None:
+            return None
+    else:
+        ref_dir, ref_file = profile.ref_skeleton(context)
+        ref = ref_skeleton.import_reference_armature(ref_dir, ref_file)
+        if ref is None:
+            op.report({'ERROR'}, T("mhws.operators.ref_skeleton_import_failed").format(name=ref_file))
+            return None
 
-    profile.strip_ref(ref)
+        profile.strip_ref(ref)
 
-    bpy.ops.object.mode_set(mode='OBJECT')
-    bpy.ops.object.select_all(action='DESELECT')
-    ref.select_set(True)
-    context.view_layer.objects.active = ref
-    bpy.ops.modder.ree_to_tpose()
+        bpy.ops.object.mode_set(mode='OBJECT')
+        bpy.ops.object.select_all(action='DESELECT')
+        ref.select_set(True)
+        context.view_layer.objects.active = ref
+        bpy.ops.modder.ree_to_tpose()
+    lift = profile.ref_lift
+    if lift:
+        ref.location.z += lift
+        context.view_layer.update()
 
     y_preset = profile.target_preset(ref)
     if y_preset is None:
@@ -740,8 +759,10 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
         src["mtk_unity_port_origin"] = (loc.x * (1 - scale), loc.y * (1 - scale) + offset,
                                         ground_shift * scale)
     # grounding moved the armature: apply the location too, or it stays in the transform
-    if abs(dy) > 1e-4 or ground_to_mesh:
+    if abs(dy) > 1e-4 or ground_to_mesh or lift:
         src.location.y += dy
+        src.location.z -= lift
+        ref.location.z -= lift
         bpy.ops.object.select_all(action='DESELECT')
         src.select_set(True)
         for child in src.children:
@@ -758,7 +779,10 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
 
     # The bundled FBX lands loose in the scene root; the exporter and the MDF panel look
     # for a .mesh collection (same as Import Reference Model).
-    col = ref_model_ops.move_into_mesh_collection([ref], os.path.splitext(ref_file)[0])
+    if profile.import_ref is not None:
+        col = mesh_collection_of(ref)
+    else:
+        col = ref_model_ops.move_into_mesh_collection([ref], os.path.splitext(ref_file)[0])
 
     link_pair(src, ref, keep_twist=keep_twist)
     ref[KEY_GAME] = profile.game_code
@@ -778,7 +802,8 @@ def preprocess(op, context, src, profile, *, tpose=True, ground_to_mesh=True,
 # ── convert steps ─────────────────────────────────────────────────────────────
 
 def selected_bone_names(arm):
-    """Selected bone names (readable in object mode too)."""
+    """Selected bone names (readable in object mode too).  Every bone selected is how
+    the FBX importer leaves a rig, not a pick: nothing."""
     out = []
     for pb in arm.pose.bones:
         sel = getattr(pb, "select", None)     # 5.0 moved selection onto pose bones
@@ -786,7 +811,7 @@ def selected_bone_names(arm):
             sel = pb.bone.select
         if sel:
             out.append(pb.name)
-    return out
+    return out if len(out) < len(arm.pose.bones) else []
 
 
 def merge_bones_into_parent(context, arm, bone_names):
@@ -954,8 +979,9 @@ def unmatched_groups(meshes, ref):
     return sorted({vg.name for m in meshes for vg in m.vertex_groups} - bones)
 
 
-def extra_roots(ref, root_bone="root"):
-    return sorted(b.name for b in ref.data.bones if b.parent is None and b.name != root_bone)
+def extra_roots(ref, root_bone="root", native=()):
+    return sorted(b.name for b in ref.data.bones
+                  if b.parent is None and b.name != root_bone and b.name not in native)
 
 
 def pair_or_report(op, context, profile=None):
@@ -1126,7 +1152,9 @@ def draw_convert(op, context, profile):
     if profile.aux is not None:
         col.prop(op, "optimize_aux", text=T("mhws.quick.opt_optimize_aux"))
     col.prop(op, "hide_source", text=T("mhws.quick.opt_hide_source"))
-    col.prop(op, "pose_check", text=T("mhws.quick.opt_pose_check"))
+    from .pose_check import available_kinds
+    if available_kinds(profile.game_code):
+        col.prop(op, "pose_check", text=T("mhws.quick.opt_pose_check"))
 
 
 def run_convert(op, context, profile):
@@ -1272,6 +1300,10 @@ def run_convert(op, context, profile):
         select_only(context, (ref,), ref)
         profile.aux(context, ref)
 
+    # 7.5 what the game's own mesh format asks for
+    if op.rebind and profile.finish is not None:
+        meshes = profile.finish(op, context, ref, meshes)
+
     if op.hide_source and op.rebind:
         src.hide_set(True)
     if op.rebind:
@@ -1287,7 +1319,7 @@ def run_convert(op, context, profile):
         shown = ", ".join(orphans[:8]) + (" …" if len(orphans) > 8 else "")
         op.report({'WARNING'}, tr(profile, "mhws.quick.unmatched_groups").format(
             n=len(orphans), names=shown))
-    roots = extra_roots(ref, profile.root_bone)
+    roots = extra_roots(ref, profile.root_bone, profile.native_roots)
     if roots:
         problems = True
         op.report({'WARNING'}, T("mhws.quick.extra_roots").format(
@@ -1348,7 +1380,7 @@ def ascii_slug(text, fallback, prefix="Mod"):
 
 def mesh_collection_of(ref):
     for col in ref.users_collection:
-        if col.get("~TYPE") == "RE_MESH_COLLECTION":
+        if col.get("~TYPE") in ("RE_MESH_COLLECTION", "MHW_MOD3_COLLECTION"):
             return col
     return None
 

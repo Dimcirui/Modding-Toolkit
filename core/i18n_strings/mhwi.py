@@ -605,4 +605,49 @@ STRINGS = {
         "ZH": "参考骨架中 {bone} 之下没有表情骨"},
     "mhwi.operators.facial_ref_female": {"EN": "Female", "ZH": "女性"},
     "mhwi.operators.facial_ref_male": {"EN": "Male", "ZH": "男性"},
+    "mhwi.quick.route_mhwi": {
+        "EN": "This skeleton already is a World skeleton: export it from Batch Export",
+        "ZH": "这具骨架本来就是世界骨架：请直接用「批量导出」"},
+    "mhwi.quick.convert_title": {"EN": "One-Click Convert World Model", "ZH": "一键转换世界模型"},
+    "mhwi.quick.convert_desc": {
+        "EN": "Import the hunter skeleton, ground, scale and align the model, graft physics bones, bind the "
+              "meshes to the hunter skeleton and give the physics bones game IDs, with each step optional",
+        "ZH": "导入猎人骨架，将模型落地、缩放并对齐，再移植物理骨、改绑网格、把物理骨改成游戏编号，每一步都可勾选"},
+    "mhwi.quick.convert_done": {"EN": "Converted to a World model", "ZH": "已转为世界模型"},
+    "mhwi.quick.convert_first": {
+        "EN": "Run One-Click Convert World Model first", "ZH": "请先运行「一键转换世界模型」"},
+    "mhwi.quick.no_pair": {
+        "EN": "Select the source or hunter skeleton from One-Click Convert World Model",
+        "ZH": "请选中「一键转换世界模型」用过的源骨架或猎人骨架"},
+    "mhwi.quick.opt_rebind": {
+        "EN": "Bind meshes to the hunter skeleton and move them into its mod3 collection",
+        "ZH": "网格改绑到猎人骨架并移入其 mod3 集合"},
+    "mhwi.quick.ref_pending": {
+        "EN": "(hunter skeleton imported on run)", "ZH": "（运行时导入猎人骨架）"},
+    "mhwi.quick.unmatched_groups": {
+        "EN": "{n} vertex groups have no bone of the same name on the hunter skeleton: {names}",
+        "ZH": "{n} 个顶点组在猎人骨架上没有同名骨骼：{names}"},
+    "mhwi.quick.renumbered": {
+        "EN": "{n} physics bones given game IDs", "ZH": "已将 {n} 根物理骨改成游戏编号"},
+    "mhwi.quick.needs_split": {
+        "EN": "{total} bones, over the limit of {limit} per part: generate materials, then run {button}",
+        "ZH": "共 {total} 根骨骼，超过单个部位的上限 {limit}：请先生成材质，再运行「{button}」"},
+    "mhwi.quick.split_first": {
+        "EN": "{n} bones have no game ID yet: run {button} first",
+        "ZH": "还有 {n} 根骨骼没有游戏编号：请先运行「{button}」"},
+    "mhwi.quick.armor_lacks_part": {
+        "EN": "The chosen armor has no {parts}: pick another one", "ZH": "所选装备没有{parts}部位，请换一套装备"},
+    "mhwi.quick.no_mrl3": {
+        "EN": "No mrl3 collection: materials are not exported", "ZH": "没有 mrl3 集合，本次不导出材质"},
+    "mhwi.quick.opt_bind_physics": {
+        "EN": "Export the CTC chains too", "ZH": "同时导出 CTC 物理链"},
+    "mhwi.quick.ws_derived": {
+        "EN": "Textures: nativePC/{tex}", "ZH": "贴图：nativePC/{tex}"},
+    "mhwi.quick.materials_desc": {
+        "EN": "Open the MRL3 generator with the converted model and the texture path filled in",
+        "ZH": "打开 MRL3 生成器，并自动填好转换后的模型和贴图路径"},
+    "mhwi.quick.export_desc": {
+        "EN": "Put the model into the chosen armor's body slot and any split parts into their own slots, "
+              "blank the rest, then batch export",
+        "ZH": "将模型放入所选装备的身体部位，拆分出的部位各归其位，其余部位用空模，然后批量导出"},
 }

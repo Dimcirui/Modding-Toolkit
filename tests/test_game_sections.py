@@ -30,7 +30,10 @@ ADDED_SINCE = {
     # MHWS one-click import-and-align (89df396). Both landed while BEFORE_REF
     # pointed at a commit that had left the history, so the test could not run.
     "mhwi": {"mhwi.set_mesh_display_condition", "mhwi.add_facial_bones",
-             "mhwi.preprocess_model"},
+             "mhwi.preprocess_model",
+             # Quick make: workspace, T-pose, convert, materials, export.
+             "mhwi.quick_workspace", "mhwi.quick_tpose", "mhwi.quick_convert",
+             "mhwi.quick_materials", "mhwi.quick_export"},
     # Fit Colliders to Skin: the chain2 games, the ones with a CLSP.
     # Quick Make: the second half of the MMD / VRChat -> Wilds flow; its chain step
     # picks the skeleton itself (modder.quick_create_chains).

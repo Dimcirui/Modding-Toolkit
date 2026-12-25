@@ -1,0 +1,470 @@
+"""快速制作（世界）：MMD / VRChat / 终末地等模型转 MHWI 猎人装备。
+
+共用步骤在 ``core/quick_make.py``；这里是 MHWI 的 profile、工作区和导出适配。与 RE
+Engine 的几款不同的地方：
+
+- 参考骨架是自带的原版身体 mod3（86 根本体骨，静置就是 T-pose），由 MHW Model Editor
+  导入，已经在 .mod3 集合里。原点在骨盆，脚底在下方 ``SOLE_OFFSET_Z``：比较手臂高度时
+  临时抬到地面上。
+- 转换的最后一步按材质拆分网格、改成 mod3 的对象名、把每顶点权重限制到 8，并把物理骨
+  改成 300–511 的编号。放不下（总骨数超过 255）时不改，交给「拆分并重命名物理骨」。
+- 整个模型放进身体部位；拆分出来的 arm / wst / leg 集合各进各的部位。
+"""
+
+import bpy
+
+from ...core.i18n import T
+from ...core.stable_enum import stable_enum
+from ...core import quick_make as qm
+from ...core.mhwi_port import SOLE_OFFSET_Z
+
+_WORLD_PRESET = "mhwi_world.json"
+
+#: 参考骨架本来就在顶层的骨（MhBone_000 之外）
+_NATIVE_ROOTS = tuple(f"MhBone_{i}" for i in range(249, 254))
+
+
+def routed_message(preset):
+    return T("mhwi.quick.route_mhwi") if preset == _WORLD_PRESET else None
+
+
+def _rank_armor(settings):
+    """当前位阶标签页选中的装备 ID；没选时为空串。"""
+    armor = {'HR': settings.mhwi_selected_hr_armor, 'MR': settings.mhwi_selected_mr_armor,
+             'SP': settings.mhwi_selected_sp_armor}[settings.mhwi_rank_tab]
+    return "" if not armor or armor == 'NONE' else armor
+
+
+def ref_model_name(settings):
+    """对齐用哪副原版身体：只导出男性时用男性的，SP 装备看它自己的性别。"""
+    if settings.mhwi_rank_tab == 'SP':
+        return "male" if _rank_armor(settings).startswith("m") else "female"
+    return "male" if settings.mhwi_gender == 'M' else "female"
+
+
+def _import_ref(op, context):
+    """原版身体 mod3 的骨架（网格删掉），已在自己的 .mod3 集合里；失败时报告并返回 None。"""
+    from ...core import ref_model_ops
+    model = ref_model_name(context.scene.mhw_suite_settings)
+    ok, reason = ref_model_ops.model_available("MHWI", model)
+    if not ok:
+        op.report({'ERROR'}, T(reason))
+        return None
+    ref = ref_model_ops.import_model("MHWI", model)
+    if ref is None:
+        op.report({'ERROR'}, T("core.ref_model_ops.import_failed"))
+        return None
+    for obj in [o for o in ref.children_recursive if o.type == 'MESH']:
+        bpy.data.objects.remove(obj, do_unlink=True)
+    return ref
+
+
+def _target_preset(ref=None):
+    return _WORLD_PRESET
+
+
+# ── 转换的最后一步 ────────────────────────────────────────────────────────────
+
+def renumber_physics(op, context, ref):
+    """把移植来的物理骨改成 300–511 的编号。放不下时不动，报告要先拆分。"""
+    from ...core.bone_mapper import BoneMapManager
+    from ...core.standard_ops import _build_fuzzy_preset_bones
+    from . import operators as ops
+    mapper = BoneMapManager()
+    if not mapper.load_preset(_WORLD_PRESET, is_import_x=True):
+        op.report({'ERROR'}, T("mhwi.operators.cannot_load_world_preset"))
+        return
+    physics = ops._collect_physics_bones(ref, _build_fuzzy_preset_bones(mapper, ref))
+    if not physics:
+        return
+    report = ops._renumber_report(ref, physics, 'BODY')
+    if not report["fits"]:
+        op.report({'WARNING'}, T("mhwi.quick.needs_split").format(
+            total=report["total"], limit=report["cap_total"],
+            button=T("ui.main_panel.btn_split_physics_bones")))
+        return
+    qm.select_only(context, (ref,), ref)
+    done, kept, _fail = ops._rename_physics_bones(ref, ops._rename_batches(ref, physics, 'BODY'))
+    op.report({'INFO'}, T("mhwi.quick.renumbered").format(n=done + kept))
+
+
+def _finish(op, context, ref, meshes):
+    from ...core import export_autofix, pose_bake
+    from ...core.mdf_generator_base import _separate_mesh_by_material
+    _separate_mesh_by_material(context, qm.mesh_collection_of(ref))
+    meshes = pose_bake.attached_meshes(ref)
+    limit = export_autofix.max_influences('MHWI')
+    for obj in meshes:
+        export_autofix._clean_weights(obj, limit)
+    renumber_physics(op, context, ref)
+    return meshes
+
+
+PROFILE = qm.QuickProfile(
+    game_code='MHWI',
+    ws_attr="mhwi_quick_ws",
+    import_ref=_import_ref,
+    ref_lift=SOLE_OFFSET_Z,
+    # upper arm, forearm, hand
+    ref_arm_bones=("MhBone_006", "MhBone_010", "MhBone_007", "MhBone_011", "MhBone_008", "MhBone_012"),
+    target_preset=_target_preset,
+    route=routed_message,
+    finish=_finish,
+    root_bone="MhBone_000",
+    native_roots=_NATIVE_ROOTS,
+    gen_settings_attr="mhwi_mrl3_generator",
+    zip_prefix="MHWI",
+    keys={
+        "mhws.quick.convert_done": "mhwi.quick.convert_done",
+        "mhws.quick.convert_first": "mhwi.quick.convert_first",
+        "mhws.quick.no_pair": "mhwi.quick.no_pair",
+        "mhws.quick.opt_rebind": "mhwi.quick.opt_rebind",
+        "mhws.quick.ref_pending": "mhwi.quick.ref_pending",
+        "mhws.quick.unmatched_groups": "mhwi.quick.unmatched_groups",
+        "mhws.quick.ws_root_unset": "re4.quick.ws_root_unset",
+    },
+)
+
+
+# ── Mod 工作区 ────────────────────────────────────────────────────────────────
+# 装备、位阶、性别直接用批量导出的设置，两边看到的是同一份。
+
+class MhwiQuickWorkspace(bpy.types.PropertyGroup):
+    source_preset: stable_enum("source_preset", qm.source_items)
+    mods_dir: bpy.props.StringProperty(subtype='DIR_PATH', update=qm.mods_dir_changed)
+    mod_name: bpy.props.StringProperty()
+    author: bpy.props.StringProperty()
+    version: bpy.props.StringProperty(default="v1.0.0")
+    description: bpy.props.StringProperty()
+    bind_physics: bpy.props.BoolProperty(default=True)
+    use_blank: bpy.props.BoolProperty(default=True)
+    write_modinfo: bpy.props.BoolProperty(default=True)
+    make_zip: bpy.props.BoolProperty(default=False)
+
+
+def workspace_missing(context):
+    """没填的必填项的文案键；全齐时空列表。"""
+    ws = context.scene.mhwi_quick_ws
+    out = []
+    if not ws.mods_dir.strip():
+        out.append("mhws.quick.ws_need_mods_dir")
+    if not ws.mod_name.strip():
+        out.append("mhws.quick.ws_need_name")
+    if not _rank_armor(context.scene.mhw_suite_settings):
+        out.append("core.export_prep.select_armor_first")
+    return out
+
+
+def apply_workspace(context):
+    """把工作区写进批量导出与生成器的设置；建好 mod 文件夹。返回 Mod Root。"""
+    import os
+    from .profile import PROFILE as GAME
+    scene = context.scene
+    ws = scene.mhwi_quick_ws
+    root = qm.mod_folder(ws)
+    if not root:
+        return ""
+    os.makedirs(root, exist_ok=True)
+    scene[GAME.natives.root_key] = root
+    scene.mhwi_mrl3_generator.texture_base_path = qm.texture_base(ws)
+    scene.mhw_suite_settings.mhwi_export_mode = 'ARMOR'
+    return root
+
+
+def draw_workspace(layout, context):
+    from .batch_export_ui import _get_armor_label
+    ws = context.scene.mhwi_quick_ws
+    settings = context.scene.mhw_suite_settings
+    qm.draw_source_box(layout, context, ws, PROFILE)
+    qm.draw_mod_box(layout, ws, PROFILE)
+
+    box = layout.box()
+    box.label(text=T("mhws.quick.section_export"), icon='EXPORT')
+    box.prop(settings, "mhwi_armor_sets_file", text=T("mhwi.batch_export_ui.preset_group"))
+    rank = settings.mhwi_rank_tab
+    if rank != 'SP':
+        box.row(align=True).prop(settings, "mhwi_gender", text=T("ui.prop.gender"), expand=True)
+    box.row(align=True).prop(settings, "mhwi_rank_tab", text=T("ui.prop.rank"), expand=True)
+    label = _get_armor_label(context, rank, _rank_armor(settings))
+    box.operator("mhwi.pick_armor", text=label or T("core.export_prep.pick_armor_placeholder"),
+                 icon='DOWNARROW_HLT').rank = rank
+    col = box.column(align=True)
+    col.prop(ws, "bind_physics", text=T("mhwi.quick.opt_bind_physics"))
+    col.prop(ws, "use_blank", text=T("ui.prop.use_blank_export"))
+    col.prop(ws, "write_modinfo", text=T("mhws.quick.ws_write_modinfo"))
+    col.prop(ws, "make_zip", text=T("mhws.quick.ws_make_zip"))
+    hint = box.row()
+    hint.active = False
+    hint.label(text=T("mhwi.quick.ws_derived").format(tex=qm.texture_base(ws)))
+
+
+# ── 导出绑定 ──────────────────────────────────────────────────────────────────
+
+def _armature_in(col):
+    return next((o for o in col.all_objects if o.type == 'ARMATURE'), None)
+
+
+def part_collections(mesh_col):
+    """{部位: mod3 集合}：本体进 body，拆分物理骨做出来的集合按名字后缀进各自的部位。"""
+    from ...core.mhwi_physics_budget import SLOTS
+    out = {"body": mesh_col}
+    base = mesh_col.name[:-5] if mesh_col.name.endswith(".mod3") else mesh_col.name
+    for slot in SLOTS:
+        col = bpy.data.collections.get(f"{base}_{slot}.mod3")
+        if slot != "body" and col is not None and _armature_in(col) is not None:
+            out[slot] = col
+    return out
+
+
+def mrl3_collection(mesh_col):
+    """生成器给这个模型建的 mrl3 集合，没有时取场景里唯一的一个。"""
+    col = bpy.data.collections.get(mesh_col.name.replace(".mod3", ".mrl3"))
+    if col is not None and col != mesh_col:
+        return col
+    return qm.single_collection("MHW_MRL3_COLLECTION")
+
+
+def ctc_collection(arm):
+    """节点约束到 *arm* 的 ctc 集合；没有或不止一个时 None。"""
+    from .operators import _is_valid_ctc_collection
+    cols = [c for c in bpy.data.collections if _is_valid_ctc_collection(c)
+            and any(getattr(con, "target", None) == arm
+                    for o in c.all_objects for con in o.constraints)]
+    return cols[0] if len(cols) == 1 else None
+
+
+def bind_parts(context, armor_entry, mesh_col):
+    """把各部位绑到批量导出；其余部位按工作区写空模。返回没有 mrl3 时为 False。"""
+    from .batch_export import MHWI_PARTS, set_binding, set_blank
+    scene = context.scene
+    ws = scene.mhwi_quick_ws
+    model_id = armor_entry["id"]
+    parts = part_collections(mesh_col)
+    mrl3 = mrl3_collection(mesh_col)
+    for part, _name, _i in MHWI_PARTS:
+        col = parts.get(part)
+        if col is None:
+            set_blank(scene, model_id, part, ws.use_blank)
+            continue
+        ctc = ctc_collection(_armature_in(col)) if ws.bind_physics else None
+        set_blank(scene, model_id, part, False)
+        set_binding(scene, model_id, part, "mod3", col.name)
+        set_binding(scene, model_id, part, "mrl3", mrl3.name if mrl3 else "")
+        set_binding(scene, model_id, part, "ctc", ctc.name if ctc else "")
+    return mrl3 is not None
+
+
+# ── 操作符 ────────────────────────────────────────────────────────────────────
+
+class MHWI_OT_QuickTpose(bpy.types.Operator):
+    bl_idname = "mhwi.quick_tpose"
+    bl_label = "Convert to T-Pose"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhws.quick.tpose_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return qm.tpose_poll(cls, context)
+
+    def execute(self, context):
+        return qm.run_tpose(self, context, PROFILE)
+
+
+class MHWI_OT_QuickConvert(bpy.types.Operator):
+    bl_idname = "mhwi.quick_convert"
+    bl_label = "One-Click Convert World Model"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    ground_to_mesh: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    keep_twist: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    optimize_skeleton: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE', 'HIDDEN'})
+    merge_selected: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    graft: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    drop_helpers: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    add_end: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    # ctc 的链不能分叉
+    resolve_forks: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    decimate: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    merge_orphans: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    rebind: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    fix_roots: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    optimize_aux: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE', 'HIDDEN'})
+    hide_source: bpy.props.BoolProperty(default=True, options={'SKIP_SAVE'})
+    pose_check: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE', 'HIDDEN'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhwi.quick.convert_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return qm.tpose_poll(cls, context)
+
+    def invoke(self, context, event):
+        return qm.invoke_convert(self, context, PROFILE, "mhwi.quick.convert_title")
+
+    def draw(self, context):
+        qm.draw_convert(self, context, PROFILE)
+
+    def execute(self, context):
+        return qm.run_convert(self, context, PROFILE)
+
+
+class MHWI_OT_QuickWorkspace(bpy.types.Operator):
+    bl_idname = "mhwi.quick_workspace"
+    bl_label = "Set Up Mod Workspace"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    #: 从「生成材质」「导出」跳过来时：填齐后接着做那一步
+    then_export: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+    then_materials: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("re4.quick.ws_desc")
+
+    def invoke(self, context, event):
+        ws = context.scene.mhwi_quick_ws
+        if not ws.mod_name.strip():
+            ws.mod_name = qm.guess_mod_name(context)
+        return context.window_manager.invoke_props_dialog(
+            self, width=480, title=T("mhws.quick.ws_title"))
+
+    def draw(self, context):
+        draw_workspace(self.layout, context)
+
+    def execute(self, context):
+        missing = workspace_missing(context)
+        root = apply_workspace(context)
+        if missing:
+            for key in missing:
+                self.report({'WARNING'}, T(key))
+            return {'FINISHED'} if root else {'CANCELLED'}
+        self.report({'INFO'}, T("mhws.quick.ws_done").format(path=root))
+        if self.then_materials:
+            return bpy.ops.mhwi.quick_materials('INVOKE_DEFAULT')
+        if self.then_export:
+            return bpy.ops.mhwi.quick_export('EXEC_DEFAULT')
+        return {'FINISHED'}
+
+
+def _pair_poll(cls, context):
+    src, _ref = qm.find_pair(context)
+    if src is None:
+        cls.poll_message_set(T("mhwi.quick.no_pair"))
+        return False
+    return True
+
+
+class MHWI_OT_QuickMaterials(bpy.types.Operator):
+    """打开 MRL3 生成器，集合与贴图路径已经填好。"""
+    bl_idname = "mhwi.quick_materials"
+    bl_label = "Generate Materials"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhwi.quick.materials_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return _pair_poll(cls, context)
+
+    def invoke(self, context, event):
+        if workspace_missing(context):
+            return bpy.ops.mhwi.quick_workspace('INVOKE_DEFAULT', then_materials=True)
+        if 'FINISHED' not in self.execute(context):
+            return {'CANCELLED'}
+        return bpy.ops.mhwi.mrl3_generator_dialog('INVOKE_DEFAULT')
+
+    def execute(self, context):
+        _src, _ref, mesh_col = qm.converted_pair(self, context, PROFILE)
+        if mesh_col is None or not apply_workspace(context):
+            return {'CANCELLED'}
+        context.scene.mhwi_mrl3_generator.mesh_collection = mesh_col
+        return {'FINISHED'}
+
+
+class MHWI_OT_QuickExport(bpy.types.Operator):
+    bl_idname = "mhwi.quick_export"
+    bl_label = "Export"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhwi.quick.export_desc")
+
+    @classmethod
+    def poll(cls, context):
+        return _pair_poll(cls, context)
+
+    def invoke(self, context, event):
+        if workspace_missing(context):
+            return bpy.ops.mhwi.quick_workspace('INVOKE_DEFAULT', then_export=True)
+        return self.execute(context)
+
+    def execute(self, context):
+        from .batch_export import MHWI_PARTS, _load_armor_sets, get_armor_entry
+        scene = context.scene
+        settings = scene.mhw_suite_settings
+        ws = scene.mhwi_quick_ws
+        src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
+        if src is None:
+            return {'CANCELLED'}
+        missing = workspace_missing(context)
+        if missing:
+            for key in missing:
+                self.report({'WARNING'}, T(key))
+            return {'CANCELLED'}
+        entry = get_armor_entry(_load_armor_sets(settings.mhwi_armor_sets_file), _rank_armor(settings))
+        if not entry:
+            self.report({'ERROR'}, T("mhwi.batch_export.armor_not_found").format(id=_rank_armor(settings)))
+            return {'CANCELLED'}
+        parts = part_collections(mesh_col)
+        # 还没改成游戏编号的物理骨导不出去（编辑器只认 MhBone_ 名字）
+        bad = [b.name for col in parts.values() for b in _armature_in(col).data.bones
+               if not b.name.startswith("MhBone_")]
+        if bad:
+            self.report({'ERROR'}, T("mhwi.quick.split_first").format(
+                n=len(bad), button=T("ui.main_panel.btn_split_physics_bones")))
+            return {'CANCELLED'}
+        # 这套装备没有的部位导不出去：不能悄悄丢掉那部分模型
+        mask = entry.get("mask", "11111").ljust(5, '0')
+        lacking = [T(name) for part, name, i in MHWI_PARTS if part in parts and mask[i] != '1']
+        if lacking:
+            self.report({'ERROR'}, T("mhwi.quick.armor_lacks_part").format(parts=", ".join(lacking)))
+            return {'CANCELLED'}
+        root = apply_workspace(context)
+        qm.restore_rest(ref)
+        if not bind_parts(context, entry, mesh_col):
+            self.report({'WARNING'}, T("mhwi.quick.no_mrl3"))
+        qm.select_only(context, (ref,), ref)
+        result = bpy.ops.mhwi.batch_export('EXEC_DEFAULT')
+        if 'FINISHED' not in result:
+            return result
+        if ws.write_modinfo:
+            qm.write_modinfo(ws, root)
+        self.report({'INFO'}, T("mhws.quick.export_done").format(root=root))
+        if ws.make_zip:
+            self.report({'INFO'}, T("mhws.quick.zip_done").format(
+                path=qm.make_zip(ws, root, PROFILE.zip_prefix)))
+        return result
+
+
+classes = [MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert,
+           MHWI_OT_QuickMaterials, MHWI_OT_QuickExport]
+
+
+def register():
+    for cls in classes:
+        bpy.utils.register_class(cls)
+    bpy.types.Scene.mhwi_quick_ws = bpy.props.PointerProperty(type=MhwiQuickWorkspace)
+
+
+def unregister():
+    del bpy.types.Scene.mhwi_quick_ws
+    for cls in reversed(classes):
+        bpy.utils.unregister_class(cls)
