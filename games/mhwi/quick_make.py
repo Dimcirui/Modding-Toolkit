@@ -121,6 +121,7 @@ PROFILE = qm.QuickProfile(
     target_preset=_target_preset,
     route=routed_message,
     finish=_finish,
+    share_constraints=True,
     root_bone="MhBone_000",
     native_roots=_NATIVE_ROOTS,
     gen_settings_attr="mhwi_mrl3_generator",

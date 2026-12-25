@@ -68,6 +68,8 @@ class QuickProfile:
     ref_lift: float = 0.0
     #: (op, context, ref, meshes) -> meshes: last conversion step; None = nothing
     finish: Optional[Callable] = None
+    #: The game cannot drive helper bones: what a Unity constraint did becomes weight
+    share_constraints: bool = False
     #: Parentless bones the game's own skeleton has besides *root_bone*
     native_roots: tuple = ()
     #: (context, ref): fixups after the snap ("optimize skeleton"); None = nothing
@@ -835,8 +837,9 @@ def merge_bones_into_parent(context, arm, bone_names):
     return len(pairs)
 
 
-def _mapped_source_bones(context, src):
-    """Source bones the source preset maps (main and aux): the ones renaming handles."""
+def _mapped_source_bones(context, src, aux=True):
+    """Source bones the source preset maps (main and aux): the ones renaming handles.
+    *aux* False: the main ones only."""
     from .bone_mapper import BoneMapManager
     mapper = BoneMapManager()
     if not mapper.load_preset(context.scene.mhw_suite_settings.import_preset_enum,
@@ -844,11 +847,28 @@ def _mapped_source_bones(context, src):
         return set()
     out = set()
     for key in mapper.mapping_data:
-        main, aux = mapper.get_matches_for_standard(src, key)
+        main, helpers = mapper.get_matches_for_standard(src, key)
         if main:
             out.add(main)
-        out.update(aux)
+        if aux:
+            out.update(helpers)
     return out
+
+
+def _share_constraints(op, context, src, sources, plan):
+    """Weight of constrained helper bones onto the bones they follow (unity/constraints)."""
+    from .unity import constraint_weights
+    keep = _mapped_source_bones(context, src, aux=op.keep_twist) | {n for p in plan.paths for n in p.bones}
+    rep = constraint_weights.apply(src, pose_bake.attached_meshes(src), sources, keep)
+    shown = lambda names: ", ".join(names[:6]) + (" …" if len(names) > 6 else "")
+    if rep["shared"]:
+        op.report({'INFO'}, T("core.unity.constraints_shared").format(
+            n=len(rep["shared"]), names=shown(rep["shared"])))
+    if rep["unsupported"]:
+        op.report({'WARNING'}, T("core.unity.constraints_lost").format(
+            n=len(rep["unsupported"]), names=shown(rep["unsupported"])))
+    if rep["cloth"]:
+        op.report({'WARNING'}, T("core.unity.cloth_lost").format(n=rep["cloth"]))
 
 
 def bind_unweighted_meshes(src):
@@ -1245,6 +1265,8 @@ def run_convert(op, context, profile):
         if unity_plan.chains:
             protected = unity_plan.protected()
             merge_names = [n for n in merge_names if n not in protected]
+        if profile.share_constraints:
+            _share_constraints(op, context, src, import_ops.sources_of(ws), unity_plan)
 
     # 1. selected bones (helpers, facial) merge into parents with their weights.
     #    Expressions go through shape keys (SKS): no facial weights are kept

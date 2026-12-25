@@ -3446,6 +3446,15 @@ STRINGS = {
                              "ZH": "以下名称对应多个 FBX 节点，未应用默认状态：{names}"},
     "core.unity.multi_armature": {"EN": "{n} armatures imported. Merging them is not supported yet",
                                   "ZH": "导入了 {n} 个骨架，暂不支持合并"},
+    "core.unity.constraints_shared": {
+        "EN": "{n} constrained bones share their weight with the bones they follow: {names}",
+        "ZH": "{n} 根受约束的骨骼已把权重分给所跟随的骨骼：{names}"},
+    "core.unity.constraints_lost": {
+        "EN": "Constraints on {n} bones cannot be converted. They follow their parent: {names}",
+        "ZH": "{n} 根骨骼的约束无法转换，将跟随父骨：{names}"},
+    "core.unity.cloth_lost": {
+        "EN": "{n} Unity Cloth components are not converted. Set up physics for these parts by hand",
+        "ZH": "{n} 个 Unity Cloth 布料不支持转换，请手动为这些部位设置物理"},
     "core.unity.note": {"EN": "Prefab: {msg}", "ZH": "Prefab：{msg}"},
     "core.unity.done": {"EN": "Imported {n} models from {prefab}, {keys} shape key values set",
                         "ZH": "已从 {prefab} 导入 {n} 个模型，设置了 {keys} 个形态键的值"},

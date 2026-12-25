@@ -20,7 +20,7 @@ Rules (REE-Modding-Skill ``sources/vrchat/01-data.md`` section 5):
 import os
 import re
 
-from . import fbx_ids, fbx_tree, physbone
+from . import constraints, fbx_ids, fbx_tree, physbone
 
 MASK = 0x7FFFFFFFFFFFFFFF
 MODEL_EXT = (".fbx",)
@@ -69,7 +69,7 @@ class GameObject:
 
 class Component:
     __slots__ = ("kind", "owner", "enabled", "removed", "weights", "script", "text", "mesh", "materials",
-                 "physics", "refs", "merge")
+                 "physics", "refs", "merge", "constraint")
 
     def __init__(self, kind, owner=None):
         self.kind, self.owner = kind, owner
@@ -79,6 +79,7 @@ class Component:
         self.script = None       # MonoBehaviour: (fileID, guid)
         self.text = ""
         self.physics = None
+        self.constraint = None   # constraints.read fields
         self.refs = {}
         self.merge = None
         self.mesh = (0, "")      # renderer of the prefab's own: m_Mesh (fileID, guid)
@@ -329,6 +330,10 @@ class Reader:
                     c.physics = physbone.read_collider(doc)
                 if c.physics is not None:
                     c.refs["rootTransform"] = [_ref(_field(doc, "rootTransform"))[0]]
+            found = constraints.read(kind, doc)
+            if found:
+                c.constraint, sources, target = found
+                c.refs["constraintSources"], c.refs["constraintTarget"] = sources, [target]
             if owner is not None:
                 owner.comps.append(c)
             scope.comps[ident] = c
@@ -363,6 +368,8 @@ class Reader:
                 c.enabled = value.strip() != "0"
             elif c is not None and c.physics is not None:
                 physbone.apply_override(c.physics, c.refs, prop, value.strip(), _ref(ref)[0])
+            elif c is not None and c.constraint is not None:
+                constraints.apply_override(c.constraint, c.refs, prop, value.strip(), _ref(ref)[0])
             elif prop == "m_RootOrder" and o is not None and value.strip().isdigit():
                 o.order = int(value)
             elif o is not None and o.tf is not None:
@@ -631,6 +638,20 @@ def physbones(scope):
             root = _root(scope, c)
             if root is not None:
                 out.append((root, ignored_objects(scope, c)))
+    return out
+
+
+def bone_constraints(scope):
+    """Working constraints: ``[(target, fields, [source GameObject | None | ""])]``."""
+    out = []
+    for c in dict.fromkeys(scope.comps.values()):
+        f = c.constraint
+        if f is None or not c.live() or not f["active"] or f["frozen"]:
+            continue
+        fid = c.refs["constraintTarget"][0]
+        target = scope.objects.get(fid) if fid else c.owner
+        if target is not None:
+            out.append((target, f, [scope.objects.get(i) if i else "" for i in c.refs["constraintSources"]]))
     return out
 
 
