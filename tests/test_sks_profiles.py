@@ -105,6 +105,8 @@ VRC_EXPECT = {"airi": "airi", "chocolat": "chocolat", "plum": "chocolat", "lime"
               "shinano_arkit": "arkit", "manuka": "manuka", "kumaly": "manuka", "rindo": "manuka",
               "selestia": "manuka", "mizuki": "mizuki"}
 for face, want in VRC_EXPECT.items():
+    if face not in faces:       # a checkout older than that face
+        continue
     ranked = lib.rank(faces[face])
     # arkit may tie with a profile that extends it (Endfield); SKS gives it the tie
     check(ranked[0][0] == want and (ranked[0][2] > ranked[1][2] or want == "arkit"),
