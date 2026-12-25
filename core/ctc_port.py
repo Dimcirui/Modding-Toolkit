@@ -247,6 +247,11 @@ DISCARDED_CHAIN_FIELDS = (
     "ReflectCoef", "WindLimit", "unknAttrFlag1", "unknAttrFlag2",
 )
 
+#: Scalars that run the other way in chain2: destination = 1 - value, kept in 0..1.
+#: TransForceCoef is the share of the character's movement passed on to the chain;
+#: Reduce Distance is how much of it the chain follows rigidly instead.
+INVERTED_CHAIN_FIELDS = frozenset({"TransForceCoef"})
+
 #: The ctc field holding a vector rather than a scalar, so a caller knows which of
 #: CHAIN_TO_SETTINGS needs component-wise handling without inspecting the value.
 VECTOR_CHAIN_FIELDS = frozenset({"Gravity"})
@@ -489,6 +494,8 @@ def build_settings(chain_values, collision_flags, chain_flags, flag_mode="ALL"):
         value = chain_values[src]
         if src in VECTOR_CHAIN_FIELDS:
             fields[dst] = tuple(v * factor for v in value)
+        elif src in INVERTED_CHAIN_FIELDS:
+            fields[dst] = min(max(1.0 - value * factor, 0.0), 1.0)
         else:
             fields[dst] = value * factor
 

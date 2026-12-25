@@ -147,7 +147,11 @@ def run():
                                        cp.CTC_CHAIN_DEFAULT)
     assert fields["gravity"] == (0.0, -9.8, 0.0), fields["gravity"]
     assert fields["damping"] == 0.1
-    assert fields["reduceSelfDistanceRate"] == 0.2
+    # the more movement ctc passes on, the less chain2 follows rigidly
+    assert abs(fields["reduceSelfDistanceRate"] - 0.8) < 1e-9
+    for given, want in ((0.0, 1.0), (1.0, 0.0), (1.5, 0.0), (-0.5, 1.0)):
+        out, _ = cp.build_settings({"TransForceCoef": given}, 4, 39)
+        assert out["reduceSelfDistanceRate"] == want
     assert fields["springForce"] == 0.01
     assert abs(fields["windEffectCoef"] - 0.05) < 1e-9, fields["windEffectCoef"]
     # Node radii are the field that IS in centimetres.
