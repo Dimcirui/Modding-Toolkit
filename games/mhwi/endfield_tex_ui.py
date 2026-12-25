@@ -1,10 +1,13 @@
-"""The Endfield texture dialog: a texture folder in, MHWI .tex files out.
+"""The Endfield dialog: a material folder in, MHWI .tex files and a filled-in
+MRL3 collection out.
 
-Pairing and maths are in endfield_tex.py; this reads the images through
-Blender, writes the .tex files and leaves what the materials need (which file
-goes where, self-lit, double-sided ...) in a text block.
+Pairing, maths and preset choice are in endfield_tex.py; this reads the images
+through Blender, writes the .tex files and makes the MRL3 materials from the
+``Efld_*`` presets -- MHW Model Editor's own copy when it has one, so a preset
+the user tuned wins over the bundled file.
 """
 
+import json
 import os
 import shutil
 import tempfile
@@ -12,90 +15,82 @@ import tempfile
 import bpy
 
 from . import endfield_tex
+from .mrl3_coef_rules import transparent_coefs
 from .mrl3_tex_processor import (
-    MHWI_SRGB_SLOT_TYPES, _import_mhwtex_convert,
+    MHWI_NULL_TEX, MHWI_SRGB_SLOT_TYPES, _import_mhwtex_convert,
 )
 from .profile import PROFILE
 from ...core.gen_pipeline import SlotWriter
 from ...core.i18n import T
+from ...core.mdf_generator_base import (
+    _call_mhwi_read_preset, _import_mhwi_create_collection, get_mhwi_preset_dir,
+)
 from ...core.mdf_tex_processor_base import _import_tex_utils, image_to_array
 from ...core.slot_resolver import resolve_dds_format, write_slot_tex
 from ...core.tga_file import write_tga_rgba8
 
-REPORT_NAME = "Endfield -> MHWI"
-_DIALOG_WIDTH = 520
-#: Why a material was skipped (endfield_tex.Plan.skipped) -> its text.
-_SKIP_KEYS = {
-    "unsupported": "mhwi.endfield_tex_ui.skip_unsupported",
-    "fur": "mhwi.endfield_tex_ui.skip_fur",
-    "no_base": "mhwi.endfield_tex_ui.skip_no_base",
-    "missing_base": "mhwi.endfield_tex_ui.skip_missing_base",
-    "unreadable": "mhwi.endfield_tex_ui.skip_unreadable",
-}
-_SLOT_ORDER = {s: i for i, s in enumerate(endfield_tex.SLOTS)}
+_DIALOG_WIDTH = 560
+_LOG_TAG = "MHWI Endfield"
+_BUNDLED_PRESETS = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+    "assets", "mhwi", "mrl3_presets")
+
+#: The all-transparent texture that keeps snow off a material; the presets that
+#: want it name it in AlbedoBlendMap.
+_SNOW = "snow_Col_CMM"
+_SNOW_SIZE = 256
 
 
 # ── Scan result ───────────────────────────────────────────────────────────────
 
 #: The last scan.  Plans hold plain Python objects a PropertyGroup cannot, so
 #: the scene keeps only the check marks and this is rebuilt when it is stale.
-_SCAN = {"key": None, "plan": None, "guessed": False}
+_SCAN = {"key": None, "plan": None, "code": "", "guessed": False}
 
 
-def _dirs(s):
-    return (bpy.path.abspath(s.source_dir) if s.source_dir else "",
-            bpy.path.abspath(s.material_dir) if s.material_dir else "")
+def _source(s):
+    return bpy.path.abspath(s.source_dir) if s.source_dir else ""
 
 
 def _scan(s):
-    source, material = _dirs(s)
+    source = _source(s)
     s.items.clear()
-    _SCAN.update(key=(source, material), plan=None, guessed=False)
+    _SCAN.update(key=source, plan=None, code="", guessed=False)
     if not os.path.isdir(source):
         return
-    plan, guessed = endfield_tex.scan(source, material)
-    _SCAN.update(plan=plan, guessed=guessed)
-    for entry in plan.entries:
-        item = s.items.add()
-        item.name = entry.name
+    plan, code, guessed = endfield_tex.scan(source)
+    _SCAN.update(plan=plan, code=code, guessed=guessed)
+    for row in plan.rows:
+        s.items.add().name = row.name
 
 
 def _current_plan(s):
     """The plan the item list was made from, or None when there is none (or it
     belongs to another file or session: the lists would not line up)."""
     plan = _SCAN["plan"]
-    if (plan is None or _SCAN["key"] != _dirs(s)
-            or [i.name for i in s.items] != [e.name for e in plan.entries]):
+    if (plan is None or _SCAN["key"] != _source(s)
+            or [i.name for i in s.items] != [r.name for r in plan.rows]):
         return None
     return plan
-
-
-def _on_source_dir(self, context):
-    self["material_dir"] = endfield_tex.find_material_dir(_dirs(self)[0])
-    _scan(self)
-
-
-def _on_material_dir(self, context):
-    _scan(self)
 
 
 # ── Properties ────────────────────────────────────────────────────────────────
 
 class MHWI_EndfieldTexItem(bpy.types.PropertyGroup):
-    enabled: bpy.props.BoolProperty(name="Convert", default=True)
+    enabled: bpy.props.BoolProperty(name="Make", default=True)
 
 
 class MHWI_EndfieldTexSettings(bpy.types.PropertyGroup):
     source_dir: bpy.props.StringProperty(
-        name="Texture Folder", subtype='DIR_PATH', update=_on_source_dir,
-        description="Folder holding the character's T_actor_* images")
-    material_dir: bpy.props.StringProperty(
-        name="Material JSON Folder", subtype='DIR_PATH', update=_on_material_dir,
-        description="Folder holding the M_actor_*.json files. Leave empty to pair by file name")
-    base_path: bpy.props.StringProperty(
-        name="Base Path", description="Texture directory under nativePC/")
+        name="Material Folder", subtype='DIR_PATH', update=lambda self, ctx: _scan(self),
+        description="Folder holding the character's textures and material JSON. "
+                    "The JSON may be in a Material subfolder")
+    output_dir: bpy.props.StringProperty(
+        name="Output Folder", subtype='DIR_PATH',
+        description="Folder the .tex files go to, inside the mod's nativePC")
+    show_options: bpy.props.BoolProperty(name="Options", default=False)
     prefix: bpy.props.StringProperty(
-        name="File Name Prefix", description="Put before every file name, e.g. chen -> chen_cloth_BML")
+        name="File Name Prefix", description="Put before every texture name, e.g. chen -> chen_cloth_BML")
     shadow: bpy.props.FloatProperty(
         name="Shadow Colour", min=0.0, max=1.0, default=0.5, subtype='FACTOR',
         description="How strongly Endfield's shadow mask darkens the base colour")
@@ -108,21 +103,24 @@ class MHWI_EndfieldTexSettings(bpy.types.PropertyGroup):
     mipmaps: bpy.props.BoolProperty(
         name="Generate MipMaps", default=True, description="Generate a full mipmap chain")
     overwrite: bpy.props.BoolProperty(
-        name="Overwrite Existing Files", default=False, options={'SKIP_SAVE'},
-        description="Replace files that are already in the output folder")
+        name="Overwrite Existing Textures", default=False, options={'SKIP_SAVE'},
+        description="Off: textures already in the output folder are kept as they are")
     items: bpy.props.CollectionProperty(type=MHWI_EndfieldTexItem)
 
 
 # ── Output ────────────────────────────────────────────────────────────────────
 
-def _base_parts(s):
-    """The base path's folders, or None when it is empty or leaves nativePC."""
-    parts = [p for p in s.base_path.strip().replace("\\", "/").split("/") if p]
-    if parts and parts[0].lower() == "nativepc":
-        parts = parts[1:]
-    if not parts or any(p in (".", "..") or ":" in p for p in parts):
+def _output(s):
+    """(folder, [folders below nativePC]) or None when the folder is not inside
+    a nativePC: the paths in the MRL3 start there."""
+    path = os.path.normpath(bpy.path.abspath(s.output_dir)) if s.output_dir.strip() else ""
+    parts = path.split(os.sep)
+    low = [p.lower() for p in parts]
+    native = PROFILE.natives.natives_dir.lower()
+    if native not in low:
         return None
-    return parts
+    below = parts[len(low) - 1 - low[::-1].index(native) + 1:]
+    return (path, below) if below else None
 
 
 def _file_name(s, stem):
@@ -130,22 +128,28 @@ def _file_name(s, stem):
     return "%s_%s" % (prefix, stem) if prefix else stem
 
 
-def _wanted(s, plan):
-    """The stems the checked parts need, in order."""
-    return list(dict.fromkeys(f for item, entry in zip(s.items, plan.entries) if item.enabled
-                              for f in entry.files.values()))
+def _rows(s, plan):
+    return [row for item, row in zip(s.items, plan.rows) if item.enabled]
 
 
-def _out_path(root, parts, name):
-    return os.path.join(root, PROFILE.natives.natives_dir, *parts, name + ".tex")
+def _stems(rows):
+    """The textures *rows* need, each once."""
+    return list(dict.fromkeys(f for row in rows for f in row.files.values()))
 
 
-def _existing(context, s, plan):
-    root, parts = context.scene.get(PROFILE.natives.root_key, ""), _base_parts(s)
-    if not root or parts is None:
+def _tex_path(folder, name):
+    return os.path.join(folder, name + ".tex")
+
+
+def _existing(s, plan):
+    out = _output(s)
+    if out is None:
         return []
-    return [f for f in _wanted(s, plan)
-            if os.path.isfile(_out_path(root, parts, _file_name(s, f)))]
+    return [f for f in _stems(_rows(s, plan)) if os.path.isfile(_tex_path(out[0], _file_name(s, f)))]
+
+
+def _collection_name(s):
+    return (_SCAN["code"] or os.path.basename(os.path.normpath(_source(s)))) + ".mrl3"
 
 
 class _Loader:
@@ -176,54 +180,81 @@ class _Loader:
         return arr
 
 
-def _write_report(s, plan, failed, parts):
-    """What to set on the materials, as a text block."""
-    lines = [T("mhwi.endfield_tex_ui.report_head"), ""]
-    if _SCAN["guessed"]:
-        lines += [T("mhwi.endfield_tex_ui.guessed"), ""]
-    for item, entry in zip(s.items, plan.entries):
-        if not item.enabled:
-            continue
-        mat = entry.material
-        lines.append("[%s]  %s" % (entry.name, ", ".join([mat.name] + entry.also)))
-        for slot in endfield_tex.SLOTS:
-            stem = entry.files.get(slot)
-            if stem is None:
-                value = T("mhwi.endfield_tex_ui.report_null")
-            elif stem in failed:
-                value = T("mhwi.endfield_tex_ui.report_failed").format(error=failed[stem])
-            else:
-                value = "\\".join(parts + [_file_name(s, stem)])
-            lines.append("  %-12s %s" % (slot, value))
-        if entry.files.get("EmissiveMap", "").endswith("_BML"):
-            lines.append("  " + T("mhwi.endfield_tex_ui.report_self_lit"))
-        elif "EmissiveMap" in entry.files and not mat.guessed:
-            lines.append("  " + T("mhwi.endfield_tex_ui.report_emission").format(
-                value="%g" % mat.floats.get("_EmissionBrightness", 1.0)))
-        if not mat.guessed:
-            if entry.transparent:
-                lines.append("  " + T("mhwi.endfield_tex_ui.report_transparent"))
-            if mat.floats.get("_Cull", 2.0) == 0.0:
-                lines.append("  " + T("mhwi.endfield_tex_ui.report_two_sided"))
-        if entry.missing:
-            lines.append("  " + T("mhwi.endfield_tex_ui.missing").format(
-                names=", ".join(entry.missing)))
-        lines.append("")
-    if plan.skipped:
-        lines.append(T("mhwi.endfield_tex_ui.report_skipped"))
-        lines += ["  %s: %s" % (name, T(_SKIP_KEYS[reason]))
-                  for name, reason in plan.skipped]
-    text = bpy.data.texts.get(REPORT_NAME) or bpy.data.texts.new(REPORT_NAME)
-    text.clear()
-    text.write("\n".join(lines) + "\n")
+# ── MRL3 ──────────────────────────────────────────────────────────────────────
+
+def _preset_path(name):
+    own = get_mhwi_preset_dir()
+    path = os.path.join(own, name + ".json") if own else ""
+    return path if path and os.path.isfile(path) else os.path.join(_BUNDLED_PRESETS, name + ".json")
+
+
+def _preset_coefs(name):
+    with open(_preset_path(name), encoding="utf-8") as f:
+        head = json.load(f)["Material Header"]
+    return head["surfaceCoef"], head["alphaCoef"]
+
+
+def _get_collection(context, name):
+    col = bpy.data.collections.get(name)
+    if col is not None and col.get("~TYPE") == "MHW_MRL3_COLLECTION":
+        return col
+    create = _import_mhwi_create_collection()
+    if create is None:
+        raise RuntimeError("Cannot find createCollection from MHW Model Editor")
+    return create(name, "COLOR_05", "MHW_MRL3_COLLECTION", None)
+
+
+def _find_material(col, name):
+    for obj in col.all_objects:
+        if obj.get("~TYPE") == "MHW_MRL3_MATERIAL" and obj.mhw_mrl3_material.materialName == name:
+            return obj.mhw_mrl3_material
+    return None
+
+
+def _make_material(col, row, bindings, snow):
+    """Create *row*'s MRL3 material, or point an existing one of that name at
+    the textures and leave the rest of it alone."""
+    mat = _find_material(col, row.name)
+    if mat is None:
+        obj = _call_mhwi_read_preset(_preset_path(endfield_tex.preset_name(row)), col)
+        obj.name = obj.name.split(" (")[0] + " (%s)" % row.name
+        mat = obj.mhw_mrl3_material
+        mat.materialName = row.name
+        _set_blend(mat, row)
+        if "RMTMap" in row.files:
+            _set_float(mat, "fRoughness__uiUNorm", 1.0)       # the map holds the final value
+    for item in mat.mapList_items:
+        if item.name in endfield_tex.SLOTS and row.files:
+            item.value = bindings.get(row.files.get(item.name)) or MHWI_NULL_TEX[item.name]
+        elif item.name == "AlbedoBlendMap" and item.value.replace("/", "\\").split("\\")[-1] == _SNOW:
+            item.value = snow
+
+
+def _set_blend(mat, row):
+    mode = endfield_tex.blend_mode(row)
+    if mode == "BLEND":
+        mat.surfaceCoef, mat.alphaCoef = _preset_coefs(endfield_tex.BLENDED_PRESET)
+    elif mode == "CUTOUT":
+        coefs = transparent_coefs(mat.mmtrName, False)
+        if coefs:
+            # surfaceCoef[1] is the sidedness: keep the preset's.
+            mat.surfaceCoef = (coefs[0][0], mat.surfaceCoef[1])
+            mat.alphaCoef = coefs[1]
+
+
+def _set_float(mat, ori_name, value):
+    for block in mat.propertyBlock_items:
+        for prop in block.propertyList_items:
+            if prop.ori_name == ori_name:
+                prop.float_value = value
 
 
 # ── Operator ──────────────────────────────────────────────────────────────────
 
 class MHWI_OT_EndfieldTexDialog(bpy.types.Operator):
     bl_idname = "mhwi.endfield_tex_dialog"
-    bl_label = "Endfield Textures to MHWorld"
-    # 'UNDO': the report text block is new data.  No 'REGISTER': a redo would
+    bl_label = "Endfield Materials to MHWorld"
+    # 'UNDO': the MRL3 objects are new data.  No 'REGISTER': a redo would
     # encode everything again.
     bl_options = {'UNDO'}
 
@@ -240,55 +271,54 @@ class MHWI_OT_EndfieldTexDialog(bpy.types.Operator):
 
     def draw(self, context):
         layout, s = self.layout, context.scene.mhwi_endfield_tex
-        root = context.scene.get(PROFILE.natives.root_key, "")
-
         col = layout.column(align=True)
         col.prop(s, "source_dir", text=T("mhwi.endfield_tex_ui.source_dir"))
-        col.prop(s, "material_dir", text=T("mhwi.endfield_tex_ui.material_dir"))
-
-        row = layout.row(align=True)
-        row.operator("mhwi.set_natives_root", text="Mod Root", icon='FILE_FOLDER')
-        row.label(text=root or T("mhwi.endfield_tex_ui.no_root"))
-        col = layout.column(align=True)
-        col.prop(s, "base_path", text="nativePC/")
-        col.prop(s, "prefix", text=T("mhwi.endfield_tex_ui.prefix"))
+        col.prop(s, "output_dir", text=T("mhwi.endfield_tex_ui.output_dir"))
+        if s.output_dir and _output(s) is None:
+            row = layout.row()
+            row.alert = True
+            row.label(text=T("mhwi.endfield_tex_ui.bad_output"), icon='ERROR')
 
         plan = _current_plan(s)
         if plan is not None:
-            self._draw_parts(layout, s, plan)
+            self._draw_rows(layout, s, plan)
+            exists = _existing(s, plan)
+            if exists:
+                box = layout.box()
+                box.label(text=T("mhwi.endfield_tex_ui.exists").format(n=len(exists)), icon='ERROR')
+                box.prop(s, "overwrite", text=T("mhwi.endfield_tex_ui.overwrite"))
 
-        col = layout.column(align=True)
-        col.prop(s, "shadow", text=T("mhwi.endfield_tex_ui.shadow"), slider=True)
-        col.prop(s, "hair_highlight", text=T("mhwi.endfield_tex_ui.hair_highlight"), slider=True)
-        row = layout.row()
-        row.prop(s, "flip_g", text=T("mhwi.mrl3_generator.flip_normal_g_name"))
-        row.prop(s, "mipmaps", text=T("core.tex_convert_base.generate_mipmaps_name"))
-
-        exists = _existing(context, s, plan) if plan is not None else []
-        if exists:
-            box = layout.box()
-            box.alert = True
-            box.label(text=T("mhwi.endfield_tex_ui.exists").format(n=len(exists)), icon='ERROR')
-            box.prop(s, "overwrite", text=T("mhwi.endfield_tex_ui.overwrite"))
-
-    def _draw_parts(self, layout, s, plan):
         box = layout.box()
+        box.prop(s, "show_options", text=T("mhwi.endfield_tex_ui.options"), emboss=False,
+                 icon='TRIA_DOWN' if s.show_options else 'TRIA_RIGHT')
+        if s.show_options:
+            col = box.column(align=True)
+            col.prop(s, "prefix", text=T("mhwi.endfield_tex_ui.prefix"))
+            col.prop(s, "shadow", text=T("mhwi.endfield_tex_ui.shadow"), slider=True)
+            col.prop(s, "hair_highlight", text=T("mhwi.endfield_tex_ui.hair_highlight"), slider=True)
+            row = box.row()
+            row.prop(s, "flip_g", text=T("mhwi.mrl3_generator.flip_normal_g_name"))
+            row.prop(s, "mipmaps", text=T("core.tex_convert_base.generate_mipmaps_name"))
+
+    def _draw_rows(self, layout, s, plan):
+        box = layout.box()
+        if not plan.rows:
+            box.label(text=T("mhwi.endfield_tex_ui.nothing_found"), icon='ERROR')
+            return
+        box.label(text=_collection_name(s), icon='MATERIAL')
         if _SCAN["guessed"]:
             box.label(text=T("mhwi.endfield_tex_ui.guessed"), icon='INFO')
-        if not plan.entries:
-            box.label(text=T("mhwi.endfield_tex_ui.nothing_found"), icon='ERROR')
         col = box.column(align=True)
-        for item, entry in zip(s.items, plan.entries):
+        for item, row in zip(s.items, plan.rows):
             split = col.split(factor=0.28)
-            split.prop(item, "enabled", text=entry.name)
-            files = sorted({(_SLOT_ORDER[slot], f) for slot, f in entry.files.items()
-                            if not (slot == "EmissiveMap" and f.endswith("_BML"))})
-            split.label(text="  ".join(f for _i, f in files))
-            if entry.missing:
-                row = col.row()
-                row.alert = True
-                row.label(text=T("mhwi.endfield_tex_ui.missing").format(
-                    names=", ".join(entry.missing)), icon='ERROR')
+            split.prop(item, "enabled", text=row.name)
+            files = dict.fromkeys(row.files[slot] for slot in endfield_tex.SLOTS if slot in row.files)
+            split.label(text="  ".join(files) or T("mhwi.endfield_tex_ui.preset_only"))
+            if row.missing:
+                warn = col.row()
+                warn.alert = True
+                warn.label(text=T("mhwi.endfield_tex_ui.missing").format(
+                    names=", ".join(row.missing)), icon='ERROR')
         lost = [name for name, reason in plan.skipped if reason in ("missing_base", "unreadable")]
         if lost:
             box.label(text=T("mhwi.endfield_tex_ui.skipped_missing").format(n=len(lost)), icon='ERROR')
@@ -302,67 +332,79 @@ class MHWI_OT_EndfieldTexDialog(bpy.types.Operator):
 
     def execute(self, context):
         s = context.scene.mhwi_endfield_tex
-        root = context.scene.get(PROFILE.natives.root_key, "")
-        if not root or not os.path.isdir(root):
-            return self._fail("mhwi.mrl3_generator.set_mod_root_first")
-        if not os.path.isdir(_dirs(s)[0]):
+        if not os.path.isdir(_source(s)):
             return self._fail("mhwi.endfield_tex_ui.no_source")
-        parts = _base_parts(s)
-        if parts is None:
-            return self._fail("mhwi.endfield_tex_ui.bad_base_path")
-        plan = _current_plan(s)
-        if plan is None:
+        out = _output(s)
+        if out is None:
+            return self._fail("mhwi.endfield_tex_ui.bad_output")
+        if _current_plan(s) is None:
             _scan(s)
-            plan = _current_plan(s)
-        stems = _wanted(s, plan) if plan is not None else []
-        if not stems:
+        plan = _current_plan(s)
+        rows = _rows(s, plan) if plan is not None else []
+        if not rows:
             return self._fail("mhwi.endfield_tex_ui.nothing_selected")
-        exists = _existing(context, s, plan)
-        if exists and not s.overwrite:
-            self.report({'ERROR'}, T("mhwi.endfield_tex_ui.exists_stop").format(n=len(exists)))
-            return {'CANCELLED'}
         dds_to_tex = _import_mhwtex_convert()
-        if dds_to_tex is None:
+        if dds_to_tex is None or not hasattr(context.scene, "mhw_mrl3_toolpanel"):
             return self._fail("mhwi.mrl3_generator.cannot_load_tex_convert")
 
-        written, failed = self._convert(context, s, plan, stems, root, parts, dds_to_tex)
-        _write_report(s, plan, failed, parts)
+        kept = [] if s.overwrite else _existing(s, plan)
+        stems = [f for f in _stems(rows) if f not in kept]
+        written, failed = self._convert(context, s, plan, stems, out[0], dds_to_tex)
+
+        bindings = {f: "\\".join(out[1] + [_file_name(s, f)]) for f in written + kept}
+        col = _get_collection(context, _collection_name(s))
+        for row in rows:
+            try:
+                _make_material(col, row, bindings, "\\".join(out[1] + [_SNOW]))
+            except (RuntimeError, OSError, ValueError, KeyError) as e:
+                print("[%s] %s: %s" % (_LOG_TAG, row.name, e))
+                failed.append(row.name)
+        for name, reason in plan.skipped:
+            print("[%s] skipped %s (%s)" % (_LOG_TAG, name, reason))
+
         if failed:
             self.report({'WARNING'}, T("mhwi.endfield_tex_ui.partial").format(
-                n=len(written), failed=", ".join(sorted(failed)), report=REPORT_NAME))
+                n=len(written), col=col.name, failed=", ".join(failed)))
         else:
             self.report({'INFO'}, T("mhwi.endfield_tex_ui.done").format(
-                n=len(written), report=REPORT_NAME))
+                n=len(written), kept=len(kept), mats=len(rows), col=col.name))
         return {'FINISHED'}
 
-    def _convert(self, context, s, plan, stems, root, parts, dds_to_tex):
+    def _convert(self, context, s, plan, stems, folder, dds_to_tex):
+        """([written stems], [failed stems]); also writes the snow texture."""
         options = endfield_tex.Options(s.shadow, s.hair_highlight, s.flip_g)
-        load, written, failed = _Loader(), [], {}
+        load, written, failed = _Loader(), [], []
         temp_dir = tempfile.mkdtemp(prefix="mhwi_endfield_")
         wm = context.window_manager
-        wm.progress_begin(0, len(stems))
+        wm.progress_begin(0, len(stems) + 1)
+
+        def write(slot, name, arr):
+            tga = os.path.join(temp_dir, name + ".tga")
+            write_tga_rgba8(tga, arr[::-1])
+            SlotWriter(
+                cache={}, temp_dir=temp_dir, disk_path=lambda _slot: _tex_path(folder, name),
+                binding=lambda _slot: name, srgb_slots=MHWI_SRGB_SLOT_TYPES,
+                write_tex=write_slot_tex, resolve_format=resolve_dds_format,
+                image_to_dds=_import_tex_utils()[0], dds_to_tex=dds_to_tex,
+                mipmaps=s.mipmaps, grade_mode='NONE', log_tag=_LOG_TAG).write(slot, tga)
+
         try:
-            for i, stem in enumerate(stems):
-                wm.progress_update(i)
-                recipe = plan.recipes[stem]
-                name = _file_name(s, stem)
-                writer = SlotWriter(
-                    cache={}, temp_dir=temp_dir,
-                    disk_path=lambda _slot, n=name: _out_path(root, parts, n),
-                    binding=lambda _slot, n=name: "\\".join(parts + [n]),
-                    srgb_slots=MHWI_SRGB_SLOT_TYPES, write_tex=write_slot_tex,
-                    resolve_format=resolve_dds_format, image_to_dds=_import_tex_utils()[0],
-                    dds_to_tex=dds_to_tex, mipmaps=s.mipmaps, grade_mode='NONE',
-                    log_tag="MHWI Endfield")
+            if not os.path.isfile(_tex_path(folder, _SNOW)):
                 try:
-                    tga = os.path.join(temp_dir, name + ".tga")
-                    write_tga_rgba8(tga, endfield_tex.make(recipe, load, options)[::-1])
-                    writer.write(recipe["slot"], tga)
-                    written.append(stem)
+                    write("AlbedoMap", _SNOW, endfield_tex.blank(_SNOW_SIZE))
                 except Exception as e:
+                    print("[%s] %s: %s" % (_LOG_TAG, _SNOW, e))
+                    failed.append(_SNOW)
+            for i, stem in enumerate(stems):
+                wm.progress_update(i + 1)
+                try:
+                    recipe = plan.recipes[stem]
+                    write(recipe["slot"], _file_name(s, stem), endfield_tex.make(recipe, load, options))
+                    written.append(stem)
+                except Exception:
                     import traceback
                     traceback.print_exc()
-                    failed[stem] = str(e)
+                    failed.append(stem)
         finally:
             wm.progress_end()
             shutil.rmtree(temp_dir, ignore_errors=True)

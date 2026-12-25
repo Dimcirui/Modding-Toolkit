@@ -68,8 +68,12 @@ class Material:
         return tuple(self.colors.get(key, (1.0, 1.0, 1.0, 1.0)))
 
     @property
-    def transparent(self):
-        return any(self.on(k) for k in ("_SurfaceType", "_AlphaClip", "_EnableAlphaTest"))
+    def blended(self):
+        return self.on("_SurfaceType")
+
+    @property
+    def cutout(self):
+        return self.on("_AlphaClip") or self.on("_EnableAlphaTest")
 
 
 def _xy(d, default):
@@ -117,13 +121,22 @@ def index_textures(folder):
     return out
 
 
+def _is_material_json(name):
+    low = name.lower()
+    return (low.startswith("m_") and low.endswith(".json")
+            and not low.endswith(".slots.json") and "_lod_" not in low)
+
+
 def find_material_dir(folder):
-    """The ``Material`` subfolder holding material JSON, or ''."""
-    if folder and os.path.isdir(folder):
-        for f in os.listdir(folder):
-            path = os.path.join(folder, f)
-            if f.lower() in ("material", "materials") and os.path.isdir(path):
-                return path
+    """*folder* itself or its ``Material`` subfolder, whichever holds material
+    JSON; '' when neither does."""
+    if not folder or not os.path.isdir(folder):
+        return ""
+    names = os.listdir(folder)
+    for path in [folder] + [os.path.join(folder, f) for f in names
+                            if f.lower() in ("material", "materials")]:
+        if os.path.isdir(path) and any(_is_material_json(f) for f in os.listdir(path)):
+            return path
     return ""
 
 
@@ -166,30 +179,43 @@ def _raw_part(name):
     return (m.group(1) if m else part).lower()
 
 
-def part_name(name):
-    """Output name of a material: 'cloth', 'cloth2', 'hair' (also hairt), 'iris'."""
+_SHADOW = re.compile(r"(?:^|_)(hairshadow|eyewhiteshadow|eyeshadow)(?:_|$)", re.I)
+
+
+def _numbered(name, rename):
     part = _raw_part(name)
     m = re.match(r"^(.*?)_(\d+)$", part)
     if not m:
         return part
-    base, num = {"hairt": "hair", "eye": "iris"}.get(m.group(1), m.group(1)), int(m.group(2))
+    base, num = rename.get(m.group(1), m.group(1)), int(m.group(2))
     return base if num == 1 else "%s%d" % (base, num)
+
+
+def material_name(name):
+    """MRL3 material name: 'cloth', 'cloth2', 'hairt', 'iris', 'brow'."""
+    return _numbered(name, {"eye": "iris", "eyebrow": "brow"})
+
+
+def file_name(name):
+    """Name its files start with; hairt draws the hair's textures."""
+    return _numbered(name, {"eye": "iris", "eyebrow": "brow", "hairt": "hair"})
+
+
+def character_code(materials):
+    """'chen' for a set of M_actor_chen_* materials, '' when there is none."""
+    codes = [m.group(1).lower() for m in
+             (re.match(r"[MT]_actor_([a-z0-9]+)_", x.name, re.I) for x in materials) if m]
+    return max(sorted(set(codes)), key=codes.count) if codes else ""
 
 
 # ── Planning ──────────────────────────────────────────────────────────────────
 
-class Entry:
-    """A material that gets files, or that is told whose files to use."""
+#: One MRL3 material.  files: {slot: output stem ('cloth_BML')}, where the
+#: EmissiveMap may name a BML; missing: textures the source folder lacks.
+Row = namedtuple("Row", "name kind material files missing")
 
-    def __init__(self, material, name):
-        self.material, self.name = material, name
-        self.also = []          # materials that use exactly these files
-        self.files = {}         # slot -> output stem ('cloth_BML'); EMI may name a BML
-        self.missing = []       # textures the material names but the folder lacks
-        self.transparent = material.transparent
-
-
-Plan = namedtuple("Plan", "entries recipes skipped")
+Plan = namedtuple("Plan", "rows recipes skipped")
+#: recipes: {output stem: recipe for make()}
 #: skipped: [(material name, reason)], reason one of
 #: 'unsupported' 'fur' 'no_base' 'missing_base' 'unreadable'
 
@@ -201,17 +227,29 @@ def _kind(mat):
     return mat.kind
 
 
+def _unique(taken, *names):
+    """The first of *names* not in *taken*, which it is added to."""
+    name = next((n for n in names if n not in taken), names[-1])
+    taken.add(name)
+    return name
+
+
 def plan(materials, index):
-    """Which files to write and which material uses them.
+    """The MRL3 materials to make, the files to write and who uses which.
 
     Materials with the same shader kind and base map are one set: they share
     every map except those whose own inputs differ (another emission map, clear
     coat, parallax, tint).
     """
-    entries, skipped, sets = [], [], {}
+    rows, skipped, sets, named = [], [], {}, set()
     for mat in sorted(materials, key=lambda m: ("hairt" in m.name.lower(), m.name.lower())):
         base = mat.textures.get("_BaseMap")
-        if mat.kind is None:
+        shadow_plane = _SHADOW.search(mat.name)
+        if shadow_plane:
+            # Flat tinted planes: the preset is the whole material.
+            kind = shadow_plane.group(1).lower()
+            rows.append(Row(_unique(named, kind, mat.name.lower()), kind, mat, {}, []))
+        elif mat.kind is None:
             skipped.append((mat.name, "unsupported"))
         elif mat.on("_UseCharacterFur"):
             skipped.append((mat.name, "fur"))
@@ -222,56 +260,39 @@ def plan(materials, index):
         else:
             sets.setdefault((_kind(mat), base.lower()), []).append(mat)
 
-    skins = {}
-    recipes, by_recipe, taken = {}, {}, set()
-    order = sorted(sets, key=lambda k: k[0] == "brow")      # skin sets before brows
-    for key in order:
+    recipes, by_recipe, taken, skins = {}, {}, set(), {}
+    for key in sorted(sets, key=lambda k: k[0] == "brow"):       # skin before brows
         kind, base = key
         mats = sets[key]
-        if kind == "brow" and base in skins:
-            skins[base].also.extend(m.name for m in mats)
-            continue
-        alpha = any(m.transparent for m in mats) and kind in ("cloth", "hair")
+        alpha = kind in ("cloth", "hair") and any(m.blended or m.cutout for m in mats)
         for mat in mats:
+            name = _unique(named, material_name(mat.name), _raw_part(mat.name), mat.name.lower())
+            if kind == "brow" and base in skins:
+                rows.append(Row(name, kind, mat, skins[base], []))
+                continue
             slots, shadow, missing = _recipes(mat, "skin" if kind == "brow" else kind, index, alpha)
-            name = part_name(mat.name)
-            files, fresh = {}, {}
+            files, stem = {}, None
             for slot, recipe in slots.items():
                 if recipe == "BML":
+                    files[slot] = files["AlbedoMap"]
                     continue
                 sig = (key, slot, json.dumps(recipe, sort_keys=True))
-                if sig in by_recipe:
-                    files[slot] = by_recipe[sig]
-                else:
-                    fresh[slot] = (sig, recipe)
-            if fresh:
-                if name in taken:                    # hairt with its own textures, a second body
-                    name = _raw_part(mat.name)
-                if name in taken:
-                    name = mat.name.lower()
-                taken.add(name)
-                for slot, (sig, recipe) in fresh.items():
-                    stem = "%s_%s" % (name, ABBREV[slot])
-                    files[slot] = by_recipe[sig] = stem
-                    recipes[stem] = dict(recipe, slot=slot)
+                if sig not in by_recipe:
+                    if stem is None:
+                        stem = _unique(taken, file_name(mat.name), _raw_part(mat.name),
+                                       mat.name.lower())
+                    out = by_recipe[sig] = "%s_%s" % (stem, ABBREV[slot])
+                    recipes[out] = dict(recipe, slot=slot)
                     if slot == "AlbedoMap":
                         # Not in the signature: siblings that only differ in
                         # shadow colour keep sharing the first one's map.
-                        recipes[stem]["shadow"] = shadow
-            if slots.get("EmissiveMap") == "BML":
-                files["EmissiveMap"] = files["AlbedoMap"]
-            twin = None if fresh else next((e for e in entries if e.files == files), None)
-            if twin is not None:
-                twin.also.append(mat.name)
-                twin.transparent = twin.transparent or mat.transparent
-                continue
-            entry = Entry(mat, name)
-            entry.files, entry.missing = files, missing
-            entries.append(entry)
+                        recipes[out]["shadow"] = shadow
+                files[slot] = by_recipe[sig]
+            rows.append(Row(name, kind, mat, files, missing))
             if kind == "skin":
-                skins.setdefault(base, entry)
-    entries.sort(key=lambda e: e.name)
-    return Plan(entries, recipes, skipped)
+                skins.setdefault(base, files)
+    rows.sort(key=lambda r: r.name)
+    return Plan(rows, recipes, skipped)
 
 
 def _recipes(mat, kind, index, alpha):
@@ -428,6 +449,11 @@ def make(recipe, load, options=Options()):
             "RMTMap": _rmt, "EmissiveMap": _emi}[recipe["slot"]](recipe, load, options)
 
 
+def blank(size):
+    """All zero, alpha included."""
+    return np.zeros((size, size, 4), dtype=np.float32)
+
+
 def _load_all(load, *paths):
     """Each path's image (None stays None), all at the largest one's size."""
     arrs = [load(p) if p else None for p in paths]
@@ -530,24 +556,48 @@ def _emi(r, load, o):
     return np.dstack([to_srgb(lin), np.ones(shape)]).astype(np.float32)
 
 
+# ── Presets ───────────────────────────────────────────────────────────────────
+
+_PRESETS = {"cloth": "Efld_cloth", "hair": "Efld_hair", "eye": "Efld_iris", "brow": "Efld_brow",
+            "hairshadow": "Efld_hairshadow", "eyeshadow": "Efld_eyeshadow",
+            "eyewhiteshadow": "Efld_eyewhiteshadow"}
+BLENDED_PRESET = "Efld_cloth_alpha"
+
+
+def preset_name(row):
+    if row.kind == "skin":
+        return "Efld_face" if row.name.startswith("face") else "Efld_body"
+    if row.kind == "cloth" and row.material.blended and not row.material.guessed:
+        return BLENDED_PRESET
+    return _PRESETS[row.kind]
+
+
+def blend_mode(row):
+    """'OPAQUE', 'CUTOUT' or 'BLEND'.  Guessed materials count as opaque: file
+    names do not say, and brows / shadow planes keep their preset's own mode."""
+    if row.material.guessed or row.kind not in ("cloth", "hair"):
+        return "OPAQUE"
+    return "BLEND" if row.material.blended else "CUTOUT" if row.material.cutout else "OPAQUE"
+
+
 # ── Scanning a folder ─────────────────────────────────────────────────────────
 
-def scan(texture_dir, material_dir=""):
-    """(Plan, guessed) for a folder.  File names are used when *material_dir*
-    is empty or holds no material JSON."""
-    index = index_textures(texture_dir)
+def scan(folder):
+    """(Plan, character code, guessed) for a folder of textures.  Without
+    material JSON in it (find_material_dir) file names are used."""
+    index = index_textures(folder)
+    material_dir = find_material_dir(folder)
     materials, bad = [], []
-    if material_dir and os.path.isdir(material_dir):
-        for f in sorted(os.listdir(material_dir)):
-            low = f.lower()
-            if (not low.endswith(".json") or low.endswith(".slots.json")
-                    or not low.startswith("m_") or "_lod_" in low):
-                continue
-            try:
-                materials.append(read_material(os.path.join(material_dir, f)))
-            except (OSError, ValueError, KeyError, TypeError, AttributeError):
-                bad.append((os.path.splitext(f)[0], "unreadable"))
+    for f in sorted(os.listdir(material_dir)) if material_dir else ():
+        if not _is_material_json(f):
+            continue
+        try:
+            materials.append(read_material(os.path.join(material_dir, f)))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            bad.append((os.path.splitext(f)[0], "unreadable"))
     guessed = not materials
-    result = plan(guess_materials(index) if guessed else materials, index)
+    if guessed:
+        materials = guess_materials(index)
+    result = plan(materials, index)
     result.skipped.extend(bad)
-    return result, guessed
+    return result, character_code(materials), guessed

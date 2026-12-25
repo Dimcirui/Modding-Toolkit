@@ -50,7 +50,7 @@ def scan(et, textures, mats):
                 if slots:
                     json.dump(slots, open(base + ".slots.json", "w", encoding="utf-8"))
         assert et.find_material_dir(d) == (md if mats else "")
-        return et.scan(d, et.find_material_dir(d))
+        return et.scan(d)
 
 
 def test_pairing(et):
@@ -77,15 +77,17 @@ def test_pairing(et):
             material("M_actor_ann_fur_01", "cloth", cloth, {"_UseCharacterFur": 1.0}, form=form),
             material("M_actor_lod_ann_body_01", "skin", {"_BaseMap": tex[0]}, form=form),
             material("M_fx_ann_01", "vfx", {}, form=form),
+            material("M_hairshadow_common_03", "vfx", {}, form=form),
         ]
-        plan, guessed = scan(et, tex, mats)
-        assert not guessed
-        e = {x.name: x for x in plan.entries}
-        assert set(e) == {"body", "face", "cloth", "cloth3", "cloth4", "hair", "iris"}, (form, set(e))
+        plan, code, guessed = scan(et, tex, mats)
+        assert not guessed and code == "ann"
+        e = {x.name: x for x in plan.rows}
+        assert set(e) == {"body", "face", "brow", "cloth", "cloth2", "cloth3", "cloth4", "hair",
+                          "hairt", "iris", "hairshadow"}, (form, set(e))
         # named after the material, not the borrowed texture
         assert os.path.basename(plan.recipes["body_BML"]["D"]) == tex[0] + ".png"
-        assert e["face"].also == ["M_actor_ann_brow_01"]
-        assert e["cloth"].also == ["M_actor_ann_cloth_02"]
+        assert e["brow"].files == e["face"].files
+        assert e["cloth2"].files == e["cloth"].files
         assert e["cloth"].files["EmissiveMap"] == "cloth_EMI"
         # only the emission differs: everything else is shared
         assert e["cloth3"].files == {"AlbedoMap": "cloth_BML", "RMTMap": "cloth_RMT"}
@@ -95,21 +97,31 @@ def test_pairing(et):
         # a transparent sibling makes D.a the opacity of the shared map
         assert plan.recipes["cloth_BML"]["alpha"] and plan.recipes["hair_BML"]["alpha"]
         assert not plan.recipes["body_BML"]["alpha"]
-        assert e["hair"].also == ["M_actor_ann_hairt_01"] and e["hair"].missing == ["T_gone_HN"]
+        assert e["hairt"].files == e["hair"].files and e["hair"].missing == ["T_gone_HN"]
         assert e["iris"].files == {"AlbedoMap": "iris_BML", "EmissiveMap": "iris_BML"}
+        assert e["hairshadow"].files == {}
         assert dict(plan.skipped) == {"M_actor_ann_cloth_05": "missing_base",
                                       "M_actor_ann_fur_01": "fur", "M_fx_ann_01": "unsupported"}
-        needed = {f for x in plan.entries for f in x.files.values()}
+        needed = {f for x in plan.rows for f in x.files.values()}
         assert needed == set(plan.recipes), needed ^ set(plan.recipes)
+        preset = {n: (et.preset_name(x), et.blend_mode(x)) for n, x in e.items()}
+        assert preset["body"] == ("Efld_body", "OPAQUE") and preset["face"][0] == "Efld_face"
+        assert preset["cloth"] == ("Efld_cloth", "OPAQUE")
+        assert preset["cloth3"] == ("Efld_cloth_alpha", "BLEND")
+        assert preset["hair"] == ("Efld_hair", "OPAQUE") and preset["hairt"] == ("Efld_hair", "BLEND")
+        assert preset["brow"][0] == "Efld_brow" and preset["hairshadow"][0] == "Efld_hairshadow"
     print("  pairing                      OK -> shared, borrowed, missing, both JSON forms")
 
 
 def test_guess(et):
-    plan, guessed = scan(et, ["T_actor_ann_cloth_02_D", "T_actor_ann_cloth_02_P",
+    plan, code, guessed = scan(et, ["T_actor_ann_cloth_02_D", "T_actor_ann_cloth_02_P",
                               "T_actor_ann_body_01_D", "T_actor_bob_body_01_D",
                               "T_actor_common_matcap_01_D", "T_actor_ann_hair_01_HN"], [])
     assert guessed
-    assert {e.name for e in plan.entries} == {"cloth2", "body", "body_01"}
+    assert {r.name for r in plan.rows} == {"cloth2", "body", "body_01"}
+    # opacity is unknown from names: the opaque preset, with D.a kept in the map
+    assert all(et.blend_mode(r) == "OPAQUE" for r in plan.rows)
+    assert plan.recipes["cloth2_BML"]["alpha"]
     assert plan.recipes["cloth2_RMT"]["P"]
     print("  file-name fallback           OK")
 
@@ -191,12 +203,25 @@ def test_slots_exist(et):
     print("  slot names                   OK -> same as the material processor's")
 
 
+def test_presets(et):
+    folder = os.path.join(_harness.ROOT, "assets", "mhwi", "mrl3_presets")
+    for name in list(et._PRESETS.values()) + [et.BLENDED_PRESET, "Efld_body", "Efld_face"]:
+        with open(os.path.join(folder, name + ".json"), encoding="utf-8") as f:
+            data = json.load(f)
+        for m in data["Map List"]:
+            assert m["value"].startswith("Assets\\") or m["value"] == "snow_Col_CMM", (name, m)
+        names = {m["name"] for m in data["Map List"]}
+        assert set(et.SLOTS) <= names, name
+    print("  presets                      OK -> bundled, no author paths")
+
+
 def run():
     et = _harness.load_standalone("endfield_tex", "games/mhwi/endfield_tex.py")
     test_pairing(et)
     test_guess(et)
     test_maths(et)
     test_slots_exist(et)
+    test_presets(et)
     print("test_endfield_tex: PASS")
 
 
