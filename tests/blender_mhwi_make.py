@@ -78,6 +78,25 @@ def main(source, prefab, folder):
           and all(again[f] == first[f] for f in first if "MakeTest" in f and f.endswith(".tex")),
           f"{time.time() - t:.0f}s {err}")
 
+    rb = importlib.import_module(MTK + ".games.mhwi.readback")
+    home, seen = ctx.scene, []
+    real, rb.facts = rb.facts, (lambda objs: (lambda f: seen.append(f) or f)(real(objs)))
+    t = time.time()
+    check("read back", bpy.ops.mhwi.readback() == {'FINISHED'} and ctx.window.scene != home, f"{time.time() - t:.0f}s")
+    n = len(seen) // 2
+    check("read-back counts match the project", n and seen[:n] == seen[n:], seen)
+    rb.facts = real
+    bpy.ops.mhwi.readback()
+    check("back in the project, nothing changed there",
+          ctx.window.scene == home and {o.name for o in home.collection.all_objects} == before)
+    ctc = q.ctc_collection(q._armature_in(parts["body"]))
+    node = next(o for o in ctc.all_objects if o.get("~TYPE") == "MHW_CTC_NODE")
+    objs = rb.source_objects(parts["body"], True)
+    check("a difference is reported", len(rb.MHWI_OT_Readback._compare("body", rb.facts(objs), objs - {node})) >= 1)
+    rb.clear()
+    check("clearing removes only the preview", set(bpy.data.objects.keys()) == before and len(bpy.data.scenes) == 1,
+          sorted(set(bpy.data.objects.keys()) ^ before)[:5])
+
     with patch.object(be, "_export_gender", return_value=(1, 2, 0)):
         ok, err = make()
     check("files that failed to export are an error", not ok, err)

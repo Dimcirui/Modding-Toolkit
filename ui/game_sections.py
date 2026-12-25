@@ -182,6 +182,12 @@ def _source_is(ws_attr, kind):
     return test
 
 
+def _in_preview():
+    """Whether the open scene shows exported files read back (games/mhwi/readback)."""
+    scene = getattr(getattr(bpy, "context", None), "scene", None)
+    return bool(scene is not None and scene.get("mt_quick_preview"))
+
+
 def _when(entry, test):
     """*entry* (or every half of a pair) drawn only while *test* holds."""
     for e in entry if isinstance(entry, list) else [entry]:
@@ -292,6 +298,10 @@ SECTIONS = {
             _quick_shape_keys('MHWI'),
             op("mhwi.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
                needs='mhw_model'),
+            op("mhwi.readback", "mhwi.readback.btn", 'HIDE_OFF', needs='mhw_model',
+               only_if=lambda: not _in_preview()),
+            op("mhwi.readback", "mhwi.readback.btn_back", 'LOOP_BACK', needs='mhw_model',
+               only_if=_in_preview),
         ],
         'io': [
             _ref_model('MHWI'),

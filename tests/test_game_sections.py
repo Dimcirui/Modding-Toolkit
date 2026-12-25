@@ -35,7 +35,9 @@ ADDED_SINCE = {
              "mhwi.quick_workspace", "mhwi.quick_tpose", "mhwi.quick_convert",
              "mhwi.quick_materials", "mhwi.quick_export",
              # A VRChat avatar: import from its package, chains from its PhysBones.
-             "mt.unity_import", "mhwi.quick_physics", "mhwi.make_mod"},
+             "mt.unity_import", "mhwi.quick_physics", "mhwi.make_mod",
+             # The exported files, read back into a scene of their own.
+             "mhwi.readback"},
     # Fit Colliders to Skin: the chain2 games, the ones with a CLSP.
     # Quick Make: the second half of the MMD / VRChat -> Wilds flow; its chain step
     # picks the skeleton itself (modder.quick_create_chains).

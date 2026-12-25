@@ -40,6 +40,8 @@ KEY_ALIGNED = "mt_quick_aligned"
 KEY_PREPARED = "mt_quick_prepared"
 # A converted pair must not be resumed through another game's workspace.
 KEY_GAME = "mt_quick_game"
+#: On scenes and collections that only show exported files read back
+KEY_PREVIEW = "mt_quick_preview"
 
 _ADDON_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -1682,7 +1684,7 @@ def report_missing_materials(op, missing):
 
 
 def single_collection(type_tag):
-    cols = [c for c in bpy.data.collections if c.get("~TYPE") == type_tag]
+    cols = [c for c in bpy.data.collections if c.get("~TYPE") == type_tag and not c.get(KEY_PREVIEW)]
     return cols[0] if len(cols) == 1 else None
 
 
