@@ -85,7 +85,7 @@ def _fill(m, name, conv, refs):
     props = {p.ori_name: p for b in m.propertyBlock_items for p in b.propertyList_items}
     for key, value in zip(_VECTORS, conv.vectors):
         props[key].float4_value = value
-    props["fBaseMapFactor__uiColor"].color_value = [conv.base_factor] * 3 + [1.0]
+    props["fBaseMapFactor__uiColor"].color_value = conv.base_factor + [1.0]
     # already baked into the map
     props["fRoughness__uiUNorm"].float_value = 1.0
     props["fMetalic__uiUNorm"].float_value = props["fSpecular__uiUNorm"].float_value = float(conv.reflection)

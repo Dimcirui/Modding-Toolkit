@@ -43,7 +43,7 @@ enc = lambda v: round(255 * (v * 12.92 if v <= 0.0031308 else 1.055 * v ** (1 / 
 ramp = np.dstack([np.tile(np.arange(256, dtype=np.uint8), (256, 1))] * 3 + [np.full((256, 256), 255, np.uint8)])
 check("an untouched base map keeps its bytes", (run({"_MainTex": ramp}).maps["AlbedoMap"][0] == ramp).all())
 c = run({"_MainTex": flat(200, 100, 50, 80)}, colors={"_Color": [0.5, 1, 1, 1]})
-check("tint multiplies in linear light", px(c, "AlbedoMap") == (enc(srgb(200 / 255) * srgb(0.5)), 100, 50, 255), px(c, "AlbedoMap"))
+check("tint is a parameter, as stored", px(c, "AlbedoMap") == (200, 100, 50, 255) and c.base_factor == [0.5, 1, 1])
 check("opaque material ignores alpha", c.codes == mc.SOLID_CODES)
 c = run({"_MainTex": flat(200, 100, 50, 80)}, colors={"_MainTexHSVG": [0, 0, 1, 1]})
 check("saturation 0 is grey", len(set(px(c, "AlbedoMap")[:3])) == 1)
@@ -55,7 +55,11 @@ trans = dict(shader="Hidden/lilToonTransparent", queue=2460, floats={"_Cutoff": 
 c = run(half, **trans)
 check("transparent blends", c.codes == mc.BLEND_CODES and px(c, "AlbedoMap")[3] == 128)
 c = run(half, kind="Hair", **trans)
-check("transparent hair is clipped", c.codes == mc.SOLID_CODES and px(c, "AlbedoMap")[3] == 255)
+check("transparent hair is opaque", c.codes == mc.SOLID_CODES and px(c, "AlbedoMap")[3] == 255)
+c = run({"_MainTex": flat(9, 9, 9, 0)}, kind="Hair", **trans)
+check("even where it was invisible", px(c, "AlbedoMap")[3] == 255)
+c = run(half, kind="Hair", shader="Hidden/lilToonCutout", queue=2450, floats={"_Cutoff": 0.6})
+check("cutout hair keeps its clip", px(c, "AlbedoMap")[3] == 0)
 c = run(half, shader="Hidden/lilToonCutout", queue=2450, floats={"_Cutoff": 0.6})
 check("cutout uses its own threshold", c.codes == mc.SOLID_CODES and px(c, "AlbedoMap")[3] == 0)
 c = run({"_MainTex": flat(9, 9, 9, 255), "_AlphaMask": flat(51, 0, 0, 255)}, shader="Hidden/lilToonTransparent",
@@ -66,11 +70,9 @@ cap = {"_MatCapTex": flat(128, 128, 128, 255), "_MatCapBlendMask": flat(188, 188
 c = run(cap, {"_UseMatCap": 1, "_MatCapBlend": 0.7, "_MatCapBlendMode": 2, "_MatCapMainStrength": 0.25},
         {"_MatCapColor": [2, 1, 1, 0.5]}, {"_MatCapTex": (2, 1, 0, 0), "_MatCapBlendMask": (2, 3, 0.1, 0.2),
                                           "_MainTex": (1, 1, 0.5, 0.25)})
-peak = 2 ** 2.2
 check("matcap control", c.vectors[0] == [0.7, 2.0, 0.25, 1.0] and c.vectors[1][0] == 0)
-check("matcap colour above 1 stays in the tint", np.allclose(c.vectors[2], [peak] * 3 + [0.5]))
-lin = srgb(128 / 255)
-check("tint x map = lilToon's product", px(c, "MatCapMap")[:2] == (128, enc(lin / peak)), px(c, "MatCapMap"))
+check("matcap colour is written as stored", c.vectors[2] == [2, 1, 1, 0.5])
+check("matcap map stays untinted", px(c, "MatCapMap") == (128, 128, 128, 255), px(c, "MatCapMap"))
 check("masks are stored linear", abs(px(c, "MatCapMainMaskMap")[0] - round(srgb(188 / 255) * 255)) <= 1
       and not c.maps["MatCapMainMaskMap"][1])
 check("mask tiling includes the main texture's", np.allclose(c.vectors[4], [2, 3, 1.1, 1 - 3 - 0.95]), c.vectors[4])
@@ -94,6 +96,9 @@ c = run({"_MainTex": grid}, st={"_MainTex": (0.5, 0.5, 0, 0.5)})
 check("tiling runs up from the bottom", c.maps["AlbedoMap"][0][5:-5, 5:-5, 0].min() == 255)
 layer = {"_MainTex": flat(255, 255, 255, 255), "_Main2ndTex": flat(255, 0, 0, 255)}
 check("2nd layer multiplies", px(run(layer, {"_UseMain2ndTex": 1, "_Main2ndTexBlendMode": 3}), "AlbedoMap")[:3] == (255, 0, 0))
+c = run(layer, {"_UseMain2ndTex": 1, "_Main2ndTexIsDecal": 1})
+c = run(layer, {"_UseMain2ndTex": 1, "_Main2ndTexBlendMode": 3}, {"_Color": [0.5, 1, 1, 1]})
+check("under a layer the tint is baked", px(c, "AlbedoMap")[0] == enc(0.5) and c.base_factor == [1, 1, 1], px(c, "AlbedoMap"))
 c = run(layer, {"_UseMain2ndTex": 1, "_Main2ndTexIsDecal": 1})
 check("a decal layer is reported, not guessed", px(c, "AlbedoMap")[:3] == (255,) * 3 and "Main 2nd" in c.lacking)
 

@@ -1,11 +1,9 @@
 """lilToon material -> maps and parameters of MHWI's dual MatCap materials (no bpy).
 
 Target: Anforthy's ``PL_Mt_ClothDual`` / ``SkinDual`` / ``HairDual`` (MHWI-MatCap,
-GPL-3.0-or-later), whose vector layout and UV frame this follows.  Colours follow
-lilToon's shader instead: ``_Color`` and ``_MatCapColor`` are plain colour
-properties, so Unity hands them to the shader linear, while ``_EmissionColor`` is
-``[HDR]`` and used as stored.  Tints are baked into their map in linear light; what
-exceeds 1 stays in the parameter.
+GPL-3.0-or-later), whose vector layout, UV frame and colours this follows: ``_Color``
+and ``_MatCapColor`` go into the parameters as the .mat stores them, without Unity's
+sRGB-to-linear step, and their maps stay untinted.
 
 Images are uint8, top row first.
 """
@@ -141,7 +139,7 @@ class Converted:
         self.maps = {}         # slot -> (uint8 HxWx4, is sRGB)
         self.vectors = [[0.0, 1.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [1.0] * 4, [1.0] * 4] \
             + [[1.0, 1.0, 0.0, 0.0] for _ in range(4)]
-        self.base_factor = 1.0
+        self.base_factor = [1.0, 1.0, 1.0]
         self.emission = 0.0    # factor of the emissive map, 0 = none
         self.reflection = False
         self.detail_uv = None  # offset, scale
@@ -236,7 +234,6 @@ def _base(r, shader, queue, kind, out):
         extra = keys[:1] or (["_AlphaMask"] if mask_on and r.asset("_AlphaMask") else [])
         size = _side(r.raw(extra[0])) if extra else (CONST_SIDE, CONST_SIDE)
     st, tint = r.st("_MainTex"), r.color("_Color")
-    lin_tint = linear_color(tint[:3])
     hsvg = r.color("_MainTexHSVG", (0, 1, 1, 1))
     if raw is not None:
         px = sample(r.rgba("_MainTex"), size, st)
@@ -251,12 +248,16 @@ def _base(r, shader, queue, kind, out):
         lin = fixed
     if r.num("_MainGradationStrength") > 0 and r.asset("_MainGradationTex"):
         out.lacking.append("Gradation map")
-    lin = lin * np.array(lin_tint, np.float32)
-    for n in ("2nd", "3rd"):
-        lin = _layer(r, n, lin, size, out)
-    peak = float(lin.max())
-    if peak > 1:
-        lin, out.base_factor = lin / peak, peak
+    if any(r.num(f"_UseMain{n}Tex") > 0.5 for n in ("2nd", "3rd")):
+        # the layers go over the tinted colour: the tint has to be in the map
+        lin = lin * np.array(tint[:3], np.float32)
+        for n in ("2nd", "3rd"):
+            lin = _layer(r, n, lin, size, out)
+        peak = float(lin.max())
+        if peak > 1:
+            lin, out.base_factor = lin / peak, [peak] * 3
+    else:
+        out.base_factor = tint[:3]
 
     alpha = alpha * tint[3]
     if mask_on:
@@ -265,15 +266,15 @@ def _base(r, shader, queue, kind, out):
         mode = int(r.num("_AlphaMaskMode"))
         alpha = (m * np.ones_like(alpha), alpha * m, alpha + m, alpha - m)[mode - 1]
     a8 = np.full(alpha.shape, 255, np.uint8)
-    if transparent or cutout:
+    # blended hair sorts wrongly against itself in game, and clipping it leaves holes: opaque
+    if cutout or (transparent and kind != "Hair"):
         cutoff = r.num("_Cutoff", 0.5)
-        if transparent and kind != "Hair":
+        if transparent:
             a8 = _u8(np.where(alpha < cutoff, 0, alpha))
             if ((a8 > 0) & (a8 < 255)).any():
                 out.codes = BLEND_CODES
         else:
-            # blended hair sorts wrongly against itself in game: clip it instead
-            a8 = np.where(alpha > (cutoff if cutout else 0.5), 255, 0).astype(np.uint8)
+            a8 = np.where(alpha > cutoff, 255, 0).astype(np.uint8)
     out.maps["AlbedoMap"] = np.dstack([_srgb8(lin), a8]), True
 
 
@@ -348,17 +349,14 @@ def _matcap(r, j, out):
         out.lacking.append(pre[1:])
         return
     tint = r.color(pre + "Color")
-    rgb = linear_color(tint[:3])
-    peak = max(1.0, *rgb)
     a = r.rgba(pre + "Tex")
     size = _side(a)
     a = sample(a, size)
-    lin = a[..., :3] * (np.array(rgb, np.float32) / peak)
-    out.maps[("MatCapMap", "MatCap2ndMap")[j]] = np.dstack([_srgb8(lin), _u8(a[..., 3])]), True
+    out.maps[("MatCapMap", "MatCap2ndMap")[j]] = np.dstack([_srgb8(a[..., :3]), _u8(a[..., 3])]), True
     clamp = lambda v: min(max(v, 0.0), 1.0)
     # strength, blend mode, base colour share, mask read as RGB
     out.vectors[j] = [clamp(r.num(pre + "Blend", 1)), float(mode), clamp(r.num(pre + "MainStrength")), 1.0]
-    out.vectors[2 + j] = [peak, peak, peak, tint[3]]
+    out.vectors[2 + j] = tint
     mask = pre + "BlendMask"
     if r.asset(mask):
         m = r.rgba(mask)
