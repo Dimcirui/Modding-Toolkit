@@ -220,6 +220,7 @@ STRINGS = {
         "EN": "Not touched, these need splitting -- select each on its own: {names}",
         "ZH": "以下骨架需要拆分，未处理，请逐个单独选中：{names}"},
     "mhwi.operators.rule_body": {"EN": "no-range-limit", "ZH": "无范围限制"},
+    "mhwi.operators.rule_extended": {"EN": "extended bones", "ZH": "扩骨"},
     "mhwi.operators.rule_slot": {"EN": "range-limited", "ZH": "有范围限制"},
     "mhwi.operators.state_partial": {"EN": "partly renamed", "ZH": "部分已重命名"},
     "mhwi.operators.state_normalized": {"EN": "fully renamed", "ZH": "已全部重命名"},
@@ -242,8 +243,8 @@ STRINGS = {
         "EN": "Rename complete: {success} succeeded, {fail} failed",
         "ZH": "重命名完成：成功 {success} 根，失败 {fail} 根"},
     "mhwi.operators.split_overflow": {
-        "EN": "{n} bone(s) fit in no part (largest: {names}); decimate when grafting, or use the \"Remove Physics Limit\" plugin",
-        "ZH": "还有 {n} 根骨放不下（最大的几组：{names}）；移植时勾选抽稀，或使用「解除物理上限」插件"},
+        "EN": "{n} bone(s) fit in no part (largest: {names}); open Rename Physics Bones for the options",
+        "ZH": "还有 {n} 根骨放不下（最大的几组：{names}）；可选的办法见「重命名物理骨」的弹窗"},
     "mhwi.operators.split_spare_note": {
         "EN": "What does not fit its region's part goes to {slot}, then to any part with room",
         "ZH": "放不进本区域部位的先进 {slot}，再进任何还有空的部位"},
@@ -721,4 +722,69 @@ STRINGS = {
         "EN": "Put the model into the chosen armor's body slot and any split parts into their own slots, "
               "blank the rest, then batch export",
         "ZH": "将模型放入所选装备的身体部位，拆分出的部位各归其位，其余部位用空模，然后批量导出"},
+
+    # 扩骨（MHWI-ExtendedBones）
+    "mhwi.extended.choose": {"EN": "Some physics bones fit in no part. Choose one:", "ZH": "有物理骨放不下，任选一种办法："},
+    "mhwi.extended.choice_reduce": {
+        "EN": "Fewer physics bones (Decimate when grafting): players install nothing",
+        "ZH": "减少物理骨（移植时勾选抽稀）：玩家不用装插件"},
+    "mhwi.extended.choice_unlock": {
+        "EN": "Tick \"Remove Physics Limit\" above: players need that plugin",
+        "ZH": "勾选上面的「解除物理上限」：玩家需要安装该插件"},
+    "mhwi.extended.choice_extended": {"EN": "Extended bones: keep the rest in body", "ZH": "扩骨：放不下的留在 body"},
+    "mhwi.extended.get_runtime": {"EN": "Get MHWI-ExtendedBones", "ZH": "获取 MHWI-ExtendedBones"},
+    "mhwi.extended.note_needs_plugin": {
+        "EN": "Players need the MHWI-ExtendedBones 0.27.1 plugin (test version, DX12 only)",
+        "ZH": "玩家需要安装 MHWI-ExtendedBones 0.27.1（测试版，仅支持 DX12）"},
+    "mhwi.extended.note_one_mod": {
+        "EN": "One gender per mod, and only one mod with an extended body installed at a time",
+        "ZH": "每个 mod 只能做一种性别；玩家同时只能装一个 body 用扩骨的 mod"},
+    "mhwi.extended.note_stream": {
+        "EN": "The body exports with one UV map and no vertex colors",
+        "ZH": "body 导出时只保留一套 UV，不带顶点色"},
+    "mhwi.extended.done": {
+        "EN": "extended bones, {core} in the model and {extra} more; players need MHWI-ExtendedBones 0.27.1",
+        "ZH": "使用扩骨，模型内 {core} 根，另加 {extra} 根；玩家需要安装 MHWI-ExtendedBones 0.27.1"},
+    "mhwi.extended.one_uv": {
+        "EN": "{n} mesh(es) exported with the first UV map only and no vertex colors",
+        "ZH": "{n} 个网格只导出了第一套 UV，不带顶点色"},
+    "mhwi.extended.no_ground": {
+        "EN": "{n} chain(s) lost ground collision, which extended bones do not support",
+        "ZH": "扩骨不支持地面碰撞，{n} 条链去掉了该项"},
+    "mhwi.extended.colliders": {
+        "EN": "{n} far collider(s) left out of some chains (limit {cap} per group)",
+        "ZH": "每组链最多 {cap} 个碰撞体，{n} 个较远的没有用于部分链"},
+    "mhwi.extended.failed": {"EN": "{part} not exported: {err}", "ZH": "{part} 未导出：{err}"},
+    "mhwi.extended.err_internal": {
+        "EN": "the extended bones data failed a check ({what})", "ZH": "扩骨数据没有通过检查（{what}）"},
+    "mhwi.extended.err_joints": {"EN": "{n} bones, the limit is {cap}", "ZH": "共 {n} 根骨骼，上限为 {cap}"},
+    "mhwi.extended.err_chains": {"EN": "{n} physics chains, the limit is {cap}", "ZH": "共 {n} 条物理链，上限为 {cap}"},
+    "mhwi.extended.err_nodes": {"EN": "{n} chain nodes, the limit is {cap}", "ZH": "共 {n} 个链节点，上限为 {cap}"},
+    "mhwi.extended.err_chain_nodes": {
+        "EN": "the chain from MhBone_{name} has {n} nodes, the limit is 2 to {cap}",
+        "ZH": "从 MhBone_{name} 开始的链有 {n} 个节点，允许 2 至 {cap} 个"},
+    "mhwi.extended.err_chain_bone": {
+        "EN": "MhBone_{name} is missing from the armature or used by two chains",
+        "ZH": "MhBone_{name} 不在骨架中，或被两条链使用"},
+    "mhwi.extended.err_fixed_bones": {
+        "EN": "{n} bones belong to no chain or carry a collider, the limit is {cap}; delete bones that are not needed",
+        "ZH": "不属于任何链或挂有碰撞体的骨骼有 {n} 根，上限为 {cap}；请删去不需要的骨骼"},
+    "mhwi.extended.err_no_domain": {
+        "EN": "no chain fits in the model itself; reduce the bones that belong to no chain",
+        "ZH": "模型内放不下任何一条链；请减少不属于链的骨骼"},
+    "mhwi.extended.err_window": {
+        "EN": "a chain with the bones it depends on exceeds 255 bones",
+        "ZH": "有一条链连同它依赖的骨骼超过 255 根"},
+    "mhwi.extended.err_bone_name": {"EN": "{name} is not named MhBone_xxx", "ZH": "{name} 不是 MhBone_xxx 格式的名称"},
+    "mhwi.extended.err_ctc_objects": {
+        "EN": "the CTC collection has errors: {what}", "ZH": "CTC 集合有错误：{what}"},
+    "mhwi.extended.err_no_ctc": {
+        "EN": "extended bones need physics chains; generate them first", "ZH": "扩骨需要物理链，请先生成物理"},
+    "mhwi.extended.err_no_mrl3": {"EN": "no MRL3 is bound", "ZH": "没有绑定 MRL3"},
+    "mhwi.extended.err_path": {"EN": "the armor ID does not fit extended bones", "ZH": "此装备编号不能使用扩骨"},
+    "mhwi.extended.err_both_genders": {
+        "EN": "extended bones work for one gender per mod; export one gender",
+        "ZH": "扩骨在一个 mod 中只能用于一种性别，请只导出一种性别"},
+    "mhwi.extended.err_file_size": {"EN": "the model file is over 128 MB", "ZH": "模型文件超过 128 MB"},
+    "mhwi.extended.err_file_missing": {"EN": "the .{kind} file was not written", "ZH": "没有写出 .{kind} 文件"},
 }

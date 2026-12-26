@@ -107,8 +107,8 @@ def plan_split(armature, mapper, physics_ordered):
     return plan
 
 
-def pack(plan, unlocked, region_slot):
-    return budget.pack(plan.items, plan.base_bones, unlocked,
+def pack(plan, unlocked, region_slot, extended=False):
+    return budget.pack(plan.items, plan.base_bones, unlocked, extended=extended,
                        region_slot=region_slot if unlocked else None, spare=SPARE_SLOT)
 
 

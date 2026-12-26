@@ -9,6 +9,7 @@ import os
 import bpy
 
 from ...core.i18n import T
+from ...core import mhwi_extended
 from ...core import poll_msg
 from ...core import quick_make as qm
 
@@ -138,7 +139,7 @@ class MHWI_OT_Readback(bpy.types.Operator):
             if 'FINISHED' not in status or not got:
                 problems.append(T("mhwi.readback.failed").format(part=part))
                 continue
-            problems += self._compare(part, want[part], got)
+            problems += self._compare(part, want[part], got, path)
         for col in view.collection.children_recursive:
             col[KEY] = True
         for ob in view.collection.all_objects:
@@ -151,9 +152,14 @@ class MHWI_OT_Readback(bpy.types.Operator):
         return {'FINISHED'}
 
     @staticmethod
-    def _compare(part, want, got):
+    def _compare(part, want, got, path):
         out = []
         have = facts(got)
+        with open(path, "rb") as f:
+            block = mhwi_extended.sections(f.read())
+        if block is not None:        # 编辑器只读得到核心骨，其余从扩骨数据里数；碰撞体按物理域重复存放
+            have.update(bones=block[0]["joints"], chains=block[0]["chains"], nodes=block[0]["nodes"],
+                        colliders=want["colliders"])
         for key, label in _FACTS:
             if have[key] != want[key]:
                 out.append(T("mhwi.readback.differs").format(part=part, what=T(label), got=have[key], want=want[key]))

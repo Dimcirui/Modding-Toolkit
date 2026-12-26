@@ -1,6 +1,7 @@
 import bpy
 import os
 import shutil
+import traceback
 
 from .profile import PROFILE
 from ...core.i18n import T
@@ -20,6 +21,7 @@ from .weapon_data import (
     get_selected_weapon,
 )
 from ...core import json_cache
+from . import extended_export
 from . import matcap_editor
 
 
@@ -352,6 +354,28 @@ def export_mod3_collections(scene, armor_entry):
     return out
 
 
+def _export_extended(context, natives_root, model_id, part_code, filepath):
+    """扩骨部位：四个文件和配置一起写，返回 (成功数, 失败数)；普通部位返回 None。"""
+    scene = context.scene
+    mod3 = get_binding(scene, model_id, part_code, "mod3")
+    if not extended_export.is_extended(bpy.data.collections.get(mod3)):
+        extended_export.forget(natives_root, filepath, part_code)
+        return None
+    print(f"[MHWI] {part_code} (extended bones): {mod3} -> {os.path.basename(filepath)}")
+    try:
+        extended_export.export_part(context, natives_root, filepath, part_code, mod3,
+                                    get_binding(scene, model_id, part_code, "mrl3"),
+                                    get_binding(scene, model_id, part_code, "ctc"), _do_export_mrl3)
+    except Exception as err:
+        if not isinstance(err, ValueError):
+            traceback.print_exc()
+        text = extended_export.message(err)
+        print(f"[MHWI] FAILED {part_code} (extended bones): {text}")
+        extended_export.notes.append(T("mhwi.extended.failed").format(part=part_code, err=text))
+        return 0, 1
+    return len(REGULAR_FILE_TYPES), 0
+
+
 def _export_gender(context, settings, armor_entry, gender, natives_root):
     """为单个性别执行导出，返回 (export_count, fail_count, skip_count)"""
     scene     = context.scene
@@ -372,6 +396,13 @@ def _export_gender(context, settings, armor_entry, gender, natives_root):
         if get_blank(scene, model_id, part_code):
             _write_blank_part(natives_root, model_id, gender, part_code)
             export_count += 1
+            continue
+
+        done = _export_extended(context, natives_root, model_id, part_code, 
+                                _make_filepath(natives_root, model_id, gender, part_code, "mod3"))
+        if done is not None:
+            export_count += done[0]
+            fail_count += done[1]
             continue
 
         is_helm = (part_code == HELM_PART)
@@ -489,6 +520,13 @@ def _export_sp(context, armor_entry, natives_root):
         if get_blank(scene, model_id, part_code):
             _write_blank_sp_part(natives_root, model_id, part_code)
             export_count += 1
+            continue
+
+        done = _export_extended(context, natives_root, model_id, part_code, 
+                                _make_sp_armor_filepath(natives_root, model_id, part_code, "mod3"))
+        if done is not None:
+            export_count += done[0]
+            fail_count += done[1]
             continue
 
         is_helm    = (part_code == HELM_PART)
@@ -895,6 +933,7 @@ class MHWI_OT_BatchExport(bpy.types.Operator):
         if settings.mhwi_confuse_before_export:
             injected, temp_collections = self._inject_confuse(context, scene, settings)
 
+        extended_export.begin()
         try:
             total_export = total_fail = total_skip = 0
             with shapekey_export.session(context, 'MHWI', export_mod3_collections(scene, armor_entry)):
@@ -912,6 +951,8 @@ class MHWI_OT_BatchExport(bpy.types.Operator):
                 _cleanup_confuse(injected, temp_collections)
 
         export_filter.note_failures(total_fail)
+        for line in extended_export.notes:
+            self.report({'WARNING'} if total_fail else {'INFO'}, line)
         if total_fail > 0:
             self.report({'WARNING'},
                 T("core.export_prep.export_done_with_fail").format(

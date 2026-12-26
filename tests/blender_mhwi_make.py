@@ -92,7 +92,9 @@ def main(source, prefab, folder):
     ctc = q.ctc_collection(q._armature_in(parts["body"]))
     node = next(o for o in ctc.all_objects if o.get("~TYPE") == "MHW_CTC_NODE")
     objs = rb.source_objects(parts["body"], True)
-    check("a difference is reported", len(rb.MHWI_OT_Readback._compare("body", rb.facts(objs), objs - {node})) >= 1)
+    body = next(os.path.join(root, f) for f in again if os.path.basename(f).startswith("f_body") and f.endswith(".mod3"))
+    check("a difference is reported",
+          len(rb.MHWI_OT_Readback._compare("body", rb.facts(objs), objs - {node}, body)) >= 1)
     rb.clear()
     check("clearing removes only the preview", set(bpy.data.objects.keys()) == before and len(bpy.data.scenes) == 1,
           sorted(set(bpy.data.objects.keys()) ^ before)[:5])

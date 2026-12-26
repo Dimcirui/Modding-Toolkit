@@ -34,6 +34,12 @@ an issue and it will be taken down.
 | `assets/bin/texconv/texconv.dll` | matyalatte's [Texconv-Custom-DLL](https://github.com/matyalatte/Texconv-Custom-DLL), wrapping Microsoft's DirectXTex `texconv` | MIT — see `assets/bin/texconv/THIRD_PARTY_LICENSES.txt` |
 | `assets/bin/gdeflate/GDeflateWrapper.dll` | GDeflate compression wrapper | see upstream |
 
+`core/mhwi_extended.py` writes the extended-bones data of Anforthy's
+[MHWI-ExtendedBones](https://github.com/Anforthy/MHWI-ExtendedBones) and follows the layout, limits
+and checks of the writer Anforthy contributed in
+[Dimcirui/Modding-Toolkit#34](https://github.com/Dimcirui/Modding-Toolkit/issues/34). The runtime itself
+is not included.
+
 `addon_updater.py` and `addon_updater_ops.py` are CGCookie's Blender Addon
 Updater, GPL-3.0-or-later.
 
@@ -63,5 +69,7 @@ Updater, GPL-3.0-or-later.
 |---|---|---|
 | `assets/bin/texconv/texconv.dll` | matyalatte 的 [Texconv-Custom-DLL](https://github.com/matyalatte/Texconv-Custom-DLL)，封装微软 DirectXTex 的 `texconv` | MIT，见 `assets/bin/texconv/THIRD_PARTY_LICENSES.txt` |
 | `assets/bin/gdeflate/GDeflateWrapper.dll` | GDeflate 压缩封装 | 见上游 |
+
+`core/mhwi_extended.py` 写出 Anforthy 的 [MHWI-ExtendedBones](https://github.com/Anforthy/MHWI-ExtendedBones) 所用的扩骨数据，格式、上限和检查规则依照 Anforthy 在 [Dimcirui/Modding-Toolkit#34](https://github.com/Dimcirui/Modding-Toolkit/issues/34) 中提供的写出程序。运行库本身不随插件提供。
 
 `addon_updater.py` 与 `addon_updater_ops.py` 为 CGCookie 的 Blender Addon Updater，GPL-3.0-or-later。

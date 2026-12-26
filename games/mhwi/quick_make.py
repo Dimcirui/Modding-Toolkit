@@ -307,6 +307,20 @@ def unnumbered_bones(arms):
     return [b.name for arm in arms for b in arm.data.bones if not b.name.startswith("MhBone_")]
 
 
+def delete_loose(meshes):
+    """删掉不属于任何面的顶点；MHW Model Editor 遇到它们会拒绝导出整个部位。"""
+    import bmesh
+    for ob in meshes:
+        used = {v for p in ob.data.polygons for v in p.vertices}
+        if len(used) == len(ob.data.vertices):
+            continue
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+        bm.to_mesh(ob.data)
+        bm.free()
+
+
 def bind_parts(context, armor_entry, mesh_col):
     """把各部位绑到批量导出；其余部位按工作区写空模。返回没有 mrl3 时为 False。"""
     from .batch_export import MHWI_PARTS, set_binding, set_blank
@@ -727,6 +741,7 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
                 return False
         if ws.bind_physics and not self._physics(context, ref, mesh_col):
             return False
+        delete_loose(o for col in part_collections(mesh_col).values() for o in col.all_objects if o.type == 'MESH')
         return self.export(context, game, ref)
 
     def _physics(self, context, ref, mesh_col):
