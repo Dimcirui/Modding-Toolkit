@@ -293,26 +293,53 @@ def draw_workspace(layout, context, make_mod=False):
     hint.label(text=T("mhwi.quick.ws_derived").format(tex=qm.texture_base(ws)))
 
 
-def _materials_signature(ws, mesh_col):
-    """上次生成材质时的输出位置和各材质类别：相同就不必重新压一遍贴图。"""
-    import json
-    from ...core.liltoon.matcap import guess_kind
-    kinds = {r.name: r.kind for r in ws.matcap_materials}
-    names = {s.material.name for col in part_collections(mesh_col).values() for o in col.all_objects
-             if o.type == 'MESH' for s in o.material_slots if s.material is not None}
-    return json.dumps([qm.mod_folder(ws), qm.texture_base(ws),
-                       {n: kinds.get(n) or guess_kind(n) for n in names}], ensure_ascii=False, sort_keys=True)
+def _materials_signature(ws, mesh_col, pairs=None, previous=None):
+    from . import matcap_materials
+    return matcap_materials.signature(ws, part_collections(mesh_col).values(), qm.mod_folder(ws),
+                                      qm.texture_base(ws), pairs, previous)
 
 
-def materials_made(ws, mesh_col):
+def materials_made(ws, mesh_col, repair=None):
     """材质和贴图都还在，且工作区没改过。"""
+    import json
     import os
-    col = bpy.data.collections.get(mesh_col.name.replace(".mod3", ".mrl3"))
-    if col is None or mesh_col.get(KEY_MATERIALS) != _materials_signature(ws, mesh_col):
+    from . import matcap_materials
+    target = mesh_col.get("mt_mhwi_material_collection")
+    col = bpy.data.collections.get(target or mesh_col.name.replace(".mod3", ".mrl3"))
+    saved = mesh_col.get(KEY_MATERIALS)
+    if col is None or not saved:
         return False
-    if not any(o.get("~TYPE") == "MHW_MRL3_MATERIAL" for o in col.all_objects):
+    try:
+        previous = json.loads(saved)
+        if not isinstance(previous, dict) or previous.get("schema") != 2:
+            return False
+        if saved != _materials_signature(ws, mesh_col, previous=previous):
+            return False
+        # A loose source directory can gain the missing texture without any
+        # change to its .mat. Keep hand edits until an explicit regeneration.
+        fallback = mesh_col.get("mt_mhwi_matcap_fallback", "")
+        if fallback:
+            from ...core.liltoon import pipeline
+            from ...core.liltoon.ops import source_paths
+            try:
+                sources = pipeline.open_sources(source_paths(ws))
+            except pipeline.LilToonError:
+                return False
+            if any(g in sources.guids or g in sources.guids.conflicts for g in fallback.split("|")):
+                return False
+    except (KeyError, TypeError, ValueError, OSError):
         return False
-    return all(os.path.isfile(p) for p in mesh_col.get(KEY_TEXTURES, "").split("|") if p)
+    required = set(previous["names"].values())
+    have = matcap_materials.material_names(col)
+    if not required or any(have.count(n) > 1 for n in required):
+        return False
+    paths = mesh_col.get(KEY_TEXTURES, "").split("|")
+    if not paths[0] or not all(os.path.isfile(p) and os.path.getsize(p) > 0 for p in paths):
+        return False
+    missing = required.difference(have)
+    if repair is not None:
+        repair.update(missing)
+    return not missing
 
 
 # ── 导出绑定 ──────────────────────────────────────────────────────────────────
@@ -335,7 +362,8 @@ def part_collections(mesh_col):
 
 def mrl3_collection(mesh_col):
     """生成器给这个模型建的 mrl3 集合，没有时取场景里唯一的一个。"""
-    col = bpy.data.collections.get(mesh_col.name.replace(".mod3", ".mrl3"))
+    target = mesh_col.get("mt_mhwi_material_collection")
+    col = bpy.data.collections.get(target or mesh_col.name.replace(".mod3", ".mrl3"))
     if col is not None and col != mesh_col:
         return col
     return qm.single_collection("MHW_MRL3_COLLECTION")
@@ -506,6 +534,7 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
     bl_idname = "mhwi.quick_materials"
     bl_label = "Generate Materials"
     bl_options = {'REGISTER', 'UNDO'}
+    confirm_regeneration: bpy.props.BoolProperty(default=False, options={'HIDDEN', 'SKIP_SAVE'})
 
     @classmethod
     def description(cls, context, properties):
@@ -551,22 +580,25 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
 
     def _list(self, context):
         """列出配到 lilToon 的材质，类别按名字预选；用户改过的保留。"""
-        from ...core.liltoon.matcap import guess_kind
+        from . import matcap_materials
         _src, _ref, mesh_col = qm.converted_pair(self, context, PROFILE)
         found = self._pairs(context, mesh_col) if mesh_col is not None else None
         if found is None:
             return {'CANCELLED'}
         rows = context.scene.mhwi_quick_ws.matcap_materials
         kept = {r.name: r.kind for r in rows}
+        _, roles = matcap_materials.bindings(part_collections(mesh_col).values())
         rows.clear()
         for name in sorted(found[0]):
             row = rows.add()
             row.name = name
-            row.kind = kept.get(name) or guess_kind(name)
+            row.kind = kept.get(name) or roles[name]
+        self.confirm_regeneration = True
         return context.window_manager.invoke_props_dialog(self, width=480, title=T("mhwi.matcap.title"))
 
     def draw(self, context):
         draw_matcap_note(self.layout)
+        self.layout.label(text=T("mhwi.matcap.overwrite_note"), icon='INFO')
         box = self.layout.box()
         box.label(text=T("mhwi.matcap.kinds"), icon='PRESET')
         col = box.column(align=True)
@@ -579,10 +611,22 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
                 row.prop_enum(item, "kind", kind, text=T(key))
 
     def _matcap(self, context, mesh_col):
-        from ...core.liltoon.pipeline import LilToonError, check_references
+        import os
+        from ...core.liltoon.pipeline import LilToonError
         from .mrl3_generator import MHWI_OT_Mrl3GenProcess
         from . import matcap_materials
         ws = context.scene.mhwi_quick_ws
+        target = context.scene.mhwi_mrl3_generator.mrl3_collection_name.strip()
+        current = bpy.data.collections.get(target or mesh_col.name.replace(".mod3", ".mrl3"))
+        repair = set()
+        if not self.confirm_regeneration and (mesh_col.get(KEY_MATERIALS) or
+                (current is not None and matcap_materials.material_names(current))):
+            if current and current.name == mesh_col.get("mt_mhwi_material_collection"):
+                if materials_made(ws, mesh_col, repair):
+                    return {'FINISHED'}
+            if not repair:
+                self.report({'ERROR'}, T("mhwi.matcap.refresh_required"))
+                return {'CANCELLED'}
         found = self._pairs(context, mesh_col)
         if found is None:
             return {'CANCELLED'}
@@ -593,26 +637,51 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
                 shown = ", ".join(sorted(items)[:6]) + (" …" if len(items) > 6 else "")
                 self.report({level}, T(key).format(n=len(items), names=shown))
         try:
-            unresolved = check_references(src, pairs)
+            unresolved = [item for mat in pairs.values()
+                          for item in src.missing_by_mat.get(os.path.normcase(mat["asset"]), ())]
             if not pairs:
                 raise LilToonError(T("mhwi.matcap.no_pairs"))
             col = MHWI_OT_Mrl3GenProcess._get_or_create_mrl3_collection(
                 None, context, mesh_col, context.scene.mhwi_mrl3_generator)
-            made = matcap_materials.generate(
-                context, pairs, names, {r.name: r.kind for r in ws.matcap_materials},
-                col, qm.mod_folder(ws), qm.texture_base(ws))
+            _, roles = matcap_materials.bindings(part_collections(mesh_col).values())
+            roles.update({r.name: r.kind for r in ws.matcap_materials})
+            from . import quick_output
+            generate = pairs
+            retained, fallbacks = [], set()
+            if repair:
+                # Only restore missing records from exactly the same source and settings.
+                if _materials_signature(ws, mesh_col, pairs=pairs) != mesh_col.get(KEY_MATERIALS):
+                    raise LilToonError(T("mhwi.matcap.refresh_required"))
+                generate = {key: value for key, value in pairs.items() if names[key] in repair}
+                retained = mesh_col[KEY_TEXTURES].split("|")
+                fallbacks.update(filter(None, mesh_col.get("mt_mhwi_matcap_fallback", "").split("|")))
+            mesh_col[KEY_MATERIALS] = ""
+            mesh_col[KEY_TEXTURES] = ""
+            folder = quick_output.material_folder(qm.mod_folder(ws), (mesh_col, KEY_MATERIALS, KEY_TEXTURES))
+            made = matcap_materials.generate(context, generate, names, roles, col, folder, qm.texture_base(ws), src)
+            if repair:
+                quick_output.retain_textures(retained)
         except (LilToonError, OSError) as e:
             self.report({'ERROR'}, T("core.liltoon.failed").format(msg=e))
             return {'CANCELLED'}
-        if made["materials"] and not made["failed"]:
-            mesh_col[KEY_MATERIALS] = _materials_signature(ws, mesh_col)
-            mesh_col[KEY_TEXTURES] = "|".join(made["textures"])
+        have = matcap_materials.material_names(col)
+        missing = [n for n in set(names.values()) if have.count(n) != 1]
+        if made["materials"] and not made["failed"] and not missing and len(pairs) == len(names):
+            mesh_col["mt_mhwi_material_collection"] = col.name
+            mesh_col["mt_mhwi_matcap_fallback"] = "|".join(sorted(fallbacks | made["fallback"]))
+            mesh_col[KEY_MATERIALS] = _materials_signature(ws, mesh_col, pairs=pairs)
+            mesh_col[KEY_TEXTURES] = "|".join(dict.fromkeys(retained + quick_output.texture_paths(made["textures"])))
         if unresolved:
             self.report({'WARNING'}, T("core.liltoon.unresolved").format(n=len(unresolved)))
+        note('WARNING', "mhwi.matcap.solid_fallback", made["solid"])
+        note('WARNING', "mhwi.matcap.required", made["required"])
         note('WARNING', "core.liltoon.ambiguous", list(rep["ambiguous"]))
         note('WARNING', "mhwi.matcap.unpaired", rep["unmatched"] + rep["not_liltoon"])
         note('WARNING', "mhwi.matcap.failed", made["failed"])
         note('INFO', "core.liltoon.not_converted", made["lacking"])
+        if not self.confirm_regeneration and (missing or made["failed"]):
+            self.report({'ERROR'}, T("mhwi.matcap.incomplete"))
+            return {'CANCELLED'}
         self.report({'INFO'}, T("mhwi.matcap.done").format(
             n=len(made["materials"]), tex=len(made["textures"]), col=col.name))
         return {'FINISHED'} if made["materials"] else {'CANCELLED'}
@@ -786,6 +855,9 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
         if not materials_made(ws, mesh_col):
             qm.select_only(context, (ref,), ref)
             if not quick_flow._call(self, "materials", bpy.ops.mhwi.quick_materials, 'EXEC_DEFAULT'):
+                return False
+            if not mesh_col.get(KEY_MATERIALS):
+                self.report({'ERROR'}, T("mhwi.matcap.incomplete"))
                 return False
         wm.progress_update(2)
 

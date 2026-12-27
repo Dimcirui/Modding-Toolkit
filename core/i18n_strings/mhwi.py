@@ -795,4 +795,12 @@ STRINGS = {
     "mhwi.quick.filter_select": {"ZH": "请先选择素体预制件", "EN": "Select the avatar prefab first."},
     "mhwi.quick.filter_done": {"ZH": "已取消勾选 {n} 个素体网格，可手动调整", "EN": "Unchecked {n} avatar meshes. Adjust individual selections as needed."},
     "mhwi.quick.filter_shared": {"ZH": "。另保留 {n} 个与追加包共用的网格", "EN": " Kept {n} meshes shared with added prefabs."},
+    "mhwi.quick.path": {"ZH": "请检查输出清单和路径 {path}", "EN": "Check the export manifest and path {path}"},
+    "mhwi.quick.incomplete": {"ZH": "文件缺失、为空或内容不符。{path}", "EN": "Missing, empty or mismatched file {path}"},
+    "mhwi.quick.edited": {"ZH": "已保留手工改动。请备份后移开该文件或另选输出目录。{path}", "EN": "Local changes were preserved. Back up and move this file or use another output folder. {path}"},
+    "mhwi.matcap.solid_fallback": {"EN": "Main texture missing, used the material's solid color for {n} materials: {names}", "ZH": "有 {n} 个材质的主贴图缺失，已使用材质调色板中的纯色。请核对 {names}"},
+    "mhwi.matcap.required": {"EN": "Missing or conflicting active texture references ({n}): {names}", "ZH": "有 {n} 个启用的贴图槽引用缺失或冲突，请检查 {names}"},
+    "mhwi.matcap.overwrite_note": {"EN": "Confirm to replace matching MRL3 entries and TEX files.", "ZH": "确认后将替换同名 MRL3 条目和贴图，请先保存手调结果。"},
+    "mhwi.matcap.refresh_required": {"EN": "Existing materials could not be verified. Save your edits, then use Generate Materials to refresh, or export manually to keep the edits.", "ZH": "现有材质与来源或输出不一致。请备份手调结果后点“生成材质”确认重做，保留手调可改用手动导出。"},
+    "mhwi.matcap.incomplete": {"EN": "Missing or duplicate MRL3 entries. Check the material list and source packages before exporting.", "ZH": "材质生成不完整或有重名，已停止直出。请核对材质列表与配套包后重新生成。"},
 }

@@ -24,11 +24,66 @@ _VECTORS = ("fMainCapControl", "fSecondCapControl", "fMainCapTint", "fSecondCapT
             "fMainMaskST", "fSecondMaskST", "fMainCapST", "fSecondCapST")
 
 
+def bindings(mesh_cols):
+    """Return Blender materials and their inferred roles across all parts."""
+    mats, owners = {}, {}
+    for col in mesh_cols:
+        for ob in col.all_objects:
+            if ob.type != 'MESH':
+                continue
+            for slot in ob.material_slots:
+                m = slot.material
+                if m is not None:
+                    mats[m.name] = m
+                    # The converted object may already be Group_0_Sub_N__White.
+                    node = matcap.mesh_role(ob)
+                    owners.setdefault(m.name, set()).add(node or ob.name)
+    return mats, {k: matcap.guess_kind(k, names) for k, names in owners.items()}
+
+
+def signature(ws, cols, dest, texture_base, pairs=None, previous=None):
+    """Track the local source inputs, not the artist's editable MRL3 values."""
+    import json
+    from ...core.liltoon.ops import source_paths
+    from ...core.mdf_generator_base import re_name_map
+    mats, roles = bindings(cols)
+    roles.update({r.name: r.kind for r in ws.matcap_materials if r.name in mats})
+    files = set()
+    if pairs is not None:
+        for mat in pairs.values():
+            files.add(str(mat["asset"]))
+            files.update(str(tex["asset"]) for tex in mat["textures"].values() if tex and tex.get("asset"))
+    elif previous:
+        files.update(previous["files"])
+    paths = [bpy.path.abspath(p) for p in source_paths(ws)]
+    prefabs = [bpy.path.abspath(p) for p in [ws.liltoon_prefab, *(o.path for o in ws.unity_outfits)] if p.strip()]
+
+    def stamp(path):
+        try:
+            st = os.stat(path)
+        except OSError:
+            return None
+        # Directory mtime changes when the output folder is first created.
+        if os.path.isdir(path):
+            return "folder"
+        return [st.st_size, st.st_mtime_ns]
+
+    deps = {p: [stamp(p), stamp(p + ".meta")] for p in files}
+    return json.dumps(dict(schema=2, dest=dest, base=texture_base, kinds=roles,
+                           names=re_name_map(set(mats)), guids=lp.slot_guids(mats.values()),
+                           sources=[(p, stamp(p)) for p in paths + prefabs], files=deps),
+                      ensure_ascii=False, sort_keys=True)
+
+
+def material_names(col):
+    return [o.mhw_mrl3_material.materialName for o in col.all_objects
+            if o.get("~TYPE") == "MHW_MRL3_MATERIAL"]
+
+
 def paired(mesh_cols, sources, prefabs):
     """({blender material: .mat}, {blender material: game name}, report, Sources)."""
     from ...core.mdf_generator_base import re_name_map
-    mats = {s.material.name: s.material for col in mesh_cols for o in col.all_objects
-            if o.type == 'MESH' for s in o.material_slots if s.material is not None}
+    mats, _ = bindings(mesh_cols)
     src = lp.open_sources(sources)
     pairs, rep = lp.pair(list(mats), src, [bpy.path.abspath(p) for p in prefabs if p.strip()],
                          lp.slot_guids(mats.values()))
@@ -97,12 +152,45 @@ def _fill(m, name, conv, refs):
     m.surfaceCoef[0], m.alphaCoef[0], m.alphaCoef[2] = conv.codes
 
 
-def generate(context, pairs, names, kinds, mrl3_col, natives_root, base_path):
+def checked_convert(mat, images, kind, sources, name, report):
+    """Validate GUIDs of maps the active lilToon features actually read.
+
+    The .mat retains stale texture slots even after features are turned off.
+    Avoid maintaining a second, divergent copy of the converter's switches.
+    """
+    missing = sources.missing_by_mat.get(os.path.normcase(mat["asset"]), ()) if sources else ()
+    if not missing:
+        return matcap.convert(mat, images, kind)
+    used = set()
+
+    class Slots(dict):
+        def get(self, key, default=None):
+            used.add(key)
+            return super().get(key, default)
+
+    conv = matcap.convert(dict(mat, textures=Slots(mat["textures"])), images, kind)
+    for _, key, guid in missing:
+        if key not in used or key == "_MainGradationTex":  # currently unsupported
+            continue
+        slot = name + " " + key
+        if guid in sources.guids.conflicts:
+            report["required"].append(slot)
+        elif key == "_MainTex" and len(mat["colors"].get("_Color", ())) == 4:
+            report["solid"].append(name)
+            report["fallback"].add(guid)
+        elif key in ("_BumpMap", "_Bump2ndMap"):
+            report["fallback"].add(guid)  # flat normal in the preset
+        else:
+            report["required"].append(slot)
+    return conv
+
+
+def generate(context, pairs, names, kinds, mrl3_col, natives_root, base_path, sources=None):
     """Returns dict(materials, textures, lacking, failed); *kinds*: material -> Cloth / Skin / Hair."""
     from ...core.mdf_generator_base import _call_mhwi_read_preset
     if not matcap_editor.ensure():
         raise lp.LilToonError("MHW Model Editor")
-    out = dict(materials=[], textures=[], lacking=set(), failed=[])
+    out = dict(materials=[], textures=[], lacking=set(), failed=[], required=[], solid=[], fallback=set())
     temp = tempfile.mkdtemp(prefix="mhwi_matcap_")
     wm = context.window_manager
     wm.progress_begin(0, len(pairs))
@@ -115,7 +203,11 @@ def generate(context, pairs, names, kinds, mrl3_col, natives_root, base_path):
                 continue                             # Blender's .001 of a material already made
             kind = kinds.get(bl) or matcap.guess_kind(bl)
             try:
-                conv = matcap.convert(pairs[bl], _Images(), kind)
+                pending = len(out["required"])
+                conv = checked_convert(pairs[bl], _Images(), kind, sources, bl, out)
+                if len(out["required"]) != pending:
+                    out["failed"].append(bl)
+                    continue
                 refs = {slot: write(name + SUFFIX[slot], image, srgb)
                         for slot, (image, srgb) in conv.maps.items()}
                 obj = _call_mhwi_read_preset(os.path.join(matcap_editor.ASSETS, kind + ".json"), mrl3_col)
