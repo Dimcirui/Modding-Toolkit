@@ -188,7 +188,75 @@ class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     show_physics_help: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
     use_blank: bpy.props.BoolProperty(default=True)
     write_modinfo: bpy.props.BoolProperty(default=True)
-    make_zip: bpy.props.BoolProperty(default=False)
+    make_zip: bpy.props.BoolProperty(default=True)
+    last_zip: bpy.props.StringProperty(options={'HIDDEN'})
+
+
+def _archive_identity(scene):
+    """Tie the published ZIP to this scene's current project and target."""
+    from pathlib import Path
+    ws = scene.mhwi_quick_ws
+    settings = scene.mhw_suite_settings
+    return [str(Path(qm.mod_folder(ws)).resolve()), ws.mod_name.strip(), ws.version.strip(),
+            ws.source_kind, ws.liltoon_prefab, settings.mhwi_rank_tab, _rank_armor(settings),
+            settings.mhwi_gender]
+
+
+def _remember_archive(scene, path):
+    """Only called on a committed archive. Never infer the filename from the mod name."""
+    import json
+    try:
+        info = path.stat()
+        scene.mhwi_quick_ws.last_zip = json.dumps(
+            [str(path), _archive_identity(scene), info.st_size, info.st_mtime_ns])
+    except (OSError, RuntimeError, ValueError):
+        # Losing access after publication must not turn a completed export into a failure.
+        scene.mhwi_quick_ws.last_zip = ""
+
+
+def _published_zip(scene):
+    import json
+    from pathlib import Path
+    ws = getattr(scene, 'mhwi_quick_ws', None)
+    if not ws or not ws.last_zip or not ws.make_zip:
+        return None
+    try:
+        text, identity, size, modified = json.loads(ws.last_zip)
+        path = Path(text)
+        if (identity != _archive_identity(scene) or path.suffix.lower() != '.zip'
+                or path.parent != Path(identity[0]).parent or not path.is_file()):
+            return None
+        info = path.stat()
+        if (info.st_size, info.st_mtime_ns) == (size, modified):
+            return path
+    except (OSError, ValueError, TypeError, RuntimeError):
+        pass
+    return None
+
+
+class MHWI_OT_OpenModFolder(bpy.types.Operator):
+    bl_idname = "mhwi.open_mod_folder"
+    bl_label = "Open Mod Folder"
+    bl_options = {'INTERNAL'}
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhwi.quick.folder_tip")
+
+    @classmethod
+    def poll(cls, context):
+        return _published_zip(context.scene) is not None or poll_msg.deny(cls, "mhwi.quick.folder_pending")
+
+    def execute(self, context):
+        archive = _published_zip(context.scene)
+        if not archive:
+            self.report({'WARNING'}, T("mhwi.quick.folder_pending"))
+            return {'CANCELLED'}
+        try:
+            return bpy.ops.wm.path_open(filepath=str(archive.parent))
+        except (OSError, RuntimeError) as exc:
+            self.report({'ERROR'}, T("mhwi.quick.folder_error").format(err=exc))
+            return {'CANCELLED'}
 
 
 class MHWI_OT_FilterAvatarMeshes(bpy.types.Operator):
@@ -475,6 +543,8 @@ def bind_parts(context, armor_entry, mesh_col):
     for part, _name, _i in MHWI_PARTS:
         col = parts.get(part)
         if col is None:
+            for ft in ("mod3", "mrl3", "ctc"):
+                set_binding(scene, model_id, part, ft, "")
             set_blank(scene, model_id, part, ws.use_blank)
             continue
         ctc = ctc_collection(_armature_in(col)) if ws.bind_physics else None
@@ -869,6 +939,7 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
         scene = context.scene
         settings = scene.mhw_suite_settings
         ws = scene.mhwi_quick_ws
+        ws.last_zip = ""
         src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
         if src is None:
             return {'CANCELLED'}
@@ -894,21 +965,72 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
         if lacking:
             self.report({'ERROR'}, T("mhwi.quick.armor_lacks_part").format(parts=", ".join(lacking)))
             return {'CANCELLED'}
-        root = apply_workspace(context)
-        qm.restore_rest(ref)
-        if not bind_parts(context, entry, mesh_col):
-            self.report({'WARNING'}, T("mhwi.quick.no_mrl3"))
-        qm.select_only(context, (ref,), ref)
-        result = bpy.ops.mhwi.batch_export('EXEC_DEFAULT')
-        if 'FINISHED' not in result:
-            return result
-        if ws.write_modinfo:
-            qm.write_modinfo(ws, root)
+        from ...core import export_filter
+        from ...core.unity import physics
+        from . import quick_output, extended_export
+        try:
+            if ws.bind_physics:
+                owners = set()
+                for col in parts.values():
+                    bound = ctc_bound(_armature_in(col))
+                    if len(bound) > 1 or (bound and bound[0].name in owners):
+                        raise ValueError(T("mhwi.quick.ctc_conflict").format(name=col.name))
+                    for c in bound:
+                        _check_ctc_owner(_armature_in(col), c)
+                    owners.update(c.name for c in bound)
+                if physics.KEY_PLAN in ref:
+                    plan = physics.Plan.load(ref[physics.KEY_PLAN])
+                    if plan.paths:
+                        from . import ctc_tips
+                        rigs = [(_armature_in(c), c.name) for c in parts.values()]
+                        _, missing = _ctc_tasks(plan, rigs)
+                        ctc_tips.validate(plan, rigs)
+                        if missing:
+                            raise ValueError(T("mhwi.quick.ctc_missing").format(names=", ".join(missing)))
+            wide = [slot for slot, c in parts.items() if extended_export.is_extended(c)]
+            if wide and (not ws.allow_extended or not ws.bind_physics or
+                         (settings.mhwi_rank_tab != 'SP' and settings.mhwi_gender == 'BOTH')):
+                raise ValueError(T("mhwi.quick.wide_settings"))
+            root = apply_workspace(context)
+            qm.restore_rest(ref)
+            with quick_output.session(root) as output:
+                with quick_output.bindings(scene, entry, output):
+                    if not bind_parts(context, entry, mesh_col):
+                        raise ValueError(T("mhwi.quick.require_materials"))
+                    qm.select_only(context, (ref,), ref)
+                    export_filter.last_failures = None
+                    result = bpy.ops.mhwi.batch_export('EXEC_DEFAULT')
+                    if export_filter.last_failures:
+                        raise ValueError(T("core.unity_flow.export_failed").format(n=export_filter.last_failures))
+                    if 'FINISHED' not in result or export_filter.last_failures is None:
+                        return {'CANCELLED'}
+                    quick_output.verify_parts(scene, entry, parts, output)
+                paths = list(filter(None, mesh_col.get(KEY_TEXTURES, "").split("|")))
+                if output.fresh_textures and not mesh_col.get(KEY_MATERIALS):
+                    raise ValueError(T("mhwi.matcap.incomplete"))
+                if not paths and not output.fresh_textures:
+                    folder = output.root / "nativePC" / qm.texture_base(ws)
+                    paths = [str(f) for f in folder.rglob("*.tex")]
+                    self.report({'WARNING'}, T("mhwi.quick.custom_tex").format(path=folder))
+                output.textures(paths)
+                if ws.write_modinfo:
+                    qm.write_modinfo(ws, str(output.stage))
+                output.write_physics_note()
+                requirements = output.requirements(output.extended_slots, bool(mesh_col.get(KEY_MATERIALS)))
+                archive = qm.make_zip(ws, str(output.stage), PROFILE.zip_prefix) if ws.make_zip else None
+                published = output.commit(archive)
+        except Exception as exc:
+            self.report({'ERROR'}, T("mhwi.quick.publish_error").format(err=extended_export.message(exc)))
+            return {'CANCELLED'}
         self.report({'INFO'}, T("mhws.quick.export_done").format(root=root))
-        if ws.make_zip:
-            self.report({'INFO'}, T("mhws.quick.zip_done").format(
-                path=qm.make_zip(ws, root, PROFILE.zip_prefix)))
-        return result
+        if published:
+            _remember_archive(scene, published)
+            self.report({'INFO'}, T("mhws.quick.zip_done").format(path=published))
+        if output.extended_slots or output.part_slots:
+            self.report({'INFO'}, T("mhwi.quick.note_written"))
+        if requirements:
+            self.report({'INFO'}, T("mhwi.quick.requirements").format(names=", ".join(requirements)))
+        return {'FINISHED'}
 
 
 class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
@@ -916,11 +1038,25 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
     bl_idname = "mhwi.make_mod"
     DESC = "mhwi.quick.make_desc"
 
+    def execute(self, context):
+        context.scene.mhwi_quick_ws.last_zip = ""
+        return super().execute(context)
+
     @classmethod
     def poll(cls, context):
         return poll_msg.addon(cls, 'mhw_ctc', 'create_ctc_collection', "MHW Model Editor")
 
     def make(self, context, game):
+        from . import quick_output
+        root = qm.mod_folder(context.scene.mhwi_quick_ws)
+        try:
+            with quick_output.session(root):
+                return self._make_staged(context, game)
+        except (ValueError, OSError) as exc:
+            self.report({'ERROR'}, T("mhwi.quick.publish_error").format(err=exc))
+            return False
+
+    def _make_staged(self, context, game):
         ws = context.scene.mhwi_quick_ws
         wm = context.window_manager
         if not qm.is_vrchat(ws):
@@ -991,7 +1127,7 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
 
 
 classes = [MatCapMaterial, MhwiQuickWorkspace, MHWI_OT_FilterAvatarMeshes, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
-           MHWI_OT_QuickMaterials, MHWI_OT_QuickExport, MHWI_OT_MakeMod]
+           MHWI_OT_QuickMaterials, MHWI_OT_QuickExport, MHWI_OT_OpenModFolder, MHWI_OT_MakeMod]
 
 
 def register():

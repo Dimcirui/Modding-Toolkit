@@ -26,6 +26,7 @@ from contextlib import contextmanager
 _EXTERNAL_CONSOLE_TOGGLERS = {
     "RE Mesh Editor": "showConsole",
     "MHW Model Editor": "showConsole",
+    "MHW Model Editor - ShapeKeys": "showConsole",
 }
 
 

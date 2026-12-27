@@ -33,7 +33,7 @@ ADDED_SINCE = {
              "mhwi.preprocess_model",
              # Quick make: workspace, T-pose, convert, materials, export.
              "mhwi.quick_workspace", "mhwi.quick_tpose", "mhwi.quick_convert",
-             "mhwi.quick_materials", "mhwi.quick_export",
+             "mhwi.quick_materials", "mhwi.quick_export", "mhwi.open_mod_folder",
              # A VRChat avatar: import from its package, chains from its PhysBones.
              "mt.unity_import", "mhwi.quick_physics", "mhwi.make_mod",
              # The exported files, read back into a scene of their own.
@@ -307,6 +307,8 @@ def run():
                  - ((ADDED_PORT | ADDED_PRE_EXPORT) if game in ADDED_REE_GAMES else set()))
         assert not missing, f"{game} lost: {sorted(missing)}"
         assert not added, f"{game} gained unexpectedly: {sorted(added)}"
+    quick = _ops_in_order(gs.SECTIONS["mhwi"]["quick"])
+    assert quick.index("mhwi.open_mod_folder") == quick.index("mhwi.quick_export") + 1, quick
     total = sum(len(v) for v in new.values())
     print(f"  inventory vs {BEFORE_REF}    OK -> {total} buttons, none lost")
 
