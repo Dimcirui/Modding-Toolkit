@@ -80,7 +80,7 @@ class Chain:
         self.root, self.ignore, self.fields, self.colliders = root, ignore, fields, colliders
 
 
-def gather(sources, record, bones, missing_roots=None):
+def gather(sources, record, bones, missing_roots=None, *, mhwi=False, omitted=None):
     """``(chains, colliders, notes)`` from the recorded prefabs; *bones* is the set
     of the source armature's bone names (the body's names after merging)."""
     notes = {}
@@ -96,6 +96,9 @@ def gather(sources, record, bones, missing_roots=None):
         sc = reader.read(path)
         by_comp = {}
         bone_name = import_ops.bone_resolver(record, k, sc, bones)
+        removed = set(record.get("culled_bones", ())) if mhwi else set()
+        culled = import_ops.bone_resolver(record, k, sc, removed) if removed else None
+        parents = {o.parent for o in sc.objects.values()} if mhwi else set()
         avatar_root = sc.roots[0] if k == 0 and len(sc.roots) == 1 else None
         if (avatar_root is None or avatar_root.fbx is None or avatar_root.node != -1
                 or os.path.normcase(avatar_root.fbx.path) != os.path.normcase(record.get("fbx", ""))):
@@ -108,6 +111,10 @@ def gather(sources, record, bones, missing_roots=None):
             while go is not None and go not in seen:
                 seen.add(go)
                 if plane and go is avatar_root and None not in chain:
+                    return None, list(reversed(chain))
+                if (mhwi and plane and k > 0 and go.parent is None and go in sc.roots
+                        and go.fbx is not None and go.node == -1 and None not in chain):
+                    # A plane parented under the outfit's unskinned model root.
                     return None, list(reversed(chain))
                 b = bone_name(go)
                 if b is not None:
@@ -143,6 +150,14 @@ def gather(sources, record, bones, missing_roots=None):
             root = prefab_scene._root(sc, c)
             rb = bone_name(root) if root is not None else None
             if rb is None:                           # its bones were removed or not imported
+                if mhwi and root and omitted is not None:
+                    if culled and culled(root):
+                        omitted.setdefault("culled", []).append(key)
+                        continue
+                    if (root is c.owner and not c.refs["rootTransform"][0] and
+                            root not in parents and not any(f.get("endpointPosition", ()))):
+                        omitted.setdefault("empty", []).append(key)
+                        continue
                 notes["skipped"] = notes.get("skipped", 0) + 1
                 if missing_roots is not None:
                     missing_roots.append(f"{root.name} ({key})" if root else key)
@@ -217,6 +232,7 @@ class Plan:
     skipped: int
     scale: float
     missing_roots: list = field(default_factory=list)
+    omitted: dict = field(default_factory=dict)
 
     def protected(self):
         names = {n for p in self.paths for n in p.bones}
@@ -233,7 +249,7 @@ class Plan:
                     for key, ch in self.chains.items()},
             colliders=[[c.bone, c.chain, c.fields, c.name, c.key] for c in self.colliders],
             paths=[asdict(p) for p in self.paths], notes=self.notes, skipped=self.skipped,
-            missing_roots=self.missing_roots,
+            missing_roots=self.missing_roots, omitted=self.omitted,
             scale=self.scale), ensure_ascii=False, separators=(",", ":"))
 
     @classmethod
@@ -260,22 +276,25 @@ class Plan:
             if not chains and cols:
                 raise ValueError("colliders without PhysBones")
             return cls(chains, cols, paths, data["notes"], data["skipped"], data["scale"],
-                       data.get("missing_roots", []))
+                       data.get("missing_roots", []), data.get("omitted", {}))
         except (AttributeError, IndexError, KeyError, TypeError, ValueError) as e:
             raise ValueError(f"Invalid PhysBone snapshot: {e}") from e
 
 
-def prepare_graft(src, sources, add_end=True):
+def prepare_graft(src, sources, add_end=True, *, mhwi=False):
     """Freeze source membership and curve positions before any bone merges."""
     record = import_ops.read_source(src)
     if record is None:
         raise ValueError("no Unity source recorded on " + src.name)
     missing = []
-    chains, colliders, notes = gather(sources, record, set(src.data.bones.keys()), missing)
+    omitted = {}
+    chains, colliders, notes = gather(sources, record, set(src.data.bones.keys()), missing, mhwi=mhwi, omitted=omitted)
     skipped = notes.pop("skipped", 0)
     warnings = list(notes)
     paths = [p for ch in chains for p in physics_plan.plan_paths(src.data.bones, ch, add_end, warnings)]
-    return Plan({c.key: c for c in chains}, colliders, paths, warnings, skipped, _scale(src, record), missing)
+    if mhwi:
+        paths = physics_plan.nested_paths(src.data.bones, chains, paths, warnings)
+    return Plan({c.key: c for c in chains}, colliders, paths, warnings, skipped, _scale(src, record), missing, omitted)
 
 
 def finish_graft(context, src, tgt, plan, legacy=False):
@@ -323,7 +342,7 @@ def finish_graft(context, src, tgt, plan, legacy=False):
             if mapping.get(b.name, b.name) in tgt.data.bones}, ensure_ascii=False)
 
 
-def limit_frame(src, chain, bone, next_bone, t):
+def limit_frame(src, chain, bone, next_bone, t, *, segment_world=None):
     """(angle mode, angle, oval ratio, frame world rotation) of the node on *bone*, or None
     for no limit.  *next_bone* None: the segment is the PhysBone's endpoint offset."""
     f = chain.fields
@@ -331,7 +350,9 @@ def limit_frame(src, chain, bone, next_bone, t):
     if not lt or bone is None or bone not in src.data.bones:
         return None
     F, head = unity_frame(src, bone)
-    if next_bone is not None and next_bone in src.data.bones:
+    if segment_world is not None:
+        d = Cm.transposed() @ (F.transposed() @ segment_world)
+    elif next_bone is not None and next_bone in src.data.bones:
         delta = (src.matrix_world @ src.data.bones[next_bone].head_local) - head
         d = Cm.transposed() @ (F.transposed() @ delta)          # Unity bone-local direction
     else:

@@ -788,6 +788,11 @@ STRINGS = {
     "mhwi.quick.filter_select": {"ZH": "请先选择素体预制件", "EN": "Select the avatar prefab first."},
     "mhwi.quick.filter_done": {"ZH": "已取消勾选 {n} 个素体网格，可手动调整", "EN": "Unchecked {n} avatar meshes. Adjust individual selections as needed."},
     "mhwi.quick.filter_shared": {"ZH": "。另保留 {n} 个与追加包共用的网格", "EN": " Kept {n} meshes shared with added prefabs."},
+    "mhwi.quick.tail_result": {"ZH": "已检查 {n} 条物理链，补齐 {added} 根无权重尾骨", "EN": "Checked {n} chains. Added {added} unweighted tails."},
+    "mhwi.quick.tail_length": {"ZH": "{name} 的链内关节全部重合，无法确定尾骨方向。请检查原始骨架。", "EN": "No nonzero segment at {name}. Check the source skeleton."},
+    "mhwi.quick.tail_object": {"ZH": "补尾骨前请切换到物体模式", "EN": "Switch to Object Mode before repairing tips."},
+    "mhwi.quick.tail_name": {"ZH": "无法为 {name} 创建独立尾骨，已撤回本次补骨", "EN": "Cannot create a separate tip for {name}. Changes reverted."},
+    "mhwi.quick.tail_stale": {"ZH": "{n} 条链的尾骨仍有权重（{names}）。请从源模型重新转换，保留已有手工 CTC。", "EN": "{n} weighted CTC tails remain ({names}). Reconvert from source. Existing CTCs are preserved."},
     "mhwi.quick.part_label": {"ZH": "部位解锁 · 手臂/腰/腿增加可用编号", "EN": "Part unlock · extra ARM/WST/LEG IDs"},
     "mhwi.quick.ext_label": {"ZH": "扩骨 · 单部位超过 255 骨时允许", "EN": "Extended bones · over 255 per part"},
     "mhwi.quick.choice_help": {"ZH": "这两项怎么选？", "EN": "Which options do I need?"},
@@ -803,6 +808,16 @@ STRINGS = {
     "mhwi.quick.manual_install": {"ZH": "勾选不会安装游戏插件。", "EN": "Install game plugins separately."},
     "mhwi.quick.fixed_part_short": {"ZH": "ARM 有 {n} 根非末端骨，超过原生 50 个编号。选择部位解锁并安装 MHWI-PartPhysics，或关闭固定分件从源模型重试。仅扩骨不能解锁普通 ARM。", "EN": "ARM needs {n} non-terminal IDs, above 50. Enable part unlock and install MHWI-PartPhysics or rebuild with automatic allocation."},
     "mhwi.quick.fixed_wide_short": {"ZH": "{slot} 共 {n} 骨，超过单部位 255 骨。请开启扩骨并安装 MHWI-ExtendedBones，或关闭固定分件重试。部位解锁不提高总骨数。", "EN": "{slot} needs {n} bones, above 255. Enable ExtendedBones or rebuild with automatic allocation. Part unlock does not raise the total."},
+    "mhwi.quick.align_ctc_limits": {"ZH": "新建 CTC 时校准角度限制方向", "EN": "Align angle limits on CTC creation"},
+    "mhwi.quick.align_ctc_tip": {
+        "ZH": "按静止姿态朝向下一节点。关闭可沿用源方向。保留角度大小和已有手调。",
+        "EN": "Aim at the next node in the rest pose. Disable to keep source directions. "
+              "Limit angles and existing chains are preserved."},
+    "mhwi.quick.keep_source_limits": {"ZH": "保留 Unity 限制类型", "EN": "Keep Unity limit types"},
+    "mhwi.quick.keep_source_tip": {
+        "ZH": "新建 CTC 时保留 Unity 的圆锥、铰链和椭圆限制。默认将受限节点设为圆锥，自由节点保持自由。",
+        "EN": "Keep Unity cone, hinge and polar (oval) limits on new CTC chains. "
+              "By default, limited nodes use cones. Free nodes stay free."},
     "mhwi.quick.ext_tip": {
         "ZH": "仅在单个部位总骨数超过 255 时允许扩骨。需要 DX12 和 MHWI-ExtendedBones。其他部位仍需单独解锁。",
         "EN": "Extend parts over 255 bones using DX12 and MHWI-ExtendedBones. "
@@ -817,11 +832,15 @@ STRINGS = {
     "mhwi.quick.path": {"ZH": "请检查输出清单和路径 {path}", "EN": "Check the export manifest and path {path}"},
     "mhwi.quick.incomplete": {"ZH": "文件缺失、为空或内容不符。{path}", "EN": "Missing, empty or mismatched file {path}"},
     "mhwi.quick.edited": {"ZH": "已保留手工改动。请备份后移开该文件或另选输出目录。{path}", "EN": "Local changes were preserved. Back up and move this file or use another output folder. {path}"},
+    "mhwi.quick.cloth_names": {"ZH": "Unity Cloth 未转换。请手动检查 {names}", "EN": "Unity Cloth was not converted. Check {names} manually."},
+    "mhwi.quick.cloth_strip": {"ZH": "{name} 已拟合为 {n} 节 CTC 链，{count} 个顶点，{fixed} 个固定点。", "EN": "{name} fitted to a {n}-node CTC strip with {count} vertices and {fixed} pins."},
+    "mhwi.quick.cloth_order": {"ZH": "{name} 顶点顺序与 Cloth 约束不一致，已按高度重建上缘固定的权重。", "EN": "{name} Cloth order differs. Reconstructed top-pinned weights by height."},
     "mhwi.matcap.solid_fallback": {"EN": "Main texture missing, used the material's solid color for {n} materials: {names}", "ZH": "有 {n} 个材质的主贴图缺失，已使用材质调色板中的纯色。请核对 {names}"},
     "mhwi.matcap.required": {"EN": "Missing or conflicting active texture references ({n}): {names}", "ZH": "有 {n} 个启用的贴图槽引用缺失或冲突，请检查 {names}"},
     "mhwi.matcap.overwrite_note": {"EN": "Confirm to replace matching MRL3 entries and TEX files.", "ZH": "确认后将替换同名 MRL3 条目和贴图，请先保存手调结果。"},
     "mhwi.matcap.refresh_required": {"EN": "Existing materials could not be verified. Save your edits, then use Generate Materials to refresh, or export manually to keep the edits.", "ZH": "现有材质与来源或输出不一致。请备份手调结果后点“生成材质”确认重做，保留手调可改用手动导出。"},
     "mhwi.matcap.incomplete": {"EN": "Missing or duplicate MRL3 entries. Check the material list and source packages before exporting.", "ZH": "材质生成不完整或有重名，已停止直出。请核对材质列表与配套包后重新生成。"},
+    "mhwi.quick.ctc_conflict": {"EN": "{name} has multiple CTC collections or shares a CTC with another armature. Keep one collection per part and retry.", "ZH": "{name} 绑定了多个 CTC，或与其他骨架共用同一 CTC。请整理为每个部位独立一份后重试。"},
     "mhwi.quick.split_conflict": {"EN": "The same physics group affects both hair and body. Check object and material names or use automatic packing. Groups {names}", "ZH": "头发和身体共用了物理组，继续分件会破坏权重。请核对物体名和材质名，或改用自动分配。涉及 {names}"},
     "mhwi.quick.split_no_body": {"EN": "No BODY faces found. Check object and material names or use automatic packing.", "ZH": "未找到归属 BODY 的面，请核对物体名和材质名或改用自动分配。"},
     "mhwi.quick.id_budget": {"EN": "{slot} needs {n} IDs. At most {cap} are available in 150–511. Split or reduce the part.", "ZH": "{slot} 需要 {n} 个编号。150–511 内避开保留段后最多 {cap} 个，请重新分件或减少该部位的骨骼。"},

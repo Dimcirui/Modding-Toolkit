@@ -312,7 +312,7 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, r
 
 def _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base, mhwi=False):
     notes = rep["notes"]
-    reader = prefab_scene.Reader(_asset_path(sources.guids), notes)
+    reader = prefab_scene.Reader(_asset_path(sources.guids), notes, keep_cloth=mhwi)
     # Scope numbers are permanent instance IDs. On append leave the old
     # entries in place without reading their prefabs or importing their FBXs.
     previous = read_source(base)
@@ -374,6 +374,11 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
             ob[KEY_OWNER] = owner_of[path]
             ob[KEY_MESH] = mesh_key(path, node)
             ob[KEY_RENDERER] = ids.get(rend, f"{owner_of[path]}:{ob[KEY_MESH]}")
+            if mhwi and rend.owner is not None:
+                cloth = next((c for c in rend.owner.comps
+                              if c.kind == "Cloth" and c.enabled and not c.removed), None)
+                if cloth is not None:
+                    ob["mtk_unity_cloth"] = cloth.text
             if require_armature and ob.data.polygons and not ob.data.uv_layers:
                 # Some MatCap accessories never had UVs. RE requires UV0
                 # even when the material only samples the view normal.
@@ -515,7 +520,13 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
     except LilToonError as e:                       # the material step reports the same clash
         notes["preview: " + str(e).splitlines()[0]] = 1
     if cull:
+        before = set(body.data.bones.keys()) if mhwi else set()
         rep["culled"] = _cull(context, body, scopes)
+        removed = before.difference(body.data.bones.keys())
+        if removed:
+            record = read_source(body)
+            record["culled_bones"] = sorted(removed.union(record.get("culled_bones", ())))
+            body[KEY_SOURCE] = json.dumps(record, ensure_ascii=False)
 
 
 def _record_source(body, avatar, primary, outfits, names_map, owner_of, merge_roots, unused_branches, private):

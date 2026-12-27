@@ -106,13 +106,19 @@ def _finish(op, context, ref, meshes):
     from ...core import export_autofix, pose_bake
     from ...core.mdf_generator_base import _separate_mesh_by_material
     from ...core.unity import physics_ctc
-    # 改名、拆分之后就对不上 PhysBone 计划里的骨名了
-    physics_ctc.stamp(context, qm.armature(qm.obj_prop(ref, qm.KEY_SRC)), ref)
+    from . import unity_cloth
+    unity_cloth.convert(op, context, ref, meshes)
     _separate_mesh_by_material(context, qm.mesh_collection_of(ref))
     meshes = pose_bake.attached_meshes(ref)
     limit = export_autofix.max_influences('MHWI')
     for obj in meshes:
         export_autofix._clean_weights(obj, limit)
+    from . import ctc_tips
+    checked, added = ctc_tips.repair(context, ref, meshes)
+    if checked:
+        op.report({'INFO'}, T("mhwi.quick.tail_result").format(n=checked, added=added))
+    # Include the repaired tips in the durable identity map and in all budgets.
+    physics_ctc.stamp(context, qm.armature(qm.obj_prop(ref, qm.KEY_SRC)), ref)
     renumber_physics(op, context, ref)
     return meshes
 
@@ -175,6 +181,8 @@ class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     unity_cull_chains: bpy.props.BoolProperty(default=True)
     matcap_materials: bpy.props.CollectionProperty(type=MatCapMaterial)
     bind_physics: bpy.props.BoolProperty(default=True)
+    align_ctc_limits: bpy.props.BoolProperty(default=True, description=_workspace_tip("mhwi.quick.align_ctc_tip"))
+    keep_source_limits: bpy.props.BoolProperty(default=False, description=_workspace_tip("mhwi.quick.keep_source_tip"))
     prefer_body_arm: bpy.props.BoolProperty(default=False)
     allow_extended: bpy.props.BoolProperty(default=False, description=_workspace_tip("mhwi.quick.ext_tip"))
     show_physics_help: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
@@ -302,6 +310,8 @@ def draw_workspace(layout, context, make_mod=False):
     if qm.is_vrchat(ws):
         from ...core import mhwi_extended
         col.prop(ws, "prefer_body_arm", text=T("mhwi.quick.body_arm"))
+        col.prop(ws, "align_ctc_limits", text=T("mhwi.quick.align_ctc_limits"))
+        col.prop(ws, "keep_source_limits", text=T("mhwi.quick.keep_source_limits"))
         from ...core.standard_ops import mhwi_unlock_prefs
         prefs = mhwi_unlock_prefs(context)
         unlocked = bool(getattr(prefs, "mhwi_physics_unlocked", False))
@@ -738,6 +748,28 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
         return {'FINISHED'} if made["materials"] else {'CANCELLED'}
 
 
+def _ctc_tasks(plan, parts):
+    """Return existing armatures to keep and names of parts that still need CTC."""
+    from ...core.unity import physics_ctc
+    if any(arm is None for arm, _ in parts):
+        raise ValueError(T("mhwi.quick.no_plan"))
+    assigned, missing = physics_ctc.assign_paths(plan, parts)
+    if missing:
+        raise ValueError(T("mhwi.quick.physics_missing").format(
+            n=len(missing), names=", ".join(missing[:8])))
+    owners, keep, pending = {}, [], []
+    for part in assigned:
+        bound = ctc_bound(part.arm)
+        if len(bound) > 1 or (bound and bound[0] in owners):
+            raise ValueError(T("mhwi.quick.ctc_conflict").format(name=part.arm.name))
+        if bound:
+            owners[bound[0]] = part.arm
+            keep.append(part.arm)
+        elif part.chains:
+            pending.append(part.stem)
+    return keep, pending
+
+
 class MHWI_OT_QuickPhysics(bpy.types.Operator):
     bl_idname = "mhwi.quick_physics"
     bl_label = "Create Chains from PhysBones"
@@ -762,15 +794,22 @@ class MHWI_OT_QuickPhysics(bpy.types.Operator):
             return {'CANCELLED'}
         parts = [(_armature_in(col), col.name[:-5] if col.name.endswith(".mod3") else col.name)
                  for col in part_collections(mesh_col).values()]
-        if not self._numbered(arm for arm, _stem in parts):
-            return {'CANCELLED'}
-        existing = [arm.name for arm, _stem in parts if ctc_bound(arm)]
-        if existing:
-            self.report({'WARNING'}, T("mhwi.quick.physics_exists").format(names=", ".join(existing)))
-            return {'CANCELLED'}
-        qm.restore_rest(ref)
         try:
-            rep = physics_ctc.build(context, src, ref, parts, SOLE_OFFSET_Z)
+            from ...core.unity import physics
+            plan = physics.Plan.load(ref[physics.KEY_PLAN])
+            keep, pending = _ctc_tasks(plan, parts)
+            from . import ctc_tips
+            ctc_tips.validate(plan, parts)
+            if not self._numbered(arm for arm, _stem in parts):
+                return {'CANCELLED'}
+            if keep and not pending:
+                self.report({'WARNING'}, T("mhwi.quick.physics_exists").format(
+                    names=", ".join(arm.name for arm in keep)))
+                return {'CANCELLED'}
+            qm.restore_rest(ref)
+            ws = context.scene.mhwi_quick_ws
+            rep = physics_ctc.build(context, src, ref, parts, SOLE_OFFSET_Z, preserve=keep,
+                                    align_limits=ws.align_ctc_limits, keep_source_limits=ws.keep_source_limits)
         except (ValueError, KeyError, RuntimeError) as e:
             self.report({'ERROR'}, T("core.quick_chain_ops.unity_failed").format(err=e))
             return {'CANCELLED'}
@@ -939,7 +978,13 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
         if plan is None or not plan.paths:
             self.report({'INFO'}, T("core.unity_flow.no_physics"))
             return True
-        if any(ctc_bound(_armature_in(col)) for col in part_collections(mesh_col).values()):
+        parts = [(_armature_in(col), col.name) for col in part_collections(mesh_col).values()]
+        try:
+            _keep, pending = _ctc_tasks(plan, parts)
+        except ValueError as exc:
+            self.report({'ERROR'}, str(exc))
+            return False
+        if not pending:
             return True
         qm.select_only(context, (ref,), ref)
         return quick_flow._call(self, "chains", bpy.ops.mhwi.quick_physics)

@@ -861,7 +861,7 @@ def _mapped_source_bones(context, src, aux=True):
     return out
 
 
-def _share_constraints(op, context, src, sources, plan):
+def _share_constraints(op, context, src, sources, plan, *, defer_cloth=False):
     """Weight of constrained helper bones onto the bones they follow (unity/constraints)."""
     from .unity import constraint_weights
     keep = _mapped_source_bones(context, src, aux=op.keep_twist) | {n for p in plan.paths for n in p.bones}
@@ -873,8 +873,11 @@ def _share_constraints(op, context, src, sources, plan):
     if rep["unsupported"]:
         op.report({'WARNING'}, T("core.unity.constraints_lost").format(
             n=len(rep["unsupported"]), names=shown(rep["unsupported"])))
-    if rep["cloth"]:
+    if rep["cloth"] and not (defer_cloth and any(
+            ob.get("mtk_unity_cloth") for ob in pose_bake.attached_meshes(src))):
         op.report({'WARNING'}, T("core.unity.cloth_lost").format(n=rep["cloth"]))
+        if rep.get("cloth_names") and hasattr(context.scene, "mhwi_quick_ws") and op.bl_idname.startswith("mhwi."):
+            op.report({'WARNING'}, T("mhwi.quick.cloth_names").format(names=shown(rep["cloth_names"])))
 
 
 def bind_unweighted_meshes(src):
@@ -1264,7 +1267,8 @@ def run_convert(op, context, profile):
         from .liltoon.pipeline import LilToonError
         ws = getattr(context.scene, profile.ws_attr, None)
         try:
-            unity_plan = physics.prepare_graft(src, import_ops.sources_of(ws), op.add_end)
+            unity_plan = physics.prepare_graft(src, import_ops.sources_of(ws), op.add_end,
+                                               mhwi=profile.game_code == "MHWI")
         except (ValueError, OSError, LilToonError) as e:
             op.report({'ERROR'}, T("core.quick_chain_ops.unity_failed").format(err=e))
             return {'CANCELLED'}
@@ -1272,7 +1276,8 @@ def run_convert(op, context, profile):
             protected = unity_plan.protected()
             merge_names = [n for n in merge_names if n not in protected]
         if profile.share_constraints:
-            _share_constraints(op, context, src, import_ops.sources_of(ws), unity_plan)
+            _share_constraints(op, context, src, import_ops.sources_of(ws), unity_plan,
+                               defer_cloth=profile.game_code == 'MHWI' and op.rebind)
 
     # 1. selected bones (helpers, facial) merge into parents with their weights.
     #    Expressions go through shape keys (SKS): no facial weights are kept

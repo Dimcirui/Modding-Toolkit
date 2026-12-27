@@ -68,6 +68,37 @@ def plan_paths(bones, chain, add_end, notes):
     return out
 
 
+def nested_paths(bones, chains, paths, warnings):
+    """Reserve a nested PhysBone's nodes without dropping its parent's leading span.
+
+    A root excluded by MultiChild belongs to the ancestor as its last joint.
+    The nested paths then retain their authored local anchors and settings.
+    """
+    depth = {ch.key: len(bones[ch.root].parent_recursive) for ch in chains}
+    owner = {}
+    for p in paths:
+        for name in p.bones:
+            if name not in owner or depth[p.component] > depth[owner[name]]:
+                owner[name] = p.component
+    result = []
+    for p in paths:
+        start = 0
+        while start < len(p.bones):
+            if owner[p.bones[start]] != p.component:
+                start += 1
+                continue
+            end = start + 1
+            while end < len(p.bones) and owner[p.bones[end]] == p.component:
+                end += 1
+            endpoint = p.endpoint and end == len(p.bones)
+            if end - start + int(endpoint) < 2:
+                warnings.append(f"{p.bones[start]}: nested component leaves no dynamic segment")
+            else:
+                result.append(Path(p.component, p.bones[start:end], p.positions[start:end], endpoint))
+            start = end
+    return result
+
+
 def bind_paths(paths, target_bones, mapping, notes):
     """Bind only source members; never traverse children of a mapped game bone.
 

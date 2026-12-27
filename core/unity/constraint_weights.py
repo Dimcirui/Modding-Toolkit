@@ -7,7 +7,7 @@ import numpy as np
 from . import constraints, import_ops, prefab_scene
 
 
-def _gather(sources, record, bones):
+def _gather(sources, record, bones, cloth_names=None):
     """({bone: [(fields, source bones)]}, number of live Cloth components)."""
     reader = prefab_scene.Reader(import_ops._asset_path(sources.guids))
     found, cloth = {}, 0
@@ -16,7 +16,11 @@ def _gather(sources, record, bones):
             continue
         sc = reader.read(path)
         bone_of = import_ops.bone_resolver(record, k, sc, bones)
-        cloth += sum(c.kind == "Cloth" and c.live() for c in dict.fromkeys(sc.comps.values()))
+        for c in dict.fromkeys(sc.comps.values()):
+            if c.kind == "Cloth" and c.live():
+                cloth += 1
+                if cloth_names is not None:
+                    cloth_names.append(c.owner.name or os.path.basename(path))
         for target, fields, refs in prefab_scene.bone_constraints(sc):
             bone = bone_of(target)
             if bone is not None:
@@ -47,11 +51,11 @@ def apply(src, meshes, sources, keep):
     """Share the weight of the constrained bones of *src* that will not survive as
     bones of their own.  *keep*: bones driven otherwise (mapped, simulated).
     Returns dict(shared, unsupported, cloth): bone names, bone names, a count."""
-    rep = {"shared": [], "unsupported": [], "cloth": 0}
+    rep = {"shared": [], "unsupported": [], "cloth": 0, "cloth_names": []}
     record = import_ops.read_source(src)
     if record is None:
         return rep
-    found, rep["cloth"] = _gather(sources, record, set(src.data.bones.keys()))
+    found, rep["cloth"] = _gather(sources, record, set(src.data.bones.keys()), rep["cloth_names"])
     found = {b: rows for b, rows in found.items() if b not in keep}
     skin = _skin(meshes, found)
     head = {b.name: np.array(src.matrix_world @ b.head_local) for b in src.data.bones}

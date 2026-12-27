@@ -152,9 +152,10 @@ def _blocks(path):
 class Reader:
     """Reads prefabs against one GUID table (``guid -> path``)."""
 
-    def __init__(self, asset_path, notes=None):
+    def __init__(self, asset_path, notes=None, *, keep_cloth=False):
         self.asset_path = asset_path     # guid -> file path or None
         self.notes = {} if notes is None else notes
+        self.keep_cloth = keep_cloth  # Only retain large coefficient arrays for cloth conversion.
         self._trees = {}
 
     def note(self, msg):
@@ -315,6 +316,8 @@ class Reader:
                     c.refs["m_Bones"] = _list_ids(doc, "m_Bones")
             elif kind == "MeshFilter":
                 mesh_filters[owner] = _ref(_field(doc, "m_Mesh"))
+            elif kind == "Cloth" and self.keep_cloth:
+                c.text = doc
             elif kind == "MonoBehaviour":
                 c.script = _ref(_field(doc, "m_Script"))
                 c.text = doc

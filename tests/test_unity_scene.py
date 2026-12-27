@@ -111,6 +111,18 @@ def run():
     print("  fileID hash                     OK -> XXH64 + Unity's vectors")
 
     tmp = tempfile.mkdtemp(prefix="mtk_unity_")
+    # The generic reader still counts live Cloth components but only MHWI
+    # requests the per-vertex coefficients during import, including appends.
+    cloth = os.path.join(tmp, "Cloth.prefab")
+    with open(cloth, "w", encoding="utf8") as f:
+        f.write("--- !u!1 &1\nGameObject:\n  m_Name: Dress\n  m_IsActive: 1\n"
+                "--- !u!4 &2\nTransform:\n  m_GameObject: {fileID: 1}\n  m_Father: {fileID: 0}\n"
+                "--- !u!183 &3\nCloth:\n  m_GameObject: {fileID: 1}\n  m_Enabled: 1\n"
+                "  m_Coefficients:\n  - maxDistance: 0.25\n")
+    plain = scene.Reader({}.get).read(cloth).comps[3]
+    kept = scene.Reader({}.get, keep_cloth=True).read(cloth).comps[3]
+    assert plain.live() and kept.live() and plain.kind == kept.kind == "Cloth"
+    assert not plain.text and "maxDistance: 0.25" in kept.text
     body = os.path.join(tmp, "Body.fbx")
     write_fbx(body, [(10, "Armature", "Null"), (11, "Hips", "LimbNode"), (12, "Spine", "LimbNode"),
                      (20, "Body", "Mesh"), (21, "Under", "Mesh")],

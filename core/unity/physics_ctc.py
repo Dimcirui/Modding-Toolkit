@@ -78,20 +78,28 @@ class _Part:
         return len(self.arm.data.bones[self.bones[planned]].parent_recursive)
 
 
-def build(context, src, ref, parts, sole_z):
+def assign_paths(plan, parts):
+    """Use one deterministic owner per path, before excluding hand-edited parts."""
+    assigned = [_Part(arm, stem) for arm, stem in parts]
+    missing = []
+    for path in plan.paths:
+        part = next((p for p in assigned if all(t in p.bones for t in path.targets)), None)
+        if part is None:
+            missing.append(path.targets[0])
+        else:
+            part.chains.append(path)
+    return assigned, missing
+
+
+def build(context, src, ref, parts, sole_z, *, preserve=(), align_limits=True, keep_source_limits=False):
     """*parts*: ``[(armature, collection stem)]``, the body first.  Returns a report dict."""
     plan = physics.Plan.load(ref[physics.KEY_PLAN])
     rep = dict(chains=0, nodes=0, colliders=0, limits=0, collections=[], notes=list(plan.notes),
-               skipped=plan.skipped, missing_roots=plan.missing_roots, missing=[], planes_skipped=[],
-               inside_skipped=[], collider_failed=[], shrunk=0, freed=0, contacts=[], floor=0)
+               skipped=plan.skipped, omitted=plan.omitted, missing_roots=plan.missing_roots, missing=[], planes_skipped=[],
+               inside_skipped=[], collider_failed=[], shrunk=0, freed=0, contacts=[], floor=0,
+               calibrated=0, cone_from_hinge=0, cone_from_oval=0)
     names = json.loads(ref[KEY_BONES])
-    parts = [_Part(arm, stem) for arm, stem in parts]
-    for path in plan.paths:
-        part = next((p for p in parts if all(t in p.bones for t in path.targets)), None)
-        if part is None:
-            rep["missing"].append(path.targets[0])
-        else:
-            part.chains.append(path)
+    parts, rep["missing"] = assign_paths(plan, parts)
     if context.mode != 'OBJECT':
         bpy.ops.object.mode_set(mode='OBJECT')
     created = []
@@ -100,8 +108,9 @@ def build(context, src, ref, parts, sole_z):
     previous = tool.ctcCollection
     try:
         for part in parts:
-            if part.chains:
-                _build_part(context, src, plan, part, names, sole_z, rep, created)
+            if part.chains and part.arm not in preserve:
+                _build_part(context, src, plan, part, names, sole_z, rep, created,
+                            align_limits=align_limits, keep_source_limits=keep_source_limits)
     except Exception:
         tool.ctcCollection = previous
         for ob in set(bpy.data.objects) - before:
@@ -147,7 +156,13 @@ def _colliders(src, plan, part, types, names, sole_z, rep):
             continue
         centre, axis, r, half = physics.collider_world(src, c, plan.scale)
         if f["shapeType"] == 2:
-            if abs(axis.z) >= FLOOR_LEVEL and abs(centre.z - sole_z) <= FLOOR_HEIGHT:
+            # A root plane is stored in FBX ground space before ref_lift.
+            # Bone-bound planes already follow the pelvis-centred model.
+            z = centre.z if c.bone is None else centre.z + sole_z
+            named_ground = any(x in c.name.casefold() for x in ("floor", "ground", "地面"))
+            # A shoe pedestal may put an explicitly marked floor below the sole.
+            close = abs(z) <= FLOOR_HEIGHT or (named_ground and -2*FLOOR_HEIGHT <= z < 0)
+            if axis.z >= FLOOR_LEVEL and close:
                 floor.update(users)
             else:
                 rep["planes_skipped"].append(c.name)
@@ -204,6 +219,63 @@ def _node_shape(plan, path, i, heads, own, others, floor, rep):
     return shape, radius
 
 
+def _fit_contacts(plan, part, types, colliders, floor, rep):
+    """Fit generated CTC nodes against their authored model colliders, in metres.
+
+    Freeze the original choice of sphere/capsule and apply radius changes only.
+    Endpoints alone miss contacts along a capsule. Leave at least GAP plus a
+    small round-trip allowance for file-unit and float32 conversions.
+    """
+    gap = rest_clearance.GAP + 0.000002
+    shapes, contacts, reduced = {}, {}, {}
+    for path in part.chains:
+        key = id(path)
+        own = ([c for c in plan.chains[path.component].colliders if c in colliders]
+               if types.get(path.targets[0]) != "body_jiggle" else [])
+        others = [colliders[c] for c in colliders if c not in own] if own else []
+        heads = [part.head(t) for t in path.targets]
+        for i in range(len(heads)):
+            shape, radius = _node_shape(plan, path, i, heads, own, others, key in floor, rep)
+            shapes[key, i] = shape, radius, False
+            if not shape or not own:
+                continue
+            a = np.array(heads[i])
+            b = np.array(heads[i + 1]) if shape == CAPSULE else a
+            minimum = min(radius, rest_clearance.MIN_NODE_RADIUS)
+            near = []
+            for col in own:
+                _, c, d, r = colliders[col]
+                dist = float(rest_clearance._axis_distance(a, b, np.array(c), np.array(d)))
+                if dist < r + radius + gap:
+                    near.append((col, dist))
+            if not near:
+                continue
+            contacts[key, i] = near
+            # Only pull in a collider if a minimal node still cannot clear it.
+            # Large apparent errors need a manual fix, not a much smaller CCL.
+            if all(dist - minimum - gap >= max(r - .005, .90 * r)
+                   for col, dist in near for r in [colliders[col][3]]):
+                for col, dist in near:
+                    reduced[col] = min(reduced.get(col, colliders[col][3]), dist - minimum - gap)
+
+    # All chains of this part share the CCL, so settle each envelope once.
+    for col, new_radius in reduced.items():
+        bone, p, q, previous = colliders[col]
+        if new_radius < previous:
+            colliders[col] = bone, p, q, new_radius
+            rep.setdefault("collider_adjustments", []).append((col.name, previous, new_radius))
+    for key, near in contacts.items():
+        shape, radius, _ = shapes[key]
+        room = min(dist - colliders[col][3] for col, dist in near)
+        if room - gap < radius:
+            target = max(min(radius, rest_clearance.MIN_NODE_RADIUS), room - gap)
+            if target < radius and target + rest_clearance.GAP <= room:
+                radius = target
+                rep["shrunk"] += 1
+        shapes[key] = shape, radius, room < radius + rest_clearance.GAP
+    return shapes
+
+
 def _frame(part, path, i, W):
     """The angle limit frame in the bone's axes; *W* None: X towards the next bone."""
     rot = part.matrix(path.targets[i]).to_3x3().normalized()
@@ -217,13 +289,55 @@ def _frame(part, path, i, W):
     return (rot.transposed() @ W).to_4x4()
 
 
-def _build_part(context, src, plan, part, names, sole_z, rep, created):
+def _aligned_frame(part, path, i, orient):
+    """Match MHW Model Editor align_frames on the final chain, in rest pose.
+
+    The editor writes this direction directly in CTC frame space.  Do not
+    apply the inverse bone basis again or use the active Blender selection.
+    """
+    if i + 1 == len(path.targets):
+        return Matrix.Identity(4)
+    delta = part.head(path.targets[i + 1]) - part.head(path.targets[i])
+    if delta.length_squared < 1e-16:
+        return Matrix.Identity(4)
+    direction = Vector((delta.x, delta.z, -delta.y))
+    axis = Vector((1., 0., 0.))
+    rotation = orient(axis, direction)
+    # Rodrigues' 1/(1+dot) loses precision for nearly antiparallel vectors.
+    if not math.isfinite(rotation.determinant()) or abs(rotation.determinant() - 1.) > 1e-5:
+        rotation = axis.rotation_difference(direction.normalized()).to_matrix()
+    return rotation.to_4x4()
+
+
+def _set_limit(node, lim, rep, *, keep_source_limits=False):
+    """Initialize a new node's angle mode and return the source frame independently of the mode."""
+    if lim is None:
+        # Free segments and unweighted tips must not inherit the editor's default cone.
+        node.AngleMode = 0
+        return None
+    mode, node.AngleLimitRadius, ratio, frame = lim
+    node.AngleMode = int(ANGLE_MODES[mode]) if keep_source_limits else 1
+    if mode == "4":
+        # Preserve the oval aspect ratio even if the user switches back to oval later.
+        node.WidthRate = ratio
+    if not keep_source_limits:
+        if mode == "2":
+            rep["cone_from_hinge"] += 1
+        elif mode == "4":
+            rep["cone_from_oval"] += 1
+    rep["limits"] += 1
+    return frame
+
+
+def _build_part(context, src, plan, part, names, sole_z, rep, created, *, align_limits, keep_source_limits):
     ctc, ccl = _editor("ctc.file_ctc"), _editor("ccl.file_ccl")
+    orient = _editor("common.blender_functions").orientVectorPair if align_limits else None
     make_chains = _editor("ctc.ctc_functions").importChains
     make_colliders = _editor("ccl.ccl_functions").importCollisions
     context.view_layer.update()
     types = _types(part)
     colliders, floor = _colliders(src, plan, part, types, names, sole_z, rep)
+    fitted = _fit_contacts(plan, part, types, colliders, floor, rep)
     # a chain is solved after the one it hangs from
     order = sorted(part.chains, key=lambda p: part.depth(p.targets[0]))
 
@@ -232,14 +346,19 @@ def _build_part(context, src, plan, part, names, sole_z, rep, created):
         ch = plan.chains[path.component]
         part_type = types.get(path.targets[0])
         own = [c for c in ch.colliders if c in colliders] if part_type != "body_jiggle" else []
-        others = [colliders[c] for c in colliders if c not in own] if own else []
-        heads = [part.head(t) for t in path.targets]
-        values = physbone_ctc.chain_values(ch.fields, part_type)
+        cloth = ch.fields.get("mhwiCloth", False)
+        if cloth:
+            values = dict(Gravity=(0., -8.2 * ch.fields["gravity"], 0.),
+                          Damping=.012 + .065 * ch.fields["damping"],
+                          SpringCoef=.005 + .012 * ch.fields["bending"],
+                          TransForceCoef=.30, LimitForce=.65, WindRate=.4)
+        else:
+            values = physbone_ctc.chain_values(ch.fields, part_type)
         chain = ctc.Chain()
         chain.NodeCount = len(path.targets)
         chain.CollisionAttrFlag.asInt32 = ((physbone_ctc.COLLIDE_MODEL if own else 0)
                                            | (physbone_ctc.COLLIDE_GROUND if id(path) in floor else 0))
-        chain.ChainAttrFlag.asInt32 = physbone_ctc.chain_flags(ch.fields)
+        chain.ChainAttrFlag.asInt32 = 0x27 if cloth else physbone_ctc.chain_flags(ch.fields)
         rep["floor"] += id(path) in floor
         for key, v in values.items():               # file units: cm
             setattr(chain, key, [x * 100.0 for x in v] if key == "Gravity"
@@ -248,23 +367,27 @@ def _build_part(context, src, plan, part, names, sole_z, rep, created):
         for i, planned in enumerate(path.targets):
             node = ctc.Node()
             node.BoneName = part.bones[planned]
-            shape, radius = _node_shape(plan, path, i, heads, own, others, id(path) in floor, rep)
+            shape, radius, hit = fitted[id(path), i]
             node.CollisionShape, node.BoneColRadius = shape, radius * 100.0
-            if shape and not touching:
-                p = np.array(heads[i])
-                touching = any(rest_clearance._axis_distance(p, p, np.array(c), np.array(d)) - r < radius
-                               for _b, c, d, r in (colliders[k] for k in own))
+            touching |= hit
             last = i + 1 == len(path.targets) or path.source(i) is None
-            lim = None if last else physics.limit_frame(src, ch, path.source(i), path.source(i + 1), path.sample(i))
-            if lim is None:
-                node.AngleMode, W = 0, None
+            if cloth:
+                node.Mass = 40. + 25. * path.sample(i)
+                lim = None if last else ("1", math.radians(21. + 16. * path.sample(i)), 1., None)
             else:
-                mode, node.AngleLimitRadius, ratio, W = lim
-                node.AngleMode = int(ANGLE_MODES[mode])
-                if mode == "4":
-                    node.WidthRate = ratio
-                rep["limits"] += 1
-            node.NodeMatrix.matrix = _frame(part, path, i, W)
+                segment = None
+                if not last and path.source(i + 1) is None and not any(ch.fields.get("endpointPosition", ())):
+                    # A repaired segment belongs to this path only. Sibling
+                    # paths can share the component but point different ways.
+                    segment = part.head(path.targets[i + 1]) - part.head(planned)
+                lim = None if last else physics.limit_frame(
+                    src, ch, path.source(i), path.source(i + 1), path.sample(i), segment_world=segment)
+            W = _set_limit(node, lim, rep, keep_source_limits=keep_source_limits)
+            if align_limits:
+                node.NodeMatrix.matrix = _aligned_frame(part, path, i, orient)
+                rep["calibrated"] += 1
+            else:
+                node.NodeMatrix.matrix = _frame(part, path, i, W)
             chain.NodeList.append(node)
         if touching:
             rep["contacts"].append(path.targets[0])
