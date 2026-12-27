@@ -93,6 +93,8 @@ class QuickProfile:
     #: text-key overrides {shared key: game key}, for messages that name the game
     keys: dict = field(default_factory=dict)
     extra: dict = field(default_factory=dict)
+    # Source fitting that still needs the untouched native landmarks.
+    pre_snap: Optional[Callable] = None
 
 
 def tr(profile, key):
@@ -673,6 +675,8 @@ def calc_y_offset(source_arm_obj, ref_arm_obj, detected_preset, ref_bones):
 
 def align_pair(context, src, ref, profile, *, optimize=True):
     """Snap the reference's base bones onto the source, then the game's fixups."""
+    if profile.pre_snap is not None:
+        profile.pre_snap(context, src, ref)
     select_only(context, (src, ref), ref)
     bpy.ops.modder.universal_snap()
     src[KEY_ALIGNED] = True

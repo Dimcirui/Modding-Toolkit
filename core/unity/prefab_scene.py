@@ -609,7 +609,8 @@ def blendshape_syncs(scope):
     for c in scope.comps.values():
         if c.kind != "MonoBehaviour" or not c.live() or "\n  Bindings:" not in c.text or "ReferenceMesh:" not in c.text:
             continue
-        pairs = re.findall(r"ReferenceMesh:\s*\n\s+referencePath: ?([^\n]*)\n\s+Blendshape: ?([^\n]*)\n"
+        pairs = re.findall(r"ReferenceMesh:\s*\n\s+referencePath: ?([^\n]*)\n"
+                           r"(?:[ \t]+targetObject:[^\n]*\n)?\s+Blendshape: ?([^\n]*)\n"
                            r"\s+LocalBlendshape: ?([^\n]*)", c.text)
         if pairs:
             out.append((c.owner, [(a.strip(), b.strip(), (l.strip() or b.strip())) for a, b, l in pairs]))

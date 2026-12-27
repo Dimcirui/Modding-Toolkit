@@ -221,7 +221,7 @@ def mesh_key(path, node):
     return os.path.normcase(os.path.abspath(path)) + "|" + node
 
 
-def mesh_entries(sources, avatar, outfits=()):
+def mesh_entries(sources, avatar, outfits=(), *, shared_keys=None):
     """Mesh key, display name, prefab label, default visibility and source prefab."""
     reader = prefab_scene.Reader(_asset_path(sources.guids))
     out, seen = [], set()
@@ -233,6 +233,9 @@ def mesh_entries(sources, avatar, outfits=()):
             if key not in seen:
                 seen.add(key)
                 out.append((key, node, label, live, p))
+            elif shared_keys is not None:
+                # The importer has only one tick per (FBX, node) across all prefabs.
+                shared_keys.add(key)
     return out
 
 
@@ -251,12 +254,16 @@ def outfit_paths(ws):
 def fill_mesh_list(ws, sources):
     """Refill the workspace's mesh list from its avatar and outfits, keeping the ticks
     of meshes already listed.  Empties it when there is no avatar to read."""
+    avatar = resolve_avatar(ws, sources)
+    entries = mesh_entries(sources, avatar, outfit_paths(ws)) if avatar is not None else []
+    set_mesh_entries(ws, entries)
+
+
+def set_mesh_entries(ws, entries):
+    """Commit a complete scan only after all source prefabs were read successfully."""
     old = {m.key: m.keep for m in ws.unity_meshes}
     ws.unity_meshes.clear()
-    avatar = resolve_avatar(ws, sources)
-    if avatar is None:
-        return
-    for key, name, label, live, prefab in mesh_entries(sources, avatar, outfit_paths(ws)):
+    for key, name, label, live, prefab in entries:
         m = ws.unity_meshes.add()
         m.key, m.name, m.source, m.keep = key, name, label, old.get(key, live)
         m.prefab = prefab
@@ -272,7 +279,7 @@ def refresh_mesh_list(op, ws):
 
 
 def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, require_armature=False,
-                 *, base=None):
+                 *, base=None, mhwi=False):
     """Import the meshes of *avatar* and *outfits* (prefab paths) that are ticked:
     *ticks* maps ``mesh_key`` to a bool; a mesh it does not list (or no *ticks*)
     follows its default.  *cull*: remove the physics chains left without weight.
@@ -284,7 +291,7 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, r
     before = set(bpy.data.objects)
     selected, active = list(context.selected_objects), context.view_layer.objects.active
     try:
-        _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base)
+        _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base, mhwi)
         if require_armature and rep["models"] and rep["armature"] is None:
             raise ValueError(T("core.unity_flow.no_armature"))
     except Exception:
@@ -303,7 +310,7 @@ def import_unity(context, sources, avatar, outfits=(), ticks=None, cull=False, r
     return rep
 
 
-def _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base):
+def _import_models(context, sources, avatar, outfits, ticks, cull, require_armature, rep, base, mhwi=False):
     notes = rep["notes"]
     reader = prefab_scene.Reader(_asset_path(sources.guids), notes)
     # Scope numbers are permanent instance IDs. On append leave the old
@@ -350,6 +357,9 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
             rep["ascii"].append(os.path.basename(path))
             continue
         made = _import_fbx(context, path, coll)
+        if mhwi and owner_of[path] and len(arms.get(primary, ())) == 1:
+            from .mhwi_fit import outfit_transform
+            outfit_transform(context, scopes[owner_of[path]][1], made, arms[primary][0])
         rep["models"].append(os.path.basename(path))
         nodes = reader._load(path)[0]
         by_node, dup = _by_node(made, nodes)
@@ -416,6 +426,9 @@ def _import_models(context, sources, avatar, outfits, ticks, cull, require_armat
     rep["armature"] = body
     # Blendshape Sync: outfit shape keys follow the body's
     body_meshes = {node: ob for (path, node), ob in objects.items() if path == primary}
+    if mhwi and not previous:
+        from .mhwi_fit import clothing_defaults
+        clothing_defaults(body_meshes, scopes, obj_of, objects)
     if previous:
         for ob in qm.mesh_collection_of(base[qm.KEY_REF]).all_objects:
             key = ob.get(KEY_MESH, "")
@@ -710,7 +723,7 @@ class MT_OT_UnityImport(bpy.types.Operator):
         ticks = {m.key: m.keep for m in ws.unity_meshes} or None
         try:
             rep = import_unity(context, sources, prefab, outfits, ticks, cull=ws.unity_cull_chains,
-                               require_armature=self.require_armature)
+                               require_armature=self.require_armature, mhwi=self.ws_attr == "mhwi_quick_ws")
         except (OSError, ValueError, RuntimeError, fbx_tree.FbxError) as e:
             self.report({'ERROR'}, str(e))
             return {'CANCELLED'}
@@ -868,6 +881,13 @@ def draw_prefabs(layout, ws, ws_attr):
     hint.label(text=T("core.unity_flow.append_hint" if states else
                       "core.unity.meshes_hint" if ws.unity_meshes else "core.unity.meshes_empty"))
     col.prop(ws, "unity_cull_chains", text=T("core.unity.cull_chains"))
+    if ws_attr == "mhwi_quick_ws":
+        row = col.row(align=True)
+        row.enabled = not states and bool(ws.liltoon_sources)
+        for group, label in (('CLOTHES', 'remove_clothes'), ('HAIR', 'remove_hair')):
+            row.operator("mhwi.filter_avatar_meshes", text=T("mhwi.quick." + label)).group = group
+        if states:
+            col.label(text=T("mhwi.quick.filter_locked"), icon='INFO')
     grid, source = None, None
     for m in ws.unity_meshes:
         if (m.prefab or m.source) != source:

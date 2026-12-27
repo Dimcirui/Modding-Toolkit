@@ -21,6 +21,7 @@ from ...core.liltoon.ops import LilToonSource
 from ...core.mhwi_port import SOLE_OFFSET_Z
 from ...core.unity import quick_flow
 from ...core.unity.import_ops import UnityMeshToggle
+from . import hand_fit
 
 _WORLD_PRESET = "mhwi_world.json"
 
@@ -115,6 +116,7 @@ PROFILE = qm.QuickProfile(
     game_code='MHWI',
     ws_attr="mhwi_quick_ws",
     import_ref=_import_ref,
+    pre_snap=hand_fit.fit,
     ref_lift=SOLE_OFFSET_Z,
     # upper arm, forearm, hand
     ref_arm_bones=("MhBone_006", "MhBone_010", "MhBone_007", "MhBone_011", "MhBone_008", "MhBone_012"),
@@ -165,6 +167,58 @@ class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     use_blank: bpy.props.BoolProperty(default=True)
     write_modinfo: bpy.props.BoolProperty(default=True)
     make_zip: bpy.props.BoolProperty(default=False)
+
+
+class MHWI_OT_FilterAvatarMeshes(bpy.types.Operator):
+    """One-shot selection edit. Subsequent manual ticks always win."""
+    bl_idname = "mhwi.filter_avatar_meshes"
+    bl_label = "Filter Avatar Meshes"
+    bl_options = {'UNDO', 'INTERNAL'}
+
+    group: bpy.props.EnumProperty(items=[('CLOTHES', "Clothes", ""), ('HAIR', "Hair", "")],
+                                 options={'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        return T("mhwi.quick.remove_hair_tip" if properties.group == 'HAIR'
+                 else "mhwi.quick.remove_clothes_tip")
+
+    def execute(self, context):
+        from ...core.unity import import_ops as imp, workspace, fbx_tree
+        from ...core.liltoon.pipeline import LilToonError
+        from .avatar_selection import category
+        ws = context.scene.mhwi_quick_ws
+        if not qm.is_vrchat(ws):
+            return {'CANCELLED'}
+        try:
+            # Model conversion can reuse an imported avatar before stage_status is populated.
+            if quick_flow.unity_armature(context, ws) is not None:
+                self.report({'WARNING'}, T("mhwi.quick.filter_locked"))
+                return {'CANCELLED'}
+            sources = imp.sources_of(ws)
+            avatar = imp.resolve_avatar(ws, sources)
+            if not avatar:
+                self.report({'WARNING'}, T("mhwi.quick.filter_select"))
+                return {'CANCELLED'}
+            shared = set()
+            entries = imp.mesh_entries(sources, avatar, imp.outfit_paths(ws), shared_keys=shared)
+            base = workspace.key(avatar)
+            candidates = {key for key, name, _label, _live, prefab in entries
+                          if workspace.key(prefab) == base and category(name) == self.group}
+            imp.set_mesh_entries(ws, entries)
+        except (LilToonError, OSError, ValueError, RuntimeError, fbx_tree.FbxError) as e:
+            self.report({'ERROR'}, str(e))
+            return {'CANCELLED'}
+        count = 0
+        for row in ws.unity_meshes:
+            if row.keep and row.key in candidates and row.key not in shared:
+                row.keep = False
+                count += 1
+        text = T("mhwi.quick.filter_done").format(n=count)
+        if shared & candidates:
+            text += T("mhwi.quick.filter_shared").format(n=len(shared & candidates))
+        self.report({'INFO'}, text)
+        return {'FINISHED'}
 
 
 def workspace_missing(context):
@@ -756,7 +810,7 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
         return quick_flow._call(self, "chains", bpy.ops.mhwi.quick_physics)
 
 
-classes = [MatCapMaterial, MhwiQuickWorkspace, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
+classes = [MatCapMaterial, MhwiQuickWorkspace, MHWI_OT_FilterAvatarMeshes, MHWI_OT_QuickWorkspace, MHWI_OT_QuickTpose, MHWI_OT_QuickConvert, MHWI_OT_QuickPhysics,
            MHWI_OT_QuickMaterials, MHWI_OT_QuickExport, MHWI_OT_MakeMod]
 
 

@@ -787,4 +787,12 @@ STRINGS = {
         "ZH": "扩骨在一个 mod 中只能用于一种性别，请只导出一种性别"},
     "mhwi.extended.err_file_size": {"EN": "the model file is over 128 MB", "ZH": "模型文件超过 128 MB"},
     "mhwi.extended.err_file_missing": {"EN": "the .{kind} file was not written", "ZH": "没有写出 .{kind} 文件"},
+    "mhwi.quick.remove_clothes": {"ZH": "去除原服装", "EN": "Remove Base Outfit"},
+    "mhwi.quick.remove_hair": {"ZH": "去除原发型", "EN": "Remove Base Hair"},
+    "mhwi.quick.remove_clothes_tip": {"ZH": "按网格名取消勾选素体自带的衣服、鞋袜等。保留追加预制件，可手动勾回单件", "EN": "Untick original clothes and shoes by name. Added prefabs stay unchanged. You can reselect individual meshes."},
+    "mhwi.quick.remove_hair_tip": {"ZH": "按网格名取消勾选素体自带的头发。保留追加发型和独立发饰，可手动勾回发束", "EN": "Untick original hair by name. Added hair and separate hair accessories stay unchanged. You can reselect strands."},
+    "mhwi.quick.filter_locked": {"ZH": "素体已导入，请在新场景中重新筛选", "EN": "Avatar already imported. Filter in a new scene."},
+    "mhwi.quick.filter_select": {"ZH": "请先选择素体预制件", "EN": "Select the avatar prefab first."},
+    "mhwi.quick.filter_done": {"ZH": "已取消勾选 {n} 个素体网格，可手动调整", "EN": "Unchecked {n} avatar meshes. Adjust individual selections as needed."},
+    "mhwi.quick.filter_shared": {"ZH": "。另保留 {n} 个与追加包共用的网格", "EN": " Kept {n} meshes shared with added prefabs."},
 }

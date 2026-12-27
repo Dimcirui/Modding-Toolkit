@@ -158,7 +158,19 @@ def _colliders(src, plan, part, types, names, sole_z, rep):
         if b is None or f["shapeType"] not in (0, 1) or r <= 1e-5:
             rep["collider_failed"].append(c.name)
             continue
-        out[c] = (names[b.name], centre - axis * half, centre + axis * half, r)
+        a, d = centre - axis * half, centre + axis * half
+        source = src.data.bones.get(c.bone or "")
+        correction = source.get("mt_mhwi_ccl_linear") if source else None
+        if correction is not None:
+            # Anchor-relative mapping also works after whole-model translation.
+            # Transform both endpoints so a fitted sleeve and its CCL agree.
+            rest = src.matrix_world @ source.matrix_local
+            rotation = rest.to_3x3().normalized()
+            local = Matrix([correction[i:i + 3] for i in (0, 3, 6)])
+            linear = rotation @ local @ rotation.inverted_safe()
+            a = rest.translation + linear @ (a - rest.translation)
+            d = rest.translation + linear @ (d - rest.translation)
+        out[c] = (names[b.name], a, d, r)
     return out, floor
 
 

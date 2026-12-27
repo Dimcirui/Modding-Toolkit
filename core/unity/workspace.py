@@ -291,7 +291,8 @@ def append(op, context, ws, game, src, ref, outfits):
     try:
         with _staging(context) as keep:
             rep = imp.import_unity(context, sources, record["prefab"], record["outfits"] + outfits,
-                                   ticks, ws.unity_cull_chains, require_armature=True, base=src)
+                                   ticks, ws.unity_cull_chains, require_armature=True, base=src,
+                                   mhwi=game.upper() == "MHWI")
             stage = rep["armature"]
             if not stage:
                 raise ValueError(T(_K + "incomplete_outfit"))
