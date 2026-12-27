@@ -380,7 +380,7 @@ def install(version=(4, 3, 0)):
     # `from bpy.props import EnumProperty`, which needs sys.modules entries.
     bpy_types = types.ModuleType("bpy.types")
     for _n in ('PropertyGroup', 'Operator', 'Panel', 'Menu', 'UIList', 'Node',
-               'NodeTree', 'Material', 'Image'):
+               'NodeTree', 'Material', 'Image', 'Collection'):
         setattr(bpy_types, _n, type(_n, (_PG,), {}))
 
     bpy_props = types.ModuleType("bpy.props")
