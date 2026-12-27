@@ -7,13 +7,13 @@ Engine 的几款不同的地方：
   导入，已经在 .mod3 集合里。原点在骨盆，脚底在下方 ``SOLE_OFFSET_Z``：比较手臂高度时
   临时抬到地面上。
 - 转换的最后一步按材质拆分网格、改成 mod3 的对象名、把每顶点权重限制到 8，并把物理骨
-  改成 300–511 的编号。放不下（总骨数超过 255）时不改，交给「拆分并重命名物理骨」。
+  按各部位从 150 分配编号。放不下（总骨数超过 255）时不改，交给「拆分并重命名物理骨」。
 - 整个模型放进身体部位；拆分出来的 arm / wst / leg 集合各进各的部位。
 """
 
 import bpy
 
-from ...core.i18n import T
+from ...core.i18n import STRINGS, T
 from ...core.stable_enum import stable_enum
 from ...core import poll_msg
 from ...core import quick_make as qm
@@ -75,7 +75,12 @@ def _target_preset(ref=None):
 # ── 转换的最后一步 ────────────────────────────────────────────────────────────
 
 def renumber_physics(op, context, ref):
-    """把移植来的物理骨改成 300–511 的编号。放不下时不动，报告要先拆分。"""
+    """把移植来的物理骨按各部位从 150 分配编号。放不下时不动，报告要先拆分。"""
+    if context.scene.mhwi_quick_ws.prefer_body_arm and qm.is_vrchat(context.scene.mhwi_quick_ws):
+        return  # Number the two parts independently, after materials are built.
+    from . import physics_split
+    if physics_split.has_large_plan(ref):
+        return  # Split before renumbering, even when the part fits the MOD3 palette.
     from ...core.bone_mapper import BoneMapManager
     from ...core.standard_ops import _build_fuzzy_preset_bones
     from . import operators as ops
@@ -93,7 +98,7 @@ def renumber_physics(op, context, ref):
             button=T("ui.main_panel.btn_split_physics_bones")))
         return
     qm.select_only(context, (ref,), ref)
-    done, kept, _fail = ops._rename_physics_bones(ref, ops._rename_batches(ref, physics, 'BODY'))
+    done, kept, _fail = ops._rename_physics_bones(ref, ops._rename_batches(ref, physics, 'BODY'), fresh=True)
     op.report({'INFO'}, T("mhwi.quick.renumbered").format(n=done + kept))
 
 
@@ -148,6 +153,12 @@ class MatCapMaterial(bpy.types.PropertyGroup):
     kind: bpy.props.EnumProperty(items=[(k, k, "") for k in ("Cloth", "Skin", "Hair")])
 
 
+def _workspace_tip(key):
+    # Blender stores property tooltips at class registration, before live language changes.
+    text = STRINGS[key]
+    return text["EN"] + "\n" + text["ZH"]
+
+
 class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     LOCKED_KINDS = frozenset({'MMD'})
     source_kind: bpy.props.EnumProperty(items=qm.SOURCE_KINDS, default='OTHER', update=qm.source_kind_changed)
@@ -164,6 +175,9 @@ class MhwiQuickWorkspace(bpy.types.PropertyGroup):
     unity_cull_chains: bpy.props.BoolProperty(default=True)
     matcap_materials: bpy.props.CollectionProperty(type=MatCapMaterial)
     bind_physics: bpy.props.BoolProperty(default=True)
+    prefer_body_arm: bpy.props.BoolProperty(default=False)
+    allow_extended: bpy.props.BoolProperty(default=False, description=_workspace_tip("mhwi.quick.ext_tip"))
+    show_physics_help: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
     use_blank: bpy.props.BoolProperty(default=True)
     write_modinfo: bpy.props.BoolProperty(default=True)
     make_zip: bpy.props.BoolProperty(default=False)
@@ -285,6 +299,30 @@ def draw_workspace(layout, context, make_mod=False):
                  icon='DOWNARROW_HLT').rank = rank
     col = box.column(align=True)
     col.prop(ws, "bind_physics", text=T("mhwi.quick.opt_bind_physics"))
+    if qm.is_vrchat(ws):
+        from ...core import mhwi_extended
+        col.prop(ws, "prefer_body_arm", text=T("mhwi.quick.body_arm"))
+        from ...core.standard_ops import mhwi_unlock_prefs
+        prefs = mhwi_unlock_prefs(context)
+        unlocked = bool(getattr(prefs, "mhwi_physics_unlocked", False))
+        col.prop(prefs, "mhwi_physics_unlocked", text=T("mhwi.quick.part_label"))
+        col.prop(ws, "allow_extended", text=T("mhwi.quick.ext_label"))
+        col.prop(ws, "show_physics_help", text=T("mhwi.quick.choice_help"),
+                 icon='TRIA_DOWN' if ws.show_physics_help else 'TRIA_RIGHT', emboss=False)
+        if ws.show_physics_help:
+            info = col.box().column(align=True)
+            for key in ("choice_default", "choice_part", "choice_extended", "choice_both", "choice_mix", "choice_old"):
+                info.label(text=T("mhwi.quick." + key))
+        if unlocked:
+            col.label(text=T("mhwi.quick.part_needed"), icon='INFO')
+        if ws.allow_extended:
+            row = col.row(align=True)
+            row.label(text=T("mhwi.quick.ext_needed"), icon='INFO')
+            row.operator("wm.url_open", text="", icon='URL').url = mhwi_extended.URL
+            col.label(text=T("mhwi.quick.ground_hint"), icon='INFO')
+            col.label(text=T("mhwi.quick.restart_hint"), icon='INFO')
+        if unlocked or ws.allow_extended:
+            col.label(text=T("mhwi.quick.manual_install"), icon='INFO')
     col.prop(ws, "use_blank", text=T("ui.prop.use_blank_export"))
     col.prop(ws, "write_modinfo", text=T("mhws.quick.ws_write_modinfo"))
     col.prop(ws, "make_zip", text=T("mhws.quick.ws_make_zip"))
@@ -386,7 +424,20 @@ def ctc_collection(arm):
 
 def unnumbered_bones(arms):
     """还没改成游戏编号的骨名。"""
-    return [b.name for arm in arms for b in arm.data.bones if not b.name.startswith("MhBone_")]
+    import re
+    return [b.name for arm in arms for b in arm.data.bones
+            if not re.fullmatch(r"MhBone_[0-9]{3}", b.name) or int(b.name[-3:]) > 511]
+
+
+def _check_ctc_owner(arm, col):
+    """Identical bone names on different slots must not cross-bind."""
+    for ob in col.all_objects:
+        kind = ob.get("~TYPE") or ob.get("TYPE")
+        con = ob.constraints.get("BoneName")
+        if kind == "MHW_CTC_NODE" or con is not None:
+            if not con or con.target != arm or con.subtarget not in arm.data.bones:
+                raise ValueError(T("mhwi.quick.wrong_ctc_target").format(
+                    name=ob.name, arm=arm.name))
 
 
 def delete_loose(meshes):
@@ -861,10 +912,22 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
                 return False
         wm.progress_update(2)
 
-        if unnumbered_bones([ref]):
-            qm.select_only(context, (ref,), ref)
-            if not quick_flow._call(self, "split", bpy.ops.mhwi.split_physics_bones, 'EXEC_DEFAULT'):
+        from . import extended_export
+        parts = part_collections(mesh_col)
+        requested = 'body_arm' if ws.prefer_body_arm else 'auto'
+        previous = ref.get("mt_mhwi_split_mode")
+        if (previous and previous != requested) or (not previous and ws.prefer_body_arm and len(parts) > 1):
+            self.report({'ERROR'}, T("mhwi.quick.reconvert"))
+            return False
+        if unnumbered_bones([ref]) or (ws.prefer_body_arm and not previous):
+            if len(parts) > 1 or any(ctc_bound(ref)) or ref.get(extended_export.KEY):
+                self.report({'ERROR'}, T("mhwi.quick.reconvert"))
                 return False
+            qm.select_only(context, (ref,), ref)
+            if not quick_flow._call(self, "split", bpy.ops.mhwi.split_physics_bones, 'EXEC_DEFAULT',
+                                    prefer_body_arm=ws.prefer_body_arm, extended=ws.allow_extended):
+                return False
+            ref["mt_mhwi_split_mode"] = requested
         if ws.bind_physics and not self._physics(context, ref, mesh_col):
             return False
         delete_loose(o for col in part_collections(mesh_col).values() for o in col.all_objects if o.type == 'MESH')

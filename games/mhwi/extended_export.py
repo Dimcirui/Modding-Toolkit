@@ -8,6 +8,7 @@
 import json
 import os
 import re
+import shutil
 import struct
 import tempfile
 
@@ -54,6 +55,8 @@ _ERRORS = {
     "both_genders": "mhwi.extended.err_both_genders",
     "file_size": "mhwi.extended.err_file_size",
     "file_missing": "mhwi.extended.err_file_missing",
+    "profile_mismatch": "mhwi.extended.err_profile_mismatch",
+    "rollback": "mhwi.extended.err_rollback",
 }
 
 
@@ -76,25 +79,27 @@ def message(err):
 
 
 def _bone_id(name):
-    m = re.match(r"^MhBone_(\d+)$", name)
-    ext.require(m is not None, "bone_name", name=name)
+    m = re.fullmatch(r"MhBone_([0-9]{3})", name)
+    ext.require(m is not None and int(m.group(1)) <= ext.LAST_FILE_ID, "bone_name", name=name)
     return int(m.group(1))
 
 
 # ── 物理 ──────────────────────────────────────────────────────────
 
-def _physics_bytes(col, folder):
-    """整个部位的 (.ctc, .ccl)。编辑器自己的导出不收 511 以上的编号，所以直接用它的读写类。"""
+def _physics_bytes(col, folder, arm):
+    """用本部位骨架校验整套链和碰撞体，内部扩骨编号只在分域后写入。"""
     functions, props, files = _editor("ctc.ctc_functions"), _editor("ctc.ctc_properties"), _editor("ctc.file_ctc")
     c_functions, c_props, c_files = _editor("ccl.ccl_functions"), _editor("ccl.ccl_properties"), _editor("ccl.file_ccl")
     errors, found = functions.checkCTCError(col.all_objects, {})
     c_errors, colliders = c_functions.checkCCLError(col.all_objects, {})
-    bad = {k for k in (*errors, *c_errors) if k != "IncorrectBoneNameFormat"}
+    bad = set(errors) | set(c_errors)
     ext.require(not bad, "ctc_objects", what=", ".join(sorted(bad)))
-    # 编号超过 511 是预料之中的；真正写错的名字在这里才查得出
+    # 同名的骨可以属于其他部位，必须校验实际约束目标。
     for ob in (*found["node"], *(q for o in colliders for q in (o, *o.children))):
         constraint = ob.constraints.get("BoneName")
         if constraint is not None:
+            ext.require(constraint.target == arm and constraint.subtarget in arm.data.bones,
+                        "chain_bone", name=constraint.subtarget)
             _bone_id(constraint.subtarget)
 
     def child(ob):
@@ -410,7 +415,7 @@ def export_model(context, filepath, mod3_name, ctc_name):
                for b in (root, *root.children_recursive)]
     parents = {_bone_id(b.name): _bone_id(b.parent.name) if b.parent else None for b in arm.data.bones}
     with tempfile.TemporaryDirectory() as folder:
-        ctc, ccl = _physics_bytes(ctc_col, folder)
+        ctc, ccl = _physics_bytes(ctc_col, folder, arm)
         chains = [[ext.node_id(n) for n in nodes] for _c, nodes in ext.split_ctc(ctc)[1]]
         anchors = {i for item in ext.split_ccl(ccl)[1] for i in ext.collider_ids(item)}
         missing = (anchors | {i for c in chains for i in c}) - set(ids)
@@ -460,17 +465,76 @@ def export_model(context, filepath, mod3_name, ctc_name):
     return out
 
 
-def write_config(natives_root, filepath, part):
-    """四个文件都定稿之后写配置；之后再改任何一个，运行库都不会认。"""
+_KINDS = ("mod3", "mrl3", "ctc", "ccl")
+
+
+def _profile(natives_root, filepath, part):
+    model = _model(natives_root, filepath)
+    match = _PATH.fullmatch(model)
+    ext.require(match is not None and match[4] == part, "path")
     stem = os.path.splitext(filepath)[0]
     files = {}
-    for kind in ("mod3", "mrl3", "ctc", "ccl"):
+    for kind in _KINDS:
         path = f"{stem}.{kind}"
-        ext.require(os.path.isfile(path), "file_missing", kind=kind)
+        ext.require(os.path.isfile(path) and os.path.getsize(path) > 0, "file_missing", kind=kind)
         files[kind] = _read(path)
-    text = ext.config(_model(natives_root, filepath), files,
-                      ext.inspect(files["mod3"], files["ctc"], files["ccl"]))
+    details = {}
+    stats = ext.inspect(files["mod3"], files["ctc"], files["ccl"], details=details)
+    return ext.config(model, files, stats), details
+
+
+def write_config(natives_root, filepath, part):
+    """四个文件都定稿之后写配置；之后再改任何一个，运行库都不会认。"""
+    text, _ = _profile(natives_root, filepath, part)
     _write(config_path(natives_root, part), text.encode("utf-8"))
+
+
+def verify_config(natives_root, filepath, part):
+    """Check the actual on-disk model, sidecars, path and runtime identity."""
+    expected, details = _profile(natives_root, filepath, part)
+    try:
+        with open(config_path(natives_root, part), encoding="utf-8-sig") as stream:
+            actual = json.load(stream)
+    except (OSError, ValueError) as err:
+        raise ext.ExtendedError("profile_mismatch", part=part) from err
+    for field, value in json.loads(expected).items():
+        ext.require(isinstance(actual, dict) and actual.get(field) == value,
+                    "profile_mismatch", part=part)
+    return details["header"], details["counts"], details["coverage"]
+
+
+def _commit_part(stage, root, model, part):
+    """Replace the config last. Restore any replaced files on a failed write."""
+    paths = [os.path.splitext(model)[0] + "." + k for k in _KINDS]
+    paths.append(os.path.relpath(config_path(stage, part), stage))
+    backup = tempfile.mkdtemp(prefix=".mhwi-restore-", dir=root)
+    changed = []
+    try:
+        for name in paths:
+            target = os.path.join(root, name)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            saved = None
+            if os.path.isfile(target):
+                saved = os.path.join(backup, os.path.basename(name))
+                shutil.copy2(target, saved)
+            os.replace(os.path.join(stage, name), target)
+            changed.append((target, saved))
+        verify_config(root, os.path.join(root, model), part)
+    except BaseException:
+        failed = False
+        for target, saved in reversed(changed):
+            try:
+                if saved is None:
+                    os.remove(target)
+                else:
+                    os.replace(saved, target)
+            except OSError:
+                failed = True
+        if failed:
+            raise ext.ExtendedError("rollback", folder=backup)
+        shutil.rmtree(backup, ignore_errors=True)
+        raise
+    shutil.rmtree(backup, ignore_errors=True)
 
 
 def export_part(context, natives_root, filepath, part, mod3, mrl3, ctc, export_mrl3):
@@ -480,9 +544,11 @@ def export_part(context, natives_root, filepath, part, mod3, mrl3, ctc, export_m
     ext.require(mrl3 in bpy.data.collections, "no_mrl3")
     # 每个部位只有一份配置，两种性别不能都用扩骨
     ext.require(_written.setdefault(part, model) == model, "both_genders")
-    config = config_path(natives_root, part)
-    if os.path.isfile(config):
-        os.remove(config)
-    notes.extend(f"{part}: {line}" for line in export_model(context, filepath, mod3, ctc))
-    export_mrl3(os.path.splitext(filepath)[0] + ".mrl3", mrl3)
-    write_config(natives_root, filepath, part)
+    relative = os.path.join("nativePC", model)
+    with tempfile.TemporaryDirectory(prefix=".mhwi-stage-", dir=natives_root) as stage:
+        target = os.path.join(stage, relative)
+        lines = export_model(context, target, mod3, ctc)
+        export_mrl3(os.path.splitext(target)[0] + ".mrl3", mrl3)
+        write_config(stage, target, part)
+        _commit_part(stage, natives_root, relative, part)
+    notes.extend(f"{part}: {line}" for line in lines)

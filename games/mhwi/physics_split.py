@@ -2,7 +2,7 @@
 
 名额规则见 core/mhwi_physics_budget.py。这里做三件事：
 
-1. **规划**：物理子树按权重交叉并成组（同组必须进同一部位，否则网格拆开会撕裂），
+1. **规划**：同一个面影响到的物理子树并成组（同组必须进同一部位，否则网格拆开会撕裂），
    再按区域 / 名额分到 body / arm / wst / leg。
 2. **骨架**：每个用到的部位一份骨架（原骨架就是 body），删掉不属于该部位的物理骨。
 3. **网格**：每个面看它的顶点上哪个部位的物理权重最多，就归哪个部位；没有物理权重的面
@@ -21,6 +21,7 @@ import bpy
 
 from ...core import mhwi_physics_budget as budget
 from ...core import weight_utils
+from ...core.liltoon import matcap
 
 REGIONS = ("head", "upper", "lower")
 #: 装了插件时的默认去向。头盔槽被 helmface 占用且无物理，头部只能借一个部位放。
@@ -50,9 +51,68 @@ class SplitPlan:
         self.root_of = {}           # 物理骨 -> 所在子树的链首
         self.anchor_of = {}         # 物理骨 -> 锚点本体骨（并权重用）
         self.items = []             # 合并成组后的 budget.Item
+        self.ctc_nodes = {}
         self.group_of_root = {}     # 链首 -> 所在组的 Item.root
         self.region_totals = {r: 0 for r in REGIONS}
         self.base_bones = 0
+        self.preferred = {}        # 链首 -> 对其有权重的面所需部位
+
+
+_ACCESSORY = re.compile(
+    r"hair[ ._-]*(?:pin|clip|acc|ornament|band|tie|bow|ring)|accessor|glasses|eyelash|eyebrow|"
+    r"ribbon|earring|choker|bowknot|headband|hair[ ._-]*(?:deco|ribbon)|"
+    r"(?:cow|cat|fox|animal|dragon|wolf|rabbit|dog|demon|devil)[ _.-]*tail|尻尾|尾巴|牛尾|猫尾|狐尾|"
+    r"(?:^|[ ._-])(?:eye|eyes|acc|bow|hat|ears?|horns?|mask)(?:$|[^a-z])|"
+    r"眼镜|眼鏡|眉|睫|耳环|耳飾|发饰|髮飾|发夹|髪飾|髪留|发卡|发带|蝴蝶结|リボン", re.I)
+
+
+def _face_preferences(obj):
+    """Classify material slots once, including static bangs and separate accessories."""
+    name = matcap.mesh_role(obj)
+    # In mixed objects a named material is more specific than a generic mesh name.
+    def choose(material):
+        if _ACCESSORY.search(material) or _ACCESSORY.search(name):
+            return "body"
+        return "arm" if matcap.guess_kind(material, (name,)) == "Hair" else "body"
+
+    return {i: choose(slot.name) for i, slot in enumerate(obj.material_slots)} or {0: choose("")}
+
+
+def _surface_groups(meshes, plan):
+    """Never split a positively weighted seam, even across a hard group boundary.
+
+    We connect roots on one polygon, not every root on a mesh. Disjoint islands
+    and seams with only base-bone weights remain independently packable.
+    """
+    links = {}
+    for obj in meshes:
+        idx = {vg.index: plan.root_of[vg.name] for vg in obj.vertex_groups
+               if vg.name in plan.root_of}
+        if not idx:
+            continue
+        roles = _face_preferences(obj)
+        roots = [tuple(idx[g.group] for g in v.groups if g.group in idx and g.weight > 0)
+                 for v in obj.data.vertices]
+        for face in obj.data.polygons:
+            here = {r for vi in face.vertices for r in roots[vi]}
+            if not here:
+                continue
+            slot = roles.get(face.material_index, "body")
+            first = min(here)
+            for root in here:
+                plan.preferred.setdefault(root, set()).add(slot)
+                if root != first:
+                    links[first, root] = 1
+    return budget.group_roots(plan.roots, links, dict.fromkeys(plan.roots, 1))
+
+
+def has_large_plan(armature):
+    raw = armature.get("mtk_unity_physics_v1")
+    if not raw:
+        return False
+    from ...core.unity.physics import Plan
+    targets = {n for p in Plan.load(raw).paths for n in p.targets}
+    return sum(b.get("mt_plan_bone", b.name) in targets for b in armature.data.bones) > 100
 
 
 def plan_split(armature, mapper, physics_ordered):
@@ -98,18 +158,70 @@ def plan_split(armature, mapper, physics_ordered):
         items_by_root[r] = budget.Item(r, nt, t, region=region)
         plan.region_totals[region] += nt + t
 
-    mass, pair = weight_utils.co_weight(child_meshes(armature), plan.root_of)
-    groups = budget.group_roots(plan.roots, pair, mass)
+    groups = _surface_groups(child_meshes(armature), plan)
     plan.items = budget.merge_items(groups, items_by_root)
     for item in plan.items:
         for r in item.roots:
             plan.group_of_root[r] = item.root
+    raw = armature.get("mtk_unity_physics_v1")
+    if raw:
+        from ...core.unity.physics import Plan
+        paths = Plan.load(raw).paths
+        targets = {name for path in paths for name in path.targets}
+        for name, root in plan.root_of.items():
+            if bones[name].get("mt_plan_bone", name) in targets:
+                group = plan.group_of_root[root]
+                plan.ctc_nodes[group] = plan.ctc_nodes.get(group, 0) + 1
     return plan
 
 
-def pack(plan, unlocked, region_slot, extended=False):
-    return budget.pack(plan.items, plan.base_bones, unlocked, extended=extended,
-                       region_slot=region_slot if unlocked else None, spare=SPARE_SLOT)
+def pack(plan, unlocked, region_slot, extended=False, prefer_body_arm=False):
+    if not prefer_body_arm:
+        p = budget.pack(plan.items, plan.base_bones, unlocked, extended=extended,
+                        region_slot=region_slot if unlocked else None, spare=SPARE_SLOT, nodes=plan.ctc_nodes)
+        p.extended_slots = {"body"} if p.extended else set()
+        p.conflicts = []
+        return p
+
+    p = budget.pack([], plan.base_bones, unlocked)
+    p.extended_slots = set()
+    p.conflicts = []
+    p.native_overflow = {}
+    p.fixed_counts = {}
+    bins = {"body": [], "arm": []}
+    for item in plan.items:
+        roles = {s for r in item.roots or (item.root,) for s in plan.preferred.get(r, ())}
+        if len(roles) > 1:
+            p.conflicts.append(item.root)
+            p.overflow.append(item)
+            continue
+        bins[next(iter(roles), "body")].append(item)
+    for slot, items in bins.items():
+        # The runtime only handles an actual >255-bone model. It cannot
+        # unlock a small ARM's 150–199 range on its own.
+        if extended and plan.base_bones + sum(i.total for i in items) > budget.BONE_LIMIT:
+            p.capacity[slot] = (None, budget.EXTENDED_CHAINS, budget.EXTENDED_BONES)
+            p.extended_slots.add(slot)
+        p.fixed_counts[slot] = (plan.base_bones + sum(i.total for i in items),
+                                sum(i.non_tail for i in items))
+        cap_nt, cap_tail, cap_total = p.capacity[slot]
+        nodes = sum(plan.ctc_nodes.get(i.root, 0) for i in items)
+        if slot not in p.extended_slots and nodes > 100:
+            p.native_overflow[slot] = nodes
+            p.overflow.extend(items)
+            continue
+        for item in items:
+            nt, tail = p.used[slot]
+            nt += item.non_tail
+            tail += item.tail
+            if (nt + tail > cap_total or cap_nt is not None and nt > cap_nt
+                    or cap_tail is not None and tail > cap_tail):
+                p.overflow.append(item)
+                continue
+            p.used[slot] = nt, tail
+            p.placed[item.root] = slot
+    p.extended = bool(p.extended_slots)
+    return p
 
 
 def slot_of_bones(plan, packing):
@@ -193,8 +305,11 @@ def make_slot_collections(context, armature, slot):
 # 网格
 # ---------------------------------------------------------------------------
 
-def face_slots(obj, slot_of_bone):
+def face_slots(obj, slot_of_bone, prefer_body_arm=False):
     """每个面归哪个部位：面上各顶点的物理权重按部位累加，取最多的；没有物理权重归 body。"""
+    if prefer_body_arm:
+        roles = _face_preferences(obj)
+        return [roles.get(poly.material_index, "body") for poly in obj.data.polygons]
     idx_slot = {vg.index: slot_of_bone[vg.name] for vg in obj.vertex_groups
                 if vg.name in slot_of_bone}
     vert_slot = []

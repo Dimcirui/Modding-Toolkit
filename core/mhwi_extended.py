@@ -10,6 +10,7 @@ A *domain* is a set of chains solved together: the first is the native .ctc, the
 live in the block only.
 """
 
+from collections import Counter
 import hashlib
 import json
 import struct
@@ -67,6 +68,8 @@ def layout(ids, parents, chains, mass, anchors=()):
     Every bone that is no chain node has to be in the core, and a chain is never cut."""
     present = set(ids)
     require(len(present) == len(ids), "layout")
+    require(all(0 <= i <= LAST_FILE_ID for i in ids), "bone_name",
+            name=next((i for i in ids if not 0 <= i <= LAST_FILE_ID), "?"))
     require(len(ids) <= JOINT_LIMIT, "joints", n=len(ids), cap=JOINT_LIMIT)
     require(len(chains) <= CHAIN_LIMIT, "chains", n=len(chains), cap=CHAIN_LIMIT)
     owner = {}
@@ -110,6 +113,8 @@ def layout(ids, parents, chains, mass, anchors=()):
 
     core = closed((present - owner.keys()) | set(anchors))
     require(len(core) <= CORE_LIMIT, "fixed_bones", n=len(core), cap=CORE_LIMIT)
+    require(len(core & owner.keys()) <= CORE_NODES, "nodes",
+            n=len(core & owner.keys()), cap=CORE_NODES)
     load = {i: float(mass.get(i, 0.0)) for i in ids}
     for i in reversed(ids):
         if parents[i] is not None:
@@ -144,12 +149,23 @@ def layout(ids, parents, chains, mass, anchors=()):
         rank[j] = k + 1
     out.domains = [native] + [g for g in groups if g]
 
-    out.new_id = {i: i for i in out.core if i <= LAST_FILE_ID}
+    # Selection by mass can put the Blender bone numbered 150 outside
+    # the carrier. Number its actual native chains independently, preserving
+    # all fixed IDs and their collision references. The runtime-only table
+    # must still have its own disjoint IDs >= FIRST_ID.
+    out.new_id = {i: i for i in out.core if i not in owner}
     taken = set(out.new_id)
-    free = (i for i in [*range(300, 512), *range(150, 246), *range(260, 300)] if i not in taken)
-    for i in out.core:
-        if i > LAST_FILE_ID:
-            out.new_id[i] = next(free)
+    active = (i for block in (range(150, 200), range(300, 512))
+              for i in block if i not in taken)
+    tips = (i for block in (range(300, 512), range(200, 246), range(260, 300))
+            for i in block if i not in taken)
+    for terminal, pool in ((False, active), (True, tips)):
+        for j in native:
+            for i in (chains[j][-1:] if terminal else chains[j][:-1]):
+                nr = next(pool, None)
+                require(nr is not None, "layout")
+                taken.add(nr)
+                out.new_id[i] = nr
     out.new_id.update({i: FIRST_ID + k for k, i in enumerate(out.extended)})
 
     out.fallback = {}
@@ -170,7 +186,9 @@ def split_ctc(blob):
     for k in range(n_chains):
         chain = blob[CTC_HEAD + CTC_CHAIN * k:CTC_HEAD + CTC_CHAIN * (k + 1)]
         nodes = []
-        for _ in range(struct.unpack_from("<I", chain)[0]):
+        count, = struct.unpack_from("<I", chain)
+        require(count <= (len(blob) - at) // CTC_NODE, "physics_file")
+        for _ in range(count):
             nodes.append(blob[at:at + CTC_NODE])
             at += CTC_NODE
         out.append((chain, nodes))
@@ -186,6 +204,27 @@ def split_ccl(blob):
 
 def node_id(node):
     return struct.unpack_from("<I", node, 72)[0]
+
+
+def unlock_ids(blob):
+    """Validate the external CTC, returning only active IDs needing part unlock.
+
+    Never inspect the runtime's private, embedded domain stream as a file.
+    Legacy low IDs on manually authored chains are not reassigned here.
+    """
+    result = set()
+    seen = set()
+    for _chain, nodes in split_ctc(blob)[1]:
+        for k, node in enumerate(nodes):
+            i = node_id(node)
+            require(i <= LAST_FILE_ID and i not in seen and not 246 <= i <= 259,
+                    "chain_bone", name=i)
+            seen.add(i)
+            if k + 1 < len(nodes):
+                require(not 200 <= i < 300, "chain_bone", name=i)
+                if i >= 300:
+                    result.add(i)
+    return result
 
 
 def collider_ids(item):
@@ -366,7 +405,7 @@ def sections(blob):
     return head, out
 
 
-def inspect(blob, ctc, ccl):
+def inspect(blob, ctc, ccl, *, details=None):
     """The runtime's entry conditions, plus the structure the block promises.
     Returns the statistics the config carries."""
     found = sections(blob)
@@ -378,7 +417,8 @@ def inspect(blob, ctc, ccl):
     require(c.fb == c.vb + VERTEX * c.vertices and c.end + 64 < c.tail < len(blob), "stream")
     require((h["core"], h["draws"], h["vertices"]) == (c.bones, c.draws, c.vertices), "block")
     require(20 < h["core"] <= CORE_LIMIT < h["joints"] <= JOINT_LIMIT and 0 < h["vertices"] <= 2_000_000, "block")
-    require(2 <= h["domains"] <= h["chains"] <= CHAIN_LIMIT and 4 <= h["nodes"] <= NODE_LIMIT
+    require(2 <= h["domains"] <= min(DOMAIN_LIMIT, h["chains"]) and h["chains"] <= CHAIN_LIMIT
+            and 4 <= h["nodes"] <= NODE_LIMIT
             and h["colliders"] <= DOMAIN_COLLIDERS * h["domains"], "block")
     head, native = split_ctc(ctc)
     _lhead, items = split_ccl(ccl)
@@ -386,12 +426,14 @@ def inspect(blob, ctc, ccl):
     _full_head, chains = split_ctc(part["ctc"])
     _h, all_items = split_ccl(part["ccl"])
     nodes, own = sum(len(p) for _c, p in chains), sum(len(p) for _c, p in native)
+    require(_full_head[:4] == b"CTC\0" and _h[:4] == b"CCL\0" and
+            (len(chains), nodes, len(all_items)) == (h["chains"], h["nodes"], h["colliders"]), "physics_file")
     require(0 < len(native) < h["chains"] and 0 < own <= h["core"]
             and h["joints"] - h["core"] == nodes - own, "block")
     rows = [struct.unpack_from("<3H", part["domains"], 6 * k) for k in range(h["domains"])]
     require(rows[0] == (0, 0, len(items)) and rows[1][0] == len(native), "block")
     require(chains[:len(native)] == native and all_items[:len(items)] == items, "physics_file")
-    require(max(part["mask"]) == 1, "nothing_extended")
+    require(len(part["mask"]) == h["vertices"] and max(part["mask"]) == 1, "nothing_extended")
 
     n = h["joints"]
     ids = [struct.unpack_from("<H", part["bones"], 24 * k)[0] for k in range(n)]
@@ -400,7 +442,21 @@ def inspect(blob, ctc, ccl):
     require(max(ids[:h["core"]]) <= LAST_FILE_ID < min(ids[h["core"]:]), "block")
     row, done = {i: k for k, i in enumerate(ids)}, set()
     all_nodes = {node_id(x) for _c, path in chains for x in path}
+    require(len(all_nodes) == nodes and all_nodes <= set(ids), "physics_file")
+    # The writer repeats CCL entries per domain. A multiset union preserves
+    # identical entries within one domain without counting copies in others.
+    merged, counts = Counter(), []
+    for k, (start, off, count) in enumerate(rows):
+        stop, end = rows[k + 1][:2] if k + 1 < len(rows) else (len(chains), len(all_items))
+        require(start < stop <= len(chains) and off + count == end <= len(all_items)
+                and count <= DOMAIN_COLLIDERS, "physics_file")
+        group = all_items[off:end]
+        require(all(i in row and row[i] < h["core"] for item in group for i in collider_ids(item)),
+                "physics_file")
+        merged |= Counter(group)
+        counts.append(count)
     for chain, path in chains:
+        require(CHAIN_NODES[0] <= len(path) <= CHAIN_NODES[1], "physics_file")
         path = [node_id(x) for x in path]
         require(struct.unpack_from("<I", chain, 4)[0] in (CHAIN_FLAGS, CHAIN_FLAGS | COLLIDE), "block")
         up = parents[row[path[0]]]
@@ -410,6 +466,8 @@ def inspect(blob, ctc, ccl):
         done.update(path)
     skinned = np.frombuffer(part["skin"], "<u2").reshape(-1, 16)
     require((skinned[:, 8:].sum(axis=1) == 1023).all() and skinned[:, :8].max() < n, "block")
+    if details is not None:
+        details.update(header=h, counts=counts, coverage=sum(merged.values()))
     return dict(core=h["core"], joints=n, draws=h["draws"], vertices=h["vertices"], chains=h["chains"],
                 nodes=h["nodes"], active=sum(part["mask"]))
 

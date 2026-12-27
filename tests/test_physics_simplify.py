@@ -138,14 +138,19 @@ def run():
     assert pb.SLOT_NON_TAIL == 50
     assert pb.pack([It("a", 51, 0)], 86, unlocked=False).placed["a"] == "body"
     assert pb.pack([It("a", 50, 0)], 86, unlocked=False).placed["a"] != "body"
-    # 末端骨 200–245 + 260–299 共 86 个
-    assert pb.SLOT_TAIL == 86
-    assert pb.pack([It("a", 50, 86)], 86, unlocked=False).placed["a"] != "body"
-    assert pb.pack([It("a", 50, 87)], 86, unlocked=False).placed["a"] == "body"
+    # Tail IDs and the CTC node limit are independent of the MOD3 bone count.
+    assert pb.SLOT_TAIL == 298
+    tail_ids = [i for lo, hi in pb.SLOT_TAIL_IDS for i in range(lo, hi + 1)]
+    assert tail_ids == list(range(300, 512)) + list(range(200, 246)) + list(range(260, 300))
+    assert pb.pack([It("a", 50, 87)], 86, unlocked=False).placed["a"] != "body"
+    assert pb.pack([It("a", 50, 119)], 86, unlocked=False).placed["a"] != "body"
+    for unlocked in (False, True):
+        assert not pb.pack([It("a", 50, 50)], 86, unlocked, nodes={"a": 100}).overflow
+        assert pb.pack([It("a", 51, 50)], 86, unlocked, nodes={"a": 101}).overflow_bones == 101
     assert pb.pack([It("a", 50, 120)], 86, unlocked=False).overflow_bones == 170   # 170 > 169，哪都放不下
     p = pb.pack([It("x", 150, 10), It("y", 150, 10)], 86, unlocked=False)
     assert p.placed["x"] == "body" and p.overflow_bones == 160
-    print("  物理 ≤50、末端 ≤86；满了算溢出       OK")
+    print("  物理编号和 CTC 节点预算分别限制       OK")
 
     p = pb.pack([It(f"t{i}", 150, 19) for i in range(5)], 86, unlocked=True)
     assert len(p.placed) == 4 and p.overflow_bones == 169

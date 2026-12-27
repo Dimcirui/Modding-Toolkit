@@ -90,8 +90,8 @@ STRINGS = {
 
     # ── MHWI_OT_AlignNonPhysics ─────────────────────────────────────────────
     "mhwi.operators.align_non_physics_desc": {
-        "EN": "Align MHWI bones (skip physics bones numbered 150-245)",
-        "ZH": "对齐 MHWI 骨骼 (跳过 150-245 物理骨)"},
+        "EN": "Align MHWI bones (skip physics IDs)",
+        "ZH": "对齐 MHWI 骨骼（跳过物理骨）"},
     "mhwi.operators.select_two_armatures": {
         "EN": "Please select two armatures (source -> target)",
         "ZH": "请选择两个骨架 (源 -> 目标)"},
@@ -166,27 +166,18 @@ STRINGS = {
 
     # ── MHWI_OT_SplitPhysicsBones ────────────────────────────────────────────
     "mhwi.operators.split_physics_bones_desc": {
-        "EN": "Rename physics bones to MhBone_xxx; split into parts (meshes included) only when they do not fit.\n"
-              "Already processed and it fits: renumbered incrementally right away -- bones whose ID fits keep it.\n"
-              "Otherwise a dialog asks what to make of it: when using the \"Remove Physics Limit\" plugin, everything follows the\n"
-              "no-limit rules (300-511); without it, choose body (no limit) or another part (physics 150-199,\n"
-              "tails 200-245 then 260-299). Body over 255 bones in total is split; another part that does not fit\n"
-              "is refused -- make it body, use the plugin, or simplify it yourself.\n"
-              "With several armatures selected, the processed ones that fit are renumbered and the rest listed.",
-        "ZH": "把物理骨重命名为 MhBone_xxx；装不下时才按部位拆分（网格一起处理）。\n"
-              "已处理过且装得下：直接增量重新编号——编号已合规的骨保持不动。\n"
-              "其余情况弹窗确认要做成什么：使用「解除物理上限」插件时一律按无限制规则（300~511）；\n"
-              "不使用时选 body（无限制）或其他部位（物理 150~199，末端 200~245、满了接 260~299）。\n"
-              "body 总骨数超 255 时拆分；其他部位装不下时不执行——改做 body、使用插件或自行简化。\n"
-              "同时选中多副骨架时：已处理过且装得下的重新编号，其余列出来。"},
+        "EN": "Number each part separately from 150, skipping reserved IDs. The maximum CTC ID is 511. "
+              "Preserve valid numbers when editing an existing part. Unlock for more than 50 active IDs on normal ARM/WST/LEG.",
+        "ZH": "新分件各自从 150 开始，避开保留号，CTC 编号最高 511。已有部位手动增量处理时保留有效编号。"
+              "普通手臂、腰、腿各能用 50 个有效物理号，更多需要部位解锁。"},
     "mhwi.operators.target_body": {"EN": "Body", "ZH": "body"},
     "mhwi.operators.target_body_desc": {
-        "EN": "No ID range limit: physics bones go to 300-511; over 255 bones in total is split into parts",
-        "ZH": "无编号范围限制：物理骨编到 300~511；总骨数超过 255 时拆分到多个部位"},
+        "EN": "Start at 150 for each part, using 300–511 after 199. Split if over 255 bones.",
+        "ZH": "每部位从 150 开始，非末端编号用完 199 后从 300 继续。总骨数超过 255 时拆分。"},
     "mhwi.operators.target_part": {"EN": "Other part (arm / wst / leg)", "ZH": "其他部位（arm / wst / leg）"},
     "mhwi.operators.target_part_desc": {
-        "EN": "Range-limited: only 150-199 has physics (50 bones); tails 200-245 then 260-299 (86)",
-        "ZH": "有范围限制：只有 150~199 有物理（50 根）；末端 200~245、满了接 260~299（86 根）"},
+        "EN": "Active IDs 150–199 (50 bones), tips prefer 300 and above",
+        "ZH": "普通小部位非末端可用 150–199（50 根），末端优先从 300 起"},
     "mhwi.operators.processed_header": {
         "EN": "Already processed ({state}), but renumbering by its current IDs does not fit:",
         "ZH": "这副骨架已处理过（{state}），但按现有编号直接重命名装不下："},
@@ -634,8 +625,8 @@ STRINGS = {
         "EN": "{total} bones, over the limit of {limit} per part: generate materials, then run {button}",
         "ZH": "共 {total} 根骨骼，超过单个部位的上限 {limit}：请先生成材质，再运行「{button}」"},
     "mhwi.quick.split_first": {
-        "EN": "{n} bones have no game ID yet: run {button} first",
-        "ZH": "还有 {n} 根骨骼没有游戏编号：请先运行「{button}」"},
+        "EN": "{n} bones require an ID in 000–511. Run {button} first.",
+        "ZH": "有 {n} 根骨骼未编号或超过 511，请先运行「{button}」"},
     "mhwi.quick.physics_desc": {
         "EN": "Create CTC chains and CCL colliders from the avatar's PhysBones, one collection per part",
         "ZH": "按模型的 PhysBone 创建 CTC 物理链和 CCL 碰撞体，每个部位各一个集合"},
@@ -775,7 +766,7 @@ STRINGS = {
     "mhwi.extended.err_window": {
         "EN": "a chain with the bones it depends on exceeds 255 bones",
         "ZH": "有一条链连同它依赖的骨骼超过 255 根"},
-    "mhwi.extended.err_bone_name": {"EN": "{name} is not named MhBone_xxx", "ZH": "{name} 不是 MhBone_xxx 格式的名称"},
+    "mhwi.extended.err_bone_name": {"EN": "{name} must be MhBone_000 to MhBone_511", "ZH": "{name} 必须符合 MhBone_000 至 MhBone_511 的编号格式"},
     "mhwi.extended.err_ctc_objects": {
         "EN": "the CTC collection has errors: {what}", "ZH": "CTC 集合有错误：{what}"},
     "mhwi.extended.err_no_ctc": {
@@ -787,6 +778,8 @@ STRINGS = {
         "ZH": "扩骨在一个 mod 中只能用于一种性别，请只导出一种性别"},
     "mhwi.extended.err_file_size": {"EN": "the model file is over 128 MB", "ZH": "模型文件超过 128 MB"},
     "mhwi.extended.err_file_missing": {"EN": "the .{kind} file was not written", "ZH": "没有写出 .{kind} 文件"},
+    "mhwi.quick.ground_hint": {"ZH": "扩骨部位不保留虚拟地面碰撞", "EN": "Extended parts lose virtual ground collision"},
+    "mhwi.quick.unsafe_native_ctc": {"ZH": "{slot} 有 {n} 节，普通 CTC 预算为 100 节。请关闭固定 BODY / ARM 分配后从源模型重试。", "EN": "{slot} needs {n} nodes, above the 100-node native CTC budget. Disable fixed BODY / ARM allocation and reconvert."},
     "mhwi.quick.remove_clothes": {"ZH": "去除原服装", "EN": "Remove Base Outfit"},
     "mhwi.quick.remove_hair": {"ZH": "去除原发型", "EN": "Remove Base Hair"},
     "mhwi.quick.remove_clothes_tip": {"ZH": "按网格名取消勾选素体自带的衣服、鞋袜等。保留追加预制件，可手动勾回单件", "EN": "Untick original clothes and shoes by name. Added prefabs stay unchanged. You can reselect individual meshes."},
@@ -795,6 +788,32 @@ STRINGS = {
     "mhwi.quick.filter_select": {"ZH": "请先选择素体预制件", "EN": "Select the avatar prefab first."},
     "mhwi.quick.filter_done": {"ZH": "已取消勾选 {n} 个素体网格，可手动调整", "EN": "Unchecked {n} avatar meshes. Adjust individual selections as needed."},
     "mhwi.quick.filter_shared": {"ZH": "。另保留 {n} 个与追加包共用的网格", "EN": " Kept {n} meshes shared with added prefabs."},
+    "mhwi.quick.part_label": {"ZH": "部位解锁 · 手臂/腰/腿增加可用编号", "EN": "Part unlock · extra ARM/WST/LEG IDs"},
+    "mhwi.quick.ext_label": {"ZH": "扩骨 · 单部位超过 255 骨时允许", "EN": "Extended bones · over 255 per part"},
+    "mhwi.quick.choice_help": {"ZH": "这两项怎么选？", "EN": "Which options do I need?"},
+    "mhwi.quick.choice_default": {"ZH": "先都关，能正常分配就保持关闭。", "EN": "Try both off first."},
+    "mhwi.quick.choice_part": {"ZH": "普通手臂、腰、腿各有 50 个物理号。", "EN": "Normal ARM/WST/LEG have 50 IDs each."},
+    "mhwi.quick.choice_extended": {"ZH": "普通部位编号不够时，选部位解锁。", "EN": "Unlock for more non-BODY IDs."},
+    "mhwi.quick.choice_both": {"ZH": "单部位总骨数超 255 才需要扩骨。", "EN": "Extend only for more than 255 bones."},
+    "mhwi.quick.choice_old": {"ZH": "改分配后请从源模型重新生成。", "EN": "Rebuild from source after changes."},
+    "mhwi.quick.choice_mix": {"ZH": "两项可并用，扩骨不替代部位解锁。", "EN": "You may need both for different parts."},
+    "mhwi.quick.part_needed": {"ZH": "解锁需另装 MHWI-PartPhysics", "EN": "Unlock requires MHWI-PartPhysics"},
+    "mhwi.quick.ext_needed": {"ZH": "扩骨需 MHWI-ExtendedBones + DX12", "EN": "ExtendedBones + DX12 required"},
+    "mhwi.quick.restart_hint": {"ZH": "更换扩骨模型或 JSON 后重启游戏", "EN": "Restart after model or JSON changes"},
+    "mhwi.quick.manual_install": {"ZH": "勾选不会安装游戏插件。", "EN": "Install game plugins separately."},
+    "mhwi.quick.fixed_part_short": {"ZH": "ARM 有 {n} 根非末端骨，超过原生 50 个编号。选择部位解锁并安装 MHWI-PartPhysics，或关闭固定分件从源模型重试。仅扩骨不能解锁普通 ARM。", "EN": "ARM needs {n} non-terminal IDs, above 50. Enable part unlock and install MHWI-PartPhysics or rebuild with automatic allocation."},
+    "mhwi.quick.fixed_wide_short": {"ZH": "{slot} 共 {n} 骨，超过单部位 255 骨。请开启扩骨并安装 MHWI-ExtendedBones，或关闭固定分件重试。部位解锁不提高总骨数。", "EN": "{slot} needs {n} bones, above 255. Enable ExtendedBones or rebuild with automatic allocation. Part unlock does not raise the total."},
+    "mhwi.quick.ext_tip": {
+        "ZH": "仅在单个部位总骨数超过 255 时允许扩骨。需要 DX12 和 MHWI-ExtendedBones。其他部位仍需单独解锁。",
+        "EN": "Extend parts over 255 bones using DX12 and MHWI-ExtendedBones. "
+              "This does not unlock ordinary physics IDs on other parts."},
+    "mhwi.quick.body_arm": {"ZH": "身体、脸和衣服放 BODY，头发放 ARM", "EN": "Body, face and clothes in BODY, hair in ARM"},
+    "mhwi.quick.allow_extended": {"ZH": "超限时允许扩骨", "EN": "Allow Extended Bones on overflow"},
+    "mhwi.quick.runtime": {"ZH": "需 MHWI-ExtendedBones 和 DX12", "EN": "Requires MHWI-ExtendedBones and DX12"},
+    "mhwi.quick.reconvert": {"ZH": "当前模型已拆分或已有物理绑定。更换分配方式前，请从源模型重新转换。", "EN": "This model has already been split or has physics. Reconvert from source to change the allocation."},
+    "mhwi.quick.ctc_missing": {"ZH": "下列部位缺少计划中的 CTC，请先生成物理链。{names}", "EN": "Build the missing CTC chains first. Affected parts {names}"},
+    "mhwi.quick.wide_settings": {"ZH": "此模型已扩骨。请选择单一性别，启用物理和允许扩骨。", "EN": "For this extended model select one gender and enable both physics and Extended Bones."},
+    "mhwi.quick.require_materials": {"ZH": "缺少对应的 MRL3，请先生成或关联材质。", "EN": "Generate or link the matching MRL3 before exporting."},
     "mhwi.quick.path": {"ZH": "请检查输出清单和路径 {path}", "EN": "Check the export manifest and path {path}"},
     "mhwi.quick.incomplete": {"ZH": "文件缺失、为空或内容不符。{path}", "EN": "Missing, empty or mismatched file {path}"},
     "mhwi.quick.edited": {"ZH": "已保留手工改动。请备份后移开该文件或另选输出目录。{path}", "EN": "Local changes were preserved. Back up and move this file or use another output folder. {path}"},
@@ -803,4 +822,14 @@ STRINGS = {
     "mhwi.matcap.overwrite_note": {"EN": "Confirm to replace matching MRL3 entries and TEX files.", "ZH": "确认后将替换同名 MRL3 条目和贴图，请先保存手调结果。"},
     "mhwi.matcap.refresh_required": {"EN": "Existing materials could not be verified. Save your edits, then use Generate Materials to refresh, or export manually to keep the edits.", "ZH": "现有材质与来源或输出不一致。请备份手调结果后点“生成材质”确认重做，保留手调可改用手动导出。"},
     "mhwi.matcap.incomplete": {"EN": "Missing or duplicate MRL3 entries. Check the material list and source packages before exporting.", "ZH": "材质生成不完整或有重名，已停止直出。请核对材质列表与配套包后重新生成。"},
+    "mhwi.quick.split_conflict": {"EN": "The same physics group affects both hair and body. Check object and material names or use automatic packing. Groups {names}", "ZH": "头发和身体共用了物理组，继续分件会破坏权重。请核对物体名和材质名，或改用自动分配。涉及 {names}"},
+    "mhwi.quick.split_no_body": {"EN": "No BODY faces found. Check object and material names or use automatic packing.", "ZH": "未找到归属 BODY 的面，请核对物体名和材质名或改用自动分配。"},
+    "mhwi.quick.id_budget": {"EN": "{slot} needs {n} IDs. At most {cap} are available in 150–511. Split or reduce the part.", "ZH": "{slot} 需要 {n} 个编号。150–511 内避开保留段后最多 {cap} 个，请重新分件或减少该部位的骨骼。"},
+    "mhwi.quick.invalid_ctc_id": {"EN": "{slot} CTC ID {n} is reserved, repeated or out of range. Reconvert from source.", "ZH": "{slot} 的 CTC 编号 {n} 越界、重复或占用了保留段。请从源模型重新分件。"},
+    "mhwi.quick.wrong_ctc_target": {"EN": "{name} has no valid target on {arm}. Check part bindings.", "ZH": "{name} 没有绑定到本部位的 {arm}，请检查链和碰撞体的目标骨架。"},
+    "mhwi.quick.split_ids": {"EN": "{slot} ran out of free IDs within 150–511. Check reserved IDs and split again.", "ZH": "{slot} 在 150–511 内可用的编号不足，请检查保留骨并重新分件。"},
+    "mhwi.extended.err_profile_mismatch": {"EN": "{part}.json is missing or does not match the four exported files. Export the part again.", "ZH": "{part}.json 缺失或与扩骨四件套不匹配，请重新导出该部位。"},
+    "mhwi.readback.native_ccl": {"EN": "{part} native colliders imported {got}, expected {want}", "ZH": "{part} 原生碰撞体导入 {got} 个，文件中有 {want} 个"},
+    "mhwi.readback.profile_failed": {"EN": "{part} extended model could not be verified. {err}", "ZH": "{part} 扩骨回读未通过。{err}"},
+    "mhwi.readback.domain_ccl": {"EN": "{part} colliders per domain {counts}, combined coverage {coverage}, source {want}. Each domain keeps up to 24.", "ZH": "{part} 每域碰撞体数量 {counts}，合并覆盖 {coverage} 个，源工程 {want} 个。每域最多保留 24 个。"},
 }

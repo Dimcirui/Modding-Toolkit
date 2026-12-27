@@ -5,6 +5,7 @@
 """
 
 import os
+import struct
 
 import bpy
 
@@ -95,7 +96,7 @@ class MHWI_OT_Readback(bpy.types.Operator):
         return poll_msg.addon(cls, 'mhw_mod3', 'import_mhw_mod3', "MHW Model Editor")
 
     def execute(self, context):
-        from . import matcap_editor
+        from . import matcap_editor, extended_export
         from . import quick_make as q
         window = context.window
         if context.scene.get(KEY):                       # 已经在看读回的场景：回去
@@ -139,7 +140,8 @@ class MHWI_OT_Readback(bpy.types.Operator):
             if 'FINISHED' not in status or not got:
                 problems.append(T("mhwi.readback.failed").format(part=part))
                 continue
-            problems += self._compare(part, want[part], got, path)
+            problems += self._compare(part, want[part], got, path, root,
+                                      extended_export.is_extended(parts[part]))
         for col in view.collection.children_recursive:
             col[KEY] = True
         for ob in view.collection.all_objects:
@@ -152,15 +154,33 @@ class MHWI_OT_Readback(bpy.types.Operator):
         return {'FINISHED'}
 
     @staticmethod
-    def _compare(part, want, got, path):
+    def _compare(part, want, got, path, root=None, expected_extended=False):
+        from . import extended_export
         out = []
         have = facts(got)
-        with open(path, "rb") as f:
-            block = mhwi_extended.sections(f.read())
-        if block is not None:        # 编辑器只读得到核心骨，其余从扩骨数据里数；碰撞体按物理域重复存放
-            have.update(bones=block[0]["joints"], chains=block[0]["chains"], nodes=block[0]["nodes"],
-                        colliders=want["colliders"])
+        try:
+            if not expected_extended:
+                with open(path, "rb") as f:
+                    expected_extended = mhwi_extended.sections(f.read()) is not None
+            if expected_extended:
+                if root is None:
+                    root = os.path.abspath(path)
+                    for _ in range(7):  # nativePC/pl/f_equip/plNNN_NNNN/<part>/mod/file.mod3
+                        root = os.path.dirname(root)
+                head, counts, coverage = extended_export.verify_config(root, path, part)
+                if have["colliders"] != counts[0]:
+                    out.append(T("mhwi.readback.native_ccl").format(
+                        part=part, got=have["colliders"], want=counts[0]))
+                if coverage != want["colliders"] or want["colliders"] > mhwi_extended.DOMAIN_COLLIDERS:
+                    out.append(T("mhwi.readback.domain_ccl").format(
+                        part=part, counts="/".join(map(str, counts)), coverage=coverage, want=want["colliders"]))
+                have.update(bones=head["joints"], chains=head["chains"], nodes=head["nodes"],
+                            colliders=coverage)
+        except (OSError, ValueError, IndexError, KeyError, OverflowError, struct.error) as err:
+            out.append(T("mhwi.readback.profile_failed").format(part=part, err=extended_export.message(err)))
         for key, label in _FACTS:
+            if expected_extended and key == "colliders":
+                continue   # compared domain by domain above
             if have[key] != want[key]:
                 out.append(T("mhwi.readback.differs").format(part=part, what=T(label), got=have[key], want=want[key]))
         named = {o.mhw_mrl3_material.materialName for o in got if _is(o, "MHW_MRL3_MATERIAL")}
