@@ -25,6 +25,7 @@ exporters (``blender_re_chain.py:1297 exportChainFile``,
   missing chain as a success (docs §5.4, user's call not to patch that part).
 """
 
+import math
 from collections import namedtuple
 
 import bpy
@@ -623,7 +624,7 @@ def _node_bone(node):
     return con.subtarget if con is not None else None
 
 
-def value_problems(col, header_values=None, arm=None):
+def value_problems(col, header_values=None, arm=None, game=None):
     """``[(obj, code, fields)]`` for the values in chain2 collection *col* that
     either switch part of the file off in game (codes listed in
     :data:`VALUE_ERRORS`) or differ from chain-skill's conventions (the rest).
@@ -665,7 +666,10 @@ def value_problems(col, header_values=None, arm=None):
             continue
         rate = float(getattr(st, "springLimitRate", 0.0))
         if rate != 0:
-            out.append((o, 'spring_limit', {'v': f"{rate:g}"}))
+            code = 'spring_limit'
+            if game == "MHWS":
+                code = 'spring_cone' if math.isfinite(rate) and rate > 0 else 'spring_invalid'
+            out.append((o, code, {'v': f"{rate:g}"}))
         calc = str(getattr(st, "springCalcType", "0"))
         if calc in ("2", "3"):
             out.append((o, 'spring_calc', {'v': calc}))
@@ -755,7 +759,7 @@ def value_problems(col, header_values=None, arm=None):
 
 
 #: value_problems codes that disable part of the file in game.
-VALUE_ERRORS = frozenset({'spring_limit', 'spring_calc', 'exe_order', 'clsp_b',
+VALUE_ERRORS = frozenset({'spring_limit', 'spring_invalid', 'spring_calc', 'exe_order', 'clsp_b',
                           'clsp_a_all', 'one_click_nodes',
                           'link_collision_off'})
 
@@ -763,6 +767,8 @@ VALUE_ERRORS = frozenset({'spring_limit', 'spring_calc', 'exe_order', 'clsp_b',
 _VAL_KEYS = {
     'header':          _K + "val_header",
     'spring_limit':    _K + "val_spring_limit",
+    'spring_cone':     _K + "val_spring_cone",
+    'spring_invalid':  _K + "val_spring_invalid",
     'spring_calc':     _K + "val_spring_calc",
     'guess_leftover':  _K + "val_guess_leftover",
     'exe_order':       _K + "val_exe_order",
@@ -779,9 +785,9 @@ _VAL_KEYS = {
 }
 
 
-def _value_findings(part, col, header_values):
+def _value_findings(part, col, header_values, game=None):
     lines = {'phys_value': [], 'phys_convention': []}
-    for obj, code, fields in value_problems(col, header_values, _part_armature(part)):
+    for obj, code, fields in value_problems(col, header_values, _part_armature(part), game):
         err = code in VALUE_ERRORS
         sub = 'phys_value' if err else 'phys_convention'
         f = pr.finding('phys', sub, "chain2 · " + T(_VAL_KEYS[code]).format(
@@ -874,7 +880,7 @@ def check(physics, armatures=(), extra_bones=(), game=None):
             out += _structure_findings(p, col, ftype)
             out += _collider_findings(p, ftype, col, everywhere)
             if ftype == 'chain2' and chain_file_type_for(col.name) != "chain":
-                out += _value_findings(p, col, header_values)
+                out += _value_findings(p, col, header_values, game)
         if p.chain is None:
             continue
         arm = _part_armature(p)

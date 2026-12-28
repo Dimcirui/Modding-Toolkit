@@ -2272,6 +2272,12 @@ STRINGS = {
     "core.pre_export_physics.val_header": {
         "EN": "Header \"{obj}\" — differs from the recommended values: {fields}",
         "ZH": "Header「{obj}」— 与推荐值不同：{fields}"},
+    "core.pre_export_physics.val_spring_cone": {
+        "EN": "Settings \"{obj}\" uses Spring Limit Rate {v}. Check the parent angle limit or use 0 for normal spring action.",
+        "ZH": "设置「{obj}」的 Spring Limit Rate 为 {v}。请检查父节点角度限制，使用普通弹簧时设为 0。"},
+    "core.pre_export_physics.val_spring_invalid": {
+        "EN": "Settings \"{obj}\" has an invalid Spring Limit Rate of {v}. Use a finite, nonnegative value.",
+        "ZH": "设置「{obj}」的 Spring Limit Rate 为 {v}。请填写大于或等于 0 的有限数值。"},
     "core.pre_export_physics.val_spring_limit": {
         "EN": "Settings \"{obj}\" — Spring Limit Rate {v}, must be 0",
         "ZH": "Settings「{obj}」— Spring Limit Rate 为 {v}，须为 0"},

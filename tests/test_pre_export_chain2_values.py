@@ -93,6 +93,16 @@ def run():
     assert not any(n == "G_click" and c in ("root_node", "none_radius") for n, c in got)
     assert {"spring_limit", "clsp_a_all", "one_click_nodes"} <= pp.VALUE_ERRORS
     assert "guess_leftover" not in pp.VALUE_ERRORS
+    assert "spring_cone" not in pp.VALUE_ERRORS and "spring_invalid" in pp.VALUE_ERRORS
+    for rate, expected in [(0, []), (0.08, ["spring_cone"]), (1.5, ["spring_cone"]),
+                           (-1, ["spring_invalid"]), (float("nan"), ["spring_invalid"]),
+                           (float("inf"), ["spring_invalid"])]:
+        col = Col([settings("S", springLimitRate=rate)])
+        values = pp.value_problems(col, game="MHWS")
+        assert [code for _, code, _ in values] == expected
+        for obj, code, fields in values:
+            assert pp.T(pp._VAL_KEYS[code]).format(obj=obj.name, **fields).startswith("设置")
+    assert pp.value_problems(Col([settings("S", springLimitRate=0.1)]), game="RE9")[0][1] == "spring_limit"
 
     # header compared only when the game's values are given; enum strings match floats
     assert not any(c == "header" for _o, c, _f in pp.value_problems(Col(objs), rec))
