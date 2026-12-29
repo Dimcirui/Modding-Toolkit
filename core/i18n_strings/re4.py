@@ -7,8 +7,8 @@ STRINGS = {
         "ZH": "无可用骨架 (添加至 assets/native_skeletons/re4/)",
     },
     "re4.operators.fakebone_oneclick_desc": {
-        "EN": "(Fakehead Method) One-click generate a full set of End bones for the selected skeleton",
-        "ZH": "(假头法) 一键为选中骨架生成全套 End 骨骼",
+        "EN": "Generate fake bones and restore missing fixed equipment mounts. Existing complete fake bones are kept",
+        "ZH": "生成假骨并补齐角色的固定装备挂点。已有完整假骨时只补挂点",
     },
     "re4.operators.native_skeleton_prop_label": {
         "EN": "Character Native Skeleton",
@@ -37,6 +37,18 @@ STRINGS = {
     "re4.operators.fakebone_failed": {
         "EN": "Fake bone generation failed: {error}",
         "ZH": "假骨骼生成失败: {error}",
+    },
+    "re4.operators.partial_fakebone": {
+        "EN": "Incomplete fake bone set. Missing {bones}",
+        "ZH": "已有假骨不完整，缺少 {bones}",
+    },
+    "re4.operators.mount_missing_parent": {
+        "EN": "Cannot attach {bone} without its parent {parent}",
+        "ZH": "缺少父骨 {parent}，无法添加挂点 {bone}",
+    },
+    "re4.operators.mount_missing_rest": {
+        "EN": "Missing RE4 reference rest table for {role}",
+        "ZH": "找不到 {role} 的 RE4 参考骨架静置数据",
     },
     "re4.operators.autocreate_chains_desc": {
         "EN": "One-click create RE Chain (RE4 default .chain format)",

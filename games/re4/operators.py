@@ -3,7 +3,7 @@ import os
 from ...core.i18n import T
 from ...core import poll_msg
 from ...core.compat import op_available
-from . import data_maps
+from . import data_maps, fakebone_mounts
 from ...core.re_chain_utils import REChainConfig, auto_create_re_chains, _is_valid_chain_collection
 from ...core.standard_ops import _run_bone_color_refresh
 from ...core import bone_utils, ref_skeleton, facial_bones
@@ -84,13 +84,7 @@ def _fakebone_body(context, source_arm, ruler_arm):
         for pname in ParentName[fake]:
             if pname not in ruler_arm.data.edit_bones:
                 continue
-            suffix = "_end"
-            if len(ParentName[fake]) > 1:
-                if pname.startswith("L_") or pname.endswith("_L"):
-                    suffix = "_endL"
-                elif pname.startswith("R_") or pname.endswith("_R"):
-                    suffix = "_endR"
-            new_bone = ruler_arm.data.edit_bones.new(bone.name + suffix)
+            new_bone = ruler_arm.data.edit_bones.new(data_maps.body_end_name(fake, pname))
             new_bone.head = bone.head
             new_bone.tail = bone.tail
             new_bone.roll = bone.roll
@@ -242,13 +236,7 @@ def _merge_end_bones(context, main_arm, end_arm, merge_type):
         # 2. 子骨重新挂到 end 骨，形成三连（如 Spine_1 → Spine_0_end → Spine_0）
         for fake, parents in data_maps.FAKEBONE_BODY_PARENTS.items():
             for pname in parents:
-                suffix = "_end"
-                if len(parents) > 1:
-                    if pname.startswith("L_") or pname.endswith("_L"):
-                        suffix = "_endL"
-                    elif pname.startswith("R_") or pname.endswith("_R"):
-                        suffix = "_endR"
-                end_bone_name = fake + suffix
+                end_bone_name = data_maps.body_end_name(fake, pname)
                 if pname in arm.edit_bones and end_bone_name in arm.edit_bones:
                     arm.edit_bones[pname].parent = arm.edit_bones[end_bone_name]
                     arm.edit_bones[pname].use_connect = False
@@ -277,10 +265,10 @@ def _merge_end_bones(context, main_arm, end_arm, merge_type):
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
-def do_fakebone(context, user_arm_obj, native_fbxskel_path):
+def do_fakebone(context, user_arm_obj, native_fbxskel_path, *, body=None, slot=""):
     # Method discovered by: Motoka
     """
-    对 user_arm_obj 就地执行完整假骨流程（身体 + 手指）。
+    对 user_arm_obj 就地生成假骨并补齐固定挂点。已有完整假骨时只补挂点。
     batch export 中请先复制骨架再传入。
     成功返回 True，失败抛出异常。
     """
@@ -296,6 +284,15 @@ def do_fakebone(context, user_arm_obj, native_fbxskel_path):
     body_ruler  = None
 
     try:
+        mounts = fakebone_mounts.mount_plan(user_arm_obj, native_fbxskel_path, body, slot)
+        existing = data_maps.FAKEBONE_ENDS.intersection(user_arm_obj.data.bones.keys())
+        if existing:
+            if existing != data_maps.FAKEBONE_ENDS:
+                missing = ", ".join(sorted(data_maps.FAKEBONE_ENDS - existing))
+                raise RuntimeError(T("re4.operators.partial_fakebone").format(bones=missing))
+            fakebone_mounts.add_mounts(context, user_arm_obj, mounts)
+            return True
+
         # 加载原生骨架
         bpy.ops.re_fbxskel.importfile(filepath=native_fbxskel_path)
         native_arm = context.active_object
@@ -321,6 +318,7 @@ def do_fakebone(context, user_arm_obj, native_fbxskel_path):
         _merge_end_bones(context, user_arm_obj, native_arm, 'fingers')
         native_arm = None  # 已被 join 消耗
 
+        fakebone_mounts.add_mounts(context, user_arm_obj, mounts)
         return True
 
     except Exception:

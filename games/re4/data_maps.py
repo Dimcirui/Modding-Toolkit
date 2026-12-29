@@ -47,3 +47,24 @@ FAKEBONE_FINGER_PATTERNS = [
     ("L_IndexF", 3), ("L_MiddleF", 3), ("L_RingF", 3), ("L_PinkyF", 3), ("L_Thumb", 3),
     ("R_IndexF", 3), ("R_MiddleF", 3), ("R_RingF", 3), ("R_PinkyF", 3), ("R_Thumb", 3),
 ]
+
+
+def body_end_name(base, child):
+    side = ""
+    if len(FAKEBONE_BODY_PARENTS[base]) > 1:
+        if child.startswith("L_") or child.endswith("_L"):
+            side = "L"
+        elif child.startswith("R_") or child.endswith("_R"):
+            side = "R"
+    return base + "_end" + side
+
+
+# Only generated intermediates, never arbitrary *_end (including Chain tips).
+FAKEBONE_ENDS = {
+    body_end_name(base, child)
+    for base, children in FAKEBONE_BODY_PARENTS.items() for child in children
+} | {
+    end for child, end in FAKEBONE_FINGER_MERGE_MAP.items() if not child.endswith("_Wep")
+} | {
+    f"{base}{i}_end" for base, count in FAKEBONE_FINGER_PATTERNS for i in range(1, count)
+}

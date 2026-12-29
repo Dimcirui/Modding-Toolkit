@@ -19,6 +19,8 @@ import re
 import bpy
 
 from .profile import PROFILE
+from .data_maps import FAKEBONE_ENDS
+from .fakebone_mounts import MOUNTS
 from ...core.i18n import T
 from ...core import mod_root
 from ...core import shapekey_export
@@ -69,6 +71,22 @@ def part_id(mesh_path):
 def _fbxskel_paths(scheme):
     raw = scheme.get("fbxskel", "")
     return [p for p in ([raw] if isinstance(raw, str) else list(raw)) if p]
+
+
+def _skeleton_batches(scheme, paths, fakebone):
+    """Ada's campaign and DLC have distinct body bindings and mount sets.
+    Prefer the matching group, falling back to the other for shared bodies.
+    """
+    if not fakebone or scheme.get("native_skeleton") != "ada.fbxskel.5":
+        yield scheme, paths
+        return
+    roots = {g["name"]: g.get("base_path", scheme.get("base_path", "")).lower()
+             for g in scheme.get("groups", [])}
+    for path in paths:
+        folder = os.path.dirname(path).replace("\\", "/").lower()
+        groups = sorted(scheme.get("body_groups_for_fbxskel", []),
+                        key=lambda name: not roots.get(name, "").endswith(folder))
+        yield dict(scheme, body_groups_for_fbxskel=groups), [path]
 
 
 class RE4Exporter(SchemeExporter):
@@ -158,8 +176,10 @@ class RE4Exporter(SchemeExporter):
         def full_path(p):
             return os.path.join(natives_root, "natives", "STM", p.replace("/", os.sep))
 
+        batches = _skeleton_batches(scheme, fbxskel_paths, settings.re4_use_fakebone)
         if settings.re4_use_body_arm:
-            self._export_body_arm(op, context, scene, settings, scheme, fbxskel_paths, full_path, run)
+            for preset, paths in batches:
+                self._export_body_arm(op, context, scene, settings, preset, paths, full_path, run)
         elif fbx_arm:
             extra = self._bones_not_in_native(scheme, fbxskel_paths, fbx_arm)
             if extra:
@@ -170,7 +190,8 @@ class RE4Exporter(SchemeExporter):
                 run.count("fail")
                 return
             if settings.re4_use_fakebone:
-                self._export_fakebone(op, context, scheme, fbx_arm, fbxskel_paths, full_path, run)
+                for preset, paths in batches:
+                    self._export_fakebone(op, context, preset, fbx_arm, paths, full_path, run)
             else:
                 for p in fbxskel_paths:
                     run.try_export(do_export_fbxskel, full_path(p), fbx_arm,
@@ -178,8 +199,7 @@ class RE4Exporter(SchemeExporter):
 
     @staticmethod
     def _bones_not_in_native(scheme, fbxskel_paths, arm_name):
-        """Bones of *arm_name* that the scheme's native ``.skeleton.5`` lacks,
-        ``<bone>_end`` fake bones aside; empty when the check does not apply.
+        """Non-native bones other than fixed equipment helpers and fake bones.
 
         Every bone a ``.skeleton.5`` names is driven by animation, so a physics
         bone listed there stops every chain of the character from moving.  Only
@@ -199,8 +219,8 @@ class RE4Exporter(SchemeExporter):
             return []
         if not native:
             return []
-        return sorted(b.name for b in arm.data.bones
-                      if b.name not in native and not b.name.endswith("_end"))
+        allowed = native.union(MOUNTS.get(native_file, ()), FAKEBONE_ENDS)
+        return sorted(b.name for b in arm.data.bones if b.name not in allowed)
 
     def _export_body_arm(self, op, context, scene, settings, scheme, fbxskel_paths, full_path, run):
         """The vanilla skeleton aligned to the body's armature (with fake bones
@@ -240,7 +260,7 @@ class RE4Exporter(SchemeExporter):
             keep_unmatched_relative(
                 native_copy, {b.name for b in body_arm_obj.data.bones}, before)
             if settings.re4_use_fakebone:
-                do_fakebone(context, native_copy, native_path)
+                do_fakebone(context, native_copy, native_path, body=body_arm_obj, slot=fbxskel_paths[0])
             label_prefix = (T("re4.batch_export.label_body_arm_fakebone") if settings.re4_use_fakebone
                             else T("re4.batch_export.label_body_arm"))
             for p in fbxskel_paths:
@@ -295,7 +315,7 @@ class RE4Exporter(SchemeExporter):
         context.view_layer.objects.active = arm_copy
         arm_copy.select_set(True)
         try:
-            do_fakebone(context, arm_copy, native_path)
+            do_fakebone(context, arm_copy, native_path, slot=fbxskel_paths[0])
             label = T("re4.batch_export.label_fakebone")
             for p in fbxskel_paths:
                 run.try_export(do_export_fbxskel, full_path(p), arm_copy.name,
