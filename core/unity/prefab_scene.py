@@ -152,9 +152,10 @@ def _blocks(path):
 class Reader:
     """Reads prefabs against one GUID table (``guid -> path``)."""
 
-    def __init__(self, asset_path, notes=None):
+    def __init__(self, asset_path, notes=None, *, keep_cloth=False):
         self.asset_path = asset_path     # guid -> file path or None
         self.notes = {} if notes is None else notes
+        self.keep_cloth = keep_cloth  # Only retain large coefficient arrays for cloth conversion.
         self._trees = {}
 
     def note(self, msg):
@@ -315,6 +316,8 @@ class Reader:
                     c.refs["m_Bones"] = _list_ids(doc, "m_Bones")
             elif kind == "MeshFilter":
                 mesh_filters[owner] = _ref(_field(doc, "m_Mesh"))
+            elif kind == "Cloth" and self.keep_cloth:
+                c.text = doc
             elif kind == "MonoBehaviour":
                 c.script = _ref(_field(doc, "m_Script"))
                 c.text = doc
@@ -609,7 +612,8 @@ def blendshape_syncs(scope):
     for c in scope.comps.values():
         if c.kind != "MonoBehaviour" or not c.live() or "\n  Bindings:" not in c.text or "ReferenceMesh:" not in c.text:
             continue
-        pairs = re.findall(r"ReferenceMesh:\s*\n\s+referencePath: ?([^\n]*)\n\s+Blendshape: ?([^\n]*)\n"
+        pairs = re.findall(r"ReferenceMesh:\s*\n\s+referencePath: ?([^\n]*)\n"
+                           r"(?:[ \t]+targetObject:[^\n]*\n)?\s+Blendshape: ?([^\n]*)\n"
                            r"\s+LocalBlendshape: ?([^\n]*)", c.text)
         if pairs:
             out.append((c.owner, [(a.strip(), b.strip(), (l.strip() or b.strip())) for a, b, l in pairs]))

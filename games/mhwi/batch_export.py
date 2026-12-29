@@ -359,7 +359,6 @@ def _export_extended(context, natives_root, model_id, part_code, filepath):
     scene = context.scene
     mod3 = get_binding(scene, model_id, part_code, "mod3")
     if not extended_export.is_extended(bpy.data.collections.get(mod3)):
-        extended_export.forget(natives_root, filepath, part_code)
         return None
     print(f"[MHWI] {part_code} (extended bones): {mod3} -> {os.path.basename(filepath)}")
     try:
@@ -395,6 +394,7 @@ def _export_gender(context, settings, armor_entry, gender, natives_root):
         # 使用空模标志
         if get_blank(scene, model_id, part_code):
             _write_blank_part(natives_root, model_id, gender, part_code)
+            extended_export.forget(natives_root, _make_filepath(natives_root, model_id, gender, part_code, "mod3"), part_code)
             export_count += 1
             continue
 
@@ -408,6 +408,7 @@ def _export_gender(context, settings, armor_entry, gender, natives_root):
         is_helm = (part_code == HELM_PART)
         file_types = HELM_FILE_TYPES if is_helm else REGULAR_FILE_TYPES
 
+        before, wrote_model = fail_count, False
         for ft in file_types:
             col = get_binding(scene, model_id, part_code, ft)
             label = f"{gender}/{T(part_name)}/{ft.upper()}"
@@ -428,10 +429,13 @@ def _export_gender(context, settings, armor_entry, gender, natives_root):
                     _do_export_ctc(filepath, col, export_ccl)
                 else:
                     _EXPORT_FUNCS[ft](filepath, col)
+                wrote_model |= ft == "mod3"
                 export_count += 1
             except Exception as err:
                 print(f"[MHWI] FAILED {label}: {err}")
                 fail_count += 1
+        if wrote_model and before == fail_count:
+            extended_export.forget(natives_root, _make_filepath(natives_root, model_id, gender, part_code, "mod3"), part_code)
 
     return export_count, fail_count, skip_count
 
@@ -445,7 +449,7 @@ def _write_blank_part(natives_root, model_id, gender, part_code):
         shutil.copy2(blank_mod3, filepath_mod3)
         print(f"[MHWI] BLANK mod3 -> {os.path.basename(filepath_mod3)}")
     else:
-        print(f"[MHWI] WARNING: blank.mod3 not found at {blank_mod3}")
+        raise FileNotFoundError(blank_mod3)
 
     if part_code == HELM_PART:
         numeric  = model_id[2:]
@@ -456,7 +460,7 @@ def _write_blank_part(natives_root, model_id, gender, part_code):
             shutil.copy2(blank_evhl, filepath_evhl)
             print(f"[MHWI] BLANK evhl -> {evhl_name}")
         else:
-            print(f"[MHWI] WARNING: blank.evhl not found at {blank_evhl}")
+            raise FileNotFoundError(blank_evhl)
 
 
 def _write_watermark(natives_root, dir_id, gender):
@@ -494,7 +498,7 @@ def _write_blank_sp_part(natives_root, model_id, part_code):
         shutil.copy2(blank_mod3, filepath_mod3)
         print(f"[MHWI] BLANK mod3 -> {os.path.basename(filepath_mod3)}")
     else:
-        print(f"[MHWI] WARNING: blank.mod3 not found at {blank_mod3}")
+        raise FileNotFoundError(blank_mod3)
 
 
 def _export_sp(context, armor_entry, natives_root):
@@ -519,6 +523,7 @@ def _export_sp(context, armor_entry, natives_root):
 
         if get_blank(scene, model_id, part_code):
             _write_blank_sp_part(natives_root, model_id, part_code)
+            extended_export.forget(natives_root, _make_sp_armor_filepath(natives_root, model_id, part_code, "mod3"), part_code)
             export_count += 1
             continue
 
@@ -532,6 +537,7 @@ def _export_sp(context, armor_entry, natives_root):
         is_helm    = (part_code == HELM_PART)
         file_types = HELM_FILE_TYPES if is_helm else REGULAR_FILE_TYPES
 
+        before, wrote_model = fail_count, False
         for ft in file_types:
             col   = get_binding(scene, model_id, part_code, ft)
             label = f"SP/{T(part_name)}/{ft.upper()}"
@@ -551,10 +557,13 @@ def _export_sp(context, armor_entry, natives_root):
                     _do_export_ctc(filepath, col, get_export_ccl(scene, model_id, part_code))
                 else:
                     _EXPORT_FUNCS[ft](filepath, col)
+                wrote_model |= ft == "mod3"
                 export_count += 1
             except Exception as err:
                 print(f"[MHWI] FAILED {label}: {err}")
                 fail_count += 1
+        if wrote_model and before == fail_count:
+            extended_export.forget(natives_root, _make_sp_armor_filepath(natives_root, model_id, part_code, "mod3"), part_code)
 
     # ── 独立头部 ──
     for ft in SP_FACE_FILE_TYPES:
@@ -960,7 +969,7 @@ class MHWI_OT_BatchExport(bpy.types.Operator):
         else:
             self.report({'INFO'},
                 T("core.export_prep.export_done").format(export=total_export, skip=total_skip))
-        return {'FINISHED'}
+        return {'CANCELLED'} if total_fail else {'FINISHED'}
 
 
 def _resolve_genders(gender_setting):

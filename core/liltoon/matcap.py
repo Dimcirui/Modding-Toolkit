@@ -21,7 +21,8 @@ CONST_SIDE = 8
 SOLID_CODES = (0, 128, 4)          # also binary alpha: the map is already thresholded
 BLEND_CODES = (11, 0, 5)
 
-_HAIR = re.compile(r"(?<!c)hair|bangs|ahoge|髪|头发|頭髮|发$", re.I)
+_HAIR = re.compile(r"(?<!c)hair|bangs|ahoge|ponytail|twin.?tail|fringe|maegami|髪|头发|頭髮|前发|侧发|后发|发束|马尾|刘海|瀏海|发$", re.I)
+_HAIR_ACC = re.compile(r"hair[ ._-]?(?:pin|clip|band|tie|acc|ring|bow|ribbon|ornament|deco)|髪(?:飾|留)|发(?:饰|夹|卡|带|绳|簪)|髮(?:飾|夾|帶)", re.I)
 _SKIN = re.compile(r"(?<![a-z])(body|face|skin|head|eyes?|mouth|teeth|tongue|brows?|lash(es)?)(?![a-z])"
                    r"|素体|肌|顔|脸|眼|瞳", re.I)
 
@@ -30,9 +31,31 @@ _UNSUPPORTED = (("_UseRim", "Rim"), ("_UseBacklight", "Backlight"), ("_UseGlitte
                 ("_UseShadow", "Shadow colours"), ("_UseAnisotropy", "Anisotropy"))
 
 
-def guess_kind(name):
+def mesh_role(obj):
+    """Use the source model as a hint for isolated hair prefabs with generic node names."""
+    path, _, node = obj.get("mtk_unity_mesh", "").partition("|")
+    node = node or obj.name
+    asset = path.replace("\\", "/").rsplit("/", 1)[-1]
+    if _HAIR.search(asset) and not _HAIR_ACC.search(asset):
+        if re.search(r"(^|[_. -])(pin|acc|clip|hat|bow|deco|ribbon|band|tie|ornament)([_. -]|$)", node, re.I):
+            return "Hairpin " + node
+        if not _SKIN.search(node):
+            return "Hair " + node
+    return node
+
+
+def guess_kind(name, owners=()):
+    """A generic material such as 'White' may only be used by hair meshes."""
     words = re.sub(r"(?<=[a-z])(?=[A-Z])", "_", name)
-    return "Hair" if _HAIR.search(words) else "Skin" if _SKIN.search(words) else "Cloth"
+    if _HAIR_ACC.search(words):
+        return "Cloth"
+    if _HAIR.search(words):
+        return "Hair"
+    if _SKIN.search(words):
+        return "Skin"
+    if owners and all(_HAIR.search(o) and not _HAIR_ACC.search(o) for o in owners):
+        return "Hair"
+    return "Cloth"
 
 
 # ── colour ──────────────────────────────────────────────────────────────────
@@ -225,8 +248,12 @@ def _layer(r, n, lin, size, out):
 def _base(r, shader, queue, kind, out):
     raw = r.raw("_MainTex") if r.asset("_MainTex") else None
     keys = [k for k in ("_Main2ndTex", "_Main3rdTex") if r.num("_Use" + k[1:]) > 0.5 and r.asset(k)]
-    transparent = "Transparent" in shader or queue > 2450
-    cutout = not transparent and ("Cutout" in shader or queue == 2450)
+    # Custom queues order draws. They must not override a shader's surface type.
+    multi = "lilToonMulti" in shader
+    mode = r.num("_TransparentMode") if multi else 0
+    cutout = "Cutout" in shader or mode == 1
+    transparent = not cutout and (mode == 2 or any(t in shader for t in (
+        "Transparent", "Refraction", "Fur", "Gem", "Overlay")))
     mask_on = (transparent or cutout) and r.num("_AlphaMaskMode") in (1, 2, 3, 4)
     if raw is not None:
         size = _side(raw)

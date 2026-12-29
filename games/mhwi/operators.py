@@ -18,11 +18,11 @@ from ...core.re_chain_utils import (_patch_chain_cleanup, _restore_chain_cleanup
 
 
 def _is_mhwi_physics(name):
-    """MHWI 物理骨判断：编号 150-245 的 MhBone_ / bonefunction_ 骨骼"""
+    """MHWI 物理骨判断：物理编号范围内的 MhBone_ / bonefunction_ 骨骼"""
     if not (name.startswith("MhBone_") or name.startswith("bonefunction_")):
         return False
     try:
-        return 150 <= int(name.split("_")[-1]) <= 245
+        return _in_ranges(int(name.split("_")[-1]), mhwi_physics_budget.EXTENDED_IDS)
     except (ValueError, IndexError):
         return False
 
@@ -493,7 +493,7 @@ def _collect_physics_bones(armature, preset_bones):
     """收集物理骨骼（非基础骨），按层级顺序（父在前子在后）排列。"""
     physics = []
     def walk(bone):
-        if bone.name not in preset_bones:
+        if bone.name not in preset_bones and _mhbone_id(bone.name) not in range(247, 255):
             physics.append(bone.name)
         for child in bone.children:
             walk(child)
@@ -542,24 +542,30 @@ def _armature_state(physics):
 
 
 def _rename_batches(armature, physics, rule):
-    """按编号规则把物理骨分成 [(骨名序列, 编号范围), ...]。
-
-    *rule* 为 ``'BODY'``（没有范围限制）：全部进 300–511。``'SLOT'``（有范围限制）：非末端
-    进 150–199——只有这一段有物理；末端进 200–245，满了接 260–299。``'EXTENDED'``（扩骨的
-    body）：300 起，超过 511 也继续往后编。"""
+    """Order chain drivers before auxiliary bones. Reserve tips separately."""
     budget = mhwi_physics_budget
-    if rule == 'BODY':
-        return [(list(physics), budget.BODY_IDS)]
-    if rule == 'EXTENDED':
-        return [(list(physics), budget.EXTENDED_IDS)]
     ps = set(physics)
     bones = armature.data.bones
-    non_tail = [n for n in physics if not _is_tail_bone(bones[n], ps)]
-    tail = [n for n in physics if _is_tail_bone(bones[n], ps)]
-    return [(non_tail, budget.SLOT_PHYSICS_IDS), (tail, budget.SLOT_TAIL_IDS)]
+    drivers, aux, tips = [], [], []
+    # A supplementary bone can be the first child of a native anchor.
+    # Give actual CTC non-terminals priority over helpers for IDs 150..199.
+    from ...core.unity import physics as unity, physics_ctc
+    plan = armature.get(unity.KEY_PLAN)
+    nodes = {n for p in unity.Plan.load(plan).paths for n in p.targets[:-1]} if plan else set()
+    for name in physics:
+        bone = bones[name]
+        if bone.get(physics_ctc.KEY_BONE, name) in nodes:
+            drivers.append(name)
+        elif _is_tail_bone(bone, ps):
+            tips.append(name)
+        else:
+            aux.append(name)
+    ranges = {'SLOT': budget.SLOT_PHYSICS_IDS, 'BODY': budget.BODY_IDS,
+              'EXTENDED': budget.EXTENDED_IDS}[rule]
+    return [(drivers + aux, ranges), (tips, budget.SLOT_TAIL_IDS)]
 
 
-def _plan_renumber(armature, batches):
+def _plan_renumber(armature, batches, *, excluded=(), fresh=False):
     """**增量**编号：返回 [(旧名, 新名或 None), ...]，旧名 == 新名的表示原样保留。
 
     编号已经落在自己这一批范围里的骨保持不动——这副骨架可能来自现成的 mod，原来的
@@ -571,9 +577,11 @@ def _plan_renumber(armature, batches):
     什么都会让出编号，所以某根骨此刻恰好叫 MhBone_150 也不会挡住别人。"""
     renaming = {n for names, _r in batches for n in names}
     used = {i for i in (_mhbone_id(b.name) for b in armature.data.bones
-                        if b.name not in renaming) if i is not None}
+                        if b.name not in renaming and b.name not in excluded) if i is not None}
+    # A fresh conversion (or a split) must not inherit any numbering
+    # from the combined skeleton. Keep incremental names on manual edits.
     keep = {}
-    for names, ranges in batches:
+    for names, ranges in (() if fresh else batches):
         for n in names:
             i = _mhbone_id(n)
             if i is not None and _in_ranges(i, ranges) and i not in used:
@@ -607,7 +615,7 @@ def _child_meshes(armature):
     return [obj for obj in armature.children_recursive if obj.type == 'MESH']
 
 
-def _rename_physics_bones(armature, batches):
+def _rename_physics_bones(armature, batches, *, fresh=False):
     """按 *batches*（见 _rename_batches）把物理骨重命名为 MhBone_xxx。
 
     返回 (改了名的数, 原样保留的数, 失败数)。
@@ -621,7 +629,10 @@ def _rename_physics_bones(armature, batches):
     网格额外做一次同名顶点组的手动改名（已被自动同步的网格此时对应顶点组已
     不存在，手动步骤会直接跳过，不会重复处理或产生冲突）。
     """
-    assignments = _plan_renumber(armature, batches)
+    assignments = _plan_renumber(armature, batches, fresh=fresh)
+    missing = sum(new is None for _, new in assignments)
+    if missing:
+        return 0, 0, missing
     kept = sum(1 for old, new in assignments if old == new)
     assignments = [(old, new) for old, new in assignments if old != new]
     child_meshes = _child_meshes(armature)
@@ -685,20 +696,10 @@ def _strip_slot_suffix(name):
 
 
 def _rename_rule(armature, physics, unlocked):
-    """这副骨架按哪套编号：``'BODY'``（没有范围限制，300–511）还是 ``'SLOT'``（有限制）。
-
-    完全不看是哪个部位，只看有没有范围限制：
-
-    1. 这个 mod 要求玩家装解锁插件：一律 BODY（之前没装、后来装了，已经编进 150–199
-       的小部位靠这一条整体挪到 300+）。
-    2. 否则看已有编号：**非末端**有一根在 300 以上就是 BODY，否则 SLOT。只看非末端，
-       因为末端骨编号说明不了什么；没有任何非末端编号时退而看全部编号。
-
-    骨架名后缀（_body / _arm …）不参与：它和编号是两个可能互相矛盾的依据，而它唯一
-    有用的场景——卸了插件要把 300+ 的小部位收回来——不会发生（插件只会从不装变成装）。"""
+    """Infer the incremental rule without moving existing manual CTC links."""
     if armature.get(extended_export.KEY):
         return 'EXTENDED'
-    if unlocked:
+    if unlocked or _slot_suffix(armature.name) == "body":
         return 'BODY'
     ps = set(physics)
     bones = armature.data.bones
@@ -874,6 +875,7 @@ class MHWI_OT_SplitPhysicsBones(bpy.types.Operator):
     #: FRESH：没处理过；OVERFLOW：处理过、但按现有编号直接重命名装不下
     mode: bpy.props.StringProperty(default='FRESH', options={'HIDDEN'})
     #: 拆不下时才给用户看的选项；每次都要重新勾，不当默认
+    prefer_body_arm: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE', 'HIDDEN'})
     extended: bpy.props.BoolProperty(name="Extended Bones", default=False, options={'SKIP_SAVE'})
 
     @classmethod
@@ -1047,6 +1049,9 @@ class MHWI_OT_SplitPhysicsBones(bpy.types.Operator):
         mapper, physics = self._physics(armature)
         if mapper is None:
             return {'CANCELLED'}
+        if self.prefer_body_arm or (physics and physics_split.has_large_plan(armature)
+                                    and _armature_state(physics) == STATE_FRESH):
+            return self._do_split(context, armature, mapper, physics)
         if not physics:
             self.report({'INFO'}, T("mhwi.operators.no_physics_bones_found"))
             return {'CANCELLED'}
@@ -1066,7 +1071,31 @@ class MHWI_OT_SplitPhysicsBones(bpy.types.Operator):
     def _do_split(self, context, armature, mapper, physics):
         plan = physics_split.plan_split(armature, mapper, physics)
         unlocked = self._unlocked(context)
-        packing = physics_split.pack(plan, unlocked, self._region_slot(context), self.extended)
+        packing = physics_split.pack(plan, unlocked, self._region_slot(context), self.extended,
+                                     prefer_body_arm=self.prefer_body_arm)
+        if packing.overflow and not packing.conflicts:
+            for slot, (total, _active) in getattr(packing, "fixed_counts", {}).items():
+                need = total - plan.base_bones
+                if need > mhwi_physics_budget.EXTENDED_BONES:
+                    self.report({'ERROR'}, T("mhwi.quick.id_budget").format(
+                        slot=slot.upper(), n=need, cap=mhwi_physics_budget.EXTENDED_BONES))
+                    return {'CANCELLED'}
+            for slot, (total, active) in getattr(packing, "fixed_counts", {}).items():
+                if not self.extended and total > mhwi_physics_budget.BONE_LIMIT:
+                    self.report({'ERROR'}, T("mhwi.quick.fixed_wide_short").format(slot=slot.upper(), n=total))
+                    return {'CANCELLED'}
+                if (slot == "arm" and not unlocked and slot not in packing.extended_slots
+                        and active > mhwi_physics_budget.SLOT_NON_TAIL and slot not in packing.native_overflow):
+                    self.report({'ERROR'}, T("mhwi.quick.fixed_part_short").format(n=active))
+                    return {'CANCELLED'}
+        if getattr(packing, "native_overflow", None):
+            slot, count = next(iter(packing.native_overflow.items()))
+            self.report({'ERROR'}, T("mhwi.quick.unsafe_native_ctc").format(slot=slot.upper(), n=count))
+            return {'CANCELLED'}
+        if packing.conflicts:
+            self.report({'ERROR'}, T("mhwi.quick.split_conflict").format(
+                names=T("mhwi.operators.list_sep").join(packing.conflicts[:4])))
+            return {'CANCELLED'}
         if packing.overflow:
             names = T("mhwi.operators.list_sep").join(i.root for i in packing.overflow[:4])
             self.report({'ERROR'}, T("mhwi.operators.split_overflow").format(
@@ -1074,11 +1103,29 @@ class MHWI_OT_SplitPhysicsBones(bpy.types.Operator):
             return {'CANCELLED'}
         slot_of_bone = physics_split.slot_of_bones(plan, packing)
         slots = mhwi_physics_budget.SLOTS
-        used = sorted(set(slot_of_bone.values()) | {"body"}, key=slots.index)
 
         meshes = physics_split.child_meshes(armature)
         # 面的归属要在动骨架之前、按原始权重算
-        face_slot = {m: physics_split.face_slots(m, slot_of_bone) for m in meshes}
+        face_slot = {m: physics_split.face_slots(m, slot_of_bone, self.prefer_body_arm)
+                     for m in meshes}
+        mesh_slots = {s for fs in face_slot.values() for s in fs}
+        if self.prefer_body_arm and "body" not in mesh_slots:
+            self.report({'ERROR'}, T("mhwi.quick.split_no_body"))
+            return {'CANCELLED'}
+        used = sorted(set(slot_of_bone.values()) | mesh_slots | {"body"}, key=slots.index)
+        # Check actual available IDs before creating collections or deleting bones.
+        batches = {}
+        for slot in used:
+            names = [n for n in physics if slot_of_bone[n] == slot]
+            rule = 'BODY' if unlocked or slot == 'body' else 'SLOT'
+            if slot in packing.extended_slots:
+                rule = 'EXTENDED'
+            batches[slot] = _rename_batches(armature, names, rule)
+            removed = set(physics).difference(names)
+            if any(new is None for _, new in _plan_renumber(
+                    armature, batches[slot], excluded=removed, fresh=True)):
+                self.report({'ERROR'}, T("mhwi.quick.split_ids").format(slot=slot.upper()))
+                return {'CANCELLED'}
 
         # 拆过的部位被再拆（溢出时用户确认的）：原骨架变成 body，旧后缀得去掉，否则下次
         # 按 _arm 后缀又会被当成小部位收回 150–199
@@ -1123,8 +1170,8 @@ class MHWI_OT_SplitPhysicsBones(bpy.types.Operator):
                 moved += 1
             touched += physics_split.fold_foreign_weights(obj, keeper, plan, slot_of_bone)
 
-        if packing.extended:
-            armature[extended_export.KEY] = True
+        for slot in packing.extended_slots:
+            slot_arms[slot][extended_export.KEY] = True
         armature.name = _make_slot_name(base_name, 'body')
         armature.data.name = armature.name
 
@@ -1132,14 +1179,10 @@ class MHWI_OT_SplitPhysicsBones(bpy.types.Operator):
         # 反推。容量检查已经保证编号够用。
         renamed = rename_fail = 0
         for slot, arm_obj in slot_arms.items():
-            names = [n for n in physics if slot_of_bone[n] == slot]
-            if not names:
+            if not any(names for names, _ in batches[slot]):
                 continue
-            rule = 'BODY' if unlocked or slot == 'body' else 'SLOT'
-            if slot == 'body' and packing.extended:
-                rule = 'EXTENDED'
             context.view_layer.objects.active = arm_obj
-            s, k, f = _rename_physics_bones(arm_obj, _rename_batches(arm_obj, names, rule))
+            s, k, f = _rename_physics_bones(arm_obj, batches[slot], fresh=True)
             renamed += s + k
             rename_fail += f
         context.view_layer.objects.active = armature

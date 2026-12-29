@@ -298,6 +298,7 @@ SECTIONS = {
             _quick_shape_keys('MHWI'),
             op("mhwi.quick_export", "ui.game_sections.btn_quick_export", 'EXPORT',
                needs='mhw_model'),
+            op("mhwi.open_mod_folder", "mhwi.quick.folder", 'FILE_FOLDER'),
             op("mhwi.readback", "mhwi.readback.btn", 'HIDE_OFF', needs='mhw_model',
                only_if=lambda: not _in_preview()),
             op("mhwi.readback", "mhwi.readback.btn_back", 'LOOP_BACK', needs='mhw_model',
