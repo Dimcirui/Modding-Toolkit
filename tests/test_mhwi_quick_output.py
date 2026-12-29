@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 from unittest.mock import patch
+from types import SimpleNamespace
 import zipfile
 
 import _harness
@@ -97,10 +98,22 @@ def run():
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory).resolve() / "new"
         root.mkdir()
-        state = {"sig": "new", "tex": "new"}
+        original = {"sig": "old", "tex": "retained", "collection": "edited"}
+        state = original.copy()
+        materials = SimpleNamespace(all_objects=[])
         with q.session(root):
-            q.material_folder(root, (state, "sig", "tex"))
-        assert state == {"sig": "", "tex": ""}
+            q.material_folder(root)
+            with q.material_changes(state, materials, (*state, "fallback")):
+                state.update(sig="new", tex="new", collection="generated", fallback="missing")
+        assert state == original
+        with q.session(root):
+            with q.material_changes(state, materials, state):
+                state.update(sig="published")
+            emit(root, b"published")
+        assert state["sig"] == "published"
+
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory).resolve() / "new"
         authored = root / (BODY + "mrl3")
         authored.parent.mkdir(parents=True)
         authored.write_bytes(b"artist")

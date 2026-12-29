@@ -204,6 +204,54 @@ def check_hands(bpy):
         print("CHECK", gender, "30 finger landmarks, weighted mesh, gloves, shape keys, protected vertices, repeat")
 
 
+def check_cancelled_export(bpy):
+    from unittest.mock import patch
+    q = importlib.import_module(TOOLKIT + ".games.mhwi.quick_make")
+    output = importlib.import_module(TOOLKIT + ".games.mhwi.quick_output")
+    context = bpy.context
+    ws = context.scene.mhwi_quick_ws
+    with tempfile.TemporaryDirectory() as folder:
+        ws.mods_dir, ws.mod_name, ws.make_zip = folder, "Rollback", True
+        archive = Path(folder).resolve() / "last.zip"
+        archive.write_bytes(b"previous export")
+        q._remember_archive(context.scene, archive)
+        assert q._published_zip(context.scene) == archive
+        op = SimpleNamespace(game="MHWI", report=lambda *args: None)
+        with patch.object(q.qm, "converted_pair", return_value=(None, None, None)):
+            assert q.MHWI_OT_QuickExport.execute(op, context) == {'CANCELLED'}
+        assert q._published_zip(context.scene) == archive
+        with patch.object(q, "workspace_missing", return_value=["mhws.quick.ws_need_mods_dir"]):
+            assert q.MHWI_OT_MakeMod.execute(op, context) == {'CANCELLED'}
+        assert q._published_zip(context.scene) == archive
+        archive.unlink()
+        assert q._published_zip(context.scene) is None
+
+        mesh = bpy.data.collections.new("Rollback.mod3")
+        materials = bpy.data.collections.new("Rollback.mrl3")
+        mesh[q.KEY_MATERIALS] = "saved"
+
+        def add_record(name):
+            obj = bpy.data.objects.new(name, None)
+            obj["~TYPE"] = "MHW_MRL3_MATERIAL"
+            materials.objects.link(obj)
+            return obj
+
+        edited = add_record("edited")
+        with output.session(Path(folder) / "Rollback"):
+            with output.material_changes(mesh, materials, (q.KEY_MATERIALS, q.KEY_TEXTURES)):
+                mesh[q.KEY_MATERIALS] = "replacement"
+                mesh[q.KEY_TEXTURES] = "staged"
+                repaired = add_record("repaired").name
+            later = add_record("unrelated")
+        assert mesh[q.KEY_MATERIALS] == "saved" and q.KEY_TEXTURES not in mesh
+        assert repaired not in bpy.data.objects and set(materials.objects) == {edited, later}
+        for obj in (edited, later):
+            bpy.data.objects.remove(obj, do_unlink=True)
+        for col in (mesh, materials):
+            bpy.data.collections.remove(col)
+    print("CHECK cancelled export preserves archive and restores material records")
+
+
 def in_blender():
     import bpy
 
@@ -215,11 +263,17 @@ def in_blender():
             assert 'FINISHED' in bpy.ops.preferences.addon_enable(module=name)
             enabled.append(name)
             assert Path(importlib.import_module(name).__file__).resolve().is_relative_to(profile)
+        # The editor toggles a Windows console during native MOD3 import.
+        # In background mode Blender has no window and can crash in C++.
+        prefs = bpy.context.preferences.addons[EDITOR].preferences
+        if hasattr(prefs, "showConsole"):
+            prefs.showConsole = False
         check_numbering()
         check_tips(bpy)
         check_hands(bpy)
         limits = runpy.run_path(str(Path(__file__).with_name("blender_mhwi_ctc_limits.py")))
         limits["check"](bpy, TOOLKIT)
+        check_cancelled_export(bpy)
     finally:
         for name in reversed(enabled):
             assert 'FINISHED' in bpy.ops.preferences.addon_disable(module=name)

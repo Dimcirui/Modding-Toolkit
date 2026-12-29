@@ -75,7 +75,7 @@ class Output:
         self.stage.mkdir(parents=True)
         self.keep = False
         self.fresh_textures = False
-        self.material_state = None
+        self.material_changes = []
         self.committed = False
         self.part_slots = set()
         self.extended_slots = set()
@@ -235,24 +235,55 @@ def session(root):
         yield output
     finally:
         _active.reset(token)
-        if output.material_state and not output.committed:
-            col, signature, textures = output.material_state
+        try:
+            if not output.committed:
+                _restore_materials(output.material_changes)
+        finally:
+            if not output.keep:
+                shutil.rmtree(output.tmp, ignore_errors=True)
+
+
+def _restore_materials(changes):
+    import bpy
+    for col, saved, created in reversed(changes):
+        for obj in created:
             try:
-                col[signature] = ""
-                col[textures] = ""
+                bpy.data.objects.remove(obj, do_unlink=True)
             except ReferenceError:
-                pass
-        if not output.keep:
-            shutil.rmtree(output.tmp, ignore_errors=True)
+                pass  # already removed by Blender
+        try:
+            for key, value in saved.items():
+                if value is not None:
+                    col[key] = value
+                elif key in col:
+                    del col[key]
+        except ReferenceError:
+            pass
 
 
-def material_folder(root, state=None):
+@contextmanager
+def material_changes(mesh_col, materials, keys):
+    """Track only records created during generation, never later scene additions."""
+    current = _active.get()
+    if current is None:
+        yield
+        return
+    saved = {key: mesh_col.get(key) for key in keys}
+    before = set(materials.all_objects)
+    try:
+        yield
+    finally:
+        created = [obj for obj in materials.all_objects
+                   if obj not in before and obj.get("~TYPE") == "MHW_MRL3_MATERIAL"]
+        current.material_changes.append((mesh_col, saved, created))
+
+
+def material_folder(root):
     current = _active.get()
     if current is None:
         return root
     if current.root != Path(root).resolve():
         raise ValueError(T("mhwi.quick.path").format(path=root))
-    current.material_state = state
     current.fresh_textures = True
     return str(current.stage)
 

@@ -786,10 +786,12 @@ class MHWI_OT_QuickMaterials(bpy.types.Operator):
                 generate = {key: value for key, value in pairs.items() if names[key] in repair}
                 retained = mesh_col[KEY_TEXTURES].split("|")
                 fallbacks.update(filter(None, mesh_col.get("mt_mhwi_matcap_fallback", "").split("|")))
-            mesh_col[KEY_MATERIALS] = ""
-            mesh_col[KEY_TEXTURES] = ""
-            folder = quick_output.material_folder(qm.mod_folder(ws), (mesh_col, KEY_MATERIALS, KEY_TEXTURES))
-            made = matcap_materials.generate(context, generate, names, roles, col, folder, qm.texture_base(ws), src)
+            folder = quick_output.material_folder(qm.mod_folder(ws))
+            keys = (KEY_MATERIALS, KEY_TEXTURES, "mt_mhwi_material_collection", "mt_mhwi_matcap_fallback")
+            with quick_output.material_changes(mesh_col, col, keys):
+                mesh_col[KEY_MATERIALS] = ""
+                mesh_col[KEY_TEXTURES] = ""
+                made = matcap_materials.generate(context, generate, names, roles, col, folder, qm.texture_base(ws), src)
             if repair:
                 quick_output.retain_textures(retained)
         except (LilToonError, OSError) as e:
@@ -939,7 +941,6 @@ class MHWI_OT_QuickExport(bpy.types.Operator):
         scene = context.scene
         settings = scene.mhw_suite_settings
         ws = scene.mhwi_quick_ws
-        ws.last_zip = ""
         src, ref, mesh_col = qm.converted_pair(self, context, PROFILE)
         if src is None:
             return {'CANCELLED'}
@@ -1037,10 +1038,6 @@ class MHWI_OT_MakeMod(quick_flow.MakeModStep, bpy.types.Operator):
     """直出 Mod：导入、T-pose、转换、材质、拆分物理骨、物理、形态键、导出；做过的步骤跳过。"""
     bl_idname = "mhwi.make_mod"
     DESC = "mhwi.quick.make_desc"
-
-    def execute(self, context):
-        context.scene.mhwi_quick_ws.last_zip = ""
-        return super().execute(context)
 
     @classmethod
     def poll(cls, context):
