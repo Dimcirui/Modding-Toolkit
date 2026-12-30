@@ -1,0 +1,171 @@
+{
+  "character": "Luis (RE4)",
+  "character_id": "re4_luis",
+  "base_path": "STM",
+  "fbxskel": [
+    "_Chainsaw/Character/ch/cha3/cha3.fbxskel.5",
+    "_Mercenaries/Character/ch/chi1/chi1.fbxskel.5"
+  ],
+  "native_skeleton": "luis.fbxskel.5",
+  "body_groups_for_fbxskel": [
+    "身体(00)"
+  ],
+  "groups": [
+    {
+      "name": "身体(00)",
+      "entries": [
+        {
+          "id": "cha300_00",
+          "mesh": "_Chainsaw/Character/ch/cha3/cha300/00/cha300_00.mesh.221108797",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/00/cha300_00.mdf2.32",
+            "_Chainsaw/Character/ch/cha3/cha300/00/cha300_00b.mdf2.32"
+          ],
+          "chain": "_Chainsaw/Character/ch/cha3/cha300_00.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "本体 身体"
+        },
+        {
+          "id": "cha309_00",
+          "mesh": "_Chainsaw/Character/ch/cha3/cha309/00/cha309_00.mesh.221108797",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha309/00/cha309_00.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "过场 csa012 的上身，由时间轴引用（无 chain）"
+        },
+        {
+          "id": "chi100_00",
+          "mesh": "_Mercenaries/Character/ch/chi1/chi100/00/chi100_00.mesh.221108797",
+          "mdf2": [
+            "_Mercenaries/Character/ch/chi1/chi100/00/chi100_00.mdf2.32"
+          ],
+          "chain": "_Mercenaries/Character/ch/chi1/chi100_00.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "佣兵 身体"
+        },
+        {
+          "id": "chi101_00",
+          "mesh": "_Mercenaries/Character/ch/chi1/chi101/00/chi101_00.mesh.221108797",
+          "mdf2": [
+            "_Mercenaries/Character/ch/chi1/chi101/00/chi101_00.mdf2.32",
+            "_Mercenaries/Character/ch/chi1/chi101/00/chi101_00b.mdf2.32"
+          ],
+          "chain": "_Mercenaries/Character/ch/chi1/chi101_00.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "马甲服装 身体"
+        },
+        {
+          "id": "chi100_12",
+          "mesh": "_Mercenaries/Character/ch/chi1/chi100/12/chi100_12.mesh.221108797",
+          "simplified": "empty",
+          "blank_mesh": "special_empty_1.mesh.221108797",
+          "note": "佣兵断头后的颈部断面"
+        }
+      ]
+    },
+    {
+      "name": "头部(10)",
+      "entries": [
+        {
+          "id": "cha300_10",
+          "mesh": "_Chainsaw/Character/ch/cha3/cha300/10/cha300_10.mesh.221108797",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/10/cha300_10.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "head_leon.mesh.221108797",
+          "note": "本体 头部"
+        },
+        {
+          "id": "cha300_11",
+          "mesh": "_Chainsaw/Character/ch/cha3/cha300/11/cha300_11.mesh.221108797",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/11/cha300_11.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "head_leon.mesh.221108797",
+          "note": "发丝版 头部"
+        },
+        {
+          "id": "cha300_12",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/12/cha300_12.mdf2.32"
+          ],
+          "simplified": "user",
+          "note": "过场用的头部 mdf2"
+        },
+        {
+          "id": "chi100_10",
+          "mesh": "_Mercenaries/Character/ch/chi1/chi100/10/chi100_10.mesh.221108797",
+          "mdf2": [
+            "_Mercenaries/Character/ch/chi1/chi100/10/chi100_10.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "head_leon.mesh.221108797",
+          "note": "佣兵 头部"
+        },
+        {
+          "id": "chi100_11",
+          "mesh": "_Mercenaries/Character/ch/chi1/chi100/11/chi100_11.mesh.221108797",
+          "mdf2": [
+            "_Mercenaries/Character/ch/chi1/chi100/11/chi100_11.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "head_leon.mesh.221108797",
+          "note": "佣兵断头后的头部"
+        }
+      ]
+    },
+    {
+      "name": "头发(20)",
+      "entries": [
+        {
+          "id": "cha300_20",
+          "mesh": "_Chainsaw/Character/ch/cha3/cha300/20/cha300_20.mesh.221108797",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/20/cha300_20.mdf2.32"
+          ],
+          "chain": "_Chainsaw/Character/ch/cha3/cha300_20.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_1.mesh.221108797",
+          "note": "本体 头发"
+        },
+        {
+          "id": "cha300_21",
+          "mesh": "_Chainsaw/Character/ch/cha3/cha300/21/cha300_21.mesh.221108797",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/21/cha300_21.mdf2.32",
+            "_Chainsaw/Character/ch/cha3/cha300/21/cha300_21_strand.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "special_empty_1.mesh.221108797",
+          "note": "发丝版 头发"
+        },
+        {
+          "id": "cha300_22",
+          "mdf2": [
+            "_Chainsaw/Character/ch/cha3/cha300/22/cha300_22_strand.mdf2.32"
+          ],
+          "simplified": "user",
+          "note": "发丝版头部的胡须 mdf2"
+        },
+        {
+          "id": "chi100_20",
+          "mesh": "_Mercenaries/Character/ch/chi1/chi100/20/chi100_20.mesh.221108797",
+          "mdf2": [
+            "_Mercenaries/Character/ch/chi1/chi100/20/chi100_20.mdf2.32"
+          ],
+          "chain": "_Mercenaries/Character/ch/chi1/chi100_20.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_1.mesh.221108797",
+          "note": "佣兵 头发"
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,9 @@ LEON = ("Wep_Hip_s", "HolsterBack_s") + tuple(
 ) + ("KnifeSheath_s", "KnifeSheath_offset")
 ASHLEY = ("L_Thigh_Twist_s1", "R_Thigh_Twist_s1")
 ADA = ASHLEY + ("HolsterRing_s", "HolsterRing_End")
-MOUNTS = {"leon.skeleton.5": LEON, "ada.fbxskel.5": ADA, "ashley.fbxskel.5": ASHLEY}
+LUIS = ("L_Thigh_Twist_s", "R_Thigh_Twist_s")
+MOUNTS = {"leon.skeleton.5": LEON, "ada.fbxskel.5": ADA, "ashley.fbxskel.5": ASHLEY,
+          "luis.fbxskel.5": LUIS}
 
 
 def _rest_matrix(row):
@@ -41,6 +43,12 @@ def mount_plan(target, native_path, body=None, slot=""):
             filename, names = "leon.skeleton.5", LEON
         elif os.path.basename(slot).lower() == "cha800.fbxskel.5":
             names += ("Wep_Hip_s",)
+
+    elif filename == "luis.fbxskel.5":
+        # Luis' helpers sit where Leon's do, so Leon's rest table serves both.
+        filename = "leon.skeleton.5"
+        if "Wep_Hip_s" in donor:
+            names = LEON
 
     available = set(target.data.bones.keys())
     if available.issuperset(names):

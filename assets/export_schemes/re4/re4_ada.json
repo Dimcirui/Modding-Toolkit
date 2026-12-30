@@ -15,6 +15,7 @@
                 {
                     "id": "cha200_00",
                     "mesh": "cha200/00/cha200_00.mesh.221108797",
+                    "blank_mesh": "special_empty_2.mesh.221108797",
                     "mdf2": [
                         "cha200/00/cha200_00.mdf2.32"
                     ],
@@ -31,6 +32,7 @@
                 {
                     "id": "cha800_00",
                     "mesh": "cha800/00/cha800_00.mesh.221108797",
+                    "blank_mesh": "special_empty_2.mesh.221108797",
                     "mdf2": [
                         "cha800/00/cha800_00.mdf2.32"
                     ],
@@ -41,6 +43,7 @@
                 {
                     "id": "cha801_00",
                     "mesh": "cha801/00/cha801_00.mesh.221108797",
+                    "blank_mesh": "special_empty_2.mesh.221108797",
                     "mdf2": [
                         "cha801/00/cha801_00.mdf2.32"
                     ],
@@ -56,16 +59,19 @@
                 {
                     "id": "cha801_01",
                     "mesh": "cha801/01/cha801_01.mesh.221108797",
+                    "blank_mesh": "special_empty_2.mesh.221108797",
                     "simplified": "user"
                 },
                 {
                     "id": "cha801_02",
                     "mesh": "cha801/02/cha801_02.mesh.221108797",
+                    "blank_mesh": "special_empty_2.mesh.221108797",
                     "simplified": "user"
                 },
                 {
                     "id": "cha803_00",
                     "mesh": "cha803/00/cha803_00.mesh.221108797",
+                    "blank_mesh": "special_empty_2.mesh.221108797",
                     "mdf2": [
                         "cha803/00/cha803_00.mdf2.32"
                     ],
@@ -192,6 +198,7 @@
                 {
                     "id": "cha200_20",
                     "mesh": "cha200/20/cha200_20.mesh.221108797",
+                    "blank_mesh": "special_empty_1.mesh.221108797",
                     "mdf2": [
                         "cha200/20/cha200_20.mdf2.32"
                     ],
@@ -218,6 +225,7 @@
                 {
                     "id": "cha800_20",
                     "mesh": "cha800/20/cha800_20.mesh.221108797",
+                    "blank_mesh": "special_empty_1.mesh.221108797",
                     "mdf2": [
                         "cha800/20/cha800_20.mdf2.32"
                     ],

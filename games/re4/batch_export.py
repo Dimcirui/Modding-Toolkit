@@ -1,11 +1,11 @@
 """RE4 scheme batch export -- the shared exporter in core/scheme_batch_export.py,
 configured for RE4, plus the two things only RE4 does:
 
-- its scheme fbxskel (``.skeleton.5`` for Leon, two ``.fbxskel.5`` for Ada) is
+- its scheme fbxskel (``.skeleton.5`` for Leon, two ``.fbxskel.5`` for Ada and Luis) is
   written after the parts, from the bound armature, from the vanilla skeleton
   aligned to the body's armature ("Use Body Armature"), and either way optionally
   with fake bones (``games/re4/operators.do_fakebone``, "假头法");
-- SKS's preset and names are filed under the actor (Leon / Ada), not the scheme.
+- SKS's preset and names are filed under the actor (Leon / Ada / Luis), not the scheme.
 
 Operator ids (``re4.*``) and scene keys (``re4ex_`` / ``re4en_`` / ``re4sg_`` /
 ``re4se_`` / ``re4_use_simplified``) are the ones RE4's own exporter used, so
@@ -58,9 +58,11 @@ SPEC = SchemeExportSpec(
 
 #: Scheme character -> the model SKS files RE4 bindings under: its actor
 #: (RE4R/Adapter.lua actor_of_path -- cha000 is Leon, cha100/102 Ashley,
-#: cha200/800/801/803 Ada).  Ashley has an actor but no calibration yet, so SKS
-#: applies her presets but reads no expressions from her face.
-SKS_ACTORS = {"re4_leon": "leon", "re4_ashley": "ashley", "re4_ada": "ada"}
+#: cha200/800/801/803 Ada, cha300/chi100 Luis).  Ashley and Luis have an actor but
+#: no calibration yet, so SKS applies their presets but reads no expressions from
+#: their faces.
+SKS_ACTORS = {"re4_leon": "leon", "re4_ashley": "ashley", "re4_ada": "ada",
+              "re4_luis": "luis"}
 
 
 def part_id(mesh_path):

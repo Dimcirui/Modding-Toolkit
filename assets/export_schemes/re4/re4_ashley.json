@@ -23,7 +23,8 @@
           ],
           "chain": "cha100_00.chain.53",
           "simplified": "user",
-          "note": "cha100 身体"
+          "note": "cha100 身体",
+          "blank_mesh": "special_empty_2.mesh.221108797"
         },
         {
           "id": "cha101_00",
@@ -35,7 +36,43 @@
           ],
           "chain": "cha101_00.chain.53",
           "simplified": "user",
-          "note": "cha101 身体"
+          "note": "cha101 身体",
+          "blank_mesh": "special_empty_2.mesh.221108797"
+        },
+        {
+          "id": "cha102_00",
+          "mesh": "cha102/00/cha102_00.mesh.221108797",
+          "mdf2": [
+            "cha102/00/cha102_00.mdf2.32"
+          ],
+          "chain": "cha102/cha102_00.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "cha102 身体（DLC 服装）"
+        },
+        {
+          "id": "cha103_00",
+          "mesh": "cha103/00/cha103_00.mesh.221108797",
+          "mdf2": [
+            "cha103/00/cha103_00.mdf2.32",
+            "cha103/00/cha103_00c.mdf2.32",
+            "cha103/00/cha103_00d.mdf2.32"
+          ],
+          "chain": "cha103/cha103_00.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "cha103 身体（DLC 服装）"
+        },
+        {
+          "id": "cha104_00",
+          "mesh": "cha104/00/cha104_00.mesh.221108797",
+          "mdf2": [
+            "cha104/00/cha104_00.mdf2.32"
+          ],
+          "chain": "cha104/cha104_00.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_2.mesh.221108797",
+          "note": "cha104 身体（盔甲）"
         },
         {
           "id": "cha100_01",
@@ -75,6 +112,34 @@
         {
           "id": "cha101_50",
           "mesh": "cha101/50/cha101_50.mesh.221108797",
+          "simplified": "empty",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "特殊空文件"
+        },
+        {
+          "id": "cha102_21",
+          "mesh": "cha102/21/cha102_21.mesh.221108797",
+          "simplified": "empty",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "特殊空文件"
+        },
+        {
+          "id": "cha103_21",
+          "mesh": "cha103/21/cha103_21.mesh.221108797",
+          "simplified": "empty",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "特殊空文件"
+        },
+        {
+          "id": "cha103_50",
+          "mesh": "cha103/50/cha103_50.mesh.221108797",
+          "simplified": "empty",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "特殊空文件"
+        },
+        {
+          "id": "cha104_01",
+          "mesh": "cha104/01/cha104_01.mesh.221108797",
           "simplified": "empty",
           "blank_mesh": "special_empty_3.mesh.221108797",
           "note": "特殊空文件"
@@ -120,6 +185,41 @@
           ],
           "simplified": "user",
           "note": "cha100_93 mdf2"
+        },
+        {
+          "id": "cha102_10",
+          "mesh": "cha102/10/cha102_10.mesh.221108797",
+          "mdf2": [
+            "cha102/10/cha102_10.mdf2.32",
+            "cha102/10/cha102_10d.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "head_ashley.mesh.221108797",
+          "note": "cha102 头部"
+        },
+        {
+          "id": "cha102_11_faceblend",
+          "mdf2": [
+            "cha102/11/cha102_11_faceblend.mdf2.32"
+          ],
+          "simplified": "user",
+          "note": "FaceBlend mdf2"
+        },
+        {
+          "id": "cha102_92",
+          "mdf2": [
+            "cha102/92/cha102_92.mdf2.32"
+          ],
+          "simplified": "user",
+          "note": "cha102_92 mdf2"
+        },
+        {
+          "id": "cha102_93",
+          "mdf2": [
+            "cha102/93/cha102_93.mdf2.32"
+          ],
+          "simplified": "user",
+          "note": "cha102_93 mdf2"
         }
       ]
     },
@@ -134,7 +234,40 @@
           ],
           "chain": "cha100_20.chain.53",
           "simplified": "user",
-          "note": "头发"
+          "note": "头发",
+          "blank_mesh": "special_empty_3.mesh.221108797"
+        },
+        {
+          "id": "cha102_20",
+          "mesh": "cha102/20/cha102_20.mesh.221108797",
+          "mdf2": [
+            "cha102/20/cha102_20.mdf2.32"
+          ],
+          "chain": "cha102/cha102_20.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "cha102 头发"
+        },
+        {
+          "id": "cha103_20",
+          "mesh": "cha103/20/cha103_20.mesh.221108797",
+          "mdf2": [
+            "cha103/20/cha103_20.mdf2.32"
+          ],
+          "chain": "cha103/cha103_20.chain.53",
+          "simplified": "user",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "cha103 头发"
+        },
+        {
+          "id": "cha104_20",
+          "mesh": "cha104/20/cha104_20.mesh.221108797",
+          "mdf2": [
+            "cha104/20/cha104_20.mdf2.32"
+          ],
+          "simplified": "user",
+          "blank_mesh": "special_empty_3.mesh.221108797",
+          "note": "cha104 头发（鉴赏模型）"
         }
       ]
     }

@@ -60,9 +60,9 @@ def test(role, folder):
     native = Path(ops._get_native_skeletons_dir()) / scheme["native_skeleton"]
     arm = load(native)
     original = set(arm.data.bones.keys())
-    ref = ops.ref_skeleton.build_from_rest("re4", role + ".fbx")
+    ref = ops.ref_skeleton.build_from_rest("re4", ("leon" if role == "luis" else role) + ".fbx")
     helpers = set(mounts.MOUNTS[native.name])
-    assert len(helpers) == {"leon": 14, "ada": 4, "ashley": 2}[role]
+    assert len(helpers) == {"leon": 14, "ada": 4, "ashley": 2, "luis": 2}[role]
     for path in export(scheme, folder / "ordinary", arm, fake=False):
         assert be.skeleton_bone_names(path) == original
     for path in export(scheme, folder / "fallback", arm):
@@ -112,7 +112,7 @@ def test(role, folder):
     ctx.view_layer.objects.active = ref
     ref.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT')
-    name = "R_Thigh_Twist_s" if role == "leon" else "R_Thigh_Twist_s1"
+    name = "R_Thigh_Twist_s" if role in ("leon", "luis") else "R_Thigh_Twist_s1"
     ref.data.edit_bones[name].head.x += 0.01
     ref.data.edit_bones[name].tail.x += 0.01
     if role == "leon":
@@ -128,7 +128,7 @@ def test(role, folder):
         src = arm if path.name == "cha800.fbxskel.5" else ref
         assert close(local(bones[name]), local(src.data.bones[name]))
         assert not any("chain" in n.lower() for n in bones.keys())
-    if role == "ada":
+    if role in ("ada", "luis"):
         shared = ops.ref_skeleton.build_from_rest("re4", "leon.fbx")
         for path in export(scheme, folder / "shared", shared):
             assert be.skeleton_bone_names(path) == original | be.FAKEBONE_ENDS | set(mounts.LEON)
@@ -138,6 +138,6 @@ def test(role, folder):
 work = repo / "work"
 work.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=work, prefix="re4_mounts_") as folder:
-    for role in ("leon", "ada", "ashley"):
+    for role in ("leon", "ada", "ashley", "luis"):
         test(role, Path(folder))
     print("RE4 TEST PASS")
