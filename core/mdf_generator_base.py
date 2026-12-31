@@ -2802,6 +2802,7 @@ class MdfGenProcessBase(bpy.types.Operator):
     _placeholder_slots = frozenset()
     # See MdfTexProcessBase._octahedral_slot_types: per game, none here.
     _octahedral_slot_types = frozenset()
+    _srgb_slot_types   = SRGB_SLOT_TYPES   # the game's own set is its profile's srgb_slots
     _log_tag           = "MDF Gen"
     _bake_size         = BAKE_SIZE_DEFAULT
 
@@ -2985,7 +2986,7 @@ class MdfGenProcessBase(bpy.types.Operator):
 
         writer = SlotWriter(
             cache=comp_cache, temp_dir=temp_dir, disk_path=_disk_path, binding=_mdf_path,
-            srgb_slots=SRGB_SLOT_TYPES, write_tex=write_slot_tex,
+            srgb_slots=cls._srgb_slot_types, write_tex=write_slot_tex,
             resolve_format=resolve_dds_format, image_to_dds=ImageListToDDS,
             dds_to_tex=lambda p, o: DDSToTex(p, cls._tex_version, o),
             mipmaps=job.mipmaps, grade_mode=job.grade_mode, log_tag=cls._log_tag,

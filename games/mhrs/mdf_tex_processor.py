@@ -185,6 +185,7 @@ def register():
         path_fixed_prefix="",
         null_tex_by_type=MHRS_NULL_TEX_BY_TYPE,
         natives_root_key=PROFILE.natives.root_key,
+        srgb_slot_types=PROFILE.srgb_slots,
         vanilla_asset_rel="assets/mhrs/vanilla_tex_paths.txt",
     )
 

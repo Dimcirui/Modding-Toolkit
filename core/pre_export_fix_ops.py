@@ -322,7 +322,8 @@ class MODDER_OT_PecFixTextures(bpy.types.Operator):
             if kind in tex_repair.CONVERTIBLE:
                 slot = users[0][2]
                 jobs.append((path, lambda p=path, k=kind, s=slot:
-                             tex_repair.convert_foreign(r['disk'][p], k, s, version)))
+                             tex_repair.convert_foreign(r['disk'][p], k, s, version,
+                                                        cfg.get('srgb_slot_types'))))
         for path, job in jobs:
             try:
                 job()

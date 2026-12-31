@@ -195,6 +195,7 @@ class MHWS_OT_MdfGenProcess(MdfGenProcessBase):
     _use_art_prefix   = True
     _abbrev_map       = BASE_TEXTURE_TYPE_ABBREV
     _channel_maps     = BASE_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = MHWS_OCTAHEDRAL_SLOT_TYPES
     # MHWS's own table, not the shared one: the shared table lacks its
     # MasterMaterial/ entries (MP_noise, PanoramaMap ...).

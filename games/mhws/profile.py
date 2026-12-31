@@ -27,8 +27,15 @@ PROFILE = register(GameProfile(
     role_family="re_classic",
     bone_axes="A",
     bone_preset="mhws.json",
-    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
-                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    # Shared names first, then the slots whose own vanilla textures are sRGB.
+    srgb_slots=frozenset({
+        "BaseDielectricMap", "BaseAlphaMap", "EmissiveMap", "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
+        "BaseDielectricMap_Age", "BaseMap", "BaseMap_Detail", "BaseMap_FaceBlend", "Blend_ALBA_ch90_156",
+        "Detail_ALBD_A", "Detail_ALBD_B", "Detail_ALBD_G", "Detail_ALBD_R", "Detail_ALBD_TriPlanar",
+        "Detail_ALBD_TriPlanar_Top", "FallMap", "FoamMap", "GpuWind_MaskMap", "HairOverMap", "IceALBA",
+        "InnerICE_ALBMap", "RGBA_Emit_MaskMap", "Secondary_BaseDielectricMap", "SelfWind_MaskMap",
+        "StampMap",
+    }),
     # NormalRoughnessTranlucentMap is the engine's own misspelling, kept beside
     # the correct one as every slot table does.
     octahedral_slots=frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessTranslucentMap",

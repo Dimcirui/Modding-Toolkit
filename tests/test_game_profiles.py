@@ -365,9 +365,7 @@ def run():
         for c in classes:
             assert frozenset(c._srgb_slot_types) == profiles[code].srgb_slots, (code, c.__name__)
             assert base.octahedral_slots(c, on) == profiles[code].octahedral_slots, (code, c.__name__)
-    # ONI: no processor; the MDF port writes with SRGB_SLOT_TYPES and the full
-    # NRR? vocabulary (unpack/pack with octahedral=True).
-    assert profiles["ONI"].srgb_slots == frozenset(base.SRGB_SLOT_TYPES)
+    # ONI: the full NRR? vocabulary (unpack/pack with octahedral=True).
     assert profiles["ONI"].octahedral_slots == frozenset(base.NORMAL_OCTAHEDRAL_SLOT_TYPES)
     assert "SRGB_SLOT_TYPES" in _src("core/mdf_port_tex.py")
     # MHWI: its own sRGB set; composes with octahedral=False.
@@ -379,7 +377,19 @@ def run():
         src = _src(f"games/{g}/mdf_tex_processor.py")
         assert f"{code}_OCTAHEDRAL_SLOT_TYPES = PROFILE.octahedral_slots" in src, code
     for code, old in OLD["sRGB slots"].items():
-        assert profiles[code].srgb_slots == old, code
+        assert profiles[code].srgb_slots >= old, code
+    assert profiles["MHWI"].srgb_slots == OLD["sRGB slots"]["MHWI"]
+    # every REE game: the shared names plus its own; written, ported, repaired and
+    # generated textures all read the game's set.
+    for code, slot, data in (("MHWS", "Detail_ALBD_R", "MultiBlend_ALBDMap"), ("RE4", "BaseDielectricMapBase", "Frost_Mask"),
+                             ("RE9", "LightDamage_ALBD", "EmissiveMask"), ("ONI", "FilmMap", "Wave_Mask"),
+                             ("MHRS", "BaseMap", "Mask"), ("DMC5", "TransBaseMetalMap", "NoiseMap")):
+        assert profiles[code].srgb_slots > frozenset(base.SRGB_SLOT_TYPES), code
+        assert slot in profiles[code].srgb_slots and data not in profiles[code].srgb_slots, code
+        rel = "games/oni/tex_config.py" if code == "ONI" else f"games/{code.lower()}/mdf_tex_processor.py"
+        assert _register_kwargs(rel, code)["srgb_slot_types"] in ("PROFILE.srgb_slots", "DMC5_SRGB_SLOT_TYPES"), code
+        if code != "DMC5":
+            assert "_srgb_slot_types = PROFILE.srgb_slots" in _src(f"games/{code.lower()}/mdf_generator.py"), code
     assert "octahedral=False" in _src("games/mhwi/mrl3_tex_processor.py")
     for code, prof in profiles.items():
         assert prof.octahedral_slots <= frozenset(base.NORMAL_OCTAHEDRAL_SLOT_TYPES), code

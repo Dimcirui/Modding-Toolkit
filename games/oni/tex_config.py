@@ -67,6 +67,7 @@ def register():
         path_fixed_prefix="",
         null_tex_by_type={},
         natives_root_key=PROFILE.natives.root_key,
+        srgb_slot_types=PROFILE.srgb_slots,
         # The pre-export check's texture pass reads it (as a port source, which
         # ONI is not yet, the MDF port would too).
         vanilla_asset_rel="assets/oni/vanilla_tex_paths.txt",

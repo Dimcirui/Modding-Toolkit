@@ -191,6 +191,7 @@ class RE4_OT_MdfGenProcess(MdfGenProcessBase):
     _path_fixed_prefix = "_Chainsaw/Character/ch"
     _abbrev_map        = RE4_TEXTURE_TYPE_ABBREV
     _channel_maps      = RE4_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = RE4_OCTAHEDRAL_SLOT_TYPES
     _null_tex_by_type  = RE4_NULL_TEX_BY_TYPE
     _slot_nulls        = SLOT_NULLS

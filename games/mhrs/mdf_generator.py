@@ -190,6 +190,7 @@ class MHRS_OT_MdfGenProcess(MdfGenProcessBase):
     _use_art_prefix    = False
     _abbrev_map        = MHRS_TEXTURE_TYPE_ABBREV
     _channel_maps      = MHRS_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = MHRS_OCTAHEDRAL_SLOT_TYPES
     _null_tex_by_type  = MHRS_NULL_TEX_BY_TYPE
     _slot_nulls        = SLOT_NULLS

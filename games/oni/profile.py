@@ -34,8 +34,17 @@ PROFILE = register(GameProfile(
     bone_preset="oni.json",
     # ONI has no processor of its own: these are what the MDF port, its only
     # texture writer, uses for a destination game.
-    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
-                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    # Shared names first, then the slots whose own vanilla textures are sRGB.
+    srgb_slots=frozenset({
+        "BaseDielectricMap", "BaseAlphaMap", "EmissiveMap", "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
+        "BaseDielectricMap_Array", "BaseMap", "BaseMap_Texture", "BoostBlood_ALBA", "Detail_ALBD_A",
+        "Detail_ALBD_B", "Detail_ALBD_G", "Detail_ALBD_R", "Detail_ALBD_TriPlanar_Top",
+        "EmissiveLayer_B_EmiMap", "EmissiveLayer_G_EmiMap", "EmissiveLayer_R_EmiMap", "EyeAwake_Eyes_ALBD",
+        "EyeAwake_Face_ColorGradient", "FilmMap", "FlipAnimation_ColorVariation", "FlowDepth_EmissiveMap",
+        "FuzzMap", "KoteEye_ColorNoiseGradient", "KoteEye_ColorNoiseMap", "KoteEye_GradientColor",
+        "ParallaxALBDMap", "TexChange_ALBD", "TexChange_EMI", "VFX_HitScar_ALBD", "Wrinkle_ALBMap01",
+        "Wrinkle_ALBMap02", "WrinkleBlend_ALBDMap", "WrinkleBlend_ALBSMap",
+    }),
     octahedral_slots=frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessCavityMap",
                                 "NormalRoughnessTranslucentMap", "NormalRoughnessTranlucentMap"}),
     natives=NativesLayout(root_key="oni_natives_root", natives_dir="natives",

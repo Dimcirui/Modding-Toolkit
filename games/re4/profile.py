@@ -15,8 +15,16 @@ PROFILE = register(GameProfile(
     role_family="re_classic",
     bone_axes="A",
     bone_preset="re4.json",
-    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
-                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    # Shared names first, then the slots whose own vanilla textures are sRGB.
+    srgb_slots=frozenset({
+        "BaseDielectricMap", "BaseAlphaMap", "EmissiveMap", "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
+        "ALBD", "BaseDielectricMap1", "BaseDielectricMap2", "BaseDielectricMap_2", "BaseDielectricMapBase",
+        "BaseDielectricMapDirt", "BaseMap", "BaseMetalMap", "BlendAlbedoMap", "Bubble_BaseMap",
+        "Camouflage_ALBD_Array", "ColorMap", "FakeSphereMap", "Injury_Map_ALBA", "OilVfx_color",
+        "Parallax_AlbedoMap", "ParallaxMap", "ScarDetail_Color", "SecondaryAlbedoMap", "Sewage_BaseMap",
+        "TexBlend2_BaseDielectricMap", "TexBlend_BaseDielectricMap", "TVPicture_Map", "WrinkleDiffuseMap1",
+        "WrinkleDiffuseMap2", "WrinkleDiffuseMap3",
+    }),
     octahedral_slots=frozenset({"NormalRoughnessCavityMap"}),
     natives=NativesLayout(root_key="re4_natives_root", natives_dir="natives",
                           platform="STM", tex_prefix="_Chainsaw/Character/ch"),

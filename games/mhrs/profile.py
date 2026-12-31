@@ -17,8 +17,15 @@ PROFILE = register(GameProfile(
     bone_axes="A",
     # Not mhrs.json: the file keeps its old name for existing user presets.
     bone_preset="mhwr.json",
-    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
-                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap"}),
+    # Shared names first, then the slots whose own vanilla textures are sRGB.
+    srgb_slots=frozenset({
+        "BaseDielectricMap", "BaseAlphaMap", "EmissiveMap", "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
+        "AlbedoblendMap", "BackMap", "BaseDielectricMap_B", "BaseDielectricMap_G", "BaseDielectricMap_R",
+        "BaseMap", "CloudMap", "CloudMap_1", "ColorMap", "condition_colorchange_BlendMap",
+        "crystal_ALBDmap", "Damage_ALBD", "Damage_ALBDMap", "DetailEmissiveColorMap", "Dot_Tex",
+        "EmissivechangeMap", "Ex3_EmissiveMap", "EX_ALBD", "EX_DetailEmissive_colorMap", "mud_ALBD",
+        "mudGold_ALBD", "PanoramaMap", "Sky_Top_Tex",
+    }),
     # The NRR? slots of the shared channel maps; not checked against vanilla.
     octahedral_slots=frozenset({"NormalRoughnessOcclusionMap", "NormalRoughnessCavityMap",
                                 "NormalRoughnessTranslucentMap", "NormalRoughnessTranlucentMap"}),

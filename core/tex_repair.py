@@ -164,10 +164,11 @@ def resize_pow2(path, version):
     return tex_file.read_tex_size(path)
 
 
-def convert_foreign(path, kind, slot_type, version):
+def convert_foreign(path, kind, slot_type, version, srgb_slots=None):
     """Turn a DDS or an image sitting under a .tex name into a real .tex for
     *slot_type*, then ``legalize`` it: a renamed source rarely has legal sides,
-    and a DDS may be R8G8B8A8 or carry a full mip chain."""
+    and a DDS may be R8G8B8A8 or carry a full mip chain.  ``srgb_slots`` is the
+    game's set of colour slots, the shared one when None."""
     from .mdf_tex_processor_base import _import_tex_utils, SRGB_SLOT_TYPES
     from .slot_resolver import write_slot_tex, resolve_dds_format
     if kind not in CONVERTIBLE:
@@ -184,7 +185,7 @@ def convert_foreign(path, kind, slot_type, version):
         else:
             image_to_dds, dds_to_tex = _import_tex_utils()
             write_slot_tex(staged, out, tmp,
-                           dds_fmt=resolve_dds_format(slot_type, SRGB_SLOT_TYPES),
+                           dds_fmt=resolve_dds_format(slot_type, srgb_slots or SRGB_SLOT_TYPES),
                            generate_mipmaps=True, image_to_dds=image_to_dds,
                            dds_to_tex=lambda p, o: dds_to_tex(p, version, o))
         os.replace(out, path)

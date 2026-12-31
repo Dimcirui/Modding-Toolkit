@@ -17,9 +17,14 @@ PROFILE = register(GameProfile(
     role_family="re_classic",
     bone_axes="A",
     bone_preset="dmc5.json",
-    srgb_slots=frozenset({"BaseDielectricMap", "BaseAlphaMap", "EmissiveMap",
-                          "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
-                          "BaseMetalMap", "TimeLock_EmissiveColor"}),
+    # Shared names first, then the slots whose own vanilla textures are sRGB.
+    srgb_slots=frozenset({
+        "BaseDielectricMap", "BaseAlphaMap", "EmissiveMap", "Emissive_ColorMap", "BaseShiftMap", "SkinMap",
+        "BaseMetalMap", "TimeLock_EmissiveColor",
+        "AppearBaseMetalMap", "BaseMetalMapArray", "EmissiveColorMap", "Fire_BaseAlphaMap",
+        "Ice_BaseMetalMap", "InnerColorEmissiveMap", "Parallax_ALBA", "Trans_BaseMetalMap",
+        "TransBaseMetalMap", "WrinkleDiffuseMap1", "WrinkleDiffuseMap2", "WrinkleDiffuseMap3",
+    }),
     # DMC5's normal maps are plain (NRMR); its processor declares no octahedral slot.
     octahedral_slots=frozenset(),
     natives=NativesLayout(root_key="dmc5_natives_root", natives_dir="natives",

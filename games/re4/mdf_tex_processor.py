@@ -185,6 +185,7 @@ def register():
         path_fixed_prefix="_Chainsaw/Character/ch",
         null_tex_by_type=RE4_NULL_TEX_BY_TYPE,
         natives_root_key=PROFILE.natives.root_key,
+        srgb_slot_types=PROFILE.srgb_slots,
         vanilla_asset_rel="assets/re4/vanilla_tex_paths.txt",
     )
 

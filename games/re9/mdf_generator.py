@@ -190,6 +190,7 @@ class RE9_OT_MdfGenProcess(MdfGenProcessBase):
     _use_art_prefix   = False
     _abbrev_map       = RE9_TEXTURE_TYPE_ABBREV
     _channel_maps     = RE9_SLOT_CHANNEL_MAPS
+    _srgb_slot_types = PROFILE.srgb_slots
     _octahedral_slot_types = RE9_OCTAHEDRAL_SLOT_TYPES
     _null_tex_by_type = RE9_NULL_TEX_BY_TYPE
     _slot_nulls        = SLOT_NULLS
