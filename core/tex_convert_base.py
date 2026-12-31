@@ -116,6 +116,9 @@ _NORMAL_NAME_HINTS = ('_nm', '_nrm', '_nrr', '_nro', '_normal', 'normal_',
 # MRL3 colour data is BML and EMI only; RE Engine's is ALBD/ALBM/_COL/emissive.
 _COLOR_NAME_HINTS  = ('_alb', '_albd', '_bml', '_emi', '_diffuse', '_basecolor',
                       '_col', 'albedo')
+# Vanilla colour suffixes no substring can stand for (`_im` is in `_iml4`, `_image`):
+# matched only as the whole last part of the name.
+_COLOR_NAME_SUFFIXES = {'alpg', 'bam', 'flm', 'iam', 'im', 'lut', 'wind'}
 
 #: Conversion targets after 'DDS', in dropdown order.  The dropdown is an items
 #: callback, so Blender stores the selection as an index: append, never reorder.
@@ -142,10 +145,16 @@ def guess_dxgi_format(filepath):
 
     Follows REE-Content-Editor: the filename only decides *colour vs non-colour*,
     and that single bit picks between BC7_UNORM_SRGB and BC7_UNORM — same rule for
-    every game, MHWI included. Colour is checked first so an `_albd`-style name
-    can't be swallowed by a mask hint.
+    every game, MHWI included. The last part of the name decides if it can
+    (`x_collar_nrro` is a normal map); then colour is checked first so an
+    `_albd`-style name can't be swallowed by a mask hint.
     """
     stem = os.path.splitext(os.path.basename(filepath))[0].lower()
+    suffix = '_' + stem.rpartition('_')[2] if '_' in stem else ''
+    if suffix[1:] in _COLOR_NAME_SUFFIXES or suffix.startswith(_COLOR_NAME_HINTS):
+        return 'BC7_UNORM_SRGB'
+    if suffix.startswith(_NORMAL_NAME_HINTS):
+        return 'BC7_UNORM'
     if any(h in stem for h in _COLOR_NAME_HINTS):
         return 'BC7_UNORM_SRGB'
     if any(h in stem for h in _NORMAL_NAME_HINTS) or stem.endswith('_n'):

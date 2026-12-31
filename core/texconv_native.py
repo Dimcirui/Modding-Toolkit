@@ -206,8 +206,13 @@ def convert_to_dds(filepath, dxgi_format_name, out_dir, generate_mips=True,
     Treat sRGB output as encoded color input too. Setting an sRGB output format
     without -srgb makes texconv encode untagged PNG/TGA bytes as if they were
     linear, brightening the result. -srgb marks both sides of the conversion so
-    the top-level encoded values round-trip, while resizing and mip filtering
-    can operate in linear light. Linear/data formats do not receive this flag.
+    the top-level encoded values round-trip. Linear/data formats do not receive
+    this flag.
+
+    -srgb alone does not make texconv filter in linear light: that follows the
+    format of the loaded image, and no PNG (sanitised) or TGA loads as _SRGB.
+    So an sRGB target with mips or a resize goes through an uncompressed _SRGB
+    DDS first. Vanilla ALBD mips are averaged in linear light.
 
     Callers must still pass the format matching the texture's *role*, since that
     tag is what the shader honours (see core/mdf_tex_processor_base.py's
@@ -260,9 +265,17 @@ def convert_to_dds(filepath, dxgi_format_name, out_dir, generate_mips=True,
     if filepath.lower().endswith('.tga') and is_staging_tga(filepath):
         args += ['-tgazeroalpha']
 
-    _run_texconv(dll, filepath, args, out_dir, verbose=verbose, allow_slow_codec=allow_slow_codec)
-
     base_name = os.path.splitext(os.path.basename(filepath))[0] + '.dds'
+    if dxgi.is_srgb(dxgi_format_name) and (generate_mips or size):
+        with tempfile.TemporaryDirectory(prefix='srgb_src_', dir=out_dir or None) as work:
+            load_args = ['-f', 'R8G8B8A8_UNORM_SRGB', '-srgb', '-m', '1', '-ft', 'DDS']
+            if '-tgazeroalpha' in args:
+                load_args += ['-tgazeroalpha']
+            _run_texconv(dll, filepath, load_args, work, verbose=verbose)
+            _run_texconv(dll, os.path.join(work, base_name), args, out_dir, verbose=verbose,
+                         allow_slow_codec=allow_slow_codec)
+    else:
+        _run_texconv(dll, filepath, args, out_dir, verbose=verbose, allow_slow_codec=allow_slow_codec)
     return os.path.join(out_dir or '.', base_name)
 
 
@@ -380,6 +393,8 @@ def convert_to_dds_area_mips(filepath, dxgi_format_name, out_dir, size=None,
     smooth textures this and the recursive CUBIC path look the same, and this
     is slower (one texconv encode per mip level instead of one call total).
 
+    An sRGB target is averaged in linear light, as in convert_to_dds.
+
     Requires power-of-two width and height (after `size`, if given) so every
     level's box filter divides evenly; raises ValueError otherwise; callers
     should fall back to convert_to_dds(generate_mips=True) in that case, same
@@ -388,13 +403,17 @@ def convert_to_dds_area_mips(filepath, dxgi_format_name, out_dir, size=None,
     Returns the path to the resulting .dds file.
     """
     import numpy as np
-    from . import dds_file
+    from . import color_grade, dds_file
 
     if not dxgi.is_valid_format_name(dxgi_format_name):
         raise ValueError(f"Not a known DXGI format: {dxgi_format_name}")
 
     rgba = convert_to_raw_rgba(filepath, out_dir, verbose=verbose, allow_slow_codec=allow_slow_codec)
     h, w = rgba.shape[:2]
+    srgb = dxgi.is_srgb(dxgi_format_name)
+    level = rgba.astype(np.float32) / 255.0  # (h, w, 4) in 0..1, row 0 = top
+    if srgb:
+        level[..., :3] = color_grade.srgb_to_linear(level[..., :3])
 
     if size:
         tw, th = int(size[0]), int(size[1])
@@ -404,7 +423,7 @@ def convert_to_dds_area_mips(filepath, dxgi_format_name, out_dir, size=None,
                     f"convert_to_dds_area_mips needs size {size} to evenly divide "
                     f"the source resolution {w}x{h}")
             bw, bh = w // tw, h // th
-            rgba = rgba.reshape(th, bh, tw, bw, 4).mean(axis=(1, 3))
+            level = level.reshape(th, bh, tw, bw, 4).mean(axis=(1, 3))
             w, h = tw, th
 
     if not (_is_pot(w) and _is_pot(h)):
@@ -413,7 +432,6 @@ def convert_to_dds_area_mips(filepath, dxgi_format_name, out_dir, size=None,
     from .tga_file import write_tga_rgba8
 
     stem = os.path.splitext(os.path.basename(filepath))[0]
-    level = rgba.astype(np.float32) / 255.0  # (h, w, 4) in 0..1, row 0 = top
     cw, ch = w, h
     mips = []
     out_fmt = None
@@ -423,7 +441,10 @@ def convert_to_dds_area_mips(filepath, dxgi_format_name, out_dir, size=None,
         # write_tga_rgba8 expects row 0 = bottom (Blender's own convention,
         # see its docstring); our arrays are row 0 = top throughout, so flip
         # only at this final handoff.
-        write_tga_rgba8(tmp_tga, level[::-1])
+        stored = level
+        if srgb:
+            stored = np.concatenate([color_grade.linear_to_srgb(level[..., :3]), level[..., 3:]], axis=-1)
+        write_tga_rgba8(tmp_tga, stored[::-1])
         level_dds = None
         try:
             level_dds = convert_to_dds(tmp_tga, dxgi_format_name, out_dir, generate_mips=False,

@@ -65,7 +65,7 @@ for source in sources:
         folder.mkdir(parents=True, exist_ok=True)
         target = native.convert_to_dds(str(source), fmt, str(folder), generate_mips=True)
         raw = Path(target).read_bytes()
-        assert struct.unpack_from("<I", raw, 28)[0] == 7
+        assert struct.unpack_from("<I", raw, 28)[0] == 4
         expected_format = {"BC7_UNORM_SRGB": 99, "R8G8B8A8_UNORM_SRGB": 29, "R8G8B8A8_UNORM": 28}[fmt]
         if raw[84:88] == b'DX10':
             assert struct.unpack_from("<I", raw, 128)[0] == expected_format
@@ -75,6 +75,41 @@ for source in sources:
         error = np.abs(decoded.astype(float) - reference).mean(axis=(0, 1))
         assert max(error) < (3 if fmt.startswith("BC7") else 1), (source, fmt, error)
         errors[source.stem + "/" + fmt] = error.tolist()
+
+# A black and white checkerboard averages to 188 in linear light, to 128 as stored.
+board = np.full((64, 64, 4), 255, np.uint8)
+board[::2, ::2, :3] = board[1::2, 1::2, :3] = 0
+dds_file = importlib.import_module(repo.name + ".core.dds_file")
+sources = [output / "board_tagged.png", output / "board_untagged.png", output / "board.tga"]
+write_png(sources[0], board, True)
+write_png(sources[1], board, False)
+board[..., 3] = 0  # a staging TGA keeps an all-zero alpha
+tga.write_tga_rgba8(str(sources[2]), board[::-1].astype(np.float32) / 255)
+for source in sources:
+    alpha = 0 if source.suffix == ".tga" else 255
+    for fmt, wanted in (("BC7_UNORM_SRGB", 188), ("BC7_UNORM", 128)):
+        folder = output / source.stem / fmt
+        folder.mkdir(parents=True, exist_ok=True)
+        for kwargs, level in (({}, 1), ({"size": (32, 32)}, 0)):
+            for convert in (native.convert_to_dds, native.convert_to_dds_area_mips):
+                made = dds_file.read_dds(convert(str(source), fmt, str(folder), **kwargs))
+                made.width, made.height, made.mips = 32, 32, [made.mips[level]]
+                dds_file.write_dds(made, str(folder / "level.dds"))
+                mip = native.convert_to_raw_rgba(str(folder / "level.dds"), str(folder)).reshape(-1, 4)
+                # CUBIC overshoots at the picture's edge, so the median stands for the level.
+                got = np.median(mip, axis=0)
+                assert abs(got[0] - wanted) <= 2 and abs(got[3] - alpha) <= 2, (source, fmt, convert.__name__, kwargs, got)
+        assert not list(folder.glob("srgb_src_*"))
+
+guess = importlib.import_module(repo.name + ".core.tex_convert_base").guess_dxgi_format
+for want, names in {
+    "BC7_UNORM_SRGB": ("a_ALBD", "a_alba", "x_albm_1", "a_EMI", "a_BML", "a_BAM", "a_WIND", "a_ALPG", "a_IAM", "a_IM",
+                       "x_nrm_col", "jacket_collar"),
+    "BC7_UNORM": ("a_NRRO", "a_ATOS", "a_MSK4", "a_n", "x_collar_nrro", "collar_ATOS", "albino_nrm"),
+    None: ("a_IMLM4", "a_image", "a_IML4", "im", "wind", "body"),
+}.items():
+    for name in names:
+        assert guess(f"C:/x_ALBD/{name}.png") == want, (name, guess(name), want)
 
 scene = bpy.context.scene
 settings = scene.mhw_suite_settings
