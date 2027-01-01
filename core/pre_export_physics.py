@@ -626,8 +626,7 @@ def _node_bone(node):
 
 def value_problems(col, header_values=None, arm=None, game=None):
     """``[(obj, code, fields)]`` for the values in chain2 collection *col* that
-    either switch part of the file off in game (codes listed in
-    :data:`VALUE_ERRORS`) or differ from chain-skill's conventions (the rest).
+    either need fixing (codes listed in :data:`VALUE_ERRORS`) or differ from chain-skill's conventions (the rest).
     *header_values* is the game's recommended header (``chain_convert.
     chain2_header``); without one the header is not compared.  *arm* is the
     chains' armature, for the checks that need bone positions and parents
@@ -758,9 +757,9 @@ def value_problems(col, header_values=None, arm=None, game=None):
     return out
 
 
-#: value_problems codes that disable part of the file in game.
-VALUE_ERRORS = frozenset({'spring_limit', 'spring_invalid', 'spring_calc', 'exe_order', 'clsp_b',
-                          'clsp_a_all', 'one_click_nodes',
+#: value_problems codes reported as errors.  Spring Calc Type 2/3, CLSP Flags B
+#: and uniform 0.03 spheres also occur on purpose, so they are notes.
+VALUE_ERRORS = frozenset({'spring_limit', 'spring_invalid', 'exe_order', 'clsp_a_all',
                           'link_collision_off'})
 
 #: value_problems codes -> their text keys, spelled out for tests/test_ui_translated.py.
@@ -785,19 +784,39 @@ _VAL_KEYS = {
 }
 
 
+def _merged_fields(found):
+    """One ``str.format`` mapping for several objects with the same problem:
+    each field lists its distinct values, the first few only."""
+    out = {}
+    for name in found[0][1]:
+        values = list(dict.fromkeys(str(fields[name]) for _obj, fields in found))
+        out[name] = " / ".join(values[:3]) + (" / …" if len(values) > 3 else "")
+    return out
+
+
 def _value_findings(part, col, header_values, game=None):
-    lines = {'phys_value': [], 'phys_convention': []}
+    """Past _COLLAPSE_OVER objects with the same problem, one line that still
+    says what the problem is.  Its key keeps the code last, as for a single
+    object, so the auto-fix filter recognises both."""
+    by_code = {}
     for obj, code, fields in value_problems(col, header_values, _part_armature(part), game):
-        err = code in VALUE_ERRORS
-        sub = 'phys_value' if err else 'phys_convention'
-        f = pr.finding('phys', sub, "chain2 · " + T(_VAL_KEYS[code]).format(
-            obj=obj.name, **fields), severity=pr.ERROR if err else pr.INFO,
-            key=('val', obj.name, code), part=part.label, objects=[obj.name])
-        f['_name'] = obj.name
-        lines[sub].append(f)
+        by_code.setdefault(code, []).append((obj, fields))
     out = []
-    for sub, found in lines.items():
-        out += _collapse(found, sub, 'chain2', part, _K + "item_many_values")
+    for code, found in by_code.items():
+        err = code in VALUE_ERRORS
+        if len(found) > _COLLAPSE_OVER:
+            names = T(_K + "names_many").format(
+                names=_joiner().join(obj.name for obj, _f in found[:3]), n=len(found))
+            lines = [((part.label, col.name), names, _merged_fields(found),
+                      [obj.name for obj, _f in found])]
+        else:
+            lines = [(obj.name, obj.name, fields, [obj.name]) for obj, fields in found]
+        for ident, label, fields, objects in lines:
+            out.append(pr.finding(
+                'phys', 'phys_value' if err else 'phys_convention',
+                "chain2 · " + T(_VAL_KEYS[code]).format(obj=label, **fields),
+                severity=pr.ERROR if err else pr.INFO, key=('val', ident, code),
+                part=part.label, objects=objects))
     return out
 
 

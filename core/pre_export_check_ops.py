@@ -1020,7 +1020,8 @@ def _apply_autofix_plan(findings, fx_plan, enabled):
         if (f['sub'] == 'phys_structure' and f['key'][2:] == ('constraint_no_target',)
                 and f['key'][1] in fx_plan.target_fixable):
             continue
-        if f['key'][:1] == ('val',) and f['key'][2:] == ('exe_order',)                 and f['key'][1] in fx_plan.exe_fixable:
+        if (f['key'][:1] == ('val',) and f['key'][2:] == ('exe_order',)
+                and set(f['objects']) <= fx_plan.exe_fixable):
             continue
         kept.append(f)
 

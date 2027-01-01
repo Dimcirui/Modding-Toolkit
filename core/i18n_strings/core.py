@@ -2266,9 +2266,9 @@ STRINGS = {
         "EN": "{ftype} · {n} chains point at bones that are not on the armature: {names}, ... "
               "(is the right mesh bound?)",
         "ZH": "{ftype} · 共 {n} 条链的骨骼不在骨架里：{names} 等（是不是绑错了 mesh？）"},
-    "core.pre_export_physics.item_many_values": {
-        "EN": "{ftype} · {n} objects: {names}, ...",
-        "ZH": "{ftype} · 共 {n} 个对象：{names} 等"},
+    "core.pre_export_physics.names_many": {
+        "EN": "{names}, ... ({n} in total)",
+        "ZH": "{names} 等 {n} 个"},
     "core.pre_export_physics.val_header": {
         "EN": "Header \"{obj}\" — differs from the recommended values: {fields}",
         "ZH": "Header「{obj}」— 与推荐值不同：{fields}"},
@@ -2291,14 +2291,14 @@ STRINGS = {
         "EN": "Group \"{obj}\" — Exe Order {v} is above the header's Last Exe Order {last}; never computed",
         "ZH": "Group「{obj}」— Exe Order {v} 大于 Header 的 Last Exe Order {last}，不会参与计算"},
     "core.pre_export_physics.val_clsp_b": {
-        "EN": "Group \"{obj}\" — CLSP Flags B {v}, must be 0",
-        "ZH": "Group「{obj}」— CLSP Flags B 为 {v}，须为 0"},
+        "EN": "Group \"{obj}\" — CLSP Flags B {v} selects extra collider slots; set it to 0 unless that is intended",
+        "ZH": "Group「{obj}」— CLSP Flags B 为 {v}，会额外选中高位槽位的碰撞体；不是有意设定就改为 0"},
     "core.pre_export_physics.val_clsp_a_all": {
         "EN": "Group \"{obj}\" — CLSP Flags A -1 hits every collider; loose cloth jitters. Pick colliders per part",
         "ZH": "Group「{obj}」— CLSP Flags A 为 -1，与所有碰撞体碰撞，松散布料会抖动；按部位选择碰撞体"},
     "core.pre_export_physics.val_one_click_nodes": {
-        "EN": "Group \"{obj}\" — every node is still the one-click Sphere r 0.03",
-        "ZH": "Group「{obj}」— 全部节点仍是一键创建的 Sphere、半径 0.03"},
+        "EN": "Group \"{obj}\" — every node is still the one-click Sphere r 0.03; check that it fits the mesh",
+        "ZH": "Group「{obj}」— 全部节点仍是一键创建的 Sphere、半径 0.03；检查是否符合模型粗细"},
     "core.pre_export_physics.val_root_node": {
         "EN": "Group \"{obj}\" — root node is not None with radius 0.001 (r {r})",
         "ZH": "Group「{obj}」— 根节点不是 None、半径 0.001（半径 {r}）"},
@@ -2641,7 +2641,7 @@ STRINGS = {
     "core.pre_export_check_ops.sub_phys_single_node": {
         "EN": "Single-node Chains", "ZH": "单节点链"},
     "core.pre_export_check_ops.sub_phys_value": {
-        "EN": "Values That Switch Physics Off", "ZH": "会让物理失效的数值"},
+        "EN": "Values to Fix", "ZH": "需要修改的数值"},
     "core.pre_export_check_ops.sub_phys_convention": {
         "EN": "Differs from the Usual Setup", "ZH": "与常规设定不同"},
     "core.pre_export_check_ops.sub_tex_root_wrong": {

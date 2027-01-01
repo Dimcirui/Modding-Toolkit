@@ -91,7 +91,8 @@ def run():
     assert got == want, (sorted(got - want), sorted(want - got))
     # one-click nodes report once, not again as root/None/capsule conventions
     assert not any(n == "G_click" and c in ("root_node", "none_radius") for n, c in got)
-    assert {"spring_limit", "clsp_a_all", "one_click_nodes"} <= pp.VALUE_ERRORS
+    assert {"spring_limit", "clsp_a_all", "exe_order"} <= pp.VALUE_ERRORS
+    assert not {"spring_calc", "clsp_b", "one_click_nodes"} & pp.VALUE_ERRORS
     assert "guess_leftover" not in pp.VALUE_ERRORS
     assert "spring_cone" not in pp.VALUE_ERRORS and "spring_invalid" in pp.VALUE_ERRORS
     for rate, expected in [(0, []), (0.08, ["spring_cone"]), (1.5, ["spring_cone"]),
@@ -201,6 +202,30 @@ def run():
         st = types.SimpleNamespace(**t["params"])
         assert not pp._guess_leftovers(st), (name, pp._guess_leftovers(st))
     assert data["types"]["body_jiggle"]["params"]["groupDefaultAttr"] == 0
+
+    # Many objects with one problem share a line that still names the problem;
+    # different problems never share one.
+    table = _harness.sys.modules["mtk.core.i18n"].STRINGS
+    many = [group(f"M{i}", chain(f"m{i}", [("0", 0.001), ("1", 0.02)]), a=-1, exe=3 + i % 2)
+            for i in range(8)]
+    few = group("F", chain("f", [("0", 0.001), ("1", 0.02)]), a=6, b=4)
+    low = Obj("H", "RE_CHAIN_HEADER", re_chain_header={"rotationOrder": 0})
+    p = types.SimpleNamespace(label="Body", mesh=None, chain=None)
+    old_t = pp.T
+    pp.T = lambda k: table[k]["ZH"]
+    try:
+        found = {f["key"][2]: f for f in pp._value_findings(p, Col([low, few] + many), None, "MHWS")}
+    finally:
+        pp.T = old_t
+    assert set(found) == {"clsp_a_all", "exe_order", "clsp_b"}, found
+    assert "CLSP Flags A 为 -1" in found["clsp_a_all"]["text"] and "等 8 个" in found["clsp_a_all"]["text"]
+    assert "Exe Order 3 / 4" in found["exe_order"]["text"], found["exe_order"]["text"]
+    assert found["clsp_b"]["key"] == ("val", "F", "clsp_b") and found["clsp_b"]["objects"] == ["F"]
+    fixable = {n for _h, _l, ns in pp.exe_order_fixes(
+        [types.SimpleNamespace(chain=Col([low, few] + many))]) for n in ns}
+    assert set(found["exe_order"]["objects"]) <= fixable      # what the auto-fix filter asks
+    for f in found.values():
+        print("   ", f["text"])
 
     # exe_order_fixes: Last Exe Order raised to the highest group Exe Order
     def part(col):
